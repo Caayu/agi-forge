@@ -1,4 +1,12 @@
-"""Character specification, schema `agi-forge.character-lab.character-spec` v0.1.0.
+"""Character specification, schema `agi-forge.character-lab.character-spec`.
+
+Supported versions:
+- 0.1.0 (v0.1A): body controls only; exported as a static mesh without UVs.
+  Parsed and re-serialized byte-for-byte as before, so v0.1A spec hashes and
+  GLB bytes are unchanged.
+- 0.2.0 (v0.1B): adds `body_variation` (seeded, versioned jitter of the
+  normalized body controls) and `export` (`texcoords`: write TEXCOORD_0 with
+  seam vertices split).
 
 The spec is the domain-level request. It is backend-agnostic except for the
 `backend` block, which pins the parametric model used to realize it. The
@@ -18,12 +26,15 @@ from pathlib import Path
 from agi_forge.seeds import format_seed, parse_seed
 
 SCHEMA_ID = "agi-forge.character-lab.character-spec"
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"  # current version, written by new specs
+SUPPORTED_SCHEMA_VERSIONS = ("0.1.0", "0.2.0")
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 
 ADULT_MIN_YEARS = 18.0
 # Upper bound of what v0.1A accepts; Anny's own age calibration extends further.
 ADULT_MAX_YEARS = 90.0
+VARIATION_METHODS = ("uniform_jitter.v1",)
+VARIATION_MAX_AMPLITUDE = 0.1
 
 
 class SpecError(ValueError):
@@ -56,23 +67,49 @@ class Body:
 
 
 @dataclass(frozen=True)
+class BodyVariation:
+    """Seeded perturbation of the normalized body controls (spec >= 0.2.0).
+
+    `uniform_jitter.v1`: muscle, weight, height and proportions each get an
+    offset drawn uniformly from [-amplitude, amplitude] out of the named stream
+    `body.variation.uniform_jitter.v1`, then clamped to [0, 1]. Age and
+    sex_morph are never perturbed. Amplitude 0 consumes no stream.
+    """
+
+    method: str
+    amplitude: float
+
+
+@dataclass(frozen=True)
+class ExportOptions:
+    texcoords: bool  # write TEXCOORD_0 (seam vertices split); False = v0.1A static export
+
+
+@dataclass(frozen=True)
 class CharacterSpec:
     character_id: str
     seed: int
     backend: BackendRef
     body: Body
     pose: str
+    schema_version: str = SCHEMA_VERSION
+    body_variation: BodyVariation = BodyVariation("uniform_jitter.v1", 0.0)
+    export: ExportOptions = ExportOptions(texcoords=True)
 
     def to_json_dict(self) -> dict:
-        return {
+        d = {
             "schema": SCHEMA_ID,
-            "schema_version": SCHEMA_VERSION,
+            "schema_version": self.schema_version,
             "character_id": self.character_id,
             "seed": format_seed(self.seed),
             "backend": asdict(self.backend),
             "body": asdict(self.body),
-            "pose": self.pose,
         }
+        if self.schema_version != "0.1.0":
+            d["body_variation"] = asdict(self.body_variation)
+            d["export"] = asdict(self.export)
+        d["pose"] = self.pose
+        return d
 
     def canonical_json(self) -> str:
         return canonical_dumps(self.to_json_dict())
@@ -113,14 +150,19 @@ def _string(obj: dict, key: str, where: str) -> str:
     return v
 
 
+_KEYS_V010 = {"schema", "schema_version", "character_id", "seed", "backend", "body", "pose"}
+_KEYS_V020 = _KEYS_V010 | {"body_variation", "export"}
+
+
 def parse_spec(data: dict) -> CharacterSpec:
-    root = _expect_keys(
-        data, "spec", {"schema", "schema_version", "character_id", "seed", "backend", "body", "pose"}
-    )
+    if not isinstance(data, dict):
+        raise SpecError("spec: expected object")
+    version = data.get("schema_version")
+    if version not in SUPPORTED_SCHEMA_VERSIONS:
+        raise SpecError(f"unsupported schema_version {version!r} (supported: {', '.join(SUPPORTED_SCHEMA_VERSIONS)})")
+    root = _expect_keys(data, "spec", _KEYS_V010 if version == "0.1.0" else _KEYS_V020)
     if root["schema"] != SCHEMA_ID:
         raise SpecError(f"spec.schema must be {SCHEMA_ID!r}")
-    if root["schema_version"] != SCHEMA_VERSION:
-        raise SpecError(f"unsupported schema_version {root['schema_version']!r} (supported: {SCHEMA_VERSION})")
     cid = _string(root, "character_id", "spec")
     if not _ID.match(cid):
         raise SpecError(f"spec.character_id {cid!r} must match {_ID.pattern}")
@@ -140,8 +182,24 @@ def parse_spec(data: dict) -> CharacterSpec:
     )
     pose = _string(root, "pose", "spec")
     if pose != "rest":
-        raise SpecError("spec.pose: only 'rest' is supported in v0.1A")
-    return CharacterSpec(character_id=cid, seed=seed, backend=backend, body=body_v, pose=pose)
+        raise SpecError("spec.pose: only 'rest' is supported")
+    if version == "0.1.0":
+        return CharacterSpec(character_id=cid, seed=seed, backend=backend, body=body_v, pose=pose,
+                             schema_version="0.1.0", body_variation=BodyVariation("uniform_jitter.v1", 0.0),
+                             export=ExportOptions(texcoords=False))
+
+    w = "spec.body_variation"
+    bv = _expect_keys(root["body_variation"], w, {"method", "amplitude"})
+    method = _string(bv, "method", w)
+    if method not in VARIATION_METHODS:
+        raise SpecError(f"{w}.method {method!r} not in {list(VARIATION_METHODS)}")
+    variation = BodyVariation(method, _number(bv, "amplitude", w, 0.0, VARIATION_MAX_AMPLITUDE))
+
+    ex = _expect_keys(root["export"], "spec.export", {"texcoords"})
+    if not isinstance(ex["texcoords"], bool):
+        raise SpecError("spec.export.texcoords: expected boolean")
+    return CharacterSpec(character_id=cid, seed=seed, backend=backend, body=body_v, pose=pose,
+                         schema_version=version, body_variation=variation, export=ExportOptions(ex["texcoords"]))
 
 
 def load_spec(path: str | Path) -> CharacterSpec:

@@ -1,6 +1,7 @@
 """agi-forge command line.
 
   agi-forge character generate SPEC.json [--out DIR] [--preview]
+  agi-forge character batch SPEC.json|DIR ... [--out DIR] [--preview]
   agi-forge character validate FILE.glb
   agi-forge character preview FILE.glb [--png OUT.png]
   agi-forge character compare A.record.json B.record.json
@@ -56,6 +57,48 @@ def cmd_generate(args) -> int:
     return 0
 
 
+def _collect_specs(paths: list[str]) -> list[Path]:
+    files: list[Path] = []
+    for p in map(Path, paths):
+        files += sorted(p.glob("*.json")) if p.is_dir() else [p]
+    return files
+
+
+def cmd_batch(args) -> int:
+    from agi_forge.character_lab.generate import generate_batch
+    from agi_forge.character_lab.spec import SpecError, load_spec
+
+    t_proc = time.perf_counter()
+    specs = []
+    for f in _collect_specs(args.specs):
+        try:
+            specs.append(load_spec(f))
+        except SpecError as e:
+            print(f"invalid spec {f}: {e}", file=sys.stderr)
+            return 2
+    if not specs:
+        print("no specs given", file=sys.stderr)
+        return 2
+    out = Path(args.out) if args.out else Path("out") / "batch"
+
+    def on_record(spec, rec, ok):
+        status = "ok  " if ok else "FAIL"
+        print(f"[{status}] {spec.character_id:32s} {rec['mesh']['geometry_sha256'][:12]}  "
+              f"{rec['timings_s'].get('generate_total_in_process', float('nan')):.2f} s", flush=True)
+        if ok and args.preview:
+            from agi_forge.character_lab.preview import render_glb
+
+            d = out / spec.character_id
+            render_glb(d / rec["glb"]["file"], d / f"{spec.character_id}.preview.png",
+                       title=f"{spec.character_id} — exported GLB, software preview")
+
+    batch = generate_batch(specs, out, uv_checker=args.uv_checker, on_record=on_record)
+    print(f"batch      {out / 'batch.record.json'} ({len(specs)} characters, {len(batch['failures'])} failed)")
+    print(f"timings_s  in-process {batch['timings_s']['batch_total_in_process']:.2f}, "
+          f"process wall incl. imports {time.perf_counter() - t_proc:.2f}")
+    return 0 if not batch["failures"] else 1
+
+
 def cmd_validate(args) -> int:
     from agi_forge.character_lab import qc
     from agi_forge.character_lab.mesh import HumanMesh
@@ -93,6 +136,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", help="output directory (default: out/<character_id>)")
     p.add_argument("--preview", action="store_true", help="also render a PNG preview of the exported GLB")
     p.set_defaults(func=cmd_generate)
+
+    p = ch.add_parser("batch", help="generate several characters in one process (model loaded once)")
+    p.add_argument("specs", nargs="+", help="spec files and/or directories of *.json specs")
+    p.add_argument("--out", help="output root (default: out/batch); one subdirectory per character")
+    p.add_argument("--preview", action="store_true", help="also render a PNG preview per character")
+    p.add_argument("--uv-checker", action="store_true",
+                   help="also write <id>.uv-checker.glb with a diagnostic checker texture (needs export.texcoords)")
+    p.set_defaults(func=cmd_batch)
 
     p = ch.add_parser("validate", help="validate a GLB file")
     p.add_argument("glb")

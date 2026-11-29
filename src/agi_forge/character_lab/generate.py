@@ -1,4 +1,4 @@
-"""Spec -> backend -> QC -> GLB -> generation record."""
+"""Spec -> variation -> backend -> QC -> GLB -> generation record; single or batch."""
 
 from __future__ import annotations
 
@@ -15,15 +15,20 @@ from agi_forge.character_lab import qc
 from agi_forge.character_lab.backends import get_backend
 from agi_forge.character_lab.export_glb import write_glb
 from agi_forge.character_lab.spec import CharacterSpec, canonical_dumps
+from agi_forge.character_lab.variation import apply_variation
 
 RECORD_SCHEMA = "agi-forge.character-lab.generation-record"
-RECORD_VERSION = "0.1.0"
+RECORD_VERSION = "0.2.0"
+BATCH_SCHEMA = "agi-forge.character-lab.batch-record"
+BATCH_VERSION = "0.1.0"
 # Fields that legitimately differ between identical runs.
 VOLATILE_FIELDS = ("generated_at_utc", "timings_s", "output_dir")
 
 LICENSE_SUMMARY = {
     "code": "anny (NAVER Corp.) Apache-2.0",
     "assets": "MakeHuman / MPFB2 assets bundled in anny/data/mpfb2, CC0-1.0",
+    "naver_data_pending": "anny/data/cached, shape_calibration, keypoints: Apache-2.0 inferred from the wheel, "
+                          "not confirmed by NAVER (see docs/LICENSING.md)",
     "excluded": "SMPL / SMPL-X topologies and anny 'noncommercial' download (blocked by adapter)",
     "manifest": "provenance/anny-0.6.2.manifest.json",
 }
@@ -45,12 +50,36 @@ def _versions() -> dict:
     return out
 
 
-def generate(spec: CharacterSpec, out_dir: str | Path) -> dict:
+def _seed_usage(spec: CharacterSpec, variation_report: dict | None) -> dict:
+    seed = spec.to_json_dict()["seed"]
+    if variation_report is None:  # spec 0.1.0
+        return {"seed": seed, "streams_consumed": [],
+                "note": "spec 0.1.0 realizes explicit parameters only; no random stream is consumed."}
+    return {"seed": seed, "streams_consumed": variation_report["streams_consumed"],
+            "body_variation": {k: variation_report[k] for k in ("method", "amplitude", "effective_body")}}
+
+
+def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = False) -> dict:
+    """Generate one character. The backend keeps its loaded model between calls in
+    the same process, so calling this repeatedly (see `generate_batch`) pays the
+    library import and model load only once."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
+    timings: dict[str, float] = {}
+
+    if spec.schema_version == "0.1.0":
+        body, variation_report = spec.body, None
+    else:
+        t0 = time.perf_counter()
+        body, variation_report = apply_variation(spec.seed, spec.body, spec.body_variation)
+        timings["variation"] = time.perf_counter() - t0
+    if spec.export.texcoords or uv_checker:
+        raise NotImplementedError("TEXCOORD_0 export is not available yet")
+
     backend = get_backend(spec.backend.name)
-    result = backend.generate(spec.backend, spec.body, spec.pose)
+    result = backend.generate(spec.backend, body, spec.pose)
+    timings.update(result.timings_s)
     mesh = result.mesh
 
     record = {
@@ -59,11 +88,7 @@ def generate(spec: CharacterSpec, out_dir: str | Path) -> dict:
         "character_id": spec.character_id,
         "spec": spec.to_json_dict(),
         "spec_sha256": spec.sha256(),
-        "seed_usage": {
-            "seed": spec.to_json_dict()["seed"],
-            "streams_consumed": [],
-            "note": "v0.1A realizes explicit parameters only; no random stream is consumed.",
-        },
+        "seed_usage": _seed_usage(spec, variation_report),
         "backend": {
             "name": backend.name,
             "resolved_parameters": result.resolved_parameters,
@@ -83,9 +108,8 @@ def generate(spec: CharacterSpec, out_dir: str | Path) -> dict:
     }
     geo_checks = qc.geometry_checks(mesh)
     record["qc"] = {"geometry": geo_checks}
-    timings = dict(result.timings_s)
     if not qc.all_ok(geo_checks):
-        record["timings_s"] = timings
+        record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
         _write_record(out_dir, record)
         raise GenerationError("geometry QC failed; GLB not written", record)
 
@@ -123,6 +147,60 @@ def generate(spec: CharacterSpec, out_dir: str | Path) -> dict:
     if not qc.all_ok(glb_checks):
         raise GenerationError("GLB QC failed", record)
     return record
+
+
+def generate_batch(specs: list[CharacterSpec], out_root: str | Path, *, uv_checker: bool = False,
+                   on_record=None) -> dict:
+    """Generate several characters in one process, reusing the loaded backend model.
+
+    Each character goes to `out_root/<character_id>/` with its own GLB and record,
+    identical to what `generate` writes for it alone. Returns a batch record with
+    per-character summaries and the one-time vs per-character costs.
+    """
+    out_root = Path(out_root)
+    ids = [s.character_id for s in specs]
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"duplicate character_id in batch: {sorted({i for i in ids if ids.count(i) > 1})}")
+    t_batch = time.perf_counter()
+    entries, failures = [], []
+    for spec in specs:
+        t0 = time.perf_counter()
+        try:
+            rec = generate(spec, out_root / spec.character_id, uv_checker=uv_checker)
+            ok, err = True, None
+        except GenerationError as e:
+            rec, ok, err = e.record, False, str(e)
+            failures.append(spec.character_id)
+        wall = time.perf_counter() - t0
+        entries.append({
+            "character_id": spec.character_id,
+            "ok": ok,
+            "error": err,
+            "spec_sha256": rec["spec_sha256"],
+            "geometry_sha256": rec["mesh"]["geometry_sha256"],
+            "glb_sha256": rec.get("glb", {}).get("sha256"),
+            "record": f"{spec.character_id}/{spec.character_id}.record.json",
+            "wall_s": round(wall, 4),
+            "backend_import_and_check_s": rec["timings_s"].get("import_and_check"),
+            "backend_model_load_s": rec["timings_s"].get("model_load"),
+            "forward_s": rec["timings_s"].get("forward"),
+        })
+        if on_record is not None:
+            on_record(spec, rec, ok)
+    batch = {
+        "schema": BATCH_SCHEMA,
+        "schema_version": BATCH_VERSION,
+        "characters": entries,
+        "failures": failures,
+        "model_reuse": "one process; backend model and keypoint regressor cached after the first character",
+        "environment": _versions(),
+        "generated_at_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+        "timings_s": {"batch_total_in_process": round(time.perf_counter() - t_batch, 4)},
+    }
+    out_root.mkdir(parents=True, exist_ok=True)
+    (out_root / "batch.record.json").write_text(json.dumps(batch, indent=2, ensure_ascii=False) + "\n",
+                                                encoding="utf-8", newline="\n")
+    return batch
 
 
 def _write_record(out_dir: Path, record: dict) -> Path:

@@ -6,11 +6,19 @@ This is the only module that imports `anny`. Facts verified against anny 0.6.2:
   same shape re-rooted (pelvis at origin), so v0.1A uses `rest_vertices`;
 - phenotype `age` is NOT linear in years: anchors newborn=-1/3, baby=0,
   child=1/3, young=2/3, old=1; Anny's own calibration (data/shape_calibration)
-  maps anny_age 0.77 -> 18 y and 0.83 -> 64 y, so the default 0.5 is ~13 y.
+  maps anny_age 0.77 -> 18 y and 0.83 -> 64 y, so the default 0.5 is ~13 y;
+- that age mapping is stored twice (boys.pth, girls.pth) with IDENTICAL tensors
+  (Anny's own SimpleShapeDistribution asserts it). v0.1A picked the file by
+  `sex_morph < 0.5`, which changed only the recorded provenance at 0.5, never
+  the value. v0.1B loads both, verifies equality and records both hashes;
+- faces are already triangles, aligned 1:1 with `face_texture_coordinate_indices`;
+  UVs follow the OBJ convention (v up). glTF uses t = 1 - v (verified against
+  Anny's own data/segmentation/body_parts_segmentation.png).
 """
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import os
 import time
@@ -32,6 +40,8 @@ ALLOWED_TOPOLOGIES = {"anny"}
 ANNY_TO_GLTF = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, -1.0, 0.0]])
 
 _MODEL_CACHE: dict[tuple, object] = {}
+_KEYPOINT_CACHE: dict[tuple, object] = {}
+AGE_CALIBRATION_FILES = ("boys.pth", "girls.pth")
 
 
 def default_cache_dir() -> Path:
@@ -90,24 +100,48 @@ class AnnyBackend:
         return _MODEL_CACHE[key]
 
     @staticmethod
-    def age_years_to_anny(age_years: float, sex_morph: float) -> tuple[float, dict]:
+    @functools.cache
+    def _age_mapping():
+        """Load the age mapping from both calibration files and require them to be identical."""
         anny, torch = _import_anny()
         from anny.shape_distribution import MorphologicalAgeMapping
 
-        fname = "boys.pth" if sex_morph < 0.5 else "girls.pth"
-        path = Path(anny.__file__).parent / "data" / "shape_calibration" / fname
-        state = torch.load(path, map_location="cpu", weights_only=True)["morphological_age_mapping"]
+        root = Path(anny.__file__).parent / "data" / "shape_calibration"
+        states = {f: torch.load(root / f, map_location="cpu", weights_only=True)["morphological_age_mapping"]
+                  for f in AGE_CALIBRATION_FILES}
+        ref = states[AGE_CALIBRATION_FILES[0]]
+        for f, st in states.items():
+            if st.keys() != ref.keys() or not all(torch.equal(st[k], ref[k]) for k in ref):
+                raise RuntimeError(f"anny age mapping in {f} differs from {AGE_CALIBRATION_FILES[0]}; "
+                                   "the sex-independent age conversion is no longer valid")
         mapping = MorphologicalAgeMapping()
-        mapping.load_state_dict(state)
-        value = float(mapping.morphological_to_anny_age(torch.tensor([age_years], dtype=torch.float64))[0])
+        mapping.load_state_dict(ref)
         meta = {
             "method": "anny.shape_distribution.MorphologicalAgeMapping (piecewise linear)",
-            "calibration_file": f"anny/data/shape_calibration/{fname}",
-            "calibration_sha256": _sha256_file(path),
-            "anny_age_anchors": state["anny_age_anchors"].tolist(),
-            "age_years_anchors": state["morphological_age_anchors"].tolist(),
+            "sex_independent": True,
+            "calibration_files": {f"anny/data/shape_calibration/{f}": _sha256_file(root / f)
+                                  for f in AGE_CALIBRATION_FILES},
+            "calibration_check": "morphological_age_mapping tensors identical in all files (torch.equal)",
+            "anny_age_anchors": ref["anny_age_anchors"].tolist(),
+            "age_years_anchors": ref["morphological_age_anchors"].tolist(),
         }
-        return value, meta
+        return mapping, meta
+
+    @staticmethod
+    def age_years_to_anny(age_years: float, sex_morph: float | None = None) -> tuple[float, dict]:
+        """Convert years to Anny's `age` phenotype. Independent of sex_morph (see module docstring)."""
+        _, torch = _import_anny()
+        mapping, meta = AnnyBackend._age_mapping()
+        value = float(mapping.morphological_to_anny_age(torch.tensor([age_years], dtype=torch.float64))[0])
+        return value, dict(meta)
+
+    def _keypoints(self, ref: BackendRef, model):
+        import anny.keypoints
+
+        key = (ref.rig, ref.topology)
+        if key not in _KEYPOINT_CACHE:
+            _KEYPOINT_CACHE[key] = anny.keypoints.KeypointsRegressor.coco(model)
+        return _KEYPOINT_CACHE[key]
 
     def generate(self, ref: BackendRef, body: Body, pose: str) -> BackendResult:
         if pose != "rest":
@@ -146,18 +180,45 @@ class AnnyBackend:
         if faces.min() < 0 or faces.max() >= len(pos):
             raise RuntimeError("anny returned out-of-range face indices")
 
+        # UVs: triangle corners index `texture_coordinates` via face_texture_coordinate_indices.
+        ftci = model.face_texture_coordinate_indices.cpu().numpy()
+        if ftci.shape != faces.shape or not np.array_equal(model.faces.cpu().numpy(), faces):
+            raise RuntimeError("anny faces are not the triangles aligned with face_texture_coordinate_indices")
+        uv = model.texture_coordinates.cpu().numpy().astype(np.float64)
+        texcoords = np.stack([uv[:, 0], 1.0 - uv[:, 1]], axis=1)  # OBJ (v up) -> glTF (t down)
+
         mesh = HumanMesh(
             positions=pos.astype(np.float32),
             indices=faces.astype(np.uint32),
+            texcoords=texcoords.astype(np.float32),
+            texcoord_indices=ftci.astype(np.uint32),
             info={
                 "backend_frame": "anny: Z-up, faces -Y, meters",
                 "transform_to_gltf": ANNY_TO_GLTF.tolist(),
                 "grounding": "translated along +Y so min(Y) = 0",
                 "bone_count": len(model.bone_labels),
                 "rig_exported": False,
-                "uv_exported": False,
+                "texcoord_source": "anny texture_coordinates + face_texture_coordinate_indices "
+                                   "(MakeHuman base mesh UVs); glTF t = 1 - v",
             },
         )
+
+        # B2A landmarks in the exported glTF frame. The COCO regressor is a convex vertex
+        # blend (weights sum to 1), so regressing on the transformed positions is exact.
+        kp = self._keypoints(ref, model)
+        with torch.no_grad():
+            kp_pos = kp({"vertices": torch.from_numpy(pos)[None]})[0].numpy()
+        from anny.anthropometry import BASE_MESH_WAIST_VERTICES
+
+        base_index = model.base_mesh_vertex_indices.cpu().numpy().tolist()
+        landmarks = {
+            "keypoints": {label: [float(x) for x in kp_pos[i]] for i, label in enumerate(kp.labels)},
+            "keypoint_method": "anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint "
+                               "centres (not skin landmarks)",
+            "keypoint_source_file": "anny/data/keypoints/coco.pth",
+            "vertex_loops": {"waist": [base_index.index(i) for i in BASE_MESH_WAIST_VERTICES]},
+            "vertex_loop_source": {"waist": "anny.anthropometry.BASE_MESH_WAIST_VERTICES (ordered closed loop)"},
+        }
         resolved = {
             "constructor": {
                 "rig": ref.rig,
@@ -181,4 +242,5 @@ class AnnyBackend:
             "device": "cpu",
             "anny_cache_dir": "<AGI_FORGE_CACHE_DIR or ./.cache>/anny",
         }
-        return BackendResult(mesh=mesh, resolved_parameters=resolved, environment=env, timings_s=timings)
+        return BackendResult(mesh=mesh, resolved_parameters=resolved, environment=env, timings_s=timings,
+                             landmarks=landmarks)

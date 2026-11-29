@@ -13,19 +13,42 @@ from dataclasses import dataclass, field
 import numpy as np
 
 GEOMETRY_HASH_VERSION = "agi-forge.geometry-hash.v1"
+TEXCOORD_HASH_VERSION = "agi-forge.texcoord-hash.v1"
 
 
 @dataclass(frozen=True)
 class HumanMesh:
+    """Geometric topology (welded vertices) plus optional UVs with their own corner indexing.
+
+    `texcoords` (T, 2) and `texcoord_indices` (F, 3) describe UVs per triangle corner,
+    like an OBJ `f v/vt`: a vertex on a UV seam has one position but several UVs. The
+    export representation (vertices split at seams) is derived in
+    `export_glb.split_for_export`. The geometry hash covers positions and indices only,
+    so adding UVs does not change a character's geometric identity.
+    """
+
     positions: np.ndarray  # (N, 3) float32, meters, glTF frame
     indices: np.ndarray  # (F, 3) uint32, counter-clockwise front faces
     info: dict = field(default_factory=dict)  # backend facts (counts, bones, ...)
+    texcoords: np.ndarray | None = None  # (T, 2) float32, glTF convention (origin top-left, t down)
+    texcoord_indices: np.ndarray | None = None  # (F, 3) uint32 into texcoords
 
     def __post_init__(self):
         if self.positions.dtype != np.float32 or self.positions.ndim != 2 or self.positions.shape[1] != 3:
             raise TypeError("positions must be (N, 3) float32")
         if self.indices.dtype != np.uint32 or self.indices.ndim != 2 or self.indices.shape[1] != 3:
             raise TypeError("indices must be (F, 3) uint32")
+        if (self.texcoords is None) != (self.texcoord_indices is None):
+            raise TypeError("texcoords and texcoord_indices must be given together")
+        if self.texcoords is not None:
+            if self.texcoords.dtype != np.float32 or self.texcoords.ndim != 2 or self.texcoords.shape[1] != 2:
+                raise TypeError("texcoords must be (T, 2) float32")
+            if self.texcoord_indices.dtype != np.uint32 or self.texcoord_indices.shape != self.indices.shape:
+                raise TypeError("texcoord_indices must be uint32 with the same shape as indices")
+
+    @property
+    def has_texcoords(self) -> bool:
+        return self.texcoords is not None
 
     @property
     def vertex_count(self) -> int:
@@ -42,6 +65,17 @@ class HumanMesh:
         h.update(np.array([self.vertex_count, self.triangle_count], dtype="<u8").tobytes())
         h.update(np.ascontiguousarray(self.positions, dtype="<f4").tobytes())
         h.update(np.ascontiguousarray(self.indices, dtype="<u4").tobytes())
+        return h.hexdigest()
+
+    def texcoord_sha256(self) -> str | None:
+        """Hash of the UV layout: version tag, counts, LE float32 texcoords, LE uint32 corner indices."""
+        if self.texcoords is None:
+            return None
+        h = hashlib.sha256()
+        h.update(TEXCOORD_HASH_VERSION.encode() + b"\0")
+        h.update(np.array([len(self.texcoords), self.triangle_count], dtype="<u8").tobytes())
+        h.update(np.ascontiguousarray(self.texcoords, dtype="<f4").tobytes())
+        h.update(np.ascontiguousarray(self.texcoord_indices, dtype="<u4").tobytes())
         return h.hexdigest()
 
 

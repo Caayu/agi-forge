@@ -22,6 +22,8 @@ class BackendResult:
     resolved_parameters: dict  # exact backend inputs, JSON-serializable
     environment: dict  # backend library versions and settings
     timings_s: dict
+    # Backend-specific measurement support for B2A (keypoints, ordered vertex loops), glTF frame.
+    landmarks: dict | None = None
 
 
 class BodyBackend(Protocol):
