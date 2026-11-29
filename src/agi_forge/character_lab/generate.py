@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from agi_forge.character_lab import qc
+from agi_forge.character_lab import anthropometry, qc
 from agi_forge.character_lab.backends import get_backend
 from agi_forge.character_lab.export_glb import write_glb
 from agi_forge.character_lab.spec import CharacterSpec, canonical_dumps
@@ -106,6 +106,9 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
         "output_dir": str(out_dir),
         "generated_at_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
     }
+    t0 = time.perf_counter()
+    record["anthropometry"] = anthropometry.measure(mesh, result.landmarks)
+    timings["anthropometry"] = time.perf_counter() - t0
     geo_checks = qc.geometry_checks(mesh)
     record["qc"] = {"geometry": geo_checks}
     if not qc.all_ok(geo_checks):

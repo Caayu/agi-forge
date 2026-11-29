@@ -49,6 +49,28 @@ def test_seed_changes_geometry_only_through_variation(tmp_path):
     assert len({geo["a"], geo["b"], geo["c0"]}) == 3
 
 
+def test_b2a_agrees_with_anny_anthropometry():
+    """Our backend-neutral measurements vs anny's own Anthropometry on the same mesh."""
+    import torch
+    from anny.anthropometry import Anthropometry
+
+    from agi_forge.character_lab import anthropometry
+
+    spec = load_spec(EXAMPLE_SPEC)
+    res = AnnyBackend().generate(spec.backend, spec.body, "rest")
+    m = anthropometry.measure(res.mesh, res.landmarks)["measurements"]
+    model = anny_backend._MODEL_CACHE[("anny", "anny")]
+    native = torch.from_numpy(res.mesh.positions.astype(np.float64) @ anny_backend.ANNY_TO_GLTF)[None]  # back to Z-up
+    ref = {k: float(v[0]) for k, v in Anthropometry(model)(native).items()}
+    assert m["stature"]["value"] == pytest.approx(ref["height"], abs=1e-6)
+    assert m["waist_loop_length"]["value"] == pytest.approx(ref["waist_circumference"], abs=1e-6)
+    assert m["total_closed_volume"]["value"] == pytest.approx(ref["volume"], rel=1e-5)
+    # Bilateral model: left and right segment lengths agree.
+    for seg in ("upper_arm", "forearm", "thigh", "shank"):
+        assert m[f"{seg}_length_left"]["value"] == pytest.approx(m[f"{seg}_length_right"]["value"], abs=1e-5)
+    assert m["waist_circumference_tape"]["value"] <= m["waist_circumference_contour"]["value"] + 1e-9
+
+
 def test_batch_reuses_model_and_matches_single_generation(tmp_path):
     anny_backend._MODEL_CACHE.clear()
     specs = [load_spec(EXAMPLE_SPEC), parse_spec(v020(character_id="second", export={"texcoords": False}))]

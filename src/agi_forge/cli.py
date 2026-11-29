@@ -46,6 +46,12 @@ def cmd_generate(args) -> int:
     for group, checks in record["qc"].items():
         print(f"qc {group}:")
         _print_checks(checks)
+    b2a = record.get("anthropometry", {}).get("measurements", {})
+    if b2a:
+        print("b2a (model geometry, rest A-pose; not calibrated anthropometry):")
+        for name in ("stature", "body_volume", "waist_circumference_tape", "hip_circumference_tape", "shoulder_joint_breadth"):
+            if name in b2a and b2a[name]["value"] is not None:
+                print(f"  {name:28s} {b2a[name]['value']:.4f} {b2a[name]['unit']}")
     if args.preview:
         from agi_forge.character_lab.preview import render_glb
 
