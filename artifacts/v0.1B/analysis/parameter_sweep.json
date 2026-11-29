@@ -1,0 +1,2054 @@
+{
+ "description": "Explore the Anny body controls with real generations and B2A measurements.",
+ "reference_body": "age 30 y, other controls 0.5",
+ "controls": {
+  "muscle": {
+   "male_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.0,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.090656,
+      "body_surface_area": 2.180993,
+      "waist_circumference_tape": 0.995953,
+      "hip_circumference_tape": 1.108455,
+      "thigh_left_circumference_tape": 0.547636,
+      "shoulder_joint_breadth": 0.359782,
+      "hip_joint_breadth": 0.211203,
+      "thigh_length_left": 0.448995,
+      "upper_arm_length_left": 0.305716
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.038459
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.25,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.086911,
+      "body_surface_area": 2.158327,
+      "waist_circumference_tape": 0.930955,
+      "hip_circumference_tape": 1.067939,
+      "thigh_left_circumference_tape": 0.54662,
+      "shoulder_joint_breadth": 0.363357,
+      "hip_joint_breadth": 0.209103,
+      "thigh_length_left": 0.448826,
+      "upper_arm_length_left": 0.303915
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.01923
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.083381,
+      "body_surface_area": 2.142983,
+      "waist_circumference_tape": 0.868725,
+      "hip_circumference_tape": 1.028681,
+      "thigh_left_circumference_tape": 0.545647,
+      "shoulder_joint_breadth": 0.366933,
+      "hip_joint_breadth": 0.207002,
+      "thigh_length_left": 0.448705,
+      "upper_arm_length_left": 0.302147
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.75,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.081138,
+      "body_surface_area": 2.109387,
+      "waist_circumference_tape": 0.875799,
+      "hip_circumference_tape": 1.011796,
+      "thigh_left_circumference_tape": 0.539251,
+      "shoulder_joint_breadth": 0.365594,
+      "hip_joint_breadth": 0.203435,
+      "thigh_length_left": 0.448476,
+      "upper_arm_length_left": 0.302537
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.020376
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 1.0,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.079125,
+      "body_surface_area": 2.091136,
+      "waist_circumference_tape": 0.882808,
+      "hip_circumference_tape": 0.99725,
+      "thigh_left_circumference_tape": 0.533857,
+      "shoulder_joint_breadth": 0.364256,
+      "hip_joint_breadth": 0.199869,
+      "thigh_length_left": 0.448301,
+      "upper_arm_length_left": 0.302926
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.040753
+    }
+   ],
+   "female_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.0,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763906,
+      "body_volume": 0.068276,
+      "body_surface_area": 1.847846,
+      "waist_circumference_tape": 0.833876,
+      "hip_circumference_tape": 1.078008,
+      "thigh_left_circumference_tape": 0.540355,
+      "shoulder_joint_breadth": 0.32144,
+      "hip_joint_breadth": 0.214178,
+      "thigh_length_left": 0.409205,
+      "upper_arm_length_left": 0.281087
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.036136
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.25,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763969,
+      "body_volume": 0.064896,
+      "body_surface_area": 1.812045,
+      "waist_circumference_tape": 0.793533,
+      "hip_circumference_tape": 1.036024,
+      "thigh_left_circumference_tape": 0.513079,
+      "shoulder_joint_breadth": 0.320819,
+      "hip_joint_breadth": 0.203405,
+      "thigh_length_left": 0.411739,
+      "upper_arm_length_left": 0.282045
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.018068
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.764031,
+      "body_volume": 0.061631,
+      "body_surface_area": 1.778391,
+      "waist_circumference_tape": 0.753493,
+      "hip_circumference_tape": 0.994247,
+      "thigh_left_circumference_tape": 0.486888,
+      "shoulder_joint_breadth": 0.320198,
+      "hip_joint_breadth": 0.192632,
+      "thigh_length_left": 0.414328,
+      "upper_arm_length_left": 0.283004
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.75,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763969,
+      "body_volume": 0.061355,
+      "body_surface_area": 1.773543,
+      "waist_circumference_tape": 0.730815,
+      "hip_circumference_tape": 0.969502,
+      "thigh_left_circumference_tape": 0.501132,
+      "shoulder_joint_breadth": 0.322032,
+      "hip_joint_breadth": 0.195908,
+      "thigh_length_left": 0.414115,
+      "upper_arm_length_left": 0.280617
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.01466
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 1.0,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763906,
+      "body_volume": 0.061108,
+      "body_surface_area": 1.777366,
+      "waist_circumference_tape": 0.70926,
+      "hip_circumference_tape": 0.946574,
+      "thigh_left_circumference_tape": 0.517928,
+      "shoulder_joint_breadth": 0.323867,
+      "hip_joint_breadth": 0.199183,
+      "thigh_length_left": 0.413917,
+      "upper_arm_length_left": 0.278243
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.02932
+    }
+   ]
+  },
+  "weight": {
+   "male_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.0,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.076043,
+      "body_surface_area": 2.058541,
+      "waist_circumference_tape": 0.809268,
+      "hip_circumference_tape": 0.984087,
+      "thigh_left_circumference_tape": 0.495794,
+      "shoulder_joint_breadth": 0.36421,
+      "hip_joint_breadth": 0.194402,
+      "thigh_length_left": 0.44975,
+      "upper_arm_length_left": 0.303333
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.025423
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.25,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.079651,
+      "body_surface_area": 2.098896,
+      "waist_circumference_tape": 0.838177,
+      "hip_circumference_tape": 1.005206,
+      "thigh_left_circumference_tape": 0.520274,
+      "shoulder_joint_breadth": 0.365571,
+      "hip_joint_breadth": 0.200702,
+      "thigh_length_left": 0.449206,
+      "upper_arm_length_left": 0.30274
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.012711
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.083381,
+      "body_surface_area": 2.142983,
+      "waist_circumference_tape": 0.868725,
+      "hip_circumference_tape": 1.028681,
+      "thigh_left_circumference_tape": 0.545647,
+      "shoulder_joint_breadth": 0.366933,
+      "hip_joint_breadth": 0.207002,
+      "thigh_length_left": 0.448705,
+      "upper_arm_length_left": 0.302147
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.75,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.086701,
+      "body_surface_area": 2.176033,
+      "waist_circumference_tape": 0.91089,
+      "hip_circumference_tape": 1.058475,
+      "thigh_left_circumference_tape": 0.551379,
+      "shoulder_joint_breadth": 0.368243,
+      "hip_joint_breadth": 0.211077,
+      "thigh_length_left": 0.448144,
+      "upper_arm_length_left": 0.303581
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.011388
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 1.0,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.090124,
+      "body_surface_area": 2.213023,
+      "waist_circumference_tape": 0.954164,
+      "hip_circumference_tape": 1.089068,
+      "thigh_left_circumference_tape": 0.557378,
+      "shoulder_joint_breadth": 0.369553,
+      "hip_joint_breadth": 0.215152,
+      "thigh_length_left": 0.44759,
+      "upper_arm_length_left": 0.305027
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.022777
+    }
+   ],
+   "female_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.0,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763906,
+      "body_volume": 0.054208,
+      "body_surface_area": 1.684365,
+      "waist_circumference_tape": 0.701422,
+      "hip_circumference_tape": 0.935518,
+      "thigh_left_circumference_tape": 0.435834,
+      "shoulder_joint_breadth": 0.315125,
+      "hip_joint_breadth": 0.196168,
+      "thigh_length_left": 0.414763,
+      "upper_arm_length_left": 0.277599
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.031114
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.25,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763969,
+      "body_volume": 0.057797,
+      "body_surface_area": 1.725128,
+      "waist_circumference_tape": 0.72614,
+      "hip_circumference_tape": 0.963447,
+      "thigh_left_circumference_tape": 0.460961,
+      "shoulder_joint_breadth": 0.317661,
+      "hip_joint_breadth": 0.1944,
+      "thigh_length_left": 0.414515,
+      "upper_arm_length_left": 0.280283
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.015557
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.764031,
+      "body_volume": 0.061631,
+      "body_surface_area": 1.778391,
+      "waist_circumference_tape": 0.753493,
+      "hip_circumference_tape": 0.994247,
+      "thigh_left_circumference_tape": 0.486888,
+      "shoulder_joint_breadth": 0.320198,
+      "hip_joint_breadth": 0.192632,
+      "thigh_length_left": 0.414328,
+      "upper_arm_length_left": 0.283004
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.75,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763969,
+      "body_volume": 0.065481,
+      "body_surface_area": 1.822579,
+      "waist_circumference_tape": 0.791185,
+      "hip_circumference_tape": 1.035814,
+      "thigh_left_circumference_tape": 0.512232,
+      "shoulder_joint_breadth": 0.32381,
+      "hip_joint_breadth": 0.200247,
+      "thigh_length_left": 0.412522,
+      "upper_arm_length_left": 0.280987
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.010224
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 1.0,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.763906,
+      "body_volume": 0.069454,
+      "body_surface_area": 1.867707,
+      "waist_circumference_tape": 0.829015,
+      "hip_circumference_tape": 1.077568,
+      "thigh_left_circumference_tape": 0.537929,
+      "shoulder_joint_breadth": 0.327422,
+      "hip_joint_breadth": 0.207862,
+      "thigh_length_left": 0.410725,
+      "upper_arm_length_left": 0.278979
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.020448
+    }
+   ]
+  },
+  "height": {
+   "male_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.0,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.3529,
+      "body_volume": 0.040236,
+      "body_surface_area": 1.250488,
+      "waist_circumference_tape": 0.716558,
+      "hip_circumference_tape": 0.83677,
+      "thigh_left_circumference_tape": 0.460358,
+      "shoulder_joint_breadth": 0.300011,
+      "hip_joint_breadth": 0.169263,
+      "thigh_length_left": 0.277175,
+      "upper_arm_length_left": 0.201158
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": false,
+     "qc_failed": [
+      "scale_meters_adult_height"
+     ],
+     "max_vertex_displacement_from_reference_m": 0.544937
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.25,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.625115,
+      "body_volume": 0.059292,
+      "body_surface_area": 1.668106,
+      "waist_circumference_tape": 0.792649,
+      "hip_circumference_tape": 0.932637,
+      "thigh_left_circumference_tape": 0.502291,
+      "shoulder_joint_breadth": 0.333472,
+      "hip_joint_breadth": 0.188133,
+      "thigh_length_left": 0.362837,
+      "upper_arm_length_left": 0.251608
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.272468
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.083381,
+      "body_surface_area": 2.142983,
+      "waist_circumference_tape": 0.868725,
+      "hip_circumference_tape": 1.028681,
+      "thigh_left_circumference_tape": 0.545647,
+      "shoulder_joint_breadth": 0.366933,
+      "hip_joint_breadth": 0.207002,
+      "thigh_length_left": 0.448705,
+      "upper_arm_length_left": 0.302147
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.75,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 2.169915,
+      "body_volume": 0.113081,
+      "body_surface_area": 2.674861,
+      "waist_circumference_tape": 0.944924,
+      "hip_circumference_tape": 1.124856,
+      "thigh_left_circumference_tape": 0.589507,
+      "shoulder_joint_breadth": 0.400394,
+      "hip_joint_breadth": 0.225872,
+      "thigh_length_left": 0.534681,
+      "upper_arm_length_left": 0.352737
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.272468
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 1.0,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 2.442315,
+      "body_volume": 0.148974,
+      "body_surface_area": 3.263647,
+      "waist_circumference_tape": 1.021226,
+      "hip_circumference_tape": 1.221097,
+      "thigh_left_circumference_tape": 0.633663,
+      "shoulder_joint_breadth": 0.433855,
+      "hip_joint_breadth": 0.244741,
+      "thigh_length_left": 0.620718,
+      "upper_arm_length_left": 0.403359
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": false,
+     "qc_failed": [
+      "scale_meters_adult_height"
+     ],
+     "max_vertex_displacement_from_reference_m": 0.544937
+    }
+   ],
+   "female_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.0,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.219227,
+      "body_volume": 0.027925,
+      "body_surface_area": 0.988002,
+      "waist_circumference_tape": 0.611469,
+      "hip_circumference_tape": 0.814416,
+      "thigh_left_circumference_tape": 0.41722,
+      "shoulder_joint_breadth": 0.256336,
+      "hip_joint_breadth": 0.156902,
+      "thigh_length_left": 0.239256,
+      "upper_arm_length_left": 0.178989
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": false,
+     "qc_failed": [
+      "scale_meters_adult_height"
+     ],
+     "max_vertex_displacement_from_reference_m": 0.544924
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.25,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.491619,
+      "body_volume": 0.042648,
+      "body_surface_area": 1.35545,
+      "waist_circumference_tape": 0.682154,
+      "hip_circumference_tape": 0.904123,
+      "thigh_left_circumference_tape": 0.450344,
+      "shoulder_joint_breadth": 0.288267,
+      "hip_joint_breadth": 0.174767,
+      "thigh_length_left": 0.326707,
+      "upper_arm_length_left": 0.230949
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.272473
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.764031,
+      "body_volume": 0.061631,
+      "body_surface_area": 1.778391,
+      "waist_circumference_tape": 0.753493,
+      "hip_circumference_tape": 0.994247,
+      "thigh_left_circumference_tape": 0.486888,
+      "shoulder_joint_breadth": 0.320198,
+      "hip_joint_breadth": 0.192632,
+      "thigh_length_left": 0.414328,
+      "upper_arm_length_left": 0.283004
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.75,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 2.036444,
+      "body_volume": 0.085404,
+      "body_surface_area": 2.256387,
+      "waist_circumference_tape": 0.825202,
+      "hip_circumference_tape": 1.084647,
+      "thigh_left_circumference_tape": 0.525474,
+      "shoulder_joint_breadth": 0.352128,
+      "hip_joint_breadth": 0.210497,
+      "thigh_length_left": 0.502029,
+      "upper_arm_length_left": 0.335109
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.272473
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 1.0,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 2.308856,
+      "body_volume": 0.114499,
+      "body_surface_area": 2.789306,
+      "waist_circumference_tape": 0.897142,
+      "hip_circumference_tape": 1.175236,
+      "thigh_left_circumference_tape": 0.566076,
+      "shoulder_joint_breadth": 0.384059,
+      "hip_joint_breadth": 0.228362,
+      "thigh_length_left": 0.589774,
+      "upper_arm_length_left": 0.387245
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": false,
+     "qc_failed": [
+      "scale_meters_adult_height"
+     ],
+     "max_vertex_displacement_from_reference_m": 0.544945
+    }
+   ]
+  },
+  "proportions": {
+   "male_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.0
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.08532,
+      "body_surface_area": 2.187835,
+      "waist_circumference_tape": 0.842538,
+      "hip_circumference_tape": 1.003474,
+      "thigh_left_circumference_tape": 0.5567,
+      "shoulder_joint_breadth": 0.412524,
+      "hip_joint_breadth": 0.200425,
+      "thigh_length_left": 0.452989,
+      "upper_arm_length_left": 0.302604
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.032942
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.25
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.084328,
+      "body_surface_area": 2.16476,
+      "waist_circumference_tape": 0.855574,
+      "hip_circumference_tape": 1.01614,
+      "thigh_left_circumference_tape": 0.551426,
+      "shoulder_joint_breadth": 0.389729,
+      "hip_joint_breadth": 0.203714,
+      "thigh_length_left": 0.450847,
+      "upper_arm_length_left": 0.302374
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.016471
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.083381,
+      "body_surface_area": 2.142983,
+      "waist_circumference_tape": 0.868725,
+      "hip_circumference_tape": 1.028681,
+      "thigh_left_circumference_tape": 0.545647,
+      "shoulder_joint_breadth": 0.366933,
+      "hip_joint_breadth": 0.207002,
+      "thigh_length_left": 0.448705,
+      "upper_arm_length_left": 0.302147
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.75
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.082478,
+      "body_surface_area": 2.122607,
+      "waist_circumference_tape": 0.881965,
+      "hip_circumference_tape": 1.041157,
+      "thigh_left_circumference_tape": 0.539298,
+      "shoulder_joint_breadth": 0.344137,
+      "hip_joint_breadth": 0.21029,
+      "thigh_length_left": 0.446563,
+      "upper_arm_length_left": 0.301925
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.016471
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 1.0
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.897515,
+      "body_volume": 0.08162,
+      "body_surface_area": 2.103753,
+      "waist_circumference_tape": 0.895262,
+      "hip_circumference_tape": 1.053483,
+      "thigh_left_circumference_tape": 0.532474,
+      "shoulder_joint_breadth": 0.321342,
+      "hip_joint_breadth": 0.213579,
+      "thigh_length_left": 0.444422,
+      "upper_arm_length_left": 0.301706
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.032942
+    }
+   ],
+   "female_morph": [
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.0
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.771981,
+      "body_volume": 0.059168,
+      "body_surface_area": 1.740158,
+      "waist_circumference_tape": 0.717738,
+      "hip_circumference_tape": 0.985746,
+      "thigh_left_circumference_tape": 0.49027,
+      "shoulder_joint_breadth": 0.331561,
+      "hip_joint_breadth": 0.190947,
+      "thigh_length_left": 0.414362,
+      "upper_arm_length_left": 0.284418
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.035165
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.25
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.768006,
+      "body_volume": 0.060375,
+      "body_surface_area": 1.758798,
+      "waist_circumference_tape": 0.735428,
+      "hip_circumference_tape": 0.98959,
+      "thigh_left_circumference_tape": 0.488551,
+      "shoulder_joint_breadth": 0.325879,
+      "hip_joint_breadth": 0.19179,
+      "thigh_length_left": 0.414344,
+      "upper_arm_length_left": 0.283711
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.017582
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.764031,
+      "body_volume": 0.061631,
+      "body_surface_area": 1.778391,
+      "waist_circumference_tape": 0.753493,
+      "hip_circumference_tape": 0.994247,
+      "thigh_left_circumference_tape": 0.486888,
+      "shoulder_joint_breadth": 0.320198,
+      "hip_joint_breadth": 0.192632,
+      "thigh_length_left": 0.414328,
+      "upper_arm_length_left": 0.283004
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.0
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.75
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.760056,
+      "body_volume": 0.062935,
+      "body_surface_area": 1.798934,
+      "waist_circumference_tape": 0.771889,
+      "hip_circumference_tape": 0.999503,
+      "thigh_left_circumference_tape": 0.485274,
+      "shoulder_joint_breadth": 0.314516,
+      "hip_joint_breadth": 0.193474,
+      "thigh_length_left": 0.414313,
+      "upper_arm_length_left": 0.282297
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.017582
+    },
+    {
+     "body": {
+      "age_years": 30.0,
+      "sex_morph": 1.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 1.0
+     },
+     "anny_age": 0.7856521739130435,
+     "measurements": {
+      "stature": 1.756081,
+      "body_volume": 0.064289,
+      "body_surface_area": 1.82043,
+      "waist_circumference_tape": 0.79059,
+      "hip_circumference_tape": 1.00544,
+      "thigh_left_circumference_tape": 0.483789,
+      "shoulder_joint_breadth": 0.308834,
+      "hip_joint_breadth": 0.194316,
+      "thigh_length_left": 0.4143,
+      "upper_arm_length_left": 0.28159
+     },
+     "sections_unavailable": [],
+     "qc_geometry_ok": true,
+     "qc_failed": [],
+     "max_vertex_displacement_from_reference_m": 0.035165
+    }
+   ]
+  }
+ },
+ "age": {
+  "male_morph": [
+   {
+    "body": {
+     "age_years": 18.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.77,
+    "measurements": {
+     "stature": 1.898987,
+     "body_volume": 0.083563,
+     "body_surface_area": 2.149167,
+     "waist_circumference_tape": 0.866303,
+     "hip_circumference_tape": 1.027683,
+     "thigh_left_circumference_tape": 0.546985,
+     "shoulder_joint_breadth": 0.367469,
+     "hip_joint_breadth": 0.20696,
+     "thigh_length_left": 0.448586,
+     "upper_arm_length_left": 0.302966
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.003453
+   },
+   {
+    "body": {
+     "age_years": 25.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7791304347826087,
+    "measurements": {
+     "stature": 1.898128,
+     "body_volume": 0.083456,
+     "body_surface_area": 2.145545,
+     "waist_circumference_tape": 0.867715,
+     "hip_circumference_tape": 1.028263,
+     "thigh_left_circumference_tape": 0.546204,
+     "shoulder_joint_breadth": 0.367156,
+     "hip_joint_breadth": 0.206984,
+     "thigh_length_left": 0.448656,
+     "upper_arm_length_left": 0.302488
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.001439
+   },
+   {
+    "body": {
+     "age_years": 35.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7921739130434782,
+    "measurements": {
+     "stature": 1.896902,
+     "body_volume": 0.083305,
+     "body_surface_area": 2.140443,
+     "waist_circumference_tape": 0.869736,
+     "hip_circumference_tape": 1.029104,
+     "thigh_left_circumference_tape": 0.545091,
+     "shoulder_joint_breadth": 0.36671,
+     "hip_joint_breadth": 0.20702,
+     "thigh_length_left": 0.448755,
+     "upper_arm_length_left": 0.301806
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.001439
+   },
+   {
+    "body": {
+     "age_years": 50.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.8117391304347825,
+    "measurements": {
+     "stature": 1.895063,
+     "body_volume": 0.083083,
+     "body_surface_area": 2.132951,
+     "waist_circumference_tape": 0.872778,
+     "hip_circumference_tape": 1.030407,
+     "thigh_left_circumference_tape": 0.543426,
+     "shoulder_joint_breadth": 0.366039,
+     "hip_joint_breadth": 0.207073,
+     "thigh_length_left": 0.448904,
+     "upper_arm_length_left": 0.300784
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.005755
+   },
+   {
+    "body": {
+     "age_years": 64.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.83,
+    "measurements": {
+     "stature": 1.893384,
+     "body_volume": 0.082878,
+     "body_surface_area": 2.126135,
+     "waist_circumference_tape": 0.875629,
+     "hip_circumference_tape": 1.031657,
+     "thigh_left_circumference_tape": 0.541877,
+     "shoulder_joint_breadth": 0.365414,
+     "hip_joint_breadth": 0.207123,
+     "thigh_length_left": 0.449043,
+     "upper_arm_length_left": 0.299832
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.009783
+   },
+   {
+    "body": {
+     "age_years": 75.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.8706521739130435,
+    "measurements": {
+     "stature": 1.889795,
+     "body_volume": 0.082436,
+     "body_surface_area": 2.11157,
+     "waist_circumference_tape": 0.88204,
+     "hip_circumference_tape": 1.034538,
+     "thigh_left_circumference_tape": 0.538448,
+     "shoulder_joint_breadth": 0.364021,
+     "hip_joint_breadth": 0.207234,
+     "thigh_length_left": 0.449353,
+     "upper_arm_length_left": 0.297715
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.01875
+   },
+   {
+    "body": {
+     "age_years": 90.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.9260869565217391,
+    "measurements": {
+     "stature": 1.8849,
+     "body_volume": 0.081859,
+     "body_surface_area": 2.093073,
+     "waist_circumference_tape": 0.890937,
+     "hip_circumference_tape": 1.038729,
+     "thigh_left_circumference_tape": 0.533813,
+     "shoulder_joint_breadth": 0.362122,
+     "hip_joint_breadth": 0.207384,
+     "thigh_length_left": 0.449778,
+     "upper_arm_length_left": 0.294839
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.030979
+   }
+  ],
+  "female_morph": [
+   {
+    "body": {
+     "age_years": 18.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.77,
+    "measurements": {
+     "stature": 1.764636,
+     "body_volume": 0.061842,
+     "body_surface_area": 1.78069,
+     "waist_circumference_tape": 0.75352,
+     "hip_circumference_tape": 0.994711,
+     "thigh_left_circumference_tape": 0.488075,
+     "shoulder_joint_breadth": 0.321656,
+     "hip_joint_breadth": 0.192648,
+     "thigh_length_left": 0.414248,
+     "upper_arm_length_left": 0.282685
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.004039
+   },
+   {
+    "body": {
+     "age_years": 25.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7791304347826087,
+    "measurements": {
+     "stature": 1.764283,
+     "body_volume": 0.061718,
+     "body_surface_area": 1.779333,
+     "waist_circumference_tape": 0.753502,
+     "hip_circumference_tape": 0.994437,
+     "thigh_left_circumference_tape": 0.487384,
+     "shoulder_joint_breadth": 0.320805,
+     "hip_joint_breadth": 0.192639,
+     "thigh_length_left": 0.414294,
+     "upper_arm_length_left": 0.28287
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.001683
+   },
+   {
+    "body": {
+     "age_years": 35.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7921739130434782,
+    "measurements": {
+     "stature": 1.763779,
+     "body_volume": 0.061544,
+     "body_surface_area": 1.777471,
+     "waist_circumference_tape": 0.753486,
+     "hip_circumference_tape": 0.994062,
+     "thigh_left_circumference_tape": 0.486392,
+     "shoulder_joint_breadth": 0.31959,
+     "hip_joint_breadth": 0.192625,
+     "thigh_length_left": 0.414361,
+     "upper_arm_length_left": 0.283138
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.001683
+   },
+   {
+    "body": {
+     "age_years": 50.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.8117391304347825,
+    "measurements": {
+     "stature": 1.763023,
+     "body_volume": 0.061287,
+     "body_surface_area": 1.774845,
+     "waist_circumference_tape": 0.75348,
+     "hip_circumference_tape": 0.993511,
+     "thigh_left_circumference_tape": 0.484907,
+     "shoulder_joint_breadth": 0.317767,
+     "hip_joint_breadth": 0.192605,
+     "thigh_length_left": 0.414461,
+     "upper_arm_length_left": 0.283544
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.006732
+   },
+   {
+    "body": {
+     "age_years": 64.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.83,
+    "measurements": {
+     "stature": 1.762317,
+     "body_volume": 0.061052,
+     "body_surface_area": 1.772576,
+     "waist_circumference_tape": 0.753494,
+     "hip_circumference_tape": 0.993034,
+     "thigh_left_circumference_tape": 0.483527,
+     "shoulder_joint_breadth": 0.316065,
+     "hip_joint_breadth": 0.192585,
+     "thigh_length_left": 0.414554,
+     "upper_arm_length_left": 0.283928
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.011444
+   },
+   {
+    "body": {
+     "age_years": 75.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.8706521739130435,
+    "measurements": {
+     "stature": 1.760746,
+     "body_volume": 0.06055,
+     "body_surface_area": 1.768148,
+     "waist_circumference_tape": 0.753594,
+     "hip_circumference_tape": 0.992116,
+     "thigh_left_circumference_tape": 0.480492,
+     "shoulder_joint_breadth": 0.312277,
+     "hip_joint_breadth": 0.192543,
+     "thigh_length_left": 0.414763,
+     "upper_arm_length_left": 0.284801
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.021935
+   },
+   {
+    "body": {
+     "age_years": 90.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.9260869565217391,
+    "measurements": {
+     "stature": 1.758603,
+     "body_volume": 0.059907,
+     "body_surface_area": 1.763502,
+     "waist_circumference_tape": 0.753882,
+     "hip_circumference_tape": 0.991135,
+     "thigh_left_circumference_tape": 0.476406,
+     "shoulder_joint_breadth": 0.307112,
+     "hip_joint_breadth": 0.192485,
+     "thigh_length_left": 0.415047,
+     "upper_arm_length_left": 0.286031
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.03624
+   }
+  ]
+ },
+ "sex_morph": {
+  "age_30": [
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.897515,
+     "body_volume": 0.083381,
+     "body_surface_area": 2.142983,
+     "waist_circumference_tape": 0.868725,
+     "hip_circumference_tape": 1.028681,
+     "thigh_left_circumference_tape": 0.545647,
+     "shoulder_joint_breadth": 0.366933,
+     "hip_joint_breadth": 0.207002,
+     "thigh_length_left": 0.448705,
+     "upper_arm_length_left": 0.302147
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.0
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.1,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.883846,
+     "body_volume": 0.080869,
+     "body_surface_area": 2.100906,
+     "waist_circumference_tape": 0.855869,
+     "hip_circumference_tape": 1.023458,
+     "thigh_left_circumference_tape": 0.539111,
+     "shoulder_joint_breadth": 0.362259,
+     "hip_joint_breadth": 0.205565,
+     "thigh_length_left": 0.44519,
+     "upper_arm_length_left": 0.300227
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.014664,
+    "max_vertex_step_from_previous_m": 0.014664362
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.2,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.870176,
+     "body_volume": 0.078433,
+     "body_surface_area": 2.060107,
+     "waist_circumference_tape": 0.84323,
+     "hip_circumference_tape": 1.018581,
+     "thigh_left_circumference_tape": 0.532669,
+     "shoulder_joint_breadth": 0.357586,
+     "hip_joint_breadth": 0.204128,
+     "thigh_length_left": 0.44169,
+     "upper_arm_length_left": 0.298307
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.029329,
+    "max_vertex_step_from_previous_m": 0.014664244
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.3,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.856506,
+     "body_volume": 0.076073,
+     "body_surface_area": 2.020566,
+     "waist_circumference_tape": 0.830802,
+     "hip_circumference_tape": 1.014062,
+     "thigh_left_circumference_tape": 0.526318,
+     "shoulder_joint_breadth": 0.352912,
+     "hip_joint_breadth": 0.202691,
+     "thigh_length_left": 0.438207,
+     "upper_arm_length_left": 0.296389
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.043993,
+    "max_vertex_step_from_previous_m": 0.014664362
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.4,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.843133,
+     "body_volume": 0.073789,
+     "body_surface_area": 1.982269,
+     "waist_circumference_tape": 0.818603,
+     "hip_circumference_tape": 1.009924,
+     "thigh_left_circumference_tape": 0.520069,
+     "shoulder_joint_breadth": 0.348239,
+     "hip_joint_breadth": 0.201254,
+     "thigh_length_left": 0.434741,
+     "upper_arm_length_left": 0.294473
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.058366,
+    "max_vertex_step_from_previous_m": 0.014373465
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.45,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.836459,
+     "body_volume": 0.072675,
+     "body_surface_area": 1.963584,
+     "waist_circumference_tape": 0.81259,
+     "hip_circumference_tape": 1.008005,
+     "thigh_left_circumference_tape": 0.516992,
+     "shoulder_joint_breadth": 0.345902,
+     "hip_joint_breadth": 0.200536,
+     "thigh_length_left": 0.433015,
+     "upper_arm_length_left": 0.293515
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.06554,
+    "max_vertex_step_from_previous_m": 0.007173862
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.499999,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.829786,
+     "body_volume": 0.071579,
+     "body_surface_area": 1.945207,
+     "waist_circumference_tape": 0.806642,
+     "hip_circumference_tape": 1.006189,
+     "thigh_left_circumference_tape": 0.513947,
+     "shoulder_joint_breadth": 0.343565,
+     "hip_joint_breadth": 0.199817,
+     "thigh_length_left": 0.431293,
+     "upper_arm_length_left": 0.292558
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.072714,
+    "max_vertex_step_from_previous_m": 0.007173856
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.5,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.829786,
+     "body_volume": 0.071579,
+     "body_surface_area": 1.945207,
+     "waist_circumference_tape": 0.806642,
+     "hip_circumference_tape": 1.006189,
+     "thigh_left_circumference_tape": 0.513947,
+     "shoulder_joint_breadth": 0.343565,
+     "hip_joint_breadth": 0.199817,
+     "thigh_length_left": 0.431293,
+     "upper_arm_length_left": 0.292558
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.072714,
+    "max_vertex_step_from_previous_m": 2.43e-07
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.500001,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.829785,
+     "body_volume": 0.071579,
+     "body_surface_area": 1.945206,
+     "waist_circumference_tape": 0.806642,
+     "hip_circumference_tape": 1.006189,
+     "thigh_left_circumference_tape": 0.513947,
+     "shoulder_joint_breadth": 0.343565,
+     "hip_joint_breadth": 0.199817,
+     "thigh_length_left": 0.431293,
+     "upper_arm_length_left": 0.292557
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.072714,
+    "max_vertex_step_from_previous_m": 2.42e-07
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.55,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.823112,
+     "body_volume": 0.070502,
+     "body_surface_area": 1.927137,
+     "waist_circumference_tape": 0.800766,
+     "hip_circumference_tape": 1.004479,
+     "thigh_left_circumference_tape": 0.510982,
+     "shoulder_joint_breadth": 0.341228,
+     "hip_joint_breadth": 0.199099,
+     "thigh_length_left": 0.429576,
+     "upper_arm_length_left": 0.2916
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.079888,
+    "max_vertex_step_from_previous_m": 0.007173856
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.6,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.816464,
+     "body_volume": 0.069443,
+     "body_surface_area": 1.909374,
+     "waist_circumference_tape": 0.794978,
+     "hip_circumference_tape": 1.002878,
+     "thigh_left_circumference_tape": 0.508106,
+     "shoulder_joint_breadth": 0.338892,
+     "hip_joint_breadth": 0.19838,
+     "thigh_length_left": 0.427863,
+     "upper_arm_length_left": 0.290644
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.087037,
+    "max_vertex_step_from_previous_m": 0.007149057
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.7,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.803355,
+     "body_volume": 0.067381,
+     "body_surface_area": 1.87477,
+     "waist_circumference_tape": 0.783705,
+     "hip_circumference_tape": 1.000014,
+     "thigh_left_circumference_tape": 0.50252,
+     "shoulder_joint_breadth": 0.334218,
+     "hip_joint_breadth": 0.196943,
+     "thigh_length_left": 0.42445,
+     "upper_arm_length_left": 0.288731
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.10115,
+    "max_vertex_step_from_previous_m": 0.014113077
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.8,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.790247,
+     "body_volume": 0.065392,
+     "body_surface_area": 1.841398,
+     "waist_circumference_tape": 0.773028,
+     "hip_circumference_tape": 0.99762,
+     "thigh_left_circumference_tape": 0.497119,
+     "shoulder_joint_breadth": 0.329545,
+     "hip_joint_breadth": 0.195506,
+     "thigh_length_left": 0.421057,
+     "upper_arm_length_left": 0.286821
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.115263,
+    "max_vertex_step_from_previous_m": 0.014113076
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 0.9,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.777139,
+     "body_volume": 0.063475,
+     "body_surface_area": 1.809268,
+     "waist_circumference_tape": 0.762944,
+     "hip_circumference_tape": 0.995698,
+     "thigh_left_circumference_tape": 0.491906,
+     "shoulder_joint_breadth": 0.324871,
+     "hip_joint_breadth": 0.194069,
+     "thigh_length_left": 0.417682,
+     "upper_arm_length_left": 0.284911
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.129376,
+    "max_vertex_step_from_previous_m": 0.01411296
+   },
+   {
+    "body": {
+     "age_years": 30.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "height": 0.5,
+     "proportions": 0.5
+    },
+    "anny_age": 0.7856521739130435,
+    "measurements": {
+     "stature": 1.764031,
+     "body_volume": 0.061631,
+     "body_surface_area": 1.778391,
+     "waist_circumference_tape": 0.753493,
+     "hip_circumference_tape": 0.994247,
+     "thigh_left_circumference_tape": 0.486888,
+     "shoulder_joint_breadth": 0.320198,
+     "hip_joint_breadth": 0.192632,
+     "thigh_length_left": 0.414328,
+     "upper_arm_length_left": 0.283004
+    },
+    "sections_unavailable": [],
+    "qc_geometry_ok": true,
+    "qc_failed": [],
+    "max_vertex_displacement_from_reference_m": 0.143489,
+    "max_vertex_step_from_previous_m": 0.014113077
+   }
+  ]
+ },
+ "reference": {
+  "male_morph": {
+   "body": {
+    "age_years": 30.0,
+    "sex_morph": 0.0,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "height": 0.5,
+    "proportions": 0.5
+   },
+   "anny_age": 0.7856521739130435,
+   "measurements": {
+    "stature": 1.897515,
+    "body_volume": 0.083381,
+    "body_surface_area": 2.142983,
+    "waist_circumference_tape": 0.868725,
+    "hip_circumference_tape": 1.028681,
+    "thigh_left_circumference_tape": 0.545647,
+    "shoulder_joint_breadth": 0.366933,
+    "hip_joint_breadth": 0.207002,
+    "thigh_length_left": 0.448705,
+    "upper_arm_length_left": 0.302147
+   },
+   "sections_unavailable": [],
+   "qc_geometry_ok": true,
+   "qc_failed": []
+  },
+  "female_morph": {
+   "body": {
+    "age_years": 30.0,
+    "sex_morph": 1.0,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "height": 0.5,
+    "proportions": 0.5
+   },
+   "anny_age": 0.7856521739130435,
+   "measurements": {
+    "stature": 1.764031,
+    "body_volume": 0.061631,
+    "body_surface_area": 1.778391,
+    "waist_circumference_tape": 0.753493,
+    "hip_circumference_tape": 0.994247,
+    "thigh_left_circumference_tape": 0.486888,
+    "shoulder_joint_breadth": 0.320198,
+    "hip_joint_breadth": 0.192632,
+    "thigh_length_left": 0.414328,
+    "upper_arm_length_left": 0.283004
+   },
+   "sections_unavailable": [],
+   "qc_geometry_ok": true,
+   "qc_failed": []
+  }
+ },
+ "seed_influence": {
+  "requested_body": {
+   "age_years": 26.0,
+   "sex_morph": 1.0,
+   "muscle": 0.5,
+   "weight": 0.4,
+   "height": 0.38,
+   "proportions": 0.5
+  },
+  "variation": "uniform_jitter.v1, amplitude 0.05",
+  "runs": [
+   {
+    "seed": "1",
+    "effective_body": {
+     "age_years": 26.0,
+     "sex_morph": 1.0,
+     "muscle": 0.4810923677523173,
+     "weight": 0.35159163488939055,
+     "height": 0.35259954817715905,
+     "proportions": 0.5271095058228761
+    },
+    "stream": "body.variation.uniform_jitter.v1",
+    "geometry_sha256": "b846fe2b76ab76e9ae4a998027dc4977c0748a3d6b889936379982bd2affcb37",
+    "stature": 1.603186,
+    "body_volume": 0.047997
+   },
+   {
+    "seed": "2",
+    "effective_body": {
+     "age_years": 26.0,
+     "sex_morph": 1.0,
+     "muscle": 0.5493559342224769,
+     "weight": 0.41761443707938606,
+     "height": 0.38986008111200904,
+     "proportions": 0.5468051947109792
+    },
+    "stream": "body.variation.uniform_jitter.v1",
+    "geometry_sha256": "d4b687b323441a63baf24a9083ed8db92faadb0029ca5d54fa347bbb3423b83d",
+    "stature": 1.643453,
+    "body_volume": 0.051732
+   },
+   {
+    "seed": "3",
+    "effective_body": {
+     "age_years": 26.0,
+     "sex_morph": 1.0,
+     "muscle": 0.4941006179247825,
+     "weight": 0.39007756625325424,
+     "height": 0.40988538350103665,
+     "proportions": 0.4560834619754504
+    },
+    "stream": "body.variation.uniform_jitter.v1",
+    "geometry_sha256": "77bca888e3b2ff09004918b567fb721d124279c04508bf50df362af5132aa10f",
+    "stature": 1.666722,
+    "body_volume": 0.052524
+   },
+   {
+    "seed": "1",
+    "effective_body": {
+     "age_years": 26.0,
+     "sex_morph": 1.0,
+     "muscle": 0.4810923677523173,
+     "weight": 0.35159163488939055,
+     "height": 0.35259954817715905,
+     "proportions": 0.5271095058228761
+    },
+    "stream": "body.variation.uniform_jitter.v1",
+    "geometry_sha256": "b846fe2b76ab76e9ae4a998027dc4977c0748a3d6b889936379982bd2affcb37",
+    "stature": 1.603186,
+    "body_volume": 0.047997
+   }
+  ]
+ },
+ "elapsed_s_one_process": 37.55,
+ "generations": 75
+}

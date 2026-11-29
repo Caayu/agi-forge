@@ -89,15 +89,15 @@ def collection_sheet(out: Path, rows: list[tuple[str, dict, dict]]) -> Path:
 
     cols = ["front", "side_left", "back", "face_front", "face_three_quarter", "face_side_left"]
     tiles = [[Image.open(out / cid / f"blender_{c}.png").convert("RGB") for c in cols] for cid, _, _ in rows]
-    tw, th = 300, 450  # body tiles downscaled 2x; face tiles 300 x 300 centred
-    label_w, head = 300, 40
+    tw, th = 300, 450  # body tiles downscaled 2x; face tiles 300 x 300 centred on the render background
+    label_w, head = 330, 64
     sheet = Image.new("RGB", (label_w + tw * len(cols), head + th * len(rows)), "white")
     draw = ImageDraw.Draw(sheet)
     f, fs = _font(18), _font(15)
     draw.text((10, 10), f"Blender Workbench, identical light/colour; body window {COLLECTION_ORTHO_M} m tall, floor 5 cm above "
                         f"the bottom edge; face window 0.34 m", fill="black", font=fs)
     for j, c in enumerate(cols):
-        draw.text((label_w + j * tw + 8, head - 22 + 6), c.replace("_", " "), fill="black", font=fs)
+        draw.text((label_w + j * tw + 8, head - 24), c.replace("_", " "), fill="black", font=fs)
     for i, ((cid, rep, info), row) in enumerate(zip(rows, tiles)):
         y = head + i * th
         draw.line([(0, y), (sheet.width, y)], fill=(200, 200, 200))
@@ -106,8 +106,9 @@ def collection_sheet(out: Path, rows: list[tuple[str, dict, dict]]) -> Path:
             draw.text((10, y + 12 + 22 * k), line, fill="black", font=f if k == 0 else fs)
         for j, tile in enumerate(row):
             if cols[j].startswith("face"):
-                tile = tile.resize((300, 300))
-                sheet.paste(tile, (label_w + j * tw, y + (th - 300) // 2))
+                bg = Image.new("RGB", (tw, th), tile.getpixel((2, 2)))
+                bg.paste(tile.resize((300, 300)), (0, (th - 300) // 2))
+                sheet.paste(bg, (label_w + j * tw, y))
             else:
                 sheet.paste(tile.resize((tw, th)), (label_w + j * tw, y))
     path = out / "collection_contact_sheet.png"
@@ -145,7 +146,8 @@ def main() -> int:
         m = rec.get("anthropometry", {}).get("measurements", {})
         info = {
             "age / sex_morph": f"{body['age_years']:g} y / {body['sex_morph']:g}",
-            "muscle/weight/height/prop": f"{body['muscle']:g} / {body['weight']:g} / {body['height']:g} / {body['proportions']:g}",
+            "muscle / weight": f"{body['muscle']:g} / {body['weight']:g}",
+            "height / proportions": f"{body['height']:g} / {body['proportions']:g}",
             "stature (model)": f"{m['stature']['value']:.3f} m" if "stature" in m else "-",
             "waist tape (model)": f"{m['waist_circumference_tape']['value']:.3f} m"
             if m.get("waist_circumference_tape", {}).get("value") is not None else "-",

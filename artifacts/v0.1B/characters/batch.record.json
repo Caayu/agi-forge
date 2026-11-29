@@ -1,0 +1,102 @@
+{
+  "schema": "agi-forge.character-lab.batch-record",
+  "schema_version": "0.1.0",
+  "characters": [
+    {
+      "character_id": "cl-b01-m22-lean-tall",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "fca6ce638936e939abe6fdd31c5972096b09e7dc3a980ed85c3ded67af1332e3",
+      "geometry_sha256": "079c22d656aaacd4c3af4dc360ea17f9aa3e42a81b9f722cffdb90ae226feab1",
+      "glb_sha256": "0b212b0c6a7db24a4f225cf18d3c295f2c345c3386ec7b9b4ef2ce84476aed5a",
+      "record": "cl-b01-m22-lean-tall/cl-b01-m22-lean-tall.record.json",
+      "wall_s": 9.379,
+      "backend_import_and_check_s": 6.8274,
+      "backend_model_load_s": 0.0065,
+      "forward_s": 0.0228
+    },
+    {
+      "character_id": "cl-b02-f26-average",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "774b78497a57a38497c2b9dc2cfefff014bdaeeab7aff045d212c84d310d5387",
+      "geometry_sha256": "79c92ae9b48a011058041f87279c7c6ffbdb04e083238e232c0a8f463c2e1005",
+      "glb_sha256": "e81355de265ad3b7dc7ac6aa4a65e39f260d5b56b089b5cbdae8ea0e9aa228e2",
+      "record": "cl-b02-f26-average/cl-b02-f26-average.record.json",
+      "wall_s": 1.5523,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0103
+    },
+    {
+      "character_id": "cl-b03-m47-heavy",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "6d198326d9176133368deb4f408f5b30fa9fc1821046089c9f6fc08f3d696bd4",
+      "geometry_sha256": "8fa7c67cf5737084e1e400057350e7f8e2b00515b4be1332e5ce2cf0c73bbbc8",
+      "glb_sha256": "c78995bb7f652c0d2945857e32ba7b2878aefb87851862d74673a00cc4cb8e52",
+      "record": "cl-b03-m47-heavy/cl-b03-m47-heavy.record.json",
+      "wall_s": 2.9094,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0093
+    },
+    {
+      "character_id": "cl-b04-f36-athletic",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "1003fb24f79f04100d13e729bd97277f0753f76b56a0e8c19172ac60be6963c5",
+      "geometry_sha256": "ede0b4affd6a9fae610a95d78ebf6f8202213fefa2685b10c023d51eda191d96",
+      "glb_sha256": "ef1497ae7599bf932478aaa49f2fbba2f19ec46e497c94f3f4a27ee41a2e080f",
+      "record": "cl-b04-f36-athletic/cl-b04-f36-athletic.record.json",
+      "wall_s": 3.648,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.3448
+    },
+    {
+      "character_id": "cl-b05-m79-short-slight",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "1b53c29f45b9d12cfa3d9be94699274a9113f2374280fc25e1578c669ebf3ae5",
+      "geometry_sha256": "acb51e91f1a68d8ebf1522124df901ed3e64b29b080e300732b44db39775cc87",
+      "glb_sha256": "820218c49f6899f514b54943769636f6c0c6e2939db7513fafc96db1b2de2e12",
+      "record": "cl-b05-m79-short-slight/cl-b05-m79-short-slight.record.json",
+      "wall_s": 3.7722,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.1669
+    },
+    {
+      "character_id": "cl-b06-f71-heavy",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "102ad091e9b558a77bb367b5a9bb5f5feb9033c84a98efb0cfa76f36764d3a43",
+      "geometry_sha256": "9e89f6e9458d5c9e6d0ecb4bbd3e18a558ce6e28b19fe2336397412b4fe57866",
+      "glb_sha256": "fb95adec970cf738866dc47509e9934c4816d9153b8d022ee30c133f1f93b5a6",
+      "record": "cl-b06-f71-heavy/cl-b06-f71-heavy.record.json",
+      "wall_s": 3.9156,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.3997
+    }
+  ],
+  "failures": [],
+  "model_reuse": "one process; backend model and keypoint regressor cached after the first character",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "agi-forge": "0.1.0",
+    "anny": "0.6.2",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "pygltflib": "1.16.5",
+    "trimesh": "5.2.2",
+    "roma": "1.8.0",
+    "warp-lang": "1.19.0"
+  },
+  "generated_at_utc": "2026-11-29T22:32:29+00:00",
+  "timings_s": {
+    "batch_total_in_process": 33.6783
+  }
+}

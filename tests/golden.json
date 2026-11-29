@@ -12,5 +12,73 @@
     "texcoord_sha256": "21b7222c72d08187555c3af097aefd9248c598d76ed0d8540d702d5a15c55959",
     "export_vertex_count": 14898,
     "export_to_geometric_map_sha256": "fe9919917d29e79b8b2ed7e76ade267a35fa0f04910b1bbe8d872c0d5ee02180"
+  },
+  "v0.1B-collection": {
+    "cl-b01-m22-lean-tall": {
+      "geometry_sha256": "079c22d656aaacd4c3af4dc360ea17f9aa3e42a81b9f722cffdb90ae226feab1",
+      "glb_sha256": "0b212b0c6a7db24a4f225cf18d3c295f2c345c3386ec7b9b4ef2ce84476aed5a",
+      "uv_checker_glb_sha256": "1d98aac8b3dc610b0c34bd908c575eaeab4037a6e3d2bfd03fb23d14e7da6149",
+      "stature_m": 1.844016,
+      "self_intersections_by_kind": {
+        "body_body": 0,
+        "body_part": 600,
+        "part_part": 0
+      }
+    },
+    "cl-b02-f26-average": {
+      "geometry_sha256": "79c92ae9b48a011058041f87279c7c6ffbdb04e083238e232c0a8f463c2e1005",
+      "glb_sha256": "e81355de265ad3b7dc7ac6aa4a65e39f260d5b56b089b5cbdae8ea0e9aa228e2",
+      "uv_checker_glb_sha256": "ec3a18b27f7e7e9214bd3fdc8d2900f61981e387c80982792283fed40e995c77",
+      "stature_m": 1.633458,
+      "self_intersections_by_kind": {
+        "body_body": 30,
+        "body_part": 700,
+        "part_part": 0
+      }
+    },
+    "cl-b03-m47-heavy": {
+      "geometry_sha256": "8fa7c67cf5737084e1e400057350e7f8e2b00515b4be1332e5ce2cf0c73bbbc8",
+      "glb_sha256": "c78995bb7f652c0d2945857e32ba7b2878aefb87851862d74673a00cc4cb8e52",
+      "uv_checker_glb_sha256": "999ada297391ea8cdaea5e7173acb168dd3ba63da76d41e95aef9e1bb589106d",
+      "stature_m": 1.699358,
+      "self_intersections_by_kind": {
+        "body_body": 0,
+        "body_part": 576,
+        "part_part": 0
+      }
+    },
+    "cl-b04-f36-athletic": {
+      "geometry_sha256": "ede0b4affd6a9fae610a95d78ebf6f8202213fefa2685b10c023d51eda191d96",
+      "glb_sha256": "ef1497ae7599bf932478aaa49f2fbba2f19ec46e497c94f3f4a27ee41a2e080f",
+      "uv_checker_glb_sha256": "b3351be9024477add2f2db2dda0e4a8d83689f89f79e1de83df9ac0898ff9a2d",
+      "stature_m": 1.712904,
+      "self_intersections_by_kind": {
+        "body_body": 30,
+        "body_part": 696,
+        "part_part": 0
+      }
+    },
+    "cl-b05-m79-short-slight": {
+      "geometry_sha256": "acb51e91f1a68d8ebf1522124df901ed3e64b29b080e300732b44db39775cc87",
+      "glb_sha256": "820218c49f6899f514b54943769636f6c0c6e2939db7513fafc96db1b2de2e12",
+      "uv_checker_glb_sha256": "b3fceaaf2084c288a72eed8c6c73bd579a58a4f7fbbbd47a123aba3daec25536",
+      "stature_m": 1.540073,
+      "self_intersections_by_kind": {
+        "body_body": 16,
+        "body_part": 596,
+        "part_part": 0
+      }
+    },
+    "cl-b06-f71-heavy": {
+      "geometry_sha256": "9e89f6e9458d5c9e6d0ecb4bbd3e18a558ce6e28b19fe2336397412b4fe57866",
+      "glb_sha256": "fb95adec970cf738866dc47509e9934c4816d9153b8d022ee30c133f1f93b5a6",
+      "uv_checker_glb_sha256": "6b3d1760856e22f35ba16fabda2b2642b9048c419000d869a1822e5789d99030",
+      "stature_m": 1.523852,
+      "self_intersections_by_kind": {
+        "body_body": 22,
+        "body_part": 646,
+        "part_part": 0
+      }
+    }
   }
 }

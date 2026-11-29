@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from agi_forge.character_lab import anthropometry, qc
+from agi_forge.character_lab import anatomy_qc, anthropometry, qc
 from agi_forge.character_lab.backends import get_backend
 from agi_forge.character_lab.export_glb import (
     EXPORT_PROFILE_STATIC,
@@ -115,6 +115,11 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
     t0 = time.perf_counter()
     record["anthropometry"] = anthropometry.measure(mesh, result.landmarks)
     timings["anthropometry"] = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    anatomy = anatomy_qc.analyze(mesh, result.landmarks)
+    anatomy.pop("_pairs")
+    record["anatomy_qc"] = anatomy
+    timings["anatomy_qc"] = time.perf_counter() - t0
     geo_checks = qc.geometry_checks(mesh)
     record["qc"] = {"geometry": geo_checks}
     if not qc.all_ok(geo_checks):

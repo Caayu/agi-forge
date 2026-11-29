@@ -1,0 +1,28 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.2.0",
+  "character_id": "cl-b01-m22-lean-tall",
+  "seed": "4100000000000000001",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 22.0,
+    "sex_morph": 0.0,
+    "muscle": 0.7,
+    "weight": 0.25,
+    "height": 0.45,
+    "proportions": 0.6
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "pose": "rest"
+}

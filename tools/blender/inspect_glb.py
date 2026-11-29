@@ -94,8 +94,10 @@ body_center = (lo + hi) / 2
 if ortho_fixed:
     body_center = Vector((0.0, body_center.y, lo.z + ortho_fixed / 2 - 0.05))
 body_scale = ortho_fixed or height * 1.12
-# Face framing: a 0.34 m window centred 0.13 m below the top of the head.
-face_center = Vector((0.0, body_center.y, hi.z - 0.13))
+# Face framing: a 0.34 m window centred 0.13 m below the top of the head, at the head's depth.
+head = [v for v in verts if v.z > hi.z - 0.25]
+head_y = (min(v.y for v in head) + max(v.y for v in head)) / 2
+face_center = Vector((0.0, head_y, hi.z - 0.13))
 face_scale = 0.34
 
 views = {
