@@ -1,42 +1,54 @@
-# Arquitetura — AGI Forge / Character Lab (v0.1A)
+# Arquitetura — AGI Forge / Character Lab (v0.1B)
 
 ## Fluxo
 
 ```
-spec JSON ──parse/validate──▶ CharacterSpec
+spec JSON (0.1.0 | 0.2.0) ──parse/validate──▶ CharacterSpec
+                                  │  body_variation (0.2.0): stream "body.variation.<método>" da seed
+                                  ▼
+                       variation.apply_variation ──▶ Body efetivo (registrado)
                                   │  backend.name
                                   ▼
-                     backends.get_backend("anny")
+                     backends.get_backend("anny")   (modelo e regressor cacheados no processo)
                                   │  Body (domínio) → phenotype_kwargs (Anny)
                                   ▼
                        AnnyBackend.generate()  ── único módulo que importa `anny`
-                                  │  rest_vertices (Z-up, −Y frente) → glTF (Y-up, +Z frente), aterrado
+                                  │  vértices de repouso → glTF; UVs por canto (t = 1 − v); landmarks B2A
                                   ▼
-                             HumanMesh (float32 / uint32, hash canônico)
+                 HumanMesh (geometria soldada + UVs por canto, hash de geometria inalterado)
                                   │
-                     qc.geometry_checks ──falha──▶ registro com QC, sem GLB
+            anthropometry.measure (B2A) · anatomy_qc.analyze (consultivo) · qc.geometry_checks
+                                  │                                         └─falha─▶ registro, sem GLB
+                                  ▼
+     export_glb: perfil static-v1 (spec 0.1.0, bytes da v0.1A)
+                 perfil static-uv-v1 (export.texcoords): split_for_export → vértices duplicados nas costuras
                                   │
-                       export_glb.write_glb ──▶ .glb (bytes determinísticos)
+           qc.glb_checks + qc.uv_checks (releitura do disco, solda por posição exata)
                                   │
-                       qc.glb_checks (releitura do disco + trimesh)
-                                  │
-                       .record.json  (+ preview.render_glb → .png)
+              .record.json v0.2.0 (+ .uv-checker.glb diagnóstico, + preview.png)
+
+generate_batch(specs) = o mesmo `generate` em laço num único processo + batch.record.json
 ```
 
 ## Módulos (`src/agi_forge/`)
 
 | Módulo | Responsabilidade |
 |---|---|
-| `seeds.py` | Seeds uint64 como string; derivação versionada de streams nomeados (SHA-256 → PCG64). Não usado pela geração v0.1A, que não consome aleatoriedade. |
-| `character_lab/spec.py` | Spec v0.1.0: parsing estrito (chaves desconhecidas, NaN, faixas), JSON canônico e hash. |
-| `character_lab/backends/__init__.py` | Protocolo `BodyBackend` e registro por nome. |
-| `character_lab/backends/anny_backend.py` | Adaptador Anny: allowlist de licença, conversão idade→Anny, conversão de eixos, bloqueio do download não comercial. |
-| `character_lab/mesh.py` | `HumanMesh`, normais por área, hash de geometria `agi-forge.geometry-hash.v1`. |
-| `character_lab/export_glb.py` | GLB estático: POSITION, NORMAL, índices uint32, um material PBR neutro. |
-| `character_lab/qc.py` | Checks de integridade, escala, orientação e validade GLB. |
-| `character_lab/generate.py` | Orquestração, registro de geração, comparação de reprodutibilidade. |
+| `seeds.py` | Seeds uint64 como string; derivação versionada de streams nomeados (SHA-256 → PCG64). |
+| `character_lab/spec.py` | Specs 0.1.0 e 0.2.0: parsing estrito, JSON canônico e hash. A 0.1.0 serializa exatamente como na v0.1A. |
+| `character_lab/variation.py` | Variação determinística dos controles (`uniform_jitter.v1`, stream `body.variation.uniform_jitter.v1`). Amplitude 0 não consome stream. |
+| `character_lab/backends/__init__.py` | Protocolo `BodyBackend`, `BackendResult` (inclui `landmarks`) e registro por nome. |
+| `character_lab/backends/anny_backend.py` | Adaptador Anny: allowlist de licença, conversão idade→Anny independente de sexo (verifica `boys.pth` = `girls.pth`), eixos, UVs, keypoints COCO e laço da cintura. |
+| `character_lab/mesh.py` | `HumanMesh` (geometria + UVs por canto), normais por área, `geometry_sha256` (v1, sem UVs) e `texcoord_sha256`. |
+| `character_lab/anthropometry.py` | B2A `agi-forge.b2a.v1`: estatura, volume, área, seções horizontais (contorno e "fita"), laços de vértices, comprimentos entre juntas. |
+| `character_lab/anatomy_qc.py` | Auto-interseção exata (broad phase em grade), dobras, triângulos-agulha; achados com área e causa conhecida. Consultivo. |
+| `character_lab/export_glb.py` | Perfis `static-v1` e `static-uv-v1`; divisão de costuras; textura quadriculada de diagnóstico (PNG determinístico). |
+| `character_lab/qc.py` | Checks de integridade, escala, orientação, GLB e UV (identidade por solda, normais nas costuras, UVs por canto). |
+| `character_lab/generate.py` | Orquestração, registro 0.2.0, lote (`generate_batch`), comparação de reprodutibilidade. |
 | `character_lab/preview.py` | Render por software (matplotlib) lendo o GLB do disco. |
-| `cli.py` | `agi-forge character generate|validate|preview|compare`. |
+| `cli.py` | `agi-forge character generate|batch|validate|preview|compare`. |
+| `tools/blender/` | Inspeção headless no Blender (fora do pacote): vistas de corpo e rosto, enquadramento fixo, folha de coleção. |
+| `tools/probes/` | Sondagens reproduzíveis: varredura de controles, close-ups de interseção, viabilidade de local changes. |
 
 ## Isolamento do backend
 
@@ -49,13 +61,26 @@ Nenhum deles existe ainda. Não há pacotes vazios.
 | Módulo previsto | Ponto de entrada provável |
 |---|---|
 | Population Model | Produz `Body` (e depois overrides locais) a partir de seed + parâmetros populacionais, usando `seeds.stream_rng`. Fica antes de `generate`. |
-| Anthropometry Engine | Medidas ↔ controles (A2B/B2A). Precisa de landmarks sobre a topologia e de um medidor no backend (o Anny já expõe `Anthropometry`). |
-| Morphology Engine | Local changes / morphs autorais além dos fenótipos. Estende `Body` e o adaptador. |
-| Geometry & Rig | Exportar skin/joints (104 ossos do rig `anny` existem, mas não são exportados), UVs, LODs. Estende `HumanMesh` e `export_glb`. |
-| Appearance Lab | Materiais/texturas. Exige UVs (Anny fornece 21 334 coordenadas UV com seams). |
-| Quality Control | Cresce a partir de `qc.py` (auto-interseção, medidas, revisão humana). |
+| Anthropometry Engine | B2A existe (`anthropometry.py`). Falta A2B (otimização inversa, v0.2), landmarks de pele e pose de medição. |
+| Morphology Engine | Local changes / morphs autorais além dos fenótipos. Viabilidade avaliada em `artifacts/v0.1B/analysis/local_changes_feasibility.json`; não implementado. |
+| Geometry & Rig | UVs feitas (`static-uv-v1`). Faltam skin/joints (104 ossos não exportados) e LODs. |
+| Appearance Lab | Materiais/texturas sobre `TEXCOORD_0` (já exportado). Só existe a textura de diagnóstico. |
+| Quality Control | `qc.py` + `anatomy_qc.py`. Falta revisão humana registrada e expressões/poses. |
 | Asset Compiler | Pós-processamento (meshopt, KTX2, LOD) a partir do GLB validado. |
 
 ## Registro de geração
 
-`<id>.record.json` (`agi-forge.character-lab.generation-record` v0.1.0) contém a spec canônica, os parâmetros efetivos do Anny (incluindo o valor de idade convertido e o hash do arquivo de calibração), as versões do ambiente, a contagem de vértices e triângulos, `geometry_sha256`, `glb.sha256`, o QC e os tempos. A reprodutibilidade é verificada pela comparação do registro sem os campos voláteis (`generated_at_utc`, `timings_s`, `output_dir`).
+`<id>.record.json` (`agi-forge.character-lab.generation-record` v0.2.0) contém a spec canônica, `seed_usage` (streams consumidos, sorteios e corpo efetivo), os parâmetros efetivos do Anny (idade convertida e hashes de calibração), o ambiente, a malha (contagens, `geometry_sha256`, bloco `export` com perfil, contagem de vértices exportados, `texcoord_sha256`, hash do mapa exportado→geométrico e relatório de UV), `anthropometry` (B2A com método e unidade por medida, `not_measured` e limitações), `anatomy_qc`, o QC por grupo (`geometry`, `glb`, `uv`, `uv_checker_glb`), os hashes dos GLBs e os tempos. A reprodutibilidade é verificada pela comparação do registro sem os campos voláteis (`generated_at_utc`, `timings_s`, `output_dir`).
+
+Um lote grava também `batch.record.json` (`agi-forge.character-lab.batch-record` v0.1.0) com o resumo por personagem e os custos de importação, carga e forward.
+
+## Contratos versionados
+
+| Contrato | v0.1A | v0.1B |
+|---|---|---|
+| Spec | 0.1.0 (ainda aceita, mesmos bytes e hash) | 0.2.0 (`body_variation`, `export`) |
+| Registro | 0.1.0 | 0.2.0 |
+| Hash de geometria | `agi-forge.geometry-hash.v1` | inalterado; UVs em `agi-forge.texcoord-hash.v1` |
+| Exportação GLB | `static-v1` | `static-v1` para spec 0.1.0; `static-uv-v1` com `export.texcoords` |
+| B2A | — | `agi-forge.b2a.v1` |
+| Stream de variação | — | `body.variation.uniform_jitter.v1` (derivação `agi-forge.seed-stream.v1`) |

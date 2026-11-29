@@ -1,6 +1,6 @@
 {
   "blender_version": "5.3.0",
-  "glb": "C:\\Users\\kaio-\\workspace\\agi-forge\\artifacts\\v0.1B\\characters\\cl-b02-f26-average\\cl-b02-f26-average.glb",
+  "glb": "cl-b02-f26-average.glb",
   "importer": "io_import_scene_gltf2 (bundled with Blender)",
   "import_s": 1.223,
   "mesh_objects": [

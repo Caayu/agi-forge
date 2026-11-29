@@ -1,0 +1,2888 @@
+{
+ "anny": "0.6.2",
+ "configuration": {
+  "rig": "anny",
+  "topology": "anny",
+  "local_changes": "all",
+  "facial_actions": "none",
+  "license": "same data subtrees as v0.1A (mpfb2 targets, CC0); no SMPL/SMPL-X"
+ },
+ "cost_s": {
+  "build_v01a_config": 0.01,
+  "build_local_changes_all_first": 0.004,
+  "build_local_changes_all_again_same_process": 0.004,
+  "evaluate_all_facial_labels_both_signs": 388.47
+ },
+ "cache_files_written": {},
+ "local_change_labels": 256,
+ "labels_by_region": {
+  "breast": 4,
+  "bulge": 1,
+  "buttocks": 1,
+  "cheek": 8,
+  "chin": 7,
+  "ear": 22,
+  "eye": 32,
+  "eyebrows": 3,
+  "foot": 14,
+  "forehead": 4,
+  "hand": 10,
+  "head": 10,
+  "hip": 7,
+  "leg": 2,
+  "lowerarm": 10,
+  "lowerleg": 10,
+  "lowerlegs": 1,
+  "measure": 20,
+  "mouth": 22,
+  "neck": 8,
+  "nipple": 2,
+  "nose": 21,
+  "pelvis": 1,
+  "stomach": 4,
+  "torso": 9,
+  "upperarm": 12,
+  "upperleg": 10,
+  "upperlegs": 1
+ },
+ "facial_labels": 137,
+ "labels": {
+  "breast": [
+   "breast-point-incr",
+   "breast-dist-incr",
+   "breast-volume-vert-up",
+   "breast-trans-up"
+  ],
+  "bulge": [
+   "bulge-incr"
+  ],
+  "buttocks": [
+   "buttocks-volume-incr"
+  ],
+  "cheek": [
+   "l-cheek-trans-up",
+   "r-cheek-trans-up",
+   "l-cheek-volume-incr",
+   "r-cheek-volume-incr",
+   "l-cheek-inner-incr",
+   "r-cheek-inner-incr",
+   "l-cheek-bones-incr",
+   "r-cheek-bones-incr"
+  ],
+  "chin": [
+   "chin-jaw-drop-incr",
+   "chin-height-incr",
+   "chin-prominent-incr",
+   "chin-bones-incr",
+   "chin-width-incr",
+   "chin-cleft-incr",
+   "chin-prognathism-incr"
+  ],
+  "ear": [
+   "l-ear-lobe-incr",
+   "r-ear-lobe-incr",
+   "l-ear-shape-round",
+   "r-ear-shape-round",
+   "l-ear-trans-forward",
+   "r-ear-trans-forward",
+   "l-ear-rot-forward",
+   "r-ear-rot-forward",
+   "l-ear-trans-up",
+   "r-ear-trans-up",
+   "l-ear-scale-vert-incr",
+   "r-ear-scale-vert-incr",
+   "l-ear-flap-incr",
+   "r-ear-flap-incr",
+   "l-ear-shape-triangle",
+   "r-ear-shape-triangle",
+   "l-ear-scale-incr",
+   "r-ear-scale-incr",
+   "l-ear-scale-depth-incr",
+   "r-ear-scale-depth-incr",
+   "l-ear-wing-incr",
+   "r-ear-wing-incr"
+  ],
+  "eye": [
+   "l-eye-corner1-up",
+   "r-eye-corner1-up",
+   "l-eye-height1-incr",
+   "r-eye-height1-incr",
+   "l-eye-scale-incr",
+   "r-eye-scale-incr",
+   "l-eye-push1-out",
+   "r-eye-push1-out",
+   "l-eye-eyefold-up",
+   "r-eye-eyefold-up",
+   "l-eye-height3-incr",
+   "r-eye-height3-incr",
+   "l-eye-height2-incr",
+   "r-eye-height2-incr",
+   "l-eye-bag-incr",
+   "r-eye-bag-incr",
+   "l-eye-push2-out",
+   "r-eye-push2-out",
+   "l-eye-trans-up",
+   "r-eye-trans-up",
+   "l-eye-bag-height-incr",
+   "r-eye-bag-height-incr",
+   "l-eye-epicanthus-out",
+   "r-eye-epicanthus-out",
+   "l-eye-eyefold-angle-up",
+   "r-eye-eyefold-angle-up",
+   "l-eye-bag-out",
+   "r-eye-bag-out",
+   "l-eye-corner2-up",
+   "r-eye-corner2-up",
+   "l-eye-trans-out",
+   "r-eye-trans-out"
+  ],
+  "eyebrows": [
+   "eyebrows-angle-up",
+   "eyebrows-trans-up",
+   "eyebrows-trans-forward"
+  ],
+  "foot": [
+   "l-foot-scale-horiz-incr",
+   "r-foot-scale-horiz-incr",
+   "l-foot-trans-out",
+   "r-foot-trans-out",
+   "l-foot-scale-vert-incr",
+   "r-foot-scale-vert-incr",
+   "l-foot-trans-forward",
+   "r-foot-trans-forward",
+   "l-foot-scale-depth-incr",
+   "r-foot-scale-depth-incr",
+   "l-foot-scale-incr",
+   "r-foot-scale-incr",
+   "l-foot-trans-up",
+   "r-foot-trans-up"
+  ],
+  "forehead": [
+   "forehead-temple-incr",
+   "forehead-trans-forward",
+   "forehead-scale-vert-incr",
+   "forehead-nubian-incr"
+  ],
+  "hand": [
+   "l-hand-trans-out",
+   "r-hand-trans-out",
+   "l-hand-fingers-length-incr",
+   "r-hand-fingers-length-incr",
+   "l-hand-scale-incr",
+   "r-hand-scale-incr",
+   "l-hand-fingers-diameter-incr",
+   "r-hand-fingers-diameter-incr",
+   "l-hand-fingers-distance-incr",
+   "r-hand-fingers-distance-incr"
+  ],
+  "head": [
+   "head-angle-out",
+   "head-scale-vert-incr",
+   "head-trans-forward",
+   "head-trans-up",
+   "head-fat-incr",
+   "head-trans-out",
+   "head-back-scale-depth-incr",
+   "head-age-incr",
+   "head-scale-depth-incr",
+   "head-scale-horiz-incr"
+  ],
+  "hip": [
+   "hip-trans-out",
+   "hip-scale-horiz-incr",
+   "hip-scale-depth-incr",
+   "hip-waist-up",
+   "hip-trans-forward",
+   "hip-scale-vert-incr",
+   "hip-trans-up"
+  ],
+  "leg": [
+   "l-leg-valgus-incr",
+   "r-leg-valgus-incr"
+  ],
+  "lowerarm": [
+   "l-lowerarm-scale-depth-incr",
+   "r-lowerarm-scale-depth-incr",
+   "l-lowerarm-fat-incr",
+   "r-lowerarm-fat-incr",
+   "l-lowerarm-scale-horiz-incr",
+   "r-lowerarm-scale-horiz-incr",
+   "l-lowerarm-muscle-incr",
+   "r-lowerarm-muscle-incr",
+   "l-lowerarm-scale-vert-incr",
+   "r-lowerarm-scale-vert-incr"
+  ],
+  "lowerleg": [
+   "l-lowerleg-muscle-incr",
+   "r-lowerleg-muscle-incr",
+   "l-lowerleg-scale-depth-incr",
+   "r-lowerleg-scale-depth-incr",
+   "l-lowerleg-scale-vert-incr",
+   "r-lowerleg-scale-vert-incr",
+   "l-lowerleg-fat-incr",
+   "r-lowerleg-fat-incr",
+   "l-lowerleg-scale-horiz-incr",
+   "r-lowerleg-scale-horiz-incr"
+  ],
+  "lowerlegs": [
+   "lowerlegs-height-incr"
+  ],
+  "measure": [
+   "measure-upperarm-length-incr",
+   "measure-upperarm-circ-incr",
+   "measure-lowerarm-length-incr",
+   "measure-ankle-circ-incr",
+   "measure-wrist-circ-incr",
+   "measure-calf-circ-incr",
+   "measure-lowerleg-height-incr",
+   "measure-upperleg-height-incr",
+   "measure-knee-circ-incr",
+   "measure-thigh-circ-incr",
+   "measure-neck-circ-incr",
+   "measure-neck-height-incr",
+   "measure-underbust-circ-incr",
+   "measure-napetowaist-dist-incr",
+   "measure-waisttohip-dist-incr",
+   "measure-shoulder-dist-incr",
+   "measure-hips-circ-incr",
+   "measure-waist-circ-incr",
+   "measure-frontchest-dist-incr",
+   "measure-bust-circ-incr"
+  ],
+  "mouth": [
+   "mouth-lowerlip-height-incr",
+   "mouth-scale-horiz-incr",
+   "mouth-cupidsbow-incr",
+   "mouth-laugh-lines-out",
+   "mouth-scale-depth-incr",
+   "mouth-lowerlip-volume-incr",
+   "mouth-angles-up",
+   "mouth-upperlip-ext-up",
+   "mouth-lowerlip-width-incr",
+   "mouth-trans-forward",
+   "mouth-upperlip-width-incr",
+   "mouth-scale-vert-incr",
+   "mouth-dimples-out",
+   "mouth-upperlip-height-incr",
+   "mouth-upperlip-volume-incr",
+   "mouth-cupidsbow-width-incr",
+   "mouth-lowerlip-ext-up",
+   "mouth-upperlip-middle-up",
+   "mouth-trans-up",
+   "mouth-trans-out",
+   "mouth-lowerlip-middle-up",
+   "mouth-philtrum-volume-incr"
+  ],
+  "neck": [
+   "neck-scale-depth-incr",
+   "neck-trans-forward",
+   "neck-double-incr",
+   "neck-trans-out",
+   "neck-back-scale-depth-incr",
+   "neck-scale-horiz-incr",
+   "neck-scale-vert-incr",
+   "neck-trans-up"
+  ],
+  "nipple": [
+   "nipple-point-incr",
+   "nipple-size-incr"
+  ],
+  "nose": [
+   "nose-nostrils-angle-up",
+   "nose-flaring-incr",
+   "nose-curve-convex",
+   "nose-scale-depth-incr",
+   "nose-scale-vert-incr",
+   "nose-point-width-incr",
+   "nose-scale-horiz-incr",
+   "nose-width1-incr",
+   "nose-trans-forward",
+   "nose-trans-up",
+   "nose-hump-incr",
+   "nose-nostrils-width-incr",
+   "nose-trans-out",
+   "nose-greek-incr",
+   "nose-point-up",
+   "nose-width2-incr",
+   "nose-width3-incr",
+   "nose-septumangle-incr",
+   "nose-base-up",
+   "nose-compression-uncompress",
+   "nose-volume-incr"
+  ],
+  "pelvis": [
+   "pelvis-tone-incr"
+  ],
+  "stomach": [
+   "stomach-pregnant-incr",
+   "stomach-navel-out",
+   "stomach-navel-up",
+   "stomach-tone-incr"
+  ],
+  "torso": [
+   "torso-trans-forward",
+   "torso-muscle-pectoral-incr",
+   "torso-scale-horiz-incr",
+   "torso-scale-depth-incr",
+   "torso-vshape-incr",
+   "torso-trans-up",
+   "torso-muscle-dorsi-incr",
+   "torso-scale-vert-incr",
+   "torso-trans-out"
+  ],
+  "upperarm": [
+   "l-upperarm-scale-horiz-incr",
+   "r-upperarm-scale-horiz-incr",
+   "l-upperarm-fat-incr",
+   "r-upperarm-fat-incr",
+   "l-upperarm-shoulder-muscle-incr",
+   "r-upperarm-shoulder-muscle-incr",
+   "l-upperarm-scale-depth-incr",
+   "r-upperarm-scale-depth-incr",
+   "l-upperarm-muscle-incr",
+   "r-upperarm-muscle-incr",
+   "l-upperarm-scale-vert-incr",
+   "r-upperarm-scale-vert-incr"
+  ],
+  "upperleg": [
+   "l-upperleg-fat-incr",
+   "r-upperleg-fat-incr",
+   "l-upperleg-scale-depth-incr",
+   "r-upperleg-scale-depth-incr",
+   "l-upperleg-scale-horiz-incr",
+   "r-upperleg-scale-horiz-incr",
+   "l-upperleg-muscle-incr",
+   "r-upperleg-muscle-incr",
+   "l-upperleg-scale-vert-incr",
+   "r-upperleg-scale-vert-incr"
+  ],
+  "upperlegs": [
+   "upperlegs-height-incr"
+  ]
+ },
+ "label_semantics": "each label is a signed pair from MakeHuman targets: +1 applies the '-incr'/'-up'/'-out'... target, -1 its opposite; the 'measure-*' group are MakeHuman measurement modifiers (relevant to A2B)",
+ "neutrality_with_all_local_changes_zero": {
+  "max_abs_difference_vs_v01a_model_m": 0.0,
+  "bit_exact": true
+ },
+ "baseline_self_intersections": {
+  "body_body": 0,
+  "body_part": 620,
+  "part_part": 0
+ },
+ "facial_label_effects": {
+  "l-cheek-trans-up": {
+   "minus": {
+    "max_displacement_mm": 6.6,
+    "vertices_moved_gt_0.1mm": 150,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 7.671,
+    "vertices_moved_gt_0.1mm": 76,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-cheek-trans-up": {
+   "minus": {
+    "max_displacement_mm": 6.6,
+    "vertices_moved_gt_0.1mm": 150,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 7.671,
+    "vertices_moved_gt_0.1mm": 76,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-cheek-volume-incr": {
+   "minus": {
+    "max_displacement_mm": 6.918,
+    "vertices_moved_gt_0.1mm": 137,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 1,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 9.459,
+    "vertices_moved_gt_0.1mm": 199,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-cheek-volume-incr": {
+   "minus": {
+    "max_displacement_mm": 6.918,
+    "vertices_moved_gt_0.1mm": 137,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 1,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 9.459,
+    "vertices_moved_gt_0.1mm": 199,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-cheek-inner-incr": {
+   "minus": {
+    "max_displacement_mm": 2.864,
+    "vertices_moved_gt_0.1mm": 38,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.201,
+    "vertices_moved_gt_0.1mm": 83,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-cheek-inner-incr": {
+   "minus": {
+    "max_displacement_mm": 2.864,
+    "vertices_moved_gt_0.1mm": 38,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.201,
+    "vertices_moved_gt_0.1mm": 88,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-cheek-bones-incr": {
+   "minus": {
+    "max_displacement_mm": 2.581,
+    "vertices_moved_gt_0.1mm": 79,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.1,
+    "vertices_moved_gt_0.1mm": 57,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-cheek-bones-incr": {
+   "minus": {
+    "max_displacement_mm": 2.581,
+    "vertices_moved_gt_0.1mm": 79,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.1,
+    "vertices_moved_gt_0.1mm": 57,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "chin-jaw-drop-incr": {
+   "minus": {
+    "max_displacement_mm": 4.259,
+    "vertices_moved_gt_0.1mm": 48,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.632,
+    "vertices_moved_gt_0.1mm": 38,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "chin-height-incr": {
+   "minus": {
+    "max_displacement_mm": 9.9,
+    "vertices_moved_gt_0.1mm": 245,
+    "share_moved_in_head_band": 0.9633,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 20.5,
+    "vertices_moved_gt_0.1mm": 531,
+    "share_moved_in_head_band": 0.8173,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "chin-prominent-incr": {
+   "minus": {
+    "max_displacement_mm": 9.1,
+    "vertices_moved_gt_0.1mm": 169,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 11.9,
+    "vertices_moved_gt_0.1mm": 106,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "chin-bones-incr": {
+   "minus": {
+    "max_displacement_mm": 8.511,
+    "vertices_moved_gt_0.1mm": 170,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 13.986,
+    "vertices_moved_gt_0.1mm": 563,
+    "share_moved_in_head_band": 0.9858,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "chin-width-incr": {
+   "minus": {
+    "max_displacement_mm": 5.109,
+    "vertices_moved_gt_0.1mm": 132,
+    "share_moved_in_head_band": 0.9924,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 11.904,
+    "vertices_moved_gt_0.1mm": 184,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "chin-cleft-incr": {
+   "minus": {
+    "max_displacement_mm": 3.447,
+    "vertices_moved_gt_0.1mm": 21,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.499,
+    "vertices_moved_gt_0.1mm": 33,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "chin-prognathism-incr": {
+   "minus": {
+    "max_displacement_mm": 7.9,
+    "vertices_moved_gt_0.1mm": 453,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 7.0,
+    "vertices_moved_gt_0.1mm": 325,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-lobe-incr": {
+   "minus": {
+    "max_displacement_mm": 7.111,
+    "vertices_moved_gt_0.1mm": 33,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 9.59,
+    "vertices_moved_gt_0.1mm": 26,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-lobe-incr": {
+   "minus": {
+    "max_displacement_mm": 7.111,
+    "vertices_moved_gt_0.1mm": 33,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 9.59,
+    "vertices_moved_gt_0.1mm": 26,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-shape-round": {
+   "minus": {
+    "max_displacement_mm": 7.965,
+    "vertices_moved_gt_0.1mm": 191,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.515,
+    "vertices_moved_gt_0.1mm": 376,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-shape-round": {
+   "minus": {
+    "max_displacement_mm": 7.965,
+    "vertices_moved_gt_0.1mm": 191,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.515,
+    "vertices_moved_gt_0.1mm": 376,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 10.0,
+    "vertices_moved_gt_0.1mm": 494,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 12.5,
+    "vertices_moved_gt_0.1mm": 505,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 10.0,
+    "vertices_moved_gt_0.1mm": 494,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 12.5,
+    "vertices_moved_gt_0.1mm": 505,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-rot-forward": {
+   "minus": {
+    "max_displacement_mm": 10.288,
+    "vertices_moved_gt_0.1mm": 420,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 7.879,
+    "vertices_moved_gt_0.1mm": 439,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-rot-forward": {
+   "minus": {
+    "max_displacement_mm": 10.288,
+    "vertices_moved_gt_0.1mm": 420,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 7.879,
+    "vertices_moved_gt_0.1mm": 439,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-trans-up": {
+   "minus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 483,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 483,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-trans-up": {
+   "minus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 483,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 483,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-scale-vert-incr": {
+   "minus": {
+    "max_displacement_mm": 8.7,
+    "vertices_moved_gt_0.1mm": 390,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.7,
+    "vertices_moved_gt_0.1mm": 390,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-scale-vert-incr": {
+   "minus": {
+    "max_displacement_mm": 8.7,
+    "vertices_moved_gt_0.1mm": 390,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.7,
+    "vertices_moved_gt_0.1mm": 390,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-flap-incr": {
+   "minus": {
+    "max_displacement_mm": 6.901,
+    "vertices_moved_gt_0.1mm": 259,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 16.601,
+    "vertices_moved_gt_0.1mm": 282,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-flap-incr": {
+   "minus": {
+    "max_displacement_mm": 6.901,
+    "vertices_moved_gt_0.1mm": 259,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 16.601,
+    "vertices_moved_gt_0.1mm": 282,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-shape-triangle": {
+   "minus": {
+    "max_displacement_mm": 23.629,
+    "vertices_moved_gt_0.1mm": 123,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 19.059,
+    "vertices_moved_gt_0.1mm": 262,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-shape-triangle": {
+   "minus": {
+    "max_displacement_mm": 23.629,
+    "vertices_moved_gt_0.1mm": 123,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 19.059,
+    "vertices_moved_gt_0.1mm": 262,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-scale-incr": {
+   "minus": {
+    "max_displacement_mm": 10.519,
+    "vertices_moved_gt_0.1mm": 500,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 10.847,
+    "vertices_moved_gt_0.1mm": 507,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-scale-incr": {
+   "minus": {
+    "max_displacement_mm": 10.519,
+    "vertices_moved_gt_0.1mm": 500,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 10.847,
+    "vertices_moved_gt_0.1mm": 507,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 6.7,
+    "vertices_moved_gt_0.1mm": 396,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.7,
+    "vertices_moved_gt_0.1mm": 397,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 6.7,
+    "vertices_moved_gt_0.1mm": 396,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.7,
+    "vertices_moved_gt_0.1mm": 397,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-ear-wing-incr": {
+   "minus": {
+    "max_displacement_mm": 12.007,
+    "vertices_moved_gt_0.1mm": 361,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 57,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 13.202,
+    "vertices_moved_gt_0.1mm": 330,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-ear-wing-incr": {
+   "minus": {
+    "max_displacement_mm": 12.007,
+    "vertices_moved_gt_0.1mm": 361,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 57,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 13.202,
+    "vertices_moved_gt_0.1mm": 330,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "eyebrows-angle-up": {
+   "minus": {
+    "max_displacement_mm": 9.2,
+    "vertices_moved_gt_0.1mm": 394,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.081,
+    "vertices_moved_gt_0.1mm": 246,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "eyebrows-trans-up": {
+   "minus": {
+    "max_displacement_mm": 8.4,
+    "vertices_moved_gt_0.1mm": 330,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -16
+   },
+   "plus": {
+    "max_displacement_mm": 7.134,
+    "vertices_moved_gt_0.1mm": 385,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 156
+   }
+  },
+  "eyebrows-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 4.51,
+    "vertices_moved_gt_0.1mm": 167,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 16.408,
+    "vertices_moved_gt_0.1mm": 274,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-eye-corner1-up": {
+   "minus": {
+    "max_displacement_mm": 2.102,
+    "vertices_moved_gt_0.1mm": 130,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 3
+   },
+   "plus": {
+    "max_displacement_mm": 1.825,
+    "vertices_moved_gt_0.1mm": 116,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -3
+   }
+  },
+  "r-eye-corner1-up": {
+   "minus": {
+    "max_displacement_mm": 2.1,
+    "vertices_moved_gt_0.1mm": 130,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 3
+   },
+   "plus": {
+    "max_displacement_mm": 1.825,
+    "vertices_moved_gt_0.1mm": 116,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -3
+   }
+  },
+  "l-eye-height1-incr": {
+   "minus": {
+    "max_displacement_mm": 1.552,
+    "vertices_moved_gt_0.1mm": 78,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 1
+   },
+   "plus": {
+    "max_displacement_mm": 3.0,
+    "vertices_moved_gt_0.1mm": 139,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 7
+   }
+  },
+  "r-eye-height1-incr": {
+   "minus": {
+    "max_displacement_mm": 1.552,
+    "vertices_moved_gt_0.1mm": 77,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 1
+   },
+   "plus": {
+    "max_displacement_mm": 3.0,
+    "vertices_moved_gt_0.1mm": 139,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 7
+   }
+  },
+  "l-eye-scale-incr": {
+   "minus": {
+    "max_displacement_mm": 3.78,
+    "vertices_moved_gt_0.1mm": 457,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -30
+   },
+   "plus": {
+    "max_displacement_mm": 2.406,
+    "vertices_moved_gt_0.1mm": 460,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 12
+   }
+  },
+  "r-eye-scale-incr": {
+   "minus": {
+    "max_displacement_mm": 3.78,
+    "vertices_moved_gt_0.1mm": 457,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -30
+   },
+   "plus": {
+    "max_displacement_mm": 2.404,
+    "vertices_moved_gt_0.1mm": 452,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 12
+   }
+  },
+  "l-eye-push1-out": {
+   "minus": {
+    "max_displacement_mm": 3.821,
+    "vertices_moved_gt_0.1mm": 246,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -8
+   },
+   "plus": {
+    "max_displacement_mm": 4.082,
+    "vertices_moved_gt_0.1mm": 258,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -25
+   }
+  },
+  "r-eye-push1-out": {
+   "minus": {
+    "max_displacement_mm": 3.821,
+    "vertices_moved_gt_0.1mm": 239,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -8
+   },
+   "plus": {
+    "max_displacement_mm": 4.082,
+    "vertices_moved_gt_0.1mm": 249,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -23
+   }
+  },
+  "l-eye-eyefold-up": {
+   "minus": {
+    "max_displacement_mm": 3.951,
+    "vertices_moved_gt_0.1mm": 52,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.102,
+    "vertices_moved_gt_0.1mm": 24,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-eye-eyefold-up": {
+   "minus": {
+    "max_displacement_mm": 3.951,
+    "vertices_moved_gt_0.1mm": 52,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.102,
+    "vertices_moved_gt_0.1mm": 24,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-eye-height3-incr": {
+   "minus": {
+    "max_displacement_mm": 2.2,
+    "vertices_moved_gt_0.1mm": 190,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 8
+   },
+   "plus": {
+    "max_displacement_mm": 3.4,
+    "vertices_moved_gt_0.1mm": 387,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 61
+   }
+  },
+  "r-eye-height3-incr": {
+   "minus": {
+    "max_displacement_mm": 2.2,
+    "vertices_moved_gt_0.1mm": 190,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 12
+   },
+   "plus": {
+    "max_displacement_mm": 3.4,
+    "vertices_moved_gt_0.1mm": 387,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 61
+   }
+  },
+  "l-eye-height2-incr": {
+   "minus": {
+    "max_displacement_mm": 2.1,
+    "vertices_moved_gt_0.1mm": 307,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 22
+   },
+   "plus": {
+    "max_displacement_mm": 2.9,
+    "vertices_moved_gt_0.1mm": 219,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 26
+   }
+  },
+  "r-eye-height2-incr": {
+   "minus": {
+    "max_displacement_mm": 2.1,
+    "vertices_moved_gt_0.1mm": 307,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 22
+   },
+   "plus": {
+    "max_displacement_mm": 2.9,
+    "vertices_moved_gt_0.1mm": 219,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 28
+   }
+  },
+  "l-eye-bag-incr": {
+   "minus": {
+    "max_displacement_mm": 2.156,
+    "vertices_moved_gt_0.1mm": 41,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 4
+   },
+   "plus": {
+    "max_displacement_mm": 4.041,
+    "vertices_moved_gt_0.1mm": 38,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-eye-bag-incr": {
+   "minus": {
+    "max_displacement_mm": 2.156,
+    "vertices_moved_gt_0.1mm": 40,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 4
+   },
+   "plus": {
+    "max_displacement_mm": 4.041,
+    "vertices_moved_gt_0.1mm": 36,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-eye-push2-out": {
+   "minus": {
+    "max_displacement_mm": 2.8,
+    "vertices_moved_gt_0.1mm": 195,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -48
+   },
+   "plus": {
+    "max_displacement_mm": 3.27,
+    "vertices_moved_gt_0.1mm": 150,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -4
+   }
+  },
+  "r-eye-push2-out": {
+   "minus": {
+    "max_displacement_mm": 2.8,
+    "vertices_moved_gt_0.1mm": 194,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -48
+   },
+   "plus": {
+    "max_displacement_mm": 3.27,
+    "vertices_moved_gt_0.1mm": 149,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -2
+   }
+  },
+  "l-eye-trans-up": {
+   "minus": {
+    "max_displacement_mm": 2.9,
+    "vertices_moved_gt_0.1mm": 514,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 31
+   },
+   "plus": {
+    "max_displacement_mm": 6.1,
+    "vertices_moved_gt_0.1mm": 534,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -95
+   }
+  },
+  "r-eye-trans-up": {
+   "minus": {
+    "max_displacement_mm": 2.9,
+    "vertices_moved_gt_0.1mm": 514,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 31
+   },
+   "plus": {
+    "max_displacement_mm": 6.1,
+    "vertices_moved_gt_0.1mm": 534,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -95
+   }
+  },
+  "l-eye-bag-height-incr": {
+   "minus": {
+    "max_displacement_mm": 6.054,
+    "vertices_moved_gt_0.1mm": 91,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.865,
+    "vertices_moved_gt_0.1mm": 96,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-eye-bag-height-incr": {
+   "minus": {
+    "max_displacement_mm": 6.054,
+    "vertices_moved_gt_0.1mm": 91,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.865,
+    "vertices_moved_gt_0.1mm": 96,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-eye-epicanthus-out": {
+   "minus": {
+    "max_displacement_mm": 3.053,
+    "vertices_moved_gt_0.1mm": 55,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 7.87,
+    "vertices_moved_gt_0.1mm": 77,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-eye-epicanthus-out": {
+   "minus": {
+    "max_displacement_mm": 3.053,
+    "vertices_moved_gt_0.1mm": 55,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 7.87,
+    "vertices_moved_gt_0.1mm": 76,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-eye-eyefold-angle-up": {
+   "minus": {
+    "max_displacement_mm": 2.234,
+    "vertices_moved_gt_0.1mm": 35,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.86,
+    "vertices_moved_gt_0.1mm": 35,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-eye-eyefold-angle-up": {
+   "minus": {
+    "max_displacement_mm": 2.234,
+    "vertices_moved_gt_0.1mm": 35,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.86,
+    "vertices_moved_gt_0.1mm": 35,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-eye-bag-out": {
+   "minus": {
+    "max_displacement_mm": 4.892,
+    "vertices_moved_gt_0.1mm": 25,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.415,
+    "vertices_moved_gt_0.1mm": 55,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "r-eye-bag-out": {
+   "minus": {
+    "max_displacement_mm": 4.892,
+    "vertices_moved_gt_0.1mm": 25,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.415,
+    "vertices_moved_gt_0.1mm": 55,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "l-eye-corner2-up": {
+   "minus": {
+    "max_displacement_mm": 2.5,
+    "vertices_moved_gt_0.1mm": 144,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 9
+   },
+   "plus": {
+    "max_displacement_mm": 2.5,
+    "vertices_moved_gt_0.1mm": 144,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -7
+   }
+  },
+  "r-eye-corner2-up": {
+   "minus": {
+    "max_displacement_mm": 2.5,
+    "vertices_moved_gt_0.1mm": 144,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 9
+   },
+   "plus": {
+    "max_displacement_mm": 2.5,
+    "vertices_moved_gt_0.1mm": 144,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -6
+   }
+  },
+  "l-eye-trans-out": {
+   "minus": {
+    "max_displacement_mm": 3.4,
+    "vertices_moved_gt_0.1mm": 522,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -62
+   },
+   "plus": {
+    "max_displacement_mm": 4.6,
+    "vertices_moved_gt_0.1mm": 632,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -83
+   }
+  },
+  "r-eye-trans-out": {
+   "minus": {
+    "max_displacement_mm": 3.4,
+    "vertices_moved_gt_0.1mm": 518,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -62
+   },
+   "plus": {
+    "max_displacement_mm": 4.6,
+    "vertices_moved_gt_0.1mm": 632,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -83
+   }
+  },
+  "forehead-temple-incr": {
+   "minus": {
+    "max_displacement_mm": 8.1,
+    "vertices_moved_gt_0.1mm": 88,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.503,
+    "vertices_moved_gt_0.1mm": 244,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 20
+   }
+  },
+  "forehead-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 15.075,
+    "vertices_moved_gt_0.1mm": 166,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 14.401,
+    "vertices_moved_gt_0.1mm": 246,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "forehead-scale-vert-incr": {
+   "minus": {
+    "max_displacement_mm": 21.8,
+    "vertices_moved_gt_0.1mm": 140,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 37.9,
+    "vertices_moved_gt_0.1mm": 140,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "forehead-nubian-incr": {
+   "minus": {
+    "max_displacement_mm": 44.628,
+    "vertices_moved_gt_0.1mm": 266,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 58.95,
+    "vertices_moved_gt_0.1mm": 269,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "head-angle-out": {
+   "minus": {
+    "max_displacement_mm": 15.811,
+    "vertices_moved_gt_0.1mm": 3291,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 6
+   },
+   "plus": {
+    "max_displacement_mm": 25.401,
+    "vertices_moved_gt_0.1mm": 3568,
+    "share_moved_in_head_band": 0.9936,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -10
+   }
+  },
+  "head-scale-vert-incr": {
+   "minus": {
+    "max_displacement_mm": 23.1,
+    "vertices_moved_gt_0.1mm": 4581,
+    "share_moved_in_head_band": 0.9843,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 8,
+    "eye_contact_delta": -6
+   },
+   "plus": {
+    "max_displacement_mm": 23.1,
+    "vertices_moved_gt_0.1mm": 4581,
+    "share_moved_in_head_band": 0.9843,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -10
+   }
+  },
+  "head-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 4696,
+    "share_moved_in_head_band": 0.9757,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 30.0,
+    "vertices_moved_gt_0.1mm": 4696,
+    "share_moved_in_head_band": 0.9757,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "head-trans-up": {
+   "minus": {
+    "max_displacement_mm": 30.0,
+    "vertices_moved_gt_0.1mm": 4720,
+    "share_moved_in_head_band": 0.9708,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 30.0,
+    "vertices_moved_gt_0.1mm": 4720,
+    "share_moved_in_head_band": 0.9708,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "head-fat-incr": {
+   "minus": {
+    "max_displacement_mm": 7.432,
+    "vertices_moved_gt_0.1mm": 721,
+    "share_moved_in_head_band": 0.9445,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 14.234,
+    "vertices_moved_gt_0.1mm": 708,
+    "share_moved_in_head_band": 0.9336,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "head-trans-out": {
+   "minus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 4696,
+    "share_moved_in_head_band": 0.9757,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 4696,
+    "share_moved_in_head_band": 0.9757,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "head-back-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 27.122,
+    "vertices_moved_gt_0.1mm": 374,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 29.838,
+    "vertices_moved_gt_0.1mm": 378,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "head-age-incr": {
+   "minus": {
+    "max_displacement_mm": 5.46,
+    "vertices_moved_gt_0.1mm": 3479,
+    "share_moved_in_head_band": 0.9931,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 46
+   },
+   "plus": {
+    "max_displacement_mm": 3.276,
+    "vertices_moved_gt_0.1mm": 2468,
+    "share_moved_in_head_band": 0.9972,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": -54
+   }
+  },
+  "head-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 7.7,
+    "vertices_moved_gt_0.1mm": 3913,
+    "share_moved_in_head_band": 0.9936,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 11.3,
+    "vertices_moved_gt_0.1mm": 3911,
+    "share_moved_in_head_band": 0.9936,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "head-scale-horiz-incr": {
+   "minus": {
+    "max_displacement_mm": 17.0,
+    "vertices_moved_gt_0.1mm": 4502,
+    "share_moved_in_head_band": 0.9862,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 2,
+    "eye_contact_delta": -52
+   },
+   "plus": {
+    "max_displacement_mm": 17.0,
+    "vertices_moved_gt_0.1mm": 4502,
+    "share_moved_in_head_band": 0.9862,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 10
+   }
+  },
+  "mouth-lowerlip-height-incr": {
+   "minus": {
+    "max_displacement_mm": 4.6,
+    "vertices_moved_gt_0.1mm": 96,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.1,
+    "vertices_moved_gt_0.1mm": 64,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-scale-horiz-incr": {
+   "minus": {
+    "max_displacement_mm": 5.5,
+    "vertices_moved_gt_0.1mm": 692,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 2,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.009,
+    "vertices_moved_gt_0.1mm": 800,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-cupidsbow-incr": {
+   "minus": {
+    "max_displacement_mm": 1.0,
+    "vertices_moved_gt_0.1mm": 32,
+    "share_moved_in_head_band": 0.9688,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.043,
+    "vertices_moved_gt_0.1mm": 78,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-laugh-lines-out": {
+   "minus": {
+    "max_displacement_mm": 2.435,
+    "vertices_moved_gt_0.1mm": 50,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.685,
+    "vertices_moved_gt_0.1mm": 60,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 4.0,
+    "vertices_moved_gt_0.1mm": 433,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.0,
+    "vertices_moved_gt_0.1mm": 432,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-lowerlip-volume-incr": {
+   "minus": {
+    "max_displacement_mm": 2.317,
+    "vertices_moved_gt_0.1mm": 59,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.79,
+    "vertices_moved_gt_0.1mm": 113,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 90,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-angles-up": {
+   "minus": {
+    "max_displacement_mm": 4.3,
+    "vertices_moved_gt_0.1mm": 442,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 36,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.3,
+    "vertices_moved_gt_0.1mm": 414,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-upperlip-ext-up": {
+   "minus": {
+    "max_displacement_mm": 1.897,
+    "vertices_moved_gt_0.1mm": 110,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 36,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.3,
+    "vertices_moved_gt_0.1mm": 70,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-lowerlip-width-incr": {
+   "minus": {
+    "max_displacement_mm": 5.9,
+    "vertices_moved_gt_0.1mm": 106,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.1,
+    "vertices_moved_gt_0.1mm": 148,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 36,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 6.4,
+    "vertices_moved_gt_0.1mm": 1003,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 10.3,
+    "vertices_moved_gt_0.1mm": 956,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 16,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-upperlip-width-incr": {
+   "minus": {
+    "max_displacement_mm": 3.1,
+    "vertices_moved_gt_0.1mm": 150,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.5,
+    "vertices_moved_gt_0.1mm": 612,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-scale-vert-incr": {
+   "minus": {
+    "max_displacement_mm": 3.5,
+    "vertices_moved_gt_0.1mm": 411,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 56,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.1,
+    "vertices_moved_gt_0.1mm": 718,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-dimples-out": {
+   "minus": {
+    "max_displacement_mm": 2.256,
+    "vertices_moved_gt_0.1mm": 24,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 1.849,
+    "vertices_moved_gt_0.1mm": 40,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-upperlip-height-incr": {
+   "minus": {
+    "max_displacement_mm": 3.5,
+    "vertices_moved_gt_0.1mm": 172,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 44,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.4,
+    "vertices_moved_gt_0.1mm": 173,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 86,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-upperlip-volume-incr": {
+   "minus": {
+    "max_displacement_mm": 2.311,
+    "vertices_moved_gt_0.1mm": 91,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.968,
+    "vertices_moved_gt_0.1mm": 131,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 78,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-cupidsbow-width-incr": {
+   "minus": {
+    "max_displacement_mm": 1.811,
+    "vertices_moved_gt_0.1mm": 93,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.202,
+    "vertices_moved_gt_0.1mm": 72,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-lowerlip-ext-up": {
+   "minus": {
+    "max_displacement_mm": 2.596,
+    "vertices_moved_gt_0.1mm": 44,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.833,
+    "vertices_moved_gt_0.1mm": 52,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-upperlip-middle-up": {
+   "minus": {
+    "max_displacement_mm": 2.302,
+    "vertices_moved_gt_0.1mm": 83,
+    "share_moved_in_head_band": 0.988,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.6,
+    "vertices_moved_gt_0.1mm": 103,
+    "share_moved_in_head_band": 0.9903,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-trans-up": {
+   "minus": {
+    "max_displacement_mm": 9.101,
+    "vertices_moved_gt_0.1mm": 890,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 20,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.478,
+    "vertices_moved_gt_0.1mm": 812,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-trans-out": {
+   "minus": {
+    "max_displacement_mm": 6.0,
+    "vertices_moved_gt_0.1mm": 899,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.0,
+    "vertices_moved_gt_0.1mm": 992,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 5,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-lowerlip-middle-up": {
+   "minus": {
+    "max_displacement_mm": 2.746,
+    "vertices_moved_gt_0.1mm": 35,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 70,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.001,
+    "vertices_moved_gt_0.1mm": 47,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "mouth-philtrum-volume-incr": {
+   "minus": {
+    "max_displacement_mm": 2.309,
+    "vertices_moved_gt_0.1mm": 22,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.532,
+    "vertices_moved_gt_0.1mm": 15,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 12.0,
+    "vertices_moved_gt_0.1mm": 664,
+    "share_moved_in_head_band": 0.6627,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 12.0,
+    "vertices_moved_gt_0.1mm": 672,
+    "share_moved_in_head_band": 0.6667,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 803,
+    "share_moved_in_head_band": 0.7061,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 20.0,
+    "vertices_moved_gt_0.1mm": 609,
+    "share_moved_in_head_band": 0.6552,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-double-incr": {
+   "minus": {
+    "max_displacement_mm": 13.967,
+    "vertices_moved_gt_0.1mm": 144,
+    "share_moved_in_head_band": 0.6458,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 13.223,
+    "vertices_moved_gt_0.1mm": 173,
+    "share_moved_in_head_band": 0.6821,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-trans-out": {
+   "minus": {
+    "max_displacement_mm": 10.0,
+    "vertices_moved_gt_0.1mm": 495,
+    "share_moved_in_head_band": 0.6121,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 10.0,
+    "vertices_moved_gt_0.1mm": 435,
+    "share_moved_in_head_band": 0.6092,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-back-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 18.43,
+    "vertices_moved_gt_0.1mm": 242,
+    "share_moved_in_head_band": 0.7149,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 11.994,
+    "vertices_moved_gt_0.1mm": 162,
+    "share_moved_in_head_band": 0.8457,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-scale-horiz-incr": {
+   "minus": {
+    "max_displacement_mm": 9.9,
+    "vertices_moved_gt_0.1mm": 418,
+    "share_moved_in_head_band": 0.6411,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 11.8,
+    "vertices_moved_gt_0.1mm": 522,
+    "share_moved_in_head_band": 0.6322,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-scale-vert-incr": {
+   "minus": {
+    "max_displacement_mm": 38.0,
+    "vertices_moved_gt_0.1mm": 4910,
+    "share_moved_in_head_band": 0.9332,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 53.8,
+    "vertices_moved_gt_0.1mm": 4709,
+    "share_moved_in_head_band": 0.973,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "neck-trans-up": {
+   "minus": {
+    "max_displacement_mm": 7.3,
+    "vertices_moved_gt_0.1mm": 464,
+    "share_moved_in_head_band": 0.6185,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 10.0,
+    "vertices_moved_gt_0.1mm": 246,
+    "share_moved_in_head_band": 0.622,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-nostrils-angle-up": {
+   "minus": {
+    "max_displacement_mm": 5.0,
+    "vertices_moved_gt_0.1mm": 152,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.342,
+    "vertices_moved_gt_0.1mm": 182,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-flaring-incr": {
+   "minus": {
+    "max_displacement_mm": 3.225,
+    "vertices_moved_gt_0.1mm": 130,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.608,
+    "vertices_moved_gt_0.1mm": 126,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-curve-convex": {
+   "minus": {
+    "max_displacement_mm": 5.263,
+    "vertices_moved_gt_0.1mm": 70,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 6.648,
+    "vertices_moved_gt_0.1mm": 52,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-scale-depth-incr": {
+   "minus": {
+    "max_displacement_mm": 11.8,
+    "vertices_moved_gt_0.1mm": 336,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 8.6,
+    "vertices_moved_gt_0.1mm": 354,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-scale-vert-incr": {
+   "minus": {
+    "max_displacement_mm": 7.7,
+    "vertices_moved_gt_0.1mm": 331,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.5,
+    "vertices_moved_gt_0.1mm": 383,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-point-width-incr": {
+   "minus": {
+    "max_displacement_mm": 2.408,
+    "vertices_moved_gt_0.1mm": 58,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 1.53,
+    "vertices_moved_gt_0.1mm": 42,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-scale-horiz-incr": {
+   "minus": {
+    "max_displacement_mm": 4.6,
+    "vertices_moved_gt_0.1mm": 306,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.4,
+    "vertices_moved_gt_0.1mm": 432,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-width1-incr": {
+   "minus": {
+    "max_displacement_mm": 1.825,
+    "vertices_moved_gt_0.1mm": 48,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.302,
+    "vertices_moved_gt_0.1mm": 54,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-trans-forward": {
+   "minus": {
+    "max_displacement_mm": 3.4,
+    "vertices_moved_gt_0.1mm": 566,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.9,
+    "vertices_moved_gt_0.1mm": 443,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-trans-up": {
+   "minus": {
+    "max_displacement_mm": 3.7,
+    "vertices_moved_gt_0.1mm": 399,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.1,
+    "vertices_moved_gt_0.1mm": 508,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-hump-incr": {
+   "minus": {
+    "max_displacement_mm": 3.329,
+    "vertices_moved_gt_0.1mm": 26,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.472,
+    "vertices_moved_gt_0.1mm": 399,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-nostrils-width-incr": {
+   "minus": {
+    "max_displacement_mm": 2.433,
+    "vertices_moved_gt_0.1mm": 186,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.0,
+    "vertices_moved_gt_0.1mm": 242,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-trans-out": {
+   "minus": {
+    "max_displacement_mm": 3.0,
+    "vertices_moved_gt_0.1mm": 553,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.0,
+    "vertices_moved_gt_0.1mm": 553,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-greek-incr": {
+   "minus": {
+    "max_displacement_mm": 3.601,
+    "vertices_moved_gt_0.1mm": 25,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 3.401,
+    "vertices_moved_gt_0.1mm": 42,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-point-up": {
+   "minus": {
+    "max_displacement_mm": 15.394,
+    "vertices_moved_gt_0.1mm": 92,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.601,
+    "vertices_moved_gt_0.1mm": 63,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-width2-incr": {
+   "minus": {
+    "max_displacement_mm": 2.309,
+    "vertices_moved_gt_0.1mm": 40,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.907,
+    "vertices_moved_gt_0.1mm": 74,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-width3-incr": {
+   "minus": {
+    "max_displacement_mm": 3.102,
+    "vertices_moved_gt_0.1mm": 226,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.9,
+    "vertices_moved_gt_0.1mm": 370,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-septumangle-incr": {
+   "minus": {
+    "max_displacement_mm": 4.504,
+    "vertices_moved_gt_0.1mm": 321,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.101,
+    "vertices_moved_gt_0.1mm": 285,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-base-up": {
+   "minus": {
+    "max_displacement_mm": 4.9,
+    "vertices_moved_gt_0.1mm": 303,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 4.1,
+    "vertices_moved_gt_0.1mm": 286,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-compression-uncompress": {
+   "minus": {
+    "max_displacement_mm": 5.749,
+    "vertices_moved_gt_0.1mm": 76,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 2.729,
+    "vertices_moved_gt_0.1mm": 24,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  },
+  "nose-volume-incr": {
+   "minus": {
+    "max_displacement_mm": 7.701,
+    "vertices_moved_gt_0.1mm": 44,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   },
+   "plus": {
+    "max_displacement_mm": 5.148,
+    "vertices_moved_gt_0.1mm": 115,
+    "share_moved_in_head_band": 1.0,
+    "geometry_qc_ok": true,
+    "body_self_intersections_delta": 0,
+    "eye_contact_delta": 0
+   }
+  }
+ },
+ "summary": {
+  "labels_failing_geometry_qc": [],
+  "labels_adding_body_self_intersections": [
+   "head-scale-horiz-incr",
+   "head-scale-vert-incr",
+   "l-cheek-volume-incr",
+   "l-ear-wing-incr",
+   "mouth-angles-up",
+   "mouth-lowerlip-middle-up",
+   "mouth-lowerlip-volume-incr",
+   "mouth-lowerlip-width-incr",
+   "mouth-scale-horiz-incr",
+   "mouth-scale-vert-incr",
+   "mouth-trans-forward",
+   "mouth-trans-out",
+   "mouth-trans-up",
+   "mouth-upperlip-ext-up",
+   "mouth-upperlip-height-incr",
+   "mouth-upperlip-volume-incr",
+   "r-cheek-volume-incr",
+   "r-ear-wing-incr"
+  ],
+  "labels_moving_vertices_outside_head_band": [
+   "chin-bones-incr",
+   "chin-height-incr",
+   "head-fat-incr",
+   "head-scale-horiz-incr",
+   "head-scale-vert-incr",
+   "head-trans-forward",
+   "head-trans-out",
+   "head-trans-up",
+   "mouth-cupidsbow-incr",
+   "mouth-upperlip-middle-up",
+   "neck-back-scale-depth-incr",
+   "neck-double-incr",
+   "neck-scale-depth-incr",
+   "neck-scale-horiz-incr",
+   "neck-scale-vert-incr",
+   "neck-trans-forward",
+   "neck-trans-out",
+   "neck-trans-up"
+  ],
+  "max_displacement_mm_range": [
+   1.0,
+   58.95
+  ]
+ }
+}

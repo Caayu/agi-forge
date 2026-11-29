@@ -4,16 +4,16 @@ Ferramenta offline de autoria matemática de assets do ecossistema AGI. Gera ass
 
 Primeiro laboratório: **Character Lab** — gerador de seres humanos 3D a partir de especificações JSON versionadas, determinísticas e com proveniência registrada.
 
-Estado: **v0.1A concluída** — um humano adulto real gerado com o Anny em CPU, exportado em GLB, validado (QC próprio + Khronos glTF-Validator) e inspecionado visualmente (preview por software e Blender 5.3.0). Detalhes e números medidos em [docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md).
+Estado: **v0.1B concluída localmente** (sem push). Seis humanos adultos contrastantes gerados com o Anny em CPU num único processo, com UVs exportadas, medidas B2A verificáveis, QC geométrico, de UV e anatômico, folhas de contato no Blender e golden hashes. Resultados e números medidos em [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md); a v0.1A continua reproduzível byte a byte ([docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md)).
 
-![cl-adult-neutral-0001](artifacts/v0.1A/cl-adult-neutral-0001/cl-adult-neutral-0001.preview.png)
+![v0.1B collection](artifacts/v0.1B/collection_contact_sheet.png)
 
 ## Requisitos
 
 - Windows/Linux/macOS x86_64, [uv](https://docs.astral.sh/uv/) ≥ 0.13. O uv instala o Python 3.12.
 - Sem GPU: PyTorch CPU (índice `download.pytorch.org/whl/cpu`), sem CUDA/ROCm.
 - Opcional: Node.js ≥ 20 para o Khronos glTF-Validator; Blender ≥ 4.2 para inspeção manual.
-- ~1,5 GB de disco para o ambiente; ~120 MB de cache do Anny em `./.cache/anny`.
+- ~1,5 GB de disco para o ambiente; 828 MB de cache do Anny em `./.cache/anny` para a configuração usada (medido: três arquivos safetensors). A sondagem de local changes acrescenta 615 MB. O valor de ~120 MB citado na v0.1A estava errado.
 
 Após a instalação, nenhuma etapa da geração acessa rede (o download não comercial do Anny é bloqueado pelo adaptador).
 
@@ -27,7 +27,15 @@ uv sync --extra preview
 uv run agi-forge character generate specs/characters/cl-adult-neutral-0001.json --out out/run1 --preview
 ```
 
-Saídas em `out/run1/`: `cl-adult-neutral-0001.glb`, `.record.json` (registro de geração: spec, parâmetros efetivos do Anny, ambiente, hashes, QC, tempos) e `.preview.png`.
+Saídas em `out/run1/`: `cl-adult-neutral-0001.glb`, `.record.json` (registro de geração: spec, parâmetros efetivos do Anny, ambiente, hashes, medidas B2A, QC, tempos) e `.preview.png`.
+
+Coleção da v0.1B num único processo (modelo carregado uma vez), com o GLB quadriculado de diagnóstico de UV:
+
+```powershell
+uv run agi-forge character batch specs/characters/v0.1B --out out/v01b --preview --uv-checker
+```
+
+Cada personagem vai para `out/v01b/<id>/`; o resumo do lote fica em `out/v01b/batch.record.json`.
 
 ```powershell
 uv run agi-forge character validate out/run1/cl-adult-neutral-0001.glb
@@ -43,13 +51,19 @@ Validador oficial Khronos (opcional):
 npm install --prefix tools/gltf-validator; node tools/gltf-validator/validate.mjs out/run1/cl-adult-neutral-0001.glb
 ```
 
-Inspeção headless no Blender (importador glTF oficial + renders Workbench; encontra o Blender por `--blender`, `$BLENDER`, PATH ou pela pasta padrão do Windows):
+Inspeção headless no Blender (importador glTF oficial + renders Workbench de corpo e rosto; encontra o Blender por `--blender`, `$BLENDER`, PATH ou pela pasta padrão do Windows):
 
 ```powershell
 uv run python tools/blender/run_inspection.py out/run1/cl-adult-neutral-0001.glb out/run1/blender
 ```
 
-Testes (≈10 s; incluem duas gerações reais com o Anny):
+Folha de contato da coleção, com enquadramento e luz idênticos (`--texture` usa os GLBs quadriculados):
+
+```powershell
+uv run python tools/blender/run_inspection.py --collection out/v01b out/v01b-blender
+```
+
+Testes (≈50 s; incluem gerações reais com o Anny, os seis personagens e o validador Khronos se instalado):
 
 ```powershell
 uv run pytest
@@ -61,12 +75,15 @@ A primeira execução constrói o cache do Anny (~60–80 s). Defina `AGI_FORGE_
 
 - **Coordenadas** (iguais ao glTF): +Y para cima, personagem olhando para +Z, destro, metros, pés em Y = 0, plano sagital em X = 0.
 - **Seeds**: uint64 como string decimal canônica (`"11400714819323198485"`), nunca número JSON.
-- **Spec**: [`schemas/character-spec-0.1.0.schema.json`](schemas/character-spec-0.1.0.schema.json). `age_years` em anos; os demais controles são normalizados do backend em [0, 1], sem unidade antropométrica na v0.1A.
+- **Spec**: [`0.2.0`](schemas/character-spec-0.2.0.schema.json) (atual) e [`0.1.0`](schemas/character-spec-0.1.0.schema.json) (aceita). `age_years` em anos; os demais controles são normalizados do backend em [0, 1] e **não** são medidas antropométricas. As medidas ficam no registro (`anthropometry`), com método e unidade.
+- **UVs**: `TEXCOORD_0` na convenção glTF (origem no canto superior esquerdo); vértices duplicados só nas costuras UV.
 - **Licenças**: só configurações liberadas para uso comercial (rig e topologia `anny`). Veja [docs/LICENSING.md](docs/LICENSING.md) e o manifesto [`provenance/anny-0.6.2.manifest.json`](provenance/anny-0.6.2.manifest.json).
 
 ## Documentação
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — módulos, fluxo, pontos de extensão.
+- [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md) — parametrização, lote, B2A, UVs, QC visual e anatômico, licenças.
+- [docs/HANDOFF_v0.1B.md](docs/HANDOFF_v0.1B.md) — estado, como inspecionar, pendências e decisões.
 - [docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md) — resultados, tempos medidos, divergências da pesquisa, limitações.
 - [docs/LICENSING.md](docs/LICENSING.md) — componentes, licenças e obrigações.
 - [docs/HANDOFF_v0.1A.md](docs/HANDOFF_v0.1A.md) — estado, como retomar, próximos passos.

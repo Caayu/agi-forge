@@ -128,7 +128,7 @@ images = [{"name": im.name, "size": list(im.size), "packed": im.packed_file is n
           if im.type == "IMAGE"]
 report = {
     "blender_version": bpy.app.version_string,
-    "glb": str(glb),
+    "glb": glb.name,
     "importer": "io_import_scene_gltf2 (bundled with Blender)",
     "import_s": round(import_s, 3),
     "mesh_objects": [o.name for o in meshes],

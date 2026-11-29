@@ -1,6 +1,6 @@
-# Licenças e proveniência — v0.1A
+# Licenças e proveniência — v0.1B
 
-Revisão técnica preliminar feita em 29/11/2026 a partir dos arquivos instalados. **Não é parecer jurídico.** Separa licença de **código**, de **dados/modelos** e de **saídas geradas**.
+Revisão técnica preliminar (v0.1A em 29/11/2026, atualizada na v0.1B) a partir dos arquivos instalados. **Não é parecer jurídico.** Separa licença de **código**, de **dados/modelos** e de **saídas geradas**.
 
 ## Componentes que entram na geometria exportada
 
@@ -9,9 +9,13 @@ Revisão técnica preliminar feita em 29/11/2026 a partir dos arquivos instalado
 | Anny (código) | 0.6.2 | PyPI `anny-0.6.2-py3-none-any.whl`, sha256 `bad70bdc…27b8d2` | Apache-2.0 (NAVER Corp.) | `anny-0.6.2.dist-info/licenses/LICENSE`, README |
 | `anny/data/mpfb2/**` (base.obj, 1 077 targets, rig/pesos `default`) | do wheel 0.6.2 | MakeHuman / MPFB2, adaptado pela NAVER | CC0-1.0 | `data/mpfb2/LICENSE.md`, README |
 | `anny/data/faceunits01/**` (52 targets lidos, ações faciais desativadas) | do wheel 0.6.2 | Face Units asset pack (Mika Suominen) | CC0-1.0 | README do Anny (a pasta não tem arquivo de licença próprio) |
-| `anny/data/cached/anny.pth`, `anny/data/shape_calibration/boys.pth` | do wheel 0.6.2 | NAVER (dados derivados/calibração) | Apache-2.0 *(inferido)* | O README não lista estas pastas; distribuídas no wheel Apache-2.0. **Confirmar com a NAVER antes de uso comercial em produção.** |
+| `anny/data/cached/anny.pth` | do wheel 0.6.2 | NAVER (tensores pré-computados) | Apache-2.0 *(inferido)* | O README não lista a pasta; distribuída no wheel Apache-2.0. **Pendente de confirmação pela NAVER.** |
+| `anny/data/shape_calibration/boys.pth` **e `girls.pth`** (v0.1B lê os dois) | do wheel 0.6.2 | NAVER. Só o tensor `morphological_age_mapping` é usado (idêntico nos dois arquivos) | Apache-2.0 *(inferido)* | O README não lista a pasta. O docstring de `anny.shape_distribution` descreve o mapeamento como "handcrafted" e as distribuições como calibradas com dados de altura por idade da OMS; os termos dos dados de origem para parâmetros derivados não estão declarados. **Pendente de confirmação pela NAVER.** |
+| `anny/data/keypoints/coco.pth` (novo na v0.1B, usado só para medidas B2A, não entra na geometria) | do wheel 0.6.2 | NAVER (pesos de regressão de juntas no padrão COCO) | Apache-2.0 *(inferido)* | Origem não documentada. **Pendente de confirmação pela NAVER.** |
 
-A lista exata de arquivos lidos numa construção a frio (1 134 de 1 559), com sha256 por arquivo, está em [`provenance/anny-0.6.2.manifest.json`](../provenance/anny-0.6.2.manifest.json), gerado por `tools/build_provenance_manifest.py` (audit hook do Python; leituras feitas por código nativo não aparecem). `data/soma/**` (Apache-2.0, SOMA-X) **não** é lido na configuração usada.
+A lista exata de arquivos lidos ao gerar a spec da v0.1A e os seis personagens da v0.1B (construção a frio no primeiro): 1 136 de 1 559 arquivos (dois a mais que na v0.1A: `girls.pth` e `keypoints/coco.pth`), com sha256, licença, status (`declared` ou `inferred_pending_naver_confirmation`) e quais specs leram cada arquivo, está em [`provenance/anny-0.6.2.manifest.json`](../provenance/anny-0.6.2.manifest.json), gerado por `tools/build_provenance_manifest.py` (audit hook do Python; leituras feitas por código nativo não aparecem). `data/soma/**` (Apache-2.0, SOMA-X) **não** é lido na configuração usada.
+
+Arquivos lidos apenas por testes ou sondagens, fora da geração: `data/segmentation/body_parts_segmentation.png` e `.yaml` (teste de orientação UV) e, na sondagem de local changes, alvos de `data/mpfb2/targets/` (CC0) já cobertos pela licença declarada.
 
 ## Excluídos
 
@@ -38,6 +42,10 @@ A lista exata de arquivos lidos numa construção a frio (1 134 de 1 559), com s
 | pytest, jsonschema | 9.2.0, 4.26.0 | MIT |
 
 Versões exatas e hashes de todas as dependências Python estão em `uv.lock`.
+
+## Status comercial
+
+**Não há autorização comercial definitiva.** O código do Anny (Apache-2.0) e os assets MakeHuman/MPFB2 e Face Units (CC0) têm licença declarada. Os tensores NAVER que entram na geração (`cached/anny.pth`, `shape_calibration/*.pth`) e os pesos de keypoints usados nas medidas (`keypoints/coco.pth`) têm licença apenas **inferida** do wheel. A confirmação por escrito da NAVER, incluindo a situação dos dados da OMS por trás da calibração, continua pendente e bloqueia a declaração de uso comercial em produção.
 
 ## Obrigações práticas
 

@@ -1,6 +1,6 @@
 {
   "blender_version": "5.3.0",
-  "glb": "C:\\Users\\kaio-\\workspace\\agi-forge\\artifacts\\v0.1B\\characters\\cl-b01-m22-lean-tall\\cl-b01-m22-lean-tall.glb",
+  "glb": "cl-b01-m22-lean-tall.glb",
   "importer": "io_import_scene_gltf2 (bundled with Blender)",
   "import_s": 1.042,
   "mesh_objects": [
