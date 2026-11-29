@@ -17,7 +17,7 @@ dependencies = [
 preview = ["matplotlib"]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = ["pytest", "jsonschema"]
 
 [project.scripts]
 agi-forge = "agi_forge.cli:main"

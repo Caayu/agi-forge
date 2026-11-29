@@ -1,0 +1,38 @@
+"""Parametric body backends.
+
+The Character Lab domain never imports a backend library directly; it asks
+this registry for a backend by the name pinned in the spec. Each backend
+translates domain `Body` controls into its own parameters and returns a
+`HumanMesh` in the Character Lab coordinate convention, plus the exact
+parameters it used.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Protocol
+
+from agi_forge.character_lab.mesh import HumanMesh
+from agi_forge.character_lab.spec import BackendRef, Body
+
+
+@dataclass(frozen=True)
+class BackendResult:
+    mesh: HumanMesh
+    resolved_parameters: dict  # exact backend inputs, JSON-serializable
+    environment: dict  # backend library versions and settings
+    timings_s: dict
+
+
+class BodyBackend(Protocol):
+    name: str
+
+    def generate(self, ref: BackendRef, body: Body, pose: str) -> BackendResult: ...
+
+
+def get_backend(name: str) -> BodyBackend:
+    if name == "anny":
+        from agi_forge.character_lab.backends.anny_backend import AnnyBackend
+
+        return AnnyBackend()
+    raise ValueError(f"unknown body backend {name!r} (available: anny)")

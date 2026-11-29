@@ -1,0 +1,326 @@
+{
+  "schema": "agi-forge.character-lab.generation-record",
+  "schema_version": "0.1.0",
+  "character_id": "cl-adult-neutral-0001",
+  "spec": {
+    "schema": "agi-forge.character-lab.character-spec",
+    "schema_version": "0.1.0",
+    "character_id": "cl-adult-neutral-0001",
+    "seed": "11400714819323198485",
+    "backend": {
+      "name": "anny",
+      "version": "0.6.2",
+      "rig": "anny",
+      "topology": "anny"
+    },
+    "body": {
+      "age_years": 30.0,
+      "sex_morph": 0.0,
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+    },
+    "pose": "rest"
+  },
+  "spec_sha256": "e85d2cb80f34a8257354fbf66c959184e50a799bd6451ae900b85bb6b42af323",
+  "seed_usage": {
+    "seed": "11400714819323198485",
+    "streams_consumed": [],
+    "note": "v0.1A realizes explicit parameters only; no random stream is consumed."
+  },
+  "backend": {
+    "name": "anny",
+    "resolved_parameters": {
+      "constructor": {
+        "rig": "anny",
+        "topology": "anny",
+        "local_changes": "none",
+        "facial_actions": "none",
+        "phenotypes": "default",
+        "extrapolate_phenotypes": false,
+        "skinning_method": "lbs",
+        "pose_parameterization": "local-ref",
+        "dtype": "float64"
+      },
+      "phenotype_kwargs": {
+        "gender": 0.0,
+        "age": 0.7856521739130435,
+        "muscle": 0.5,
+        "weight": 0.5,
+        "height": 0.5,
+        "proportions": 0.5
+      },
+      "age_conversion": {
+        "method": "anny.shape_distribution.MorphologicalAgeMapping (piecewise linear)",
+        "calibration_file": "anny/data/shape_calibration/boys.pth",
+        "calibration_sha256": "92768aea7ce5d5bdc0f68c5d881291b92ee54de9aa4962aef64c63ce11d65d49",
+        "anny_age_anchors": [
+          0.0,
+          0.05,
+          0.215,
+          0.415,
+          0.67,
+          0.77,
+          0.83,
+          1.0
+        ],
+        "age_years_anchors": [
+          0.0,
+          1.0,
+          4.0,
+          11.0,
+          16.0,
+          18.0,
+          64.0,
+          110.0
+        ]
+      },
+      "geometry_source": "forward()['rest_vertices'] (rest A-pose, no skinning applied)"
+    },
+    "environment": {
+      "anny": "0.6.2",
+      "torch": "2.15.0+cpu",
+      "torch_num_threads": 8,
+      "device": "cpu",
+      "anny_cache_dir": "<AGI_FORGE_CACHE_DIR or ./.cache>/anny"
+    }
+  },
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "agi-forge": "0.1.0",
+    "anny": "0.6.2",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "pygltflib": "1.16.5",
+    "trimesh": "5.2.2",
+    "roma": "1.8.0",
+    "warp-lang": "1.19.0"
+  },
+  "mesh": {
+    "vertex_count": 13718,
+    "triangle_count": 27420,
+    "geometry_sha256": "9e4b4e959d76b43940f567183dcbbd429a99bc7640f2da240ecd7f5b5180b1fe",
+    "coordinate_system": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right",
+      "units": "m",
+      "origin": "floor, X=0 sagittal plane"
+    },
+    "backend_frame": "anny: Z-up, faces -Y, meters",
+    "transform_to_gltf": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "grounding": "translated along +Y so min(Y) = 0",
+    "bone_count": 104,
+    "rig_exported": false,
+    "uv_exported": false
+  },
+  "licenses": {
+    "code": "anny (NAVER Corp.) Apache-2.0",
+    "assets": "MakeHuman / MPFB2 assets bundled in anny/data/mpfb2, CC0-1.0",
+    "excluded": "SMPL / SMPL-X topologies and anny 'noncommercial' download (blocked by adapter)",
+    "manifest": "provenance/anny-0.6.2.manifest.json"
+  },
+  "output_dir": "artifacts\\v0.1A\\cl-adult-neutral-0001",
+  "generated_at_utc": "2026-11-29T21:48:07+00:00",
+  "qc": {
+    "geometry": [
+      {
+        "name": "non_empty",
+        "ok": true,
+        "value": {
+          "vertices": 13718,
+          "triangles": 27420
+        },
+        "expected": "> 0"
+      },
+      {
+        "name": "positions_finite",
+        "ok": true,
+        "value": 0,
+        "expected": "0 non-finite"
+      },
+      {
+        "name": "indices_in_range",
+        "ok": true,
+        "value": [
+          0,
+          13717
+        ],
+        "expected": "[0, 13717]"
+      },
+      {
+        "name": "no_repeated_index_triangles",
+        "ok": true,
+        "value": 0,
+        "expected": "0"
+      },
+      {
+        "name": "no_zero_area_triangles",
+        "ok": true,
+        "value": 0,
+        "expected": "0 (area < 1e-12 m^2)"
+      },
+      {
+        "name": "no_unreferenced_vertices",
+        "ok": true,
+        "value": 0,
+        "expected": "0"
+      },
+      {
+        "name": "outward_winding_positive_volume",
+        "ok": true,
+        "value": 0.083452,
+        "expected": "> 0 m^3"
+      },
+      {
+        "name": "scale_meters_adult_height",
+        "ok": true,
+        "value": 1.8975,
+        "expected": "[1.4, 2.2] m along +Y"
+      },
+      {
+        "name": "grounded_min_y_zero",
+        "ok": true,
+        "value": 0.0,
+        "expected": "0"
+      },
+      {
+        "name": "up_axis_is_longest_extent",
+        "ok": true,
+        "value": [
+          1.2329,
+          1.8975,
+          0.5069
+        ],
+        "expected": "Y > X and Y > Z"
+      },
+      {
+        "name": "sagittal_plane_x0",
+        "ok": true,
+        "value": 0.0,
+        "expected": "|xmax + xmin| < 0.01 m"
+      },
+      {
+        "name": "head_up_volume_centroid",
+        "ok": true,
+        "value": 0.5726,
+        "expected": "[0.50, 0.65] x height"
+      },
+      {
+        "name": "faces_plus_z_toes_forward",
+        "ok": true,
+        "value": 3.393,
+        "expected": "toe/heel reach ratio > 1.3"
+      }
+    ],
+    "glb": [
+      {
+        "name": "glb_header",
+        "ok": true,
+        "value": {
+          "magic": "glTF",
+          "version": 2,
+          "length": 659968,
+          "file_size": 659968
+        },
+        "expected": "magic glTF, version 2, length == file size"
+      },
+      {
+        "name": "glb_chunks",
+        "ok": true,
+        "value": {
+          "json": 1668,
+          "bin": 658272
+        },
+        "expected": "JSON then BIN chunk, 4-byte aligned"
+      },
+      {
+        "name": "primitive_triangles",
+        "ok": true,
+        "value": 4,
+        "expected": "4 (TRIANGLES)"
+      },
+      {
+        "name": "position_min_max_match",
+        "ok": true,
+        "value": {
+          "min": [
+            -0.6164569854736328,
+            0.0,
+            -0.10871218144893646
+          ],
+          "max": [
+            0.6164569854736328,
+            1.8975154161453247,
+            0.39823150634765625
+          ]
+        },
+        "expected": "accessor bounds == data bounds"
+      },
+      {
+        "name": "indices_in_range",
+        "ok": true,
+        "value": 13717,
+        "expected": "< 13718"
+      },
+      {
+        "name": "normals_unit_length",
+        "ok": true,
+        "value": 0.0,
+        "expected": "|len-1| < 1e-3"
+      },
+      {
+        "name": "all_finite",
+        "ok": true,
+        "value": null,
+        "expected": "true"
+      },
+      {
+        "name": "roundtrip_bit_exact",
+        "ok": true,
+        "value": null,
+        "expected": "GLB arrays == generated arrays"
+      },
+      {
+        "name": "trimesh_independent_load",
+        "ok": true,
+        "value": {
+          "vertices": 13718,
+          "faces": 27420
+        },
+        "expected": "13718 vertices, 27420 faces"
+      }
+    ]
+  },
+  "glb": {
+    "file": "cl-adult-neutral-0001.glb",
+    "bytes": 659968,
+    "sha256": "1db994b7381837a3acf72241dff9dc61630a4e5ca5b90c73f4c7073ade25e605"
+  },
+  "timings_s": {
+    "import_and_check": 7.8818,
+    "model_load": 0.0092,
+    "forward": 0.0302,
+    "export_glb": 0.0165,
+    "qc_glb": 1.1068,
+    "generate_total_in_process": 9.205
+  }
+}

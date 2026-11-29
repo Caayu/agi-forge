@@ -1,0 +1,21 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.1.0",
+  "character_id": "cl-adult-neutral-0001",
+  "seed": "11400714819323198485",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 30.0,
+    "sex_morph": 0.0,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "height": 0.5,
+    "proportions": 0.5
+  },
+  "pose": "rest"
+}

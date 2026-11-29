@@ -1,0 +1,8 @@
+{
+  "name": "agi-forge-gltf-validator",
+  "private": true,
+  "description": "Pinned Khronos glTF-Validator (Apache-2.0) used as an external QC tool.",
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

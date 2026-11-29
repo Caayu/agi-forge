@@ -1,0 +1,10 @@
+{
+  "_note": "Golden values for the declared environment (anny 0.6.2, torch 2.15.0+cpu, numpy 2.5.5, Python 3.12, Windows x86_64). Determinism is guaranteed only within a declared environment, not bit-for-bit across platforms.",
+  "seed_stream_body_morphology": 16480766765873810450,
+  "cl-adult-neutral-0001": {
+    "vertex_count": 13718,
+    "triangle_count": 27420,
+    "geometry_sha256": "9e4b4e959d76b43940f567183dcbbd429a99bc7640f2da240ecd7f5b5180b1fe",
+    "glb_sha256": "1db994b7381837a3acf72241dff9dc61630a4e5ca5b90c73f4c7073ade25e605"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agi-forge.character-lab.character-spec/0.1.0",
+  "title": "AGI Forge Character Lab — character spec v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "character_id", "seed", "backend", "body", "pose"],
+  "properties": {
+    "schema": {"const": "agi-forge.character-lab.character-spec"},
+    "schema_version": {"const": "0.1.0"},
+    "character_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+    "seed": {
+      "description": "uint64 as canonical decimal STRING (JS numbers lose precision above 2^53). Range 0..18446744073709551615 is enforced by the loader.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "rig", "topology"],
+      "properties": {
+        "name": {"const": "anny"},
+        "version": {"type": "string"},
+        "rig": {"enum": ["anny"]},
+        "topology": {"enum": ["anny"]}
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["age_years", "sex_morph", "muscle", "weight", "height", "proportions"],
+      "properties": {
+        "age_years": {"type": "number", "minimum": 18, "maximum": 90},
+        "sex_morph": {"type": "number", "minimum": 0, "maximum": 1, "description": "0 = male morph targets, 1 = female morph targets (backend-normalized)"},
+        "muscle": {"type": "number", "minimum": 0, "maximum": 1},
+        "weight": {"type": "number", "minimum": 0, "maximum": 1},
+        "height": {"type": "number", "minimum": 0, "maximum": 1},
+        "proportions": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "pose": {"const": "rest"}
+  }
+}
