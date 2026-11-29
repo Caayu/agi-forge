@@ -20,16 +20,72 @@ from agi_forge.character_lab.anthropometry import connected_components
 
 EPS = 1e-10
 
-# Areas and causes established in the v0.1B review (docs/VALIDATION_v0.1B.md, artifacts/v0.1B/qc/).
-FINDING_AREAS = {
-    ("body_part", "left_eye"): ("left eyeball vs eye socket / eyelids",
-                                "anny 0.6.2 base mesh: eyeball helper intersects the socket in every body, incl. v0.1A neutral"),
-    ("body_part", "right_eye"): ("right eyeball vs eye socket / eyelids",
-                                 "anny 0.6.2 base mesh: eyeball helper intersects the socket in every body, incl. v0.1A neutral"),
-    ("body_body", "left_small_toe"): ("left 4th/5th toes interpenetrate", "sex_morph > 0 (female foot targets)"),
-    ("body_body", "right_small_toe"): ("right 4th/5th toes interpenetrate", "sex_morph > 0 (female foot targets)"),
-    ("body_body", "nose"): ("mouth corners (lip commissures)", "sex_morph 0 with height <= 0.22 (absent from 0.24 up; sampled in 0.02 steps)"),
+# Diagnoses of the findings seen in the v0.1B review (docs/BACKLOG_CHARACTER_LAB.md, artifacts/v0.1B/qc/).
+# Each separates what was varied, what was observed (with the sampled conditions) and the
+# hypothesis, which is explicitly NOT generalized beyond the sampled conditions.
+#
+# Revision history:
+#   r1 (records 0.2.0, first v0.1B records): one `known_cause` string per finding. Its mouth text
+#      ("height <= 0.22 ... absent from 0.24 up") overstated a threshold measured only at age 30.
+#   r2 (records 0.2.1): structured diagnosis below; the age x low-height interaction is recorded as
+#      observed conditions, not as a rule.
+DIAGNOSTIC_REVISION = "agi-forge.anatomy-diagnosis.r2"
+
+_EYE = {
+    "classification": "under_investigation",
+    "backlog": "CL-B05",
+    "investigated_factors": ["all body controls (incidental: present in every generated body)"],
+    "observed_conditions": [
+        "present in every body generated in v0.1B: v0.1A neutral (310 pairs per eye), the six characters and the "
+        "cl-b05 height 0.24 variant (288-350 per eye), and every body in the review probes",
+        "covered by the eyelids in the Blender and software renders",
+    ],
+    "hypothesis": "the eyeball helper sits inside the skin's eye socket by construction of the base mesh "
+                  "(candidate intentional overlap)",
+    "hypothesis_status": "not established: penetration depth, visibility through the lids and behaviour under "
+                         "blinking/gaze were not measured",
 }
+_TOES = {
+    "classification": "harmful_geometric_defect",
+    "backlog": "CL-B04",
+    "investigated_factors": ["sex_morph", "height"],
+    "observed_conditions": [
+        "age 30, other controls 0.5: absent at sex_morph 0; present at 0.25 (28 pairs), 0.5 (52), 0.75 (54), 1.0 (30)",
+        "age 30, sex_morph 1: present at height 0.2 (14) and 0.8 (36)",
+        "cl-b02, cl-b04, cl-b06 (sex_morph 1): 22-30 pairs",
+    ],
+    "hypothesis": "the female-morph foot targets bring the 4th and 5th toes into contact",
+    "hypothesis_status": "not generalized: sampled at age 30 plus three characters; other ages and combinations untested",
+}
+_MOUTH = {
+    "classification": "harmful_geometric_defect",
+    "backlog": "CL-B03",
+    "investigated_factors": ["height", "age_years", "muscle", "weight", "proportions", "sex_morph"],
+    "observed_conditions": [
+        "sex_morph 0, age 30, other controls 0.5: present at height 0.18 (16 pairs), 0.20 (8), 0.22 (8); "
+        "absent at 0.24, 0.26, 0.28, 0.30",
+        "sex_morph 0, age 30, height 0.5 with muscle 0.2, weight 0.3 or proportions 0.3 (one at a time): absent",
+        "sex_morph 0, age 79 and age 18-90 sweep, height 0.5, other controls 0.5: absent",
+        "sex_morph 0.5 and 1, age 30, height 0.18: absent",
+        "cl-b05 body (sex_morph 0, age 79, muscle 0.2, weight 0.3, proportions 0.3): present at height 0.18 (16) "
+        "and at height 0.24 (16)",
+        "cl-b05 body at height 0.24: absent when age is set to 30; still present when muscle, weight or proportions "
+        "is set to 0.5 (one at a time)",
+    ],
+    "hypothesis": "an interaction between low height and advanced age in the male morph: the height at which the "
+                  "lip commissures stop intersecting depends on age",
+    "hypothesis_status": "not generalized: about 30 sampled bodies; no threshold is claimed for other ages, "
+                         "intermediate sex_morph values or other control combinations",
+}
+FINDING_DIAGNOSES = {
+    ("body_part", "left_eye"): ("left eyeball vs eye socket / eyelids", _EYE),
+    ("body_part", "right_eye"): ("right eyeball vs eye socket / eyelids", _EYE),
+    ("body_body", "left_small_toe"): ("left 4th/5th toes interpenetrate", _TOES),
+    ("body_body", "right_small_toe"): ("right 4th/5th toes interpenetrate", _TOES),
+    ("body_body", "nose"): ("mouth corners (lip commissures)", _MOUTH),
+}
+_UNKNOWN = {"classification": "unclassified", "backlog": None, "investigated_factors": [], "observed_conditions": [],
+            "hypothesis": None, "hypothesis_status": "not investigated"}
 
 
 def _candidate_pairs(p: np.ndarray, t: np.ndarray, cell: float) -> np.ndarray:
@@ -164,10 +220,11 @@ def analyze(mesh, landmarks: dict | None = None) -> dict:
     findings = []
     for k, regs in regions.items():
         for kp_name, count in regs.items():
-            area, known = FINDING_AREAS.get((k, kp_name), (f"near keypoint {kp_name}", None))
+            area, diagnosis = FINDING_DIAGNOSES.get((k, kp_name), (f"near keypoint {kp_name}", _UNKNOWN))
             findings.append({"kind": k, "area": area, "triangle_pairs": count, "nearest_keypoint": kp_name,
-                             "known_cause": known})
+                             "diagnosis": dict(diagnosis)})
     return {
+        "diagnostic_revision": DIAGNOSTIC_REVISION,
         "gating": False,
         "note": "advisory: base-model limitations are reported, not used to reject the GLB",
         "findings": findings,

@@ -22,22 +22,38 @@ Criado no checkpoint final da v0.1B (29/11/2026). Nenhum item foi iniciado. Evid
 |---|---|---|---|---|
 | CL-B01 | Baixa diversidade facial | Limitação de capacidade | Os seis rostos são muito parecidos nas folhas de contato: os fenótipos quase não alteram a face. Sondagem: 137 local changes faciais viáveis com a mesma licença e geometria bit a bit inalterada em zero; 18 deles criam interseções em ±1 | Diversidade facial controlada por spec versionada, medida por distâncias entre landmarks faciais, sem novas interseções `body_body`. Pertence à Morphology Engine |
 | CL-B02 | Envelhecimento estrutural insuficiente | Limitação de capacidade | 18–90 anos cobre só 0,770–0,926 do eixo `age` do Anny (âncora "old" = 110 anos); 18 → 90 anos move vértices no máximo 3,1 cm (masc.) / 3,6 cm (fem.) e reduz a estatura em 6–14 mm. Sem mudança de postura, redistribuição de gordura ou flacidez visível | Envelhecimento com efeitos estruturais documentados (postura, tecidos moles, face) e verificáveis por medida, sem defeitos novos. Não confundir com escolher idades maiores |
-| CL-B03 | Interseções labiais (cantos da boca) | **Defeito geométrico prejudicial** | `body_body` de 16 pares nas comissuras. Morph masculino aos 30 anos: aparece com `height` ≤ 0,22. No corpo do b05 (79 anos) **persiste com `height` 0,24** e some só voltando a idade a 30: é interação idade avançada × altura baixa. Oculta em repouso; tende a aparecer com a boca aberta ou em expressão | Zero interseções labiais em toda a faixa de estatura e idade suportada, **inclusive em pessoas de baixa estatura**, sem alterar altura ou proporções. `cl-b05` (0,18) e a variante 0,24 continuam como casos de regressão |
+| CL-B03 | Interseções labiais (cantos da boca) | **Defeito geométrico prejudicial** | `body_body` de 8–16 pares nas comissuras. Oculta em repouso; tende a aparecer com a boca aberta ou em expressão. Ver "Diagnóstico CL-B03" abaixo: o que foi investigado, o que foi observado e a hipótese ainda não generalizada | Zero interseções labiais em toda a faixa de estatura e idade suportada, **inclusive em pessoas de baixa estatura e idosas**, sem alterar idade, altura ou proporções. `cl-b05` (0,18) e a variante 0,24 são **regressões negativas permanentes** (teste `xfail` estrito) que a Morphology Engine terá de superar |
 | CL-B04 | Interpenetração dos dedos dos pés | **Defeito geométrico prejudicial** | `body_body` entre o 4º e o 5º dedo com `sex_morph` > 0: 28 pares em 0,25, 52–54 em 0,5–0,75, 30 em 1,0 (b02, b04, b06: 22–30). Visível no close-up superior | Zero interseções nos dedos para todo `sex_morph` em [0, 1], com correção local no pé. Não vale esconder com calçado nem colapsar dedos |
 | CL-B05 | Relação geométrica entre olhos, órbitas e pálpebras | **Em investigação** (candidato a sobreposição intencional) | `body_part` de 288–350 pares por olho em **todos** os corpos, inclusive no neutro da v0.1A; estrutural e independente dos controles (critérios 1 e 2 atendidos). Nas renderizações a pálpebra cobre o contato (indício do critério 3, não prova). Três local changes (`eyebrows-trans-up`, `{l,r}-eye-height3-incr`) aumentam muito o contato | Medir a profundidade de penetração do globo, a visibilidade do globo através da pálpebra em vistas e aberturas plausíveis e o comportamento sob piscar e olhar. Classificar como intencional só se os quatro critérios forem demonstrados; caso contrário, tratar como defeito |
+
+## Diagnóstico CL-B03 (revisão r2)
+
+Gravado em `anatomy_qc.findings[].diagnosis` desde o registro 0.2.1 (`agi-forge.anatomy-diagnosis.r2`).
+
+- **Causa investigada:** quais controles fazem as comissuras labiais se interpenetrarem. Fatores variados: `height`, `age_years`, `muscle`, `weight`, `proportions`, `sex_morph`.
+- **Condições observadas** (≈30 corpos amostrados, todos registrados no diagnóstico):
+  - morph masculino, 30 anos, demais controles 0,5: presente em `height` 0,18 (16 pares), 0,20 (8) e 0,22 (8); ausente em 0,24–0,30;
+  - 30 anos e `height` 0,5 com músculo 0,2, peso 0,3 ou proporções 0,3 (um por vez): ausente;
+  - `height` 0,5 aos 79 anos e na varredura de 18 a 90 anos: ausente;
+  - `sex_morph` 0,5 e 1, 30 anos, `height` 0,18: ausente;
+  - corpo do b05 (79 anos, músculo 0,2, peso 0,3, proporções 0,3): presente em `height` 0,18 e em 0,24 (16 pares nos dois);
+  - corpo do b05 em `height` 0,24: ausente com a idade em 30; ainda presente com músculo, peso ou proporções em 0,5 (um por vez).
+- **Hipótese (não generalizada):** há interação entre altura baixa e idade avançada no morph masculino; a altura em que a interseção some depende da idade. Não se afirma limiar para outras idades, valores intermediários de `sex_morph` ou outras combinações.
+
+A revisão r1 (registros 0.2.0) dizia "height ≤ 0,22 … ausente a partir de 0,24" como causa geral. Isso foi observado só aos 30 anos e é contrariado pelo corpo do b05. Os registros r1 continuam preservados como histórico ([artifacts/v0.1B/records/README.md](../artifacts/v0.1B/records/README.md)), e o teste `test_mouth_diagnosis_does_not_state_a_universal_height_rule` impede que o texto incorreto volte.
 
 ## Casos de regressão preservados
 
 | Caso | Spec | Fixado por |
 |---|---|---|
-| Comissuras, homem idoso baixo (`height` 0,18) | `specs/characters/v0.1B/cl-b05-m79-short-slight.json` | `tests/golden.json` (`v0.1B-collection`), `test_v01b_collection.py`, `test_v01b_b05_variant.py` |
-| Comissuras persistem com `height` 0,24 | `specs/characters/v0.1B/variants/cl-b05-m79-short-slight-h024.json` | `tests/golden.json` (`v0.1B-variants`), `test_v01b_b05_variant.py` |
-| Limiar de altura aos 30 anos e efeito da idade | corpos sintéticos | `test_mouth_corner_intersection_threshold_in_male_height`, `test_mouth_intersection_is_age_times_low_height_interaction` |
+| **Regressão negativa permanente**: comissuras, homem idoso baixo (`height` 0,18) | `specs/characters/v0.1B/cl-b05-m79-short-slight.json` | corpo fixado em `PINNED_BODIES`; golden `v0.1B-collection`; `test_v01b_b05_variant.py` (inclui `xfail` estrito da correção futura) |
+| **Regressão negativa permanente**: a mesma, com `height` 0,24 | `specs/characters/v0.1B/variants/cl-b05-m79-short-slight-h024.json` | idem; golden `v0.1B-variants` |
+| Observações aos 30 anos e efeito da idade no corpo do b05 | corpos sintéticos | `test_observed_mouth_at_age_30_present_height_022_absent_024`, `test_observed_b05_body_mouth_present_at_height_024_absent_when_age_30` |
+| Diagnóstico sem regra universal | `anatomy_qc.FINDING_DIAGNOSES` | `test_mouth_diagnosis_does_not_state_a_universal_height_rule` |
 | Dedos com `sex_morph` > 0 | corpos sintéticos e b02/b04/b06 | `test_toe_interpenetration_appears_with_female_morph`, contagens golden |
 | Olho × órbita estrutural | neutro da v0.1A | `test_eyeball_socket_intersection_is_base_mesh_and_eye_only` |
+| Registros históricos r1 intactos | `artifacts/v0.1B/{characters,variants}/*/*.record.json` | `test_historical_records_preserved_and_superseded_only_in_diagnosis` |
+
+O `xfail` estrito (`test_future_fix_removes_mouth_intersection_without_changing_the_body`) passa a **falhar** quando a interseção desaparecer nos corpos fixados. Isso obriga a registrar a correção e atualizar os goldens de forma consciente. Mudar idade, altura ou proporções desses corpos quebra `test_negative_regression_bodies_are_pinned`.
 
 Quando uma correção mudar uma contagem fixada, o teste deve falhar e a mudança deve ser explicada no commit, como qualquer mudança de asset (AGENTS.md).
-
-## Correção de registro pendente
-
-O texto `known_cause` gravado pelo `anatomy_qc` para as comissuras ("sex_morph 0 with height <= 0.22 (absent from 0.24 up…)") está **incompleto**: vale aos 30 anos e não cobre a interação com a idade. Os registros versionados do `cl-b05` e da variante carregam esse texto. Ele não foi corrigido no código para não alterar o `record.json` original do `cl-b05`, que deve ser preservado. A correção (texto novo, registros regenerados com hashes de GLB inalterados) aguarda decisão do responsável.

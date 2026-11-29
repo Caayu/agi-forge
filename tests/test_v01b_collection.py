@@ -15,6 +15,9 @@ from agi_forge.character_lab.spec import load_spec  # noqa: E402
 SPECS = sorted((REPO / "specs" / "characters" / "v0.1B").glob("*.json"))
 GOLD = GOLDEN["v0.1B-collection"]
 ARTIFACTS = REPO / "artifacts" / "v0.1B" / "characters"
+# Current records (record 0.2.1, anatomy diagnosis r2). The records next to the GLBs in ARTIFACTS are the
+# historical 0.2.0 / r1 records, preserved byte-for-byte (see test_historical_records_preserved_and_superseded_only_in_diagnosis).
+RECORDS_R2 = REPO / "artifacts" / "v0.1B" / "records" / "diagnosis-r2"
 
 
 @pytest.fixture(scope="module")
@@ -45,7 +48,7 @@ def test_batch_matches_golden_and_committed_records(batch):
         assert rec["glb"]["sha256"] == gold["glb_sha256"], cid
         assert rec["uv_checker_glb"]["sha256"] == gold["uv_checker_glb_sha256"], cid
         assert all(c["ok"] for group in rec["qc"].values() for c in group), cid
-        committed = json.loads((ARTIFACTS / cid / f"{cid}.record.json").read_text(encoding="utf-8"))
+        committed = json.loads((RECORDS_R2 / f"{cid}.record.json").read_text(encoding="utf-8"))
         cmp = compare_records(rec, committed)
         assert cmp["same_canonical_record"], (cid, cmp["differing_fields"])
 
@@ -58,7 +61,7 @@ def test_measurements_and_anatomy_findings_are_pinned(batch):
         assert 1.40 <= m["stature"]["value"] <= 2.20
         assert "mass" not in m and "body_fat_percent" not in m
         assert rec["anatomy_qc"]["self_intersections_by_kind"] == GOLD[cid]["self_intersections_by_kind"], cid
-        assert all(f["known_cause"] for f in rec["anatomy_qc"]["findings"]), cid
+        assert all(f["diagnosis"]["classification"] != "unclassified" for f in rec["anatomy_qc"]["findings"]), cid
     stat = {cid: r["anthropometry"]["measurements"]["stature"]["value"] for cid, r in records.items()}
     assert max(stat, key=stat.get) == "cl-b01-m22-lean-tall"
     waist = {cid: r["anthropometry"]["measurements"]["waist_circumference_tape"]["value"] for cid, r in records.items()}
@@ -81,3 +84,24 @@ def test_committed_glbs_match_golden():
         assert hashlib.sha256((d / f"{cid}.uv-checker.glb").read_bytes()).hexdigest() == gold["uv_checker_glb_sha256"]
         rep = json.loads((d / f"{cid}.khronos-validator.json").read_text(encoding="utf-8"))
         assert rep["issues"]["numErrors"] == 0 and rep["issues"]["numWarnings"] == 0
+
+
+def test_historical_records_preserved_and_superseded_only_in_diagnosis():
+    import hashlib
+
+    hist = {k: v for k, v in GOLDEN["v0.1B-historical-records"].items() if not k.startswith("_")}
+    assert len(hist) == 7
+    for path, sha in hist.items():
+        f = REPO / path
+        assert hashlib.sha256(f.read_bytes()).hexdigest() == sha, path  # byte-for-byte unchanged
+        old = json.loads(f.read_text(encoding="utf-8"))
+        new = json.loads((RECORDS_R2 / f.name).read_text(encoding="utf-8"))
+        assert old["schema_version"] == "0.2.0" and new["schema_version"] == "0.2.1"
+        assert "diagnostic_revision" not in old["anatomy_qc"]
+        assert new["anatomy_qc"]["diagnostic_revision"] == "agi-forge.anatomy-diagnosis.r2"
+        assert set(compare_records(old, new)["differing_fields"]) <= {"anatomy_qc", "schema_version"}
+        assert old["glb"] == new["glb"] and old["mesh"] == new["mesh"] and old["spec"] == new["spec"]
+        # the measured counts are identical; only the diagnosis text changed
+        for k in ("self_intersections_by_kind", "self_intersection_regions_nearest_keypoint",
+                  "folded_edges_normal_dot_lt_-0.5", "triangle_min_angle_deg"):
+            assert old["anatomy_qc"][k] == new["anatomy_qc"][k], (path, k)

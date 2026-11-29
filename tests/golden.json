@@ -94,5 +94,15 @@
         "part_part": 0
       }
     }
+  },
+  "v0.1B-historical-records": {
+    "_note": "record 0.2.0 / anatomy diagnosis r1, preserved byte-for-byte; superseded by artifacts/v0.1B/records/diagnosis-r2",
+    "artifacts/v0.1B/characters/cl-b01-m22-lean-tall/cl-b01-m22-lean-tall.record.json": "ca4de0f400018cd501201c082a1418970c31036014b1f635f7051da0216d8413",
+    "artifacts/v0.1B/characters/cl-b02-f26-average/cl-b02-f26-average.record.json": "375e8236cc0b22bd4dfa3b0f9bc63f7b67bc023178758fd1940675cdfa36140b",
+    "artifacts/v0.1B/characters/cl-b03-m47-heavy/cl-b03-m47-heavy.record.json": "115f9f77a9926085344c099fde5dea21efaea5bf478ef22fb18a21887c6a15db",
+    "artifacts/v0.1B/characters/cl-b04-f36-athletic/cl-b04-f36-athletic.record.json": "f1be940f10ceeb10489eed3bee0dbdd89bdd7fc76086608e58f12ffc4c0e74c9",
+    "artifacts/v0.1B/characters/cl-b05-m79-short-slight/cl-b05-m79-short-slight.record.json": "1027d0947db23f253f46273cb4903640814a1147de3db9e0d965c7c86833c675",
+    "artifacts/v0.1B/characters/cl-b06-f71-heavy/cl-b06-f71-heavy.record.json": "c0eb41dcd3d11d2f06fb4048b25a97d3e4023974d44951198feb545e44154d52",
+    "artifacts/v0.1B/variants/cl-b05-m79-short-slight-h024/cl-b05-m79-short-slight-h024.record.json": "a9b69317fbf0cd9d9f880e37ac691d3e68a7406a5e402cb0a69cf7cebfd9fb0e"
   }
 }

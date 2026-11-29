@@ -76,15 +76,41 @@ def test_toe_interpenetration_appears_with_female_morph(sex):
 
 
 @pytest.mark.anny
-def test_mouth_corner_intersection_threshold_in_male_height():
+def test_observed_mouth_at_age_30_present_height_022_absent_024():
+    """Observed at age 30, other controls 0.5 only; not a height threshold for other ages (diagnosis r2)."""
     assert set(_body_body(_analyze(Body(30.0, 0.0, 0.5, 0.5, 0.22, 0.5)))) == {"nose"}
     assert _body_body(_analyze(Body(30.0, 0.0, 0.5, 0.5, 0.24, 0.5))) == {}
 
 
 @pytest.mark.anny
-def test_findings_name_the_area_and_cause():
+def test_findings_carry_structured_diagnosis_r2():
     a = _analyze(Body(79.0, 0.0, 0.2, 0.3, 0.18, 0.3))
+    assert a["diagnostic_revision"] == "agi-forge.anatomy-diagnosis.r2"
     areas = {f["area"]: f for f in a["findings"]}
-    assert "mouth corners (lip commissures)" in areas and areas["mouth corners (lip commissures)"]["known_cause"]
-    assert all(f["known_cause"] for f in a["findings"])
+    assert "mouth corners (lip commissures)" in areas
+    for f in a["findings"]:
+        d = f["diagnosis"]
+        assert "known_cause" not in f
+        assert d["classification"] in {"harmful_geometric_defect", "under_investigation"}
+        assert d["observed_conditions"] and d["hypothesis"] and d["hypothesis_status"]
     assert a["triangle_min_angle_deg"]["count_below_1deg"] == 0
+
+
+def test_mouth_diagnosis_does_not_state_a_universal_height_rule():
+    """Regression guard for the r1 diagnosis, which turned an age-30 observation into a rule
+    ("absent from 0.24 up") that the cl-b05 body at age 79 contradicts."""
+    import json
+
+    _, mouth = anatomy_qc.FINDING_DIAGNOSES[("body_body", "nose")]
+    text = json.dumps(mouth).lower()
+    for overstated in ("absent from 0.24 up", "height <= 0.22", "height ≤ 0.22"):
+        assert overstated not in text
+    assert mouth["classification"] == "harmful_geometric_defect" and mouth["backlog"] == "CL-B03"
+    assert mouth["hypothesis_status"].startswith("not generalized")
+    obs = " | ".join(mouth["observed_conditions"])
+    assert "age 30" in obs and "absent at 0.24" in obs  # the condition under which the old threshold was seen
+    assert "age 79" in obs and "height 0.24 (16)" in obs  # the condition that contradicts it
+    assert {"height", "age_years"} <= set(mouth["investigated_factors"])
+    # no diagnosis may present a hypothesis as established
+    for _, d in anatomy_qc.FINDING_DIAGNOSES.values():
+        assert d["hypothesis_status"].startswith(("not generalized", "not established"))

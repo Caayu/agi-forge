@@ -70,7 +70,7 @@ Nenhum deles existe ainda. Não há pacotes vazios.
 
 ## Registro de geração
 
-`<id>.record.json` (`agi-forge.character-lab.generation-record` v0.2.0) contém a spec canônica, `seed_usage` (streams consumidos, sorteios e corpo efetivo), os parâmetros efetivos do Anny (idade convertida e hashes de calibração), o ambiente, a malha (contagens, `geometry_sha256`, bloco `export` com perfil, contagem de vértices exportados, `texcoord_sha256`, hash do mapa exportado→geométrico e relatório de UV), `anthropometry` (B2A com método e unidade por medida, `not_measured` e limitações), `anatomy_qc`, o QC por grupo (`geometry`, `glb`, `uv`, `uv_checker_glb`), os hashes dos GLBs e os tempos. A reprodutibilidade é verificada pela comparação do registro sem os campos voláteis (`generated_at_utc`, `timings_s`, `output_dir`).
+`<id>.record.json` (`agi-forge.character-lab.generation-record` v0.2.1) contém a spec canônica, `seed_usage` (streams consumidos, sorteios e corpo efetivo), os parâmetros efetivos do Anny (idade convertida e hashes de calibração), o ambiente, a malha (contagens, `geometry_sha256`, bloco `export` com perfil, contagem de vértices exportados, `texcoord_sha256`, hash do mapa exportado→geométrico e relatório de UV), `anthropometry` (B2A com método e unidade por medida, `not_measured` e limitações), `anatomy_qc` (achados com diagnóstico estruturado e `diagnostic_revision`), o QC por grupo (`geometry`, `glb`, `uv`, `uv_checker_glb`), os hashes dos GLBs e os tempos. A reprodutibilidade é verificada pela comparação do registro sem os campos voláteis (`generated_at_utc`, `timings_s`, `output_dir`).
 
 Um lote grava também `batch.record.json` (`agi-forge.character-lab.batch-record` v0.1.0) com o resumo por personagem e os custos de importação, carga e forward.
 
@@ -79,8 +79,9 @@ Um lote grava também `batch.record.json` (`agi-forge.character-lab.batch-record
 | Contrato | v0.1A | v0.1B |
 |---|---|---|
 | Spec | 0.1.0 (ainda aceita, mesmos bytes e hash) | 0.2.0 (`body_variation`, `export`) |
-| Registro | 0.1.0 | 0.2.0 |
+| Registro | 0.1.0 | 0.2.0 (histórico, diagnóstico r1) → 0.2.1 (diagnóstico anatômico r2) |
 | Hash de geometria | `agi-forge.geometry-hash.v1` | inalterado; UVs em `agi-forge.texcoord-hash.v1` |
 | Exportação GLB | `static-v1` | `static-v1` para spec 0.1.0; `static-uv-v1` com `export.texcoords` |
 | B2A | — | `agi-forge.b2a.v1` |
+| Diagnóstico anatômico | — | `agi-forge.anatomy-diagnosis.r2` (r1 só em registros históricos) |
 | Stream de variação | — | `body.variation.uniform_jitter.v1` (derivação `agi-forge.seed-stream.v1`) |

@@ -24,7 +24,7 @@ from agi_forge.character_lab.spec import CharacterSpec, canonical_dumps
 from agi_forge.character_lab.variation import apply_variation
 
 RECORD_SCHEMA = "agi-forge.character-lab.generation-record"
-RECORD_VERSION = "0.2.0"
+RECORD_VERSION = "0.2.1"  # 0.2.1: anatomy_qc diagnosis r2 (structured findings); 0.2.0 kept in history
 BATCH_SCHEMA = "agi-forge.character-lab.batch-record"
 BATCH_VERSION = "0.1.0"
 # Fields that legitimately differ between identical runs.

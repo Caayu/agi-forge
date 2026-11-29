@@ -14,7 +14,7 @@ Execuções reais em 29/11/2026 na mesma máquina e no mesmo ambiente da v0.1A: 
 | QC próprio | 13 checks de geometria, 9 de GLB, 9 de UV e 9 do GLB quadriculado aprovados nos 6 |
 | Reprodutibilidade | Lote completo regenerado em teste: `geometry_sha256`, bytes dos dois GLBs e registro canônico idênticos aos versionados |
 | v0.1A preservada | Spec 0.1.0 com o mesmo hash (`e85d2cb8…`); `geometry_sha256` `9e4b4e95…` e GLB `1db994b7…` inalterados |
-| Testes | 93 (`uv run pytest`) |
+| Testes | 97 aprovados + 1 `xfail` estrito (correção futura do CL-B03) (`uv run pytest`) |
 
 ![coleção](../artifacts/v0.1B/collection_contact_sheet.png)
 
@@ -170,7 +170,7 @@ Detector exato de auto-interseção ([`anatomy_qc.py`](../src/agi_forge/characte
 |---|---|---|---|---|
 | Globo ocular atravessa a órbita/pálpebras | olhos | Malha base do Anny 0.6.2: ocorre em **todo** corpo, inclusive no neutro da v0.1A (310 pares por olho). Nas renderizações a pálpebra cobre o contato | 6/6 (288–350 pares por olho) | `test_eyeball_socket_intersection_is_base_mesh_and_eye_only` |
 | 4º e 5º dedos do pé se interpenetram | pés | Aparece com `sex_morph` > 0 (alvos femininos do pé): 28 pares em 0,25, 52–54 em 0,5–0,75, 30 em 1,0 | b02, b04, b06 (22–30 pares) | `test_toe_interpenetration_appears_with_female_morph` |
-| Cantos da boca se interpenetram | comissuras labiais | Aos 30 anos (demais controles 0,5): `sex_morph` 0 com `height` ≤ 0,22, some a partir de 0,24 (passos de 0,02). **Correção do checkpoint final:** no corpo do b05 (79 anos) persiste com `height` 0,24 e some só com a idade em 30. É uma interação idade avançada × altura baixa; músculo, peso e proporções não influenciam | b05 (16 pares) e a variante `height` 0,24 (16 pares) | `test_mouth_corner_intersection_threshold_in_male_height`, `test_v01b_b05_variant.py` |
+| Cantos da boca se interpenetram | comissuras labiais | **Diagnóstico r2** (condições observadas, hipótese não generalizada): aos 30 anos e no morph masculino, presente em `height` ≤ 0,22 e ausente de 0,24 a 0,30; no corpo do b05 (79 anos) presente também em 0,24 e ausente com a idade em 30. Hipótese: interação altura baixa × idade avançada, sem limiar geral. Detalhe em [BACKLOG CL-B03](BACKLOG_CHARACTER_LAB.md#diagnóstico-cl-b03-revisão-r2) | b05 e variante `height` 0,24 (16 pares cada) | `test_observed_mouth_at_age_30_present_height_022_absent_024`, `test_v01b_b05_variant.py` |
 | Dobras (normais adjacentes com produto < −0,5) | orelhas, narinas, região pélvica | Estáveis em todos os controles: geometria da malha base | 6/6 (10–18 arestas) | registrados, sem limiar |
 | Triângulos-agulha | — | ângulo mínimo 1,7–3,9°, nenhum < 1° | 6/6 | `count_below_1deg == 0` |
 | Vinco na dobra interna do cotovelo | braços | Já visto na v0.1A; geometria da A-pose do MakeHuman | 6/6 | visual |
@@ -186,6 +186,8 @@ Outras limitações do modelo base visíveis nas folhas:
 O `cl-b05-m79-short-slight` (`height` 0,18) foi mantido sem alteração como caso permanente de regressão anatômica. A variante [`cl-b05-m79-short-slight-h024`](../specs/characters/v0.1B/variants/cl-b05-m79-short-slight-h024.json) muda **só** `height` para 0,24: estatura do modelo 1,605 m, `geometry_sha256` `291d29b2…`, GLB `cce535d4…`, Khronos com 0 erros e 0 warnings, QC próprio aprovado. **A interseção nos cantos da boca continua, com os mesmos 16 pares** ([close-up](../artifacts/v0.1B/qc/cl-b05-m79-short-slight-h024.intersections.png), [artefatos](../artifacts/v0.1B/variants/cl-b05-m79-short-slight-h024/)). Aumentar a altura não corrige o defeito nem é uma correção aceita: o requisito é suportar baixa estatura sem deformação facial ([backlog CL-B03](BACKLOG_CHARACTER_LAB.md)).
 
 Classificação dos problemas (sobreposição intencional × defeito prejudicial × limitação de capacidade): [BACKLOG_CHARACTER_LAB.md](BACKLOG_CHARACTER_LAB.md).
+
+**Revisão do diagnóstico (r2):** o primeiro texto gravado nos registros (r1, registro 0.2.0) apresentava o limiar observado aos 30 anos como causa geral. Na r2 (registro 0.2.1), cada achado traz classificação, item do backlog, fatores investigados, condições observadas, hipótese e status de generalização. Os registros r1 continuam ao lado dos GLBs como histórico, preservados byte a byte. Os registros atuais estão em [`artifacts/v0.1B/records/diagnosis-r2/`](../artifacts/v0.1B/records/diagnosis-r2/). Specs, geometrias, GLBs e hashes não mudaram ([README dos registros](../artifacts/v0.1B/records/README.md)).
 
 O QC anatômico é **consultivo** (`anatomy_qc.gating = false`): os achados são limitações do modelo base e não rejeitam o GLB, mas ficam no registro com área e causa, e as contagens dos seis estão fixadas em `tests/golden.json`. Uma mudança de contagem falha o teste e pede revisão.
 
