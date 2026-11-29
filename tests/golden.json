@@ -6,5 +6,11 @@
     "triangle_count": 27420,
     "geometry_sha256": "9e4b4e959d76b43940f567183dcbbd429a99bc7640f2da240ecd7f5b5180b1fe",
     "glb_sha256": "1db994b7381837a3acf72241dff9dc61630a4e5ca5b90c73f4c7073ade25e605"
+  },
+  "anny-0.6.2-uv": {
+    "_note": "UV layout of the anny topology (independent of body controls)",
+    "texcoord_sha256": "21b7222c72d08187555c3af097aefd9248c598d76ed0d8540d702d5a15c55959",
+    "export_vertex_count": 14898,
+    "export_to_geometric_map_sha256": "fe9919917d29e79b8b2ed7e76ade267a35fa0f04910b1bbe8d872c0d5ee02180"
   }
 }

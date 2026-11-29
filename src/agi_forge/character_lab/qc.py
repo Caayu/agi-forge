@@ -78,7 +78,7 @@ def _accessor_array(gltf: g.GLTF2, blob: bytes, index: int) -> np.ndarray:
     acc = gltf.accessors[index]
     view = gltf.bufferViews[acc.bufferView]
     dtype = {g.FLOAT: "<f4", g.UNSIGNED_INT: "<u4", g.UNSIGNED_SHORT: "<u2"}[acc.componentType]
-    width = {g.SCALAR: 1, g.VEC3: 3}[acc.type]
+    width = {g.SCALAR: 1, g.VEC2: 2, g.VEC3: 3}[acc.type]
     start = (view.byteOffset or 0) + (acc.byteOffset or 0)
     arr = np.frombuffer(blob, dtype=dtype, count=acc.count * width, offset=start)
     return arr.reshape(acc.count, width) if width > 1 else arr
@@ -94,7 +94,15 @@ def read_glb_mesh(path: str | Path) -> tuple[g.GLTF2, np.ndarray, np.ndarray, np
     return gltf, pos, nrm, idx
 
 
-def glb_checks(path: str | Path, mesh: HumanMesh | None = None) -> list[dict]:
+def read_glb_texcoords(path: str | Path) -> tuple[g.GLTF2, np.ndarray | None]:
+    gltf = g.GLTF2().load_binary(str(path))
+    prim = gltf.meshes[0].primitives[0]
+    if prim.attributes.TEXCOORD_0 is None:
+        return gltf, None
+    return gltf, _accessor_array(gltf, gltf.binary_blob(), prim.attributes.TEXCOORD_0)
+
+
+def glb_checks(path: str | Path, mesh: HumanMesh | None = None, export=None) -> list[dict]:
     path = Path(path)
     raw = path.read_bytes()
     magic, version, length = struct.unpack_from("<4sII", raw, 0)
@@ -118,7 +126,11 @@ def glb_checks(path: str | Path, mesh: HumanMesh | None = None) -> list[dict]:
     nlen = np.linalg.norm(nrm.astype(np.float64), axis=1)
     checks.append(_check("normals_unit_length", bool(np.all(np.abs(nlen - 1) < 1e-3)), round(float(np.abs(nlen - 1).max()), 6), "|len-1| < 1e-3"))
     checks.append(_check("all_finite", bool(np.isfinite(pos).all() and np.isfinite(nrm).all()), None, "true"))
-    if mesh is not None:
+    if export is not None:
+        same = (np.array_equal(pos, export.positions) and np.array_equal(idx, export.indices)
+                and np.array_equal(nrm, export.normals) and np.array_equal(read_glb_texcoords(path)[1], export.texcoords))
+        checks.append(_check("roundtrip_bit_exact", same, None, "GLB arrays == export arrays (positions, normals, uv, indices)"))
+    elif mesh is not None:
         same = np.array_equal(pos, mesh.positions) and np.array_equal(idx, mesh.indices)
         checks.append(_check("roundtrip_bit_exact", same, None, "GLB arrays == generated arrays"))
 
@@ -131,6 +143,100 @@ def glb_checks(path: str | Path, mesh: HumanMesh | None = None) -> list[dict]:
     checks.append(_check("trimesh_independent_load", tv == len(pos) and tf == len(idx), {"vertices": tv, "faces": tf},
                          f"{len(pos)} vertices, {len(idx)} faces"))
     return checks
+
+
+def _uv_tri_signed_area(uv: np.ndarray, t: np.ndarray) -> np.ndarray:
+    a, b, c = uv[t[:, 0]], uv[t[:, 1]], uv[t[:, 2]]
+    return ((b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])) / 2
+
+
+def uv_checks(path: str | Path, mesh: HumanMesh) -> tuple[list[dict], dict]:
+    """Re-read a `static-uv-v1` GLB from disk and verify it against the welded source geometry.
+
+    Identity is checked without any side channel: every exported position must match
+    exactly one source vertex bit-for-bit (the source positions are unique), and the
+    remapped triangles must equal the source triangles corner by corner.
+    Returns (checks, uv_report) where the report carries seam and distortion statistics.
+    """
+    gltf, pos, nrm, idx = read_glb_mesh(path)
+    _, uv = read_glb_texcoords(path)
+    checks = []
+    if uv is None:
+        return [_check("texcoord0_present", False, None, "TEXCOORD_0 accessor")], {}
+    acc = gltf.accessors[gltf.meshes[0].primitives[0].attributes.TEXCOORD_0]
+    checks.append(_check("texcoord0_float_vec2", acc.componentType == g.FLOAT and acc.type == g.VEC2 and acc.count == len(pos),
+                         {"componentType": acc.componentType, "type": acc.type, "count": acc.count}, f"FLOAT VEC2, count {len(pos)}"))
+    checks.append(_check("texcoords_finite_in_unit_square", bool(np.isfinite(uv).all() and uv.min() >= 0 and uv.max() <= 1),
+                         [round(float(uv.min()), 6), round(float(uv.max()), 6)], "finite, within [0, 1]"))
+
+    src_p = mesh.positions
+    keys = {row.tobytes(): i for i, row in enumerate(np.ascontiguousarray(src_p, dtype="<f4"))}
+    unique_src = len(keys) == len(src_p)
+    checks.append(_check("source_positions_unique", unique_src, {"unique": len(keys), "vertices": len(src_p)},
+                         "every geometric vertex has a distinct position (needed to weld by position)"))
+    mapped = np.array([keys.get(row.tobytes(), -1) for row in np.ascontiguousarray(pos, dtype="<f4")])
+    welded_ok = bool(unique_src and (mapped >= 0).all() and len(np.unique(mapped)) == len(src_p))
+    checks.append(_check("weld_recovers_all_geometric_vertices", welded_ok, int(len(np.unique(mapped[mapped >= 0]))),
+                         f"{len(src_p)} distinct source vertices, none unmatched"))
+    same_topology = welded_ok and np.array_equal(mapped[idx], mesh.indices.astype(np.int64))
+    checks.append(_check("welded_triangles_equal_source_winding_preserved", bool(same_topology), None,
+                         "source vertex of each GLB corner == source triangle corner (same order)"))
+    corner_uv_ok = bool(same_topology and np.array_equal(uv[idx], mesh.texcoords[mesh.texcoord_indices]))
+    checks.append(_check("corner_texcoords_equal_source", corner_uv_ok, None, "GLB corner UVs == source corner UVs (bit-exact)"))
+    expected_m = len(np.unique(mesh.indices.astype(np.int64) * len(mesh.texcoords) + mesh.texcoord_indices))
+    checks.append(_check("vertex_split_minimal", len(pos) == expected_m, {"export_vertices": len(pos), "geometric": len(src_p)},
+                         f"{expected_m} = distinct (vertex, uv) corner pairs"))
+    if welded_ok:
+        # Duplicates of one geometric vertex must carry the same normal (smooth across seams).
+        order = np.argsort(mapped, kind="stable")
+        m_sorted, n_sorted = mapped[order], nrm[order]
+        same_v = m_sorted[1:] == m_sorted[:-1]
+        seam_normals_ok = bool(np.array_equal(n_sorted[1:][same_v], n_sorted[:-1][same_v]))
+    else:
+        seam_normals_ok = False
+    checks.append(_check("seam_duplicates_share_normals", seam_normals_ok, None, "identical NORMAL on all copies of a vertex"))
+
+    area_uv = _uv_tri_signed_area(uv.astype(np.float64), idx.astype(np.int64))
+    zero_uv = int((np.abs(area_uv) < 1e-12).sum())
+    checks.append(_check("no_zero_area_uv_triangles", zero_uv == 0, zero_uv, "0 (|area| < 1e-12)"))
+
+    # Seams: geometric edges whose two adjacent triangles disagree on the UVs of its endpoints.
+    t = mesh.indices.astype(np.int64)
+    tt = mesh.texcoord_indices.astype(np.int64)
+    edges = {}
+    seam_edges = 0
+    for f in range(len(t)):
+        for k in range(3):
+            a, b = t[f, k], t[f, (k + 1) % 3]
+            ua, ub = tt[f, k], tt[f, (k + 1) % 3]
+            key = (a, b) if a < b else (b, a)
+            uvk = (ua, ub) if a < b else (ub, ua)
+            if key in edges:
+                seam_edges += edges.pop(key) != uvk
+            else:
+                edges[key] = uvk
+    # Distortion: per-triangle linear scale sqrt(area_3d / area_uv), normalised by the global ratio.
+    p = pos.astype(np.float64)
+    i64 = idx.astype(np.int64)
+    area_3d = np.linalg.norm(np.cross(p[i64[:, 1]] - p[i64[:, 0]], p[i64[:, 2]] - p[i64[:, 0]]), axis=1) / 2
+    au = np.abs(area_uv)
+    ok = au > 0
+    scale = np.sqrt(area_3d[ok] / au[ok]) / np.sqrt(area_3d.sum() / au.sum())
+    # Note: the UV winding sign depends on the t-down convention; it is reported, not judged.
+    neg = int((area_uv < 0).sum())
+    report = {
+        "export_vertices": int(len(pos)),
+        "geometric_vertices": int(len(src_p)),
+        "seam_split_extra_vertices": int(len(pos) - len(src_p)),
+        "seam_edges": int(seam_edges),
+        "open_edges_in_geometry": int(len(edges)),
+        "uv_triangles_by_orientation": {"positive": int((area_uv > 0).sum()), "negative": neg},
+        "uv_area_coverage": round(float(au.sum()), 6),
+        "relative_texel_scale_percentiles_per_triangle": {
+            q: round(float(np.percentile(scale, q)), 4) for q in (1, 5, 50, 95, 99)},
+        "relative_texel_scale_note": "1.0 = global mean texel density; >1 means the triangle gets fewer texels per metre",
+    }
+    return checks, report
 
 
 def all_ok(checks: list[dict]) -> bool:

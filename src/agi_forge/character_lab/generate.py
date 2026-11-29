@@ -13,7 +13,13 @@ from pathlib import Path
 
 from agi_forge.character_lab import anthropometry, qc
 from agi_forge.character_lab.backends import get_backend
-from agi_forge.character_lab.export_glb import write_glb
+from agi_forge.character_lab.export_glb import (
+    EXPORT_PROFILE_STATIC,
+    EXPORT_PROFILE_UV,
+    split_for_export,
+    uv_checker_png,
+    write_glb,
+)
 from agi_forge.character_lab.spec import CharacterSpec, canonical_dumps
 from agi_forge.character_lab.variation import apply_variation
 
@@ -74,8 +80,8 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
         t0 = time.perf_counter()
         body, variation_report = apply_variation(spec.seed, spec.body, spec.body_variation)
         timings["variation"] = time.perf_counter() - t0
-    if spec.export.texcoords or uv_checker:
-        raise NotImplementedError("TEXCOORD_0 export is not available yet")
+    if uv_checker and not spec.export.texcoords:
+        raise ValueError("the UV checker GLB needs a spec with export.texcoords = true")
 
     backend = get_backend(spec.backend.name)
     result = backend.generate(spec.backend, body, spec.pose)
@@ -118,36 +124,81 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
 
     t0 = time.perf_counter()
     glb_path = out_dir / f"{spec.character_id}.glb"
-    write_glb(
-        glb_path,
-        mesh,
+    extras = {
+        "agi_forge": {
+            "record_schema": RECORD_SCHEMA,
+            "character_id": spec.character_id,
+            "spec_sha256": record["spec_sha256"],
+            "geometry_sha256": record["mesh"]["geometry_sha256"],
+            "seed": record["seed_usage"]["seed"],
+        }
+    }
+    common = dict(
         name=spec.character_id,
         generator=f"agi-forge {md.version('agi-forge')} character-lab (anny {result.environment['anny']})",
         copyright="Generated with Anny (Apache-2.0, NAVER Corp.) from MakeHuman/MPFB2 assets (CC0-1.0)",
-        extras={
-            "agi_forge": {
-                "record_schema": RECORD_SCHEMA,
-                "character_id": spec.character_id,
-                "spec_sha256": record["spec_sha256"],
-                "geometry_sha256": record["mesh"]["geometry_sha256"],
-                "seed": record["seed_usage"]["seed"],
-            }
-        },
     )
+    exp = None
+    if spec.export.texcoords:
+        exp = split_for_export(mesh)
+        extras["agi_forge"].update({
+            "export_profile": EXPORT_PROFILE_UV,
+            "texcoord_sha256": mesh.texcoord_sha256(),
+            "export_vertex_count": exp.vertex_count,
+            "geometric_vertex_count": mesh.vertex_count,
+            "export_to_geometric_map_sha256": exp.source_map_sha256(),
+        })
+    write_glb(glb_path, mesh, export=exp, extras=extras, **common)
     timings["export_glb"] = time.perf_counter() - t0
     t0 = time.perf_counter()
-    glb_checks = qc.glb_checks(glb_path, mesh)
+    glb_checks = qc.glb_checks(glb_path, mesh, export=exp)
     timings["qc_glb"] = time.perf_counter() - t0
     record["qc"]["glb"] = glb_checks
+    all_checks = list(glb_checks)
+    record["mesh"]["export"] = {
+        "profile": EXPORT_PROFILE_UV if exp is not None else EXPORT_PROFILE_STATIC,
+        "attributes": ["POSITION", "NORMAL", "TEXCOORD_0"] if exp is not None else ["POSITION", "NORMAL"],
+        "geometric_vertex_count": mesh.vertex_count,
+        "export_vertex_count": exp.vertex_count if exp is not None else mesh.vertex_count,
+    }
+    if exp is not None:
+        t0 = time.perf_counter()
+        uv_checks, uv_report = qc.uv_checks(glb_path, mesh)
+        timings["qc_uv"] = time.perf_counter() - t0
+        record["qc"]["uv"] = uv_checks
+        all_checks += uv_checks
+        record["mesh"]["export"].update({
+            "texcoord_count_source": int(len(mesh.texcoords)),
+            "texcoord_sha256": mesh.texcoord_sha256(),
+            "export_to_geometric_map_sha256": exp.source_map_sha256(),
+            "texcoord_convention": "glTF: origin top-left, t = 1 - v_obj",
+            "uv_report": uv_report,
+        })
     record["glb"] = {
         "file": glb_path.name,
         "bytes": glb_path.stat().st_size,
         "sha256": hashlib.sha256(glb_path.read_bytes()).hexdigest(),
     }
+    if uv_checker:
+        t0 = time.perf_counter()
+        png = uv_checker_png()
+        chk_path = out_dir / f"{spec.character_id}.uv-checker.glb"
+        chk_extras = {"agi_forge": {**extras["agi_forge"], "diagnostic": "UV checker texture; not the character's appearance"}}
+        write_glb(chk_path, mesh, export=exp, texture_png=png, extras=chk_extras, **common)
+        chk = qc.glb_checks(chk_path, mesh, export=exp)
+        record["qc"]["uv_checker_glb"] = chk
+        all_checks += chk
+        record["uv_checker_glb"] = {
+            "file": chk_path.name, "bytes": chk_path.stat().st_size,
+            "sha256": hashlib.sha256(chk_path.read_bytes()).hexdigest(),
+            "texture": {"mime": "image/png", "size": 1024, "cells": 16, "sha256": hashlib.sha256(png).hexdigest(),
+                        "purpose": "diagnostic only: stretch, seams, orientation, mirroring"},
+        }
+        timings["uv_checker_glb"] = time.perf_counter() - t0
     timings["generate_total_in_process"] = time.perf_counter() - t_start
     record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
     _write_record(out_dir, record)
-    if not qc.all_ok(glb_checks):
+    if not qc.all_ok(all_checks):
         raise GenerationError("GLB QC failed", record)
     return record
 

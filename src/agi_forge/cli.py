@@ -1,6 +1,6 @@
 """agi-forge command line.
 
-  agi-forge character generate SPEC.json [--out DIR] [--preview]
+  agi-forge character generate SPEC.json [--out DIR] [--preview] [--uv-checker]
   agi-forge character batch SPEC.json|DIR ... [--out DIR] [--preview]
   agi-forge character validate FILE.glb
   agi-forge character preview FILE.glb [--png OUT.png]
@@ -32,7 +32,7 @@ def cmd_generate(args) -> int:
         return 2
     out = Path(args.out) if args.out else Path("out") / spec.character_id
     try:
-        record = generate(spec, out)
+        record = generate(spec, out, uv_checker=args.uv_checker)
     except GenerationError as e:
         print(f"generation failed: {e}", file=sys.stderr)
         for group in e.record.get("qc", {}).values():
@@ -141,6 +141,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("spec")
     p.add_argument("--out", help="output directory (default: out/<character_id>)")
     p.add_argument("--preview", action="store_true", help="also render a PNG preview of the exported GLB")
+    p.add_argument("--uv-checker", action="store_true",
+                   help="also write <id>.uv-checker.glb with a diagnostic checker texture (needs export.texcoords)")
     p.set_defaults(func=cmd_generate)
 
     p = ch.add_parser("batch", help="generate several characters in one process (model loaded once)")
