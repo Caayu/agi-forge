@@ -139,7 +139,7 @@
     "manifest": "provenance/anny-0.6.2.manifest.json"
   },
   "output_dir": "artifacts\\v0.1A\\cl-adult-neutral-0001",
-  "generated_at_utc": "2026-11-29T21:48:07+00:00",
+  "generated_at_utc": "2026-11-29T21:50:43+00:00",
   "qc": {
     "geometry": [
       {
@@ -316,11 +316,11 @@
     "sha256": "1db994b7381837a3acf72241dff9dc61630a4e5ca5b90c73f4c7073ade25e605"
   },
   "timings_s": {
-    "import_and_check": 7.8818,
-    "model_load": 0.0092,
-    "forward": 0.0302,
-    "export_glb": 0.0165,
-    "qc_glb": 1.1068,
-    "generate_total_in_process": 9.205
+    "import_and_check": 7.1157,
+    "model_load": 0.0065,
+    "forward": 0.0273,
+    "export_glb": 0.0105,
+    "qc_glb": 0.8979,
+    "generate_total_in_process": 8.1833
   }
 }

@@ -118,7 +118,7 @@ def main(spec_path: str) -> int:
     }
     dst = REPO / "provenance" / f"anny-{dist.version}.manifest.json"
     dst.parent.mkdir(exist_ok=True)
-    dst.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    dst.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in manifest.items() if k != "files"}, indent=2))
     print("read files:", *[f"{f['license']:10s} {f['path']}" for f in used], sep="\n  ")
     return 0

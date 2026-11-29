@@ -127,7 +127,7 @@ def generate(spec: CharacterSpec, out_dir: str | Path) -> dict:
 
 def _write_record(out_dir: Path, record: dict) -> Path:
     path = out_dir / f"{record['character_id']}.record.json"
-    path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return path
 
 
