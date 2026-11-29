@@ -4,7 +4,7 @@ Execuções reais em 29/11/2026. Máquina: Windows 11 Pro 10.0.26300, CPU AMD64 
 
 ## Resultado
 
-**Critério de conclusão atendido.** `cl-adult-neutral-0001` é um humano adulto gerado pelo Anny (sem proxy), exportado em GLB, validado e inspecionado visualmente. Spec, registro, proveniência e instruções de reprodução estão versionados.
+**Critério de conclusão atendido.** `cl-adult-neutral-0001` é um humano adulto gerado pelo Anny (sem proxy), exportado em GLB, validado e inspecionado visualmente no preview por software e no Blender 5.3.0. Spec, registro, proveniência e instruções de reprodução estão versionados.
 
 | Item | Valor medido |
 |---|---|
@@ -57,7 +57,21 @@ O custo dominante é a importação das bibliotecas. A geração da malha é des
 
 Render por software (`agi_forge.character_lab.preview`), lido do **GLB exportado**: vistas ortográficas frontal, três-quartos, lateral esquerda e posterior, mais um zoom do rosto. É uma captura real do arquivo, não uma ilustração. O sombreamento é flat por face, então o facetado é do preview; o GLB carrega normais suaves. Inspeção feita: proporções humanas plausíveis, A-pose simétrica, pés no chão, frente em +Z, orelhas, mãos e pés sem artefatos visíveis. As faixas na altura da cabeça vistas no primeiro preview em baixa resolução foram checadas com zoom e são as orelhas.
 
-**Blender não estava instalado** nesta máquina, então não houve inspeção no Blender. O Khronos glTF-Validator, o trimesh e o preview cobrem a validade e a forma. A abertura manual no Blender (File › Import › glTF 2.0) fica pendente.
+### Blender 5.3.0 (importador glTF oficial, headless)
+
+![blender](../artifacts/v0.1A/cl-adult-neutral-0001/blender/blender_contact_sheet.png)
+
+`tools/blender/run_inspection.py` executa `blender -b --factory-startup` com `tools/blender/inspect_glb.py`, que importa o GLB pelo importador glTF embutido no Blender e renderiza vistas ortográficas no Workbench. Resultado em [`blender_inspection.json`](../artifacts/v0.1A/cl-adult-neutral-0001/blender/blender_inspection.json):
+
+| Verificação no Blender | Valor |
+|---|---|
+| Objetos / material | 1 malha, material `neutral_preview` |
+| Vértices / triângulos | 13 718 / 27 420 (iguais à exportação) |
+| Altura (Z) | 1,89752 m; pés em Z = 0 |
+| Orientação | frente em −Y (convenção do Blender após a conversão do importador); alcance dos dedos 0,2315 m contra 0,0682 m do calcanhar |
+| Tempos | import 0,45–1,97 s; render 0,06 s por vista (3 s na primeira, que inicializa o Workbench); execução completa 3–10 s |
+
+Inspeção visual: superfície contínua com normais suaves, sem buracos, faces invertidas ou artefatos de sombreamento. Há um vinco na dobra interna dos cotovelos. Verifiquei que ele não é uma costura: não há vértices coincidentes (13 718 posições únicas) nem arestas de borda. É geometria da malha base do MakeHuman em A-pose. O material aparece cinza porque o Workbench usa a cor de viewport, não o `baseColorFactor`.
 
 ## Divergências entre a pesquisa e a versão instalada
 

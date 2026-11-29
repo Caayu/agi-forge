@@ -34,6 +34,7 @@ A lista exata de arquivos lidos numa construção a frio (1 134 de 1 559), com s
 | pygltflib | 1.16.5 | MIT |
 | matplotlib (preview) | 3.11.2 | PSF-based (matplotlib) |
 | Khronos glTF-Validator (npm) | 2.0.0-dev.3.10 | Apache-2.0 |
+| Blender (inspeção externa, chamado como processo) | 5.3.0 | GPL-3.0-or-later. Os scripts em `tools/blender/` rodam dentro do Blender e não são linkados ao pacote `agi_forge` |
 | pytest, jsonschema | 9.2.0, 4.26.0 | MIT |
 
 Versões exatas e hashes de todas as dependências Python estão em `uv.lock`.

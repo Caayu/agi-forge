@@ -4,7 +4,7 @@ Ferramenta offline de autoria matemática de assets do ecossistema AGI. Gera ass
 
 Primeiro laboratório: **Character Lab** — gerador de seres humanos 3D a partir de especificações JSON versionadas, determinísticas e com proveniência registrada.
 
-Estado: **v0.1A concluída** — um humano adulto real gerado com o Anny em CPU, exportado em GLB, validado (QC próprio + Khronos glTF-Validator) e inspecionado visualmente. Detalhes e números medidos em [docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md).
+Estado: **v0.1A concluída** — um humano adulto real gerado com o Anny em CPU, exportado em GLB, validado (QC próprio + Khronos glTF-Validator) e inspecionado visualmente (preview por software e Blender 5.3.0). Detalhes e números medidos em [docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md).
 
 ![cl-adult-neutral-0001](artifacts/v0.1A/cl-adult-neutral-0001/cl-adult-neutral-0001.preview.png)
 
@@ -41,6 +41,12 @@ Validador oficial Khronos (opcional):
 
 ```powershell
 npm install --prefix tools/gltf-validator; node tools/gltf-validator/validate.mjs out/run1/cl-adult-neutral-0001.glb
+```
+
+Inspeção headless no Blender (importador glTF oficial + renders Workbench; encontra o Blender por `--blender`, `$BLENDER`, PATH ou pela pasta padrão do Windows):
+
+```powershell
+uv run python tools/blender/run_inspection.py out/run1/cl-adult-neutral-0001.glb out/run1/blender
 ```
 
 Testes (≈10 s; incluem duas gerações reais com o Anny):
