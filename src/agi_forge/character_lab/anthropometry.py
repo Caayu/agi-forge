@@ -13,6 +13,8 @@ that the geometry does not determine.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import numpy as np
 
 from agi_forge.character_lab.mesh import HumanMesh
@@ -192,105 +194,177 @@ def section_at(p, t, y, probe, others=()) -> dict:
 
 # ----------------------------------------------------------------------------- B2A
 
-def _m(value, unit, method, **extra):
-    return {"value": None if value is None else round(float(value), 6), "unit": unit, "method": method, **extra}
+@dataclass(frozen=True)
+class MeshTopology:
+    """What `measure` derives from the triangle indices alone (components, boundary edges).
+
+    It does not depend on vertex positions, so a caller that measures many bodies of the
+    same topology (the A2B solver) computes it once and passes it to `measure` /
+    `measure_values`. Results are identical with or without it.
+    """
+
+    indices: np.ndarray  # (F, 3) uint32, the indices this was computed from
+    labels: np.ndarray  # (N,) component label per vertex
+    component_faces: tuple  # per component: (Fc, 3) int64 triangles
+    component_vertex_counts: tuple
+    component_boundary_edges: tuple
+
+    @classmethod
+    def of(cls, mesh: HumanMesh) -> "MeshTopology":
+        t = mesh.indices.astype(np.int64)
+        labels = connected_components(t, mesh.vertex_count)
+        face_label = labels[t[:, 0]]
+        faces = tuple(t[face_label == c] for c in range(labels.max() + 1))
+        return cls(mesh.indices, labels, faces, tuple(int((labels == c).sum()) for c in range(len(faces))),
+                   tuple(boundary_edge_count(tc) for tc in faces))
+
+    def matches(self, mesh: HumanMesh) -> bool:
+        if len(self.labels) != mesh.vertex_count:
+            return False
+        return self.indices is mesh.indices or bool(np.array_equal(self.indices, mesh.indices))
 
 
-def measure(mesh: HumanMesh, landmarks: dict | None) -> dict:
+PAIRS = {
+    "shoulder_joint_breadth": ("left_shoulder", "right_shoulder"),
+    "hip_joint_breadth": ("left_hip", "right_hip"),
+    "upper_arm_length_left": ("left_shoulder", "left_elbow"),
+    "upper_arm_length_right": ("right_shoulder", "right_elbow"),
+    "forearm_length_left": ("left_elbow", "left_wrist"),
+    "forearm_length_right": ("right_elbow", "right_wrist"),
+    "thigh_length_left": ("left_hip", "left_knee"),
+    "thigh_length_right": ("right_hip", "right_knee"),
+    "shank_length_left": ("left_knee", "left_ankle"),
+    "shank_length_right": ("right_knee", "right_ankle"),
+}
+JOINT_HEIGHTS = {
+    "shoulder_joint_height": ("left_shoulder", "right_shoulder"),
+    "hip_joint_height": ("left_hip", "right_hip"),
+    "knee_joint_height": ("left_knee", "right_knee"),
+}
+SECTIONS = ("waist", "hip", "thigh_left", "thigh_right")
+
+
+def _entry(value, unit, method, **extra):
+    """Unrounded measurement entry; `measure` rounds it for the record."""
+    return {"value": None if value is None else float(value), "unit": unit, "method": method, **extra}
+
+
+def _evaluate(mesh: HumanMesh, landmarks: dict | None, topology: MeshTopology | None, sections_wanted) -> dict:
+    """The single B2A implementation: unrounded entries plus the component and section reports.
+
+    `sections_wanted` limits which horizontal sections are cut (the costly part once the
+    topology is cached); everything else is always computed.
+    """
     p = mesh.positions.astype(np.float64)
-    t = mesh.indices.astype(np.int64)
-    labels = connected_components(t, len(p))
-    face_label = labels[t[:, 0]]
+    if topology is None:
+        topology = MeshTopology.of(mesh)
+    elif not topology.matches(mesh):
+        raise ValueError("MeshTopology does not belong to this mesh (different indices)")
     comps = []
-    for c in range(labels.max() + 1):
-        tc = t[face_label == c]
-        comps.append({"component": c, "vertices": int((labels == c).sum()), "triangles": int(len(tc)),
-                      "boundary_edges": boundary_edge_count(tc),
+    for c, tc in enumerate(topology.component_faces):
+        comps.append({"component": c, "vertices": topology.component_vertex_counts[c], "triangles": int(len(tc)),
+                      "boundary_edges": topology.component_boundary_edges[c],
                       "volume_m3": signed_volume(p, tc), "area_m2": surface_area(p, tc)})
     body = max(comps, key=lambda c: c["volume_m3"])
-    tb = t[face_label == body["component"]]
-    pb = p[labels == body["component"]]
+    tb = topology.component_faces[body["component"]]
+    pb = p[topology.labels == body["component"]]
 
-    res = {
-        "method_version": METHOD_VERSION,
-        "frame": "glTF: +Y up, +Z front, metres; rest A-pose",
-        "components": [{**c, "role": "body" if c is body else "other", "volume_m3": round(c["volume_m3"], 8),
-                        "area_m2": round(c["area_m2"], 6)} for c in comps],
-        "measurements": {},
-        "not_measured": NOT_MEASURED,
-        "limitations": LIMITATIONS,
-    }
-    m = res["measurements"]
-    m["stature"] = _m(pb[:, 1].max() - pb[:, 1].min(), "m", "vertical (Y) extent of the body component, rest A-pose")
-    m["body_volume"] = _m(body["volume_m3"], "m^3", "divergence theorem over the closed body component (signed tetrahedra)")
-    m["total_closed_volume"] = _m(sum(c["volume_m3"] for c in comps), "m^3",
-                                  "sum over all closed components (body + eyes + tongue); comparable to anny.Anthropometry.volume")
-    m["body_surface_area"] = _m(body["area_m2"], "m^2", "sum of body-component triangle areas")
-    if body["boundary_edges"]:
-        res["warnings"] = [f"body component has {body['boundary_edges']} boundary edges: volume is not of a closed surface"]
-
+    m = {}
+    out = {"components": comps, "body": body, "measurements": m, "sections": {}}
+    m["stature"] = _entry(pb[:, 1].max() - pb[:, 1].min(), "m", "vertical (Y) extent of the body component, rest A-pose")
+    m["body_volume"] = _entry(body["volume_m3"], "m^3", "divergence theorem over the closed body component (signed tetrahedra)")
+    m["total_closed_volume"] = _entry(sum(c["volume_m3"] for c in comps), "m^3",
+                                      "sum over all closed components (body + eyes + tongue); comparable to anny.Anthropometry.volume")
+    m["body_surface_area"] = _entry(body["area_m2"], "m^2", "sum of body-component triangle areas")
     if not landmarks:
-        return res
+        return out
     kp = {k: np.array(v, dtype=np.float64) for k, v in landmarks.get("keypoints", {}).items()}
     kp_method = landmarks.get("keypoint_method", "backend keypoints")
 
     for name, idx in landmarks.get("vertex_loops", {}).items():
         loop = p[np.asarray(idx)]
         length = np.linalg.norm(loop - np.roll(loop, 1, axis=0), axis=1).sum()
-        m[f"{name}_loop_length"] = _m(length, "m", f"closed polyline through the backend's ordered '{name}' vertex loop "
-                                      f"({landmarks.get('vertex_loop_source', {}).get(name, 'backend')}); follows the skin",
-                                      height_m=round(float(loop[:, 1].mean()), 6))
+        m[f"{name}_loop_length"] = _entry(length, "m", f"closed polyline through the backend's ordered '{name}' vertex loop "
+                                          f"({landmarks.get('vertex_loop_source', {}).get(name, 'backend')}); follows the skin",
+                                          height_m=round(float(loop[:, 1].mean()), 6))
 
-    def dist(a, b):
-        return float(np.linalg.norm(kp[a] - kp[b]))
-
-    pairs = {
-        "shoulder_joint_breadth": ("left_shoulder", "right_shoulder"),
-        "hip_joint_breadth": ("left_hip", "right_hip"),
-        "upper_arm_length_left": ("left_shoulder", "left_elbow"),
-        "upper_arm_length_right": ("right_shoulder", "right_elbow"),
-        "forearm_length_left": ("left_elbow", "left_wrist"),
-        "forearm_length_right": ("right_elbow", "right_wrist"),
-        "thigh_length_left": ("left_hip", "left_knee"),
-        "thigh_length_right": ("right_hip", "right_knee"),
-        "shank_length_left": ("left_knee", "left_ankle"),
-        "shank_length_right": ("right_knee", "right_ankle"),
-    }
-    for name, (a, b) in pairs.items():
+    for name, (a, b) in PAIRS.items():
         if a in kp and b in kp:
-            m[name] = _m(dist(a, b), "m", f"euclidean distance between keypoints {a} and {b} ({kp_method})")
-    for name, keys in {"shoulder_joint_height": ("left_shoulder", "right_shoulder"),
-                       "hip_joint_height": ("left_hip", "right_hip"),
-                       "knee_joint_height": ("left_knee", "right_knee")}.items():
+            m[name] = _entry(np.linalg.norm(kp[a] - kp[b]), "m",
+                             f"euclidean distance between keypoints {a} and {b} ({kp_method})")
+    for name, keys in JOINT_HEIGHTS.items():
         if all(k in kp for k in keys):
-            m[name] = _m(np.mean([kp[k][1] for k in keys]), "m", f"mean Y of keypoints {' and '.join(keys)} above the floor")
+            m[name] = _entry(np.mean([kp[k][1] for k in keys]), "m", f"mean Y of keypoints {' and '.join(keys)} above the floor")
 
-    sections = {}
-    if "waist" in landmarks.get("vertex_loops", {}):
+    sections = out["sections"]
+    if "waist" in sections_wanted and "waist" in landmarks.get("vertex_loops", {}):
         loop = p[np.asarray(landmarks["vertex_loops"]["waist"])]
         sections["waist"] = section_at(pb, tb, float(loop[:, 1].mean()), (0.0, float(loop[:, 2].mean())))
         sections["waist"]["level"] = "mean height of the waist vertex loop"
-    if "left_hip" in kp and "right_hip" in kp:
+    if "hip" in sections_wanted and "left_hip" in kp and "right_hip" in kp:
         hip = (kp["left_hip"] + kp["right_hip"]) / 2
         sections["hip"] = section_at(pb, tb, float(hip[1]), (0.0, float(hip[2])))
         sections["hip"]["level"] = "height of the hip-joint keypoints (not the maximum buttock girth level)"
     if all(k in kp for k in ("left_hip", "left_knee", "right_hip", "right_knee")):
         mid = {s: (kp[f"{s}_hip"] + kp[f"{s}_knee"]) / 2 for s in ("left", "right")}
         for s, o in (("left", "right"), ("right", "left")):
+            if f"thigh_{s}" not in sections_wanted:
+                continue
             sections[f"thigh_{s}"] = section_at(pb, tb, float(mid[s][1]), (float(mid[s][0]), float(mid[s][2])),
                                                 others=[(float(mid[o][0]), float(mid[o][2]))])
             sections[f"thigh_{s}"]["level"] = "midpoint between hip and knee keypoints"
     for name, sec in sections.items():
-        sec = {k: (round(v, 6) if isinstance(v, float) and k != "height_m" else v) for k, v in sec.items()}
-        res.setdefault("sections", {})[name] = sec
         if sec["ok"]:
-            m[f"{name}_circumference_tape"] = _m(sec["tape_m"], "m", f"convex-hull perimeter of the horizontal body section at the {sec['level']}",
-                                                 height_m=sec["height_m"])
-            m[f"{name}_circumference_contour"] = _m(sec["contour_m"], "m", f"perimeter of the same section contour (follows concavities)",
-                                                    height_m=sec["height_m"])
+            m[f"{name}_circumference_tape"] = _entry(sec["tape_m"], "m", f"convex-hull perimeter of the horizontal body section at the {sec['level']}",
+                                                     height_m=sec["height_m"])
+            m[f"{name}_circumference_contour"] = _entry(sec["contour_m"], "m", f"perimeter of the same section contour (follows concavities)",
+                                                        height_m=sec["height_m"])
         else:
-            m[f"{name}_circumference_tape"] = _m(None, "m", f"horizontal section at the {sec['level']}", unavailable=sec["reason"])
+            m[f"{name}_circumference_tape"] = _entry(None, "m", f"horizontal section at the {sec['level']}", unavailable=sec["reason"])
+    return out
+
+
+def measure(mesh: HumanMesh, landmarks: dict | None, topology: MeshTopology | None = None) -> dict:
+    """Full B2A report of one mesh, values rounded to 1e-6 (the form stored in generation records)."""
+    raw = _evaluate(mesh, landmarks, topology, SECTIONS)
+    body = raw["body"]
+    res = {
+        "method_version": METHOD_VERSION,
+        "frame": "glTF: +Y up, +Z front, metres; rest A-pose",
+        "components": [{**c, "role": "body" if c is body else "other", "volume_m3": round(c["volume_m3"], 8),
+                        "area_m2": round(c["area_m2"], 6)} for c in raw["components"]],
+        "measurements": {k: {**e, "value": None if e["value"] is None else round(e["value"], 6)}
+                         for k, e in raw["measurements"].items()},
+        "not_measured": NOT_MEASURED,
+        "limitations": LIMITATIONS,
+    }
+    if body["boundary_edges"]:
+        res["warnings"] = [f"body component has {body['boundary_edges']} boundary edges: volume is not of a closed surface"]
+    for name, sec in raw["sections"].items():
+        res.setdefault("sections", {})[name] = {k: (round(v, 6) if isinstance(v, float) and k != "height_m" else v)
+                                                for k, v in sec.items()}
     return res
+
+
+def measure_values(mesh: HumanMesh, landmarks: dict | None, names, topology: MeshTopology | None = None) -> dict:
+    """Unrounded values of the named measurements only: {name: float | None}.
+
+    Same operator as `measure` (both call `_evaluate`), without the report and cutting
+    only the horizontal sections the names need. None means the measurement is
+    unavailable for this body (e.g. a thigh section that merges with the other thigh);
+    a name the operator does not produce raises KeyError.
+    """
+    wanted = {s for s in SECTIONS if any(n.startswith(f"{s}_circumference_") for n in names)}
+    m = _evaluate(mesh, landmarks, topology, wanted)["measurements"]
+    out = {}
+    for n in names:
+        if n in m:
+            out[n] = m[n]["value"]
+        elif n.endswith("_circumference_contour") and n[: -len("contour")] + "tape" in m:
+            out[n] = None  # section cut but unavailable; only the tape entry carries the reason
+        else:
+            raise KeyError(n)
+    return out
 
 
 def summary(b2a: dict) -> dict:

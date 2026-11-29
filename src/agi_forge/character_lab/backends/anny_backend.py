@@ -41,6 +41,7 @@ ANNY_TO_GLTF = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, -1.0, 0.0]])
 
 _MODEL_CACHE: dict[tuple, object] = {}
 _KEYPOINT_CACHE: dict[tuple, object] = {}
+_STATIC_CACHE: dict[tuple, dict] = {}
 AGE_CALIBRATION_FILES = ("boys.pth", "girls.pth")
 
 
@@ -143,6 +144,36 @@ class AnnyBackend:
             _KEYPOINT_CACHE[key] = anny.keypoints.KeypointsRegressor.coco(model)
         return _KEYPOINT_CACHE[key]
 
+    def _static(self, ref: BackendRef, model) -> dict:
+        """Topology, UVs and the waist loop: fixed for a (rig, topology), built once per process.
+
+        The arrays are shared by every HumanMesh of this topology and marked read-only.
+        """
+        key = (ref.rig, ref.topology)
+        if key not in _STATIC_CACHE:
+            from anny.anthropometry import BASE_MESH_WAIST_VERTICES
+
+            faces = model.get_triangular_faces() if hasattr(model, "get_triangular_faces") else model.faces
+            faces = faces.cpu().numpy()
+            # UVs: triangle corners index `texture_coordinates` via face_texture_coordinate_indices.
+            ftci = model.face_texture_coordinate_indices.cpu().numpy()
+            if ftci.shape != faces.shape or not np.array_equal(model.faces.cpu().numpy(), faces):
+                raise RuntimeError("anny faces are not the triangles aligned with face_texture_coordinate_indices")
+            uv = model.texture_coordinates.cpu().numpy().astype(np.float64)
+            base_index = model.base_mesh_vertex_indices.cpu().numpy().tolist()
+            static = {
+                "indices": faces.astype(np.uint32),
+                "texcoords": np.stack([uv[:, 0], 1.0 - uv[:, 1]], axis=1).astype(np.float32),  # OBJ (v up) -> glTF (t down)
+                "texcoord_indices": ftci.astype(np.uint32),
+                "waist_loop": tuple(base_index.index(i) for i in BASE_MESH_WAIST_VERTICES),
+                "index_range": (int(faces.min()), int(faces.max())),
+            }
+            for a in static.values():
+                if isinstance(a, np.ndarray):
+                    a.setflags(write=False)
+            _STATIC_CACHE[key] = static
+        return _STATIC_CACHE[key]
+
     def generate(self, ref: BackendRef, body: Body, pose: str) -> BackendResult:
         if pose != "rest":
             raise ValueError("AnnyBackend v0.1A supports only the rest pose")
@@ -175,23 +206,15 @@ class AnnyBackend:
 
         pos = rest @ ANNY_TO_GLTF.T
         pos[:, 1] -= pos[:, 1].min()  # feet on the floor plane
-        faces = model.get_triangular_faces() if hasattr(model, "get_triangular_faces") else model.faces
-        faces = faces.cpu().numpy()
-        if faces.min() < 0 or faces.max() >= len(pos):
+        static = self._static(ref, model)
+        if static["index_range"][0] < 0 or static["index_range"][1] >= len(pos):
             raise RuntimeError("anny returned out-of-range face indices")
-
-        # UVs: triangle corners index `texture_coordinates` via face_texture_coordinate_indices.
-        ftci = model.face_texture_coordinate_indices.cpu().numpy()
-        if ftci.shape != faces.shape or not np.array_equal(model.faces.cpu().numpy(), faces):
-            raise RuntimeError("anny faces are not the triangles aligned with face_texture_coordinate_indices")
-        uv = model.texture_coordinates.cpu().numpy().astype(np.float64)
-        texcoords = np.stack([uv[:, 0], 1.0 - uv[:, 1]], axis=1)  # OBJ (v up) -> glTF (t down)
 
         mesh = HumanMesh(
             positions=pos.astype(np.float32),
-            indices=faces.astype(np.uint32),
-            texcoords=texcoords.astype(np.float32),
-            texcoord_indices=ftci.astype(np.uint32),
+            indices=static["indices"],
+            texcoords=static["texcoords"],
+            texcoord_indices=static["texcoord_indices"],
             info={
                 "backend_frame": "anny: Z-up, faces -Y, meters",
                 "transform_to_gltf": ANNY_TO_GLTF.tolist(),
@@ -208,15 +231,12 @@ class AnnyBackend:
         kp = self._keypoints(ref, model)
         with torch.no_grad():
             kp_pos = kp({"vertices": torch.from_numpy(pos)[None]})[0].numpy()
-        from anny.anthropometry import BASE_MESH_WAIST_VERTICES
-
-        base_index = model.base_mesh_vertex_indices.cpu().numpy().tolist()
         landmarks = {
             "keypoints": {label: [float(x) for x in kp_pos[i]] for i, label in enumerate(kp.labels)},
             "keypoint_method": "anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint "
                                "centres (not skin landmarks)",
             "keypoint_source_file": "anny/data/keypoints/coco.pth",
-            "vertex_loops": {"waist": [base_index.index(i) for i in BASE_MESH_WAIST_VERTICES]},
+            "vertex_loops": {"waist": list(static["waist_loop"])},
             "vertex_loop_source": {"waist": "anny.anthropometry.BASE_MESH_WAIST_VERTICES (ordered closed loop)"},
         }
         resolved = {
