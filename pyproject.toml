@@ -1,0 +1,43 @@
+[project]
+name = "agi-forge"
+version = "0.1.0"
+description = "AGI Forge — offline mathematical asset authoring (Character Lab)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "LicenseRef-Proprietary"
+dependencies = [
+    "anny==0.6.2",
+    "torch==2.*",
+    "numpy",
+    "trimesh",
+    "pygltflib",
+]
+
+[project.optional-dependencies]
+preview = ["matplotlib"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[project.scripts]
+agi-forge = "agi_forge.cli:main"
+
+[tool.uv]
+# CPU-only PyTorch: no CUDA/ROCm dependency.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agi_forge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
