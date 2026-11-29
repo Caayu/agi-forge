@@ -1,0 +1,28 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.2.0",
+  "character_id": "cl-b05-m79-short-slight-h024",
+  "seed": "4100000000000000015",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 79.0,
+    "sex_morph": 0.0,
+    "muscle": 0.2,
+    "weight": 0.3,
+    "height": 0.24,
+    "proportions": 0.3
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "pose": "rest"
+}

@@ -80,5 +80,19 @@
         "part_part": 0
       }
     }
+  },
+  "v0.1B-variants": {
+    "cl-b05-m79-short-slight-h024": {
+      "_note": "cl-b05 with height 0.24 only; the mouth-corner intersection persists (age 79 x low height)",
+      "geometry_sha256": "291d29b2ce2e35fc0a37fb59a9d1748fb426c10010b701018e6537ad0a180d04",
+      "glb_sha256": "cce535d4f9aff7933d54e77913146e6e2f876ea948201ca7e868bd3318c63fe2",
+      "uv_checker_glb_sha256": "0185dacf10d26e7344b22865f3be91698e22401a1aace7995e101cefb392f521",
+      "stature_m": 1.605401,
+      "self_intersections_by_kind": {
+        "body_body": 16,
+        "body_part": 596,
+        "part_part": 0
+      }
+    }
   }
 }

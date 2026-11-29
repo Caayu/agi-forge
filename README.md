@@ -84,6 +84,7 @@ A primeira execução constrói o cache do Anny (~60–80 s). Defina `AGI_FORGE_
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — módulos, fluxo, pontos de extensão.
 - [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md) — parametrização, lote, B2A, UVs, QC visual e anatômico, licenças.
 - [docs/HANDOFF_v0.1B.md](docs/HANDOFF_v0.1B.md) — estado, como inspecionar, pendências e decisões.
+- [docs/BACKLOG_CHARACTER_LAB.md](docs/BACKLOG_CHARACTER_LAB.md) — problemas encontrados, classificados (sobreposição intencional × defeito × limitação), casos de regressão.
 - [docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md) — resultados, tempos medidos, divergências da pesquisa, limitações.
 - [docs/LICENSING.md](docs/LICENSING.md) — componentes, licenças e obrigações.
 - [docs/HANDOFF_v0.1A.md](docs/HANDOFF_v0.1A.md) — estado, como retomar, próximos passos.

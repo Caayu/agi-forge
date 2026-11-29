@@ -16,6 +16,8 @@ Data: 29/11/2026. Estado: **concluída localmente**, commits locais sobre `497d5
 | Geração em lote | `agi-forge character batch`, `generate_batch`, `batch.record.json` |
 | Proveniência atualizada (v0.1A + seis specs) | [`provenance/anny-0.6.2.manifest.json`](../provenance/anny-0.6.2.manifest.json) |
 | Relatório de validação | [VALIDATION_v0.1B.md](VALIDATION_v0.1B.md) |
+| Variante de regressão `cl-b05` com `height` 0,24 | [`specs/characters/v0.1B/variants/`](../specs/characters/v0.1B/variants/), [`artifacts/v0.1B/variants/`](../artifacts/v0.1B/variants/) |
+| Backlog classificado | [BACKLOG_CHARACTER_LAB.md](BACKLOG_CHARACTER_LAB.md) |
 
 Contratos novos versionados: spec 0.2.0 (0.1.0 continua aceita, com os mesmos bytes), registro 0.2.0, `agi-forge.texcoord-hash.v1`, perfil de exportação `static-uv-v1`, `agi-forge.b2a.v1`, stream `body.variation.uniform_jitter.v1`. `geometry_sha256` (v1) e o GLB da v0.1A não mudaram.
 
@@ -23,7 +25,7 @@ Contratos novos versionados: spec 0.2.0 (0.1.0 continua aceita, com os mesmos by
 
 1. Abra a [folha da coleção](../artifacts/v0.1B/collection_contact_sheet.png) e as folhas por personagem em `artifacts/v0.1B/characters/<id>/blender/blender_contact_sheet.jpg` (corpo em 4 vistas + rosto em 4 vistas).
 2. Abra um GLB no Blender (File › Import › glTF 2.0) ou em qualquer visualizador glTF. Para checar UVs, use `<id>.uv-checker.glb` em modo de textura: células quadradas e contínuas indicam baixa distorção; o marcador escuro fica sempre no canto superior esquerdo da célula se não houver espelhamento.
-3. Veja os achados anatômicos em `artifacts/v0.1B/qc/<id>.intersections.png` (vermelho = triângulos que se interpenetram).
+3. Veja os achados anatômicos em `artifacts/v0.1B/qc/<id>.intersections.png` (vermelho = triângulos que se interpenetram), inclusive `cl-b05-m79-short-slight-h024.intersections.png`.
 4. Leia as medidas em `<id>.record.json` → `anthropometry.measurements` (cada valor com `method` e `unit`) e `not_measured`.
 5. Regenere e compare:
 
@@ -52,8 +54,9 @@ uv run pytest
 
 1. **Revisão artística humana** das seis folhas de contato. Nada aqui declara aprovação.
 2. **Licenças NAVER**: `cached/anny.pth`, `shape_calibration/{boys,girls}.pth` (calibração descrita pelo Anny como baseada em dados da OMS) e `keypoints/coco.pth` continuam com Apache-2.0 apenas **inferida**. Sem autorização comercial definitiva até confirmação.
-3. **`cl-b05-m79-short-slight`** tem 16 pares de interseção nos cantos da boca, causados por `height` 0,18 no morph masculino. Decidir se mantém (exemplo de limitação detectada) ou se sobe `height` para ≥ 0,24 (sem interseção; estatura do modelo ≈ 1,61 m, estimativa pela varredura). Mudar a spec muda os hashes e exige atualizar `tests/golden.json` e `artifacts/`.
-4. **Interseções estruturais do modelo base** (olho × órbita em todos; dedos do pé com `sex_morph` > 0): não corrigíveis pelos controles. Opções para a v0.2+: correção local de vértices pós-geração, ajuste dos alvos ou aceitar, já que pálpebra e calçados as ocultam. Decisão de produto.
+3. **Resolvido no checkpoint final**: o `cl-b05-m79-short-slight` (`height` 0,18) fica como caso permanente de regressão anatômica, sem alteração. A variante separada `cl-b05-m79-short-slight-h024` **não** elimina a interseção nos cantos da boca (16 pares, iguais ao original): a causa é a interação idade avançada × altura baixa, não só a altura. Altura não é correção aceita ([backlog CL-B03](BACKLOG_CHARACTER_LAB.md)).
+4. **Backlog classificado** em [BACKLOG_CHARACTER_LAB.md](BACKLOG_CHARACTER_LAB.md): CL-B01 diversidade facial e CL-B02 envelhecimento estrutural (limitações de capacidade); CL-B03 interseções labiais e CL-B04 dedos dos pés (defeitos geométricos prejudiciais); CL-B05 olho × órbita × pálpebra (em investigação, candidato a sobreposição intencional; precisa demonstrar os quatro critérios). Ficam proibidas suavização global e mudanças arbitrárias de proporção para mascarar defeitos.
+4a. **Texto de causa desatualizado nos registros**: o `known_cause` das comissuras gravado pelo `anatomy_qc` ("height ≤ 0.22…") vale só aos 30 anos. Não foi corrigido no código para preservar o `record.json` original do `cl-b05`. Corrigir exige regenerar os registros afetados (os hashes de GLB não mudam): decisão pendente.
 5. **Diversidade facial**: os fenótipos quase não mudam o rosto. A sondagem mostra que os local changes faciais funcionam sem mudar a licença; integrá-los é trabalho da Morphology Engine (não iniciada).
 6. Os arquivos `artifacts/v0.1A/**/blender_inspection.json`, já publicados, contêm o caminho absoluto local do GLB. A ferramenta agora grava só o nome do arquivo, e os relatórios da v0.1B já saem assim. Não reescrevi os da v0.1A para não alterar artefatos publicados.
 7. A versão do pacote continua `0.1.0`: ela entra na string `generator` do GLB e mudá-la alteraria os bytes do GLB golden da v0.1A.
@@ -69,5 +72,5 @@ uv run pytest
 
 1. A2B: otimização inversa dos controles para medidas-alvo, usando o B2A desta versão como operador direto.
 2. Morphology Engine mínima com os local changes faciais avaliados (sem alterar a licença).
-3. Decisão sobre o rig (104 ossos) e sobre a correção das interseções estruturais.
+3. Decisão sobre o rig (104 ossos) e sobre a ordem dos itens do backlog (CL-B03 e CL-B04 são defeitos; CL-B05 pede investigação).
 4. Materiais reais sobre `TEXCOORD_0` (Appearance Lab).
