@@ -1,0 +1,82 @@
+{
+ "cl-b03_cl-b05-m79-short-slight-h024.png": {
+  "body": {
+   "age_years": 79.0,
+   "height": 0.24,
+   "muscle": 0.2,
+   "proportions": 0.3,
+   "sex_morph": 0.0,
+   "weight": 0.3
+  },
+  "jaw_open_0.5_pairs_after": 0,
+  "max_displacement_mm": 0.2537,
+  "pairs_after": 0,
+  "pairs_before": 16,
+  "status": "clean",
+  "teeth_and_other_parts_max_displacement_mm": 0.0
+ },
+ "cl-b03_cl-b05-m79-short-slight.png": {
+  "body": {
+   "age_years": 79.0,
+   "height": 0.18,
+   "muscle": 0.2,
+   "proportions": 0.3,
+   "sex_morph": 0.0,
+   "weight": 0.3
+  },
+  "jaw_open_0.5_pairs_after": 0,
+  "max_displacement_mm": 0.2738,
+  "pairs_after": 0,
+  "pairs_before": 16,
+  "status": "clean",
+  "teeth_and_other_parts_max_displacement_mm": 0.0
+ },
+ "cl-b04_cl-b04-f36-athletic.png": {
+  "body": {
+   "age_years": 36.0,
+   "height": 0.45,
+   "muscle": 0.9,
+   "proportions": 0.65,
+   "sex_morph": 1.0,
+   "weight": 0.55
+  },
+  "max_displacement_mm": 0.3218,
+  "pairs_after_left": 0,
+  "pairs_before_left": 15,
+  "status": "clean",
+  "toes_max_displacement_mm": 0.3218,
+  "toes_max_vertical_displacement_mm": 0.0
+ },
+ "cl-b04_cl-c03-x41-measured.png": {
+  "body": {
+   "age_years": 41.0,
+   "height": 0.374466,
+   "muscle": 0.561172,
+   "proportions": 0.5,
+   "sex_morph": 0.5,
+   "weight": 0.855459
+  },
+  "max_displacement_mm": 0.558,
+  "pairs_after_left": 0,
+  "pairs_before_left": 26,
+  "status": "clean",
+  "toes_max_displacement_mm": 0.558,
+  "toes_max_vertical_displacement_mm": 0.0
+ },
+ "cl-b04_grid_s0.5_h0.725_age42.png": {
+  "body": {
+   "age_years": 42.0,
+   "height": 0.725,
+   "muscle": 0.5,
+   "proportions": 0.5,
+   "sex_morph": 0.5,
+   "weight": 0.5
+  },
+  "max_displacement_mm": 0.6315,
+  "pairs_after_left": 0,
+  "pairs_before_left": 26,
+  "status": "clean",
+  "toes_max_displacement_mm": 0.6315,
+  "toes_max_vertical_displacement_mm": 0.0
+ }
+}

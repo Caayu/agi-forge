@@ -1,0 +1,94 @@
+{
+ "repeats": 5,
+ "bodies": {
+  "cl-b02-f26-average": {
+   "spec_0.2.0_v0.2A_path": {
+    "forward": 0.0091,
+    "corrective_apply": 0.0,
+    "corrective_detect": 0.0,
+    "corrective_reserve": 0.0,
+    "anthropometry": 0.2027,
+    "anatomy_qc": 1.2658,
+    "export_glb": 0.0156,
+    "qc_glb": 0.0193,
+    "qc_uv": 0.099,
+    "generate_total_in_process": 1.6278
+   },
+   "spec_0.3.0_correctives_v1": {
+    "forward": 0.0088,
+    "corrective_apply": 0.0008,
+    "corrective_detect": 0.3929,
+    "corrective_reserve": 0.0,
+    "anthropometry": 0.2016,
+    "anatomy_qc": 1.2337,
+    "export_glb": 0.015,
+    "qc_glb": 0.0198,
+    "qc_uv": 0.0947,
+    "generate_total_in_process": 2.0016
+   },
+   "ratio_total": 1.23
+  },
+  "cl-b04-f36-athletic": {
+   "spec_0.2.0_v0.2A_path": {
+    "forward": 0.0087,
+    "corrective_apply": 0.0,
+    "corrective_detect": 0.0,
+    "corrective_reserve": 0.0,
+    "anthropometry": 0.2064,
+    "anatomy_qc": 1.2325,
+    "export_glb": 0.015,
+    "qc_glb": 0.0196,
+    "qc_uv": 0.0942,
+    "generate_total_in_process": 1.6189
+   },
+   "spec_0.3.0_correctives_v1": {
+    "forward": 0.0091,
+    "corrective_apply": 0.0007,
+    "corrective_detect": 0.3981,
+    "corrective_reserve": 0.0,
+    "anthropometry": 0.2039,
+    "anatomy_qc": 1.2323,
+    "export_glb": 0.0149,
+    "qc_glb": 0.019,
+    "qc_uv": 0.094,
+    "generate_total_in_process": 2.014
+   },
+   "ratio_total": 1.244
+  },
+  "cl-b05-m79-short-slight": {
+   "spec_0.2.0_v0.2A_path": {
+    "forward": 0.0088,
+    "corrective_apply": 0.0,
+    "corrective_detect": 0.0,
+    "corrective_reserve": 0.0,
+    "anthropometry": 0.1968,
+    "anatomy_qc": 1.2821,
+    "export_glb": 0.0148,
+    "qc_glb": 0.0187,
+    "qc_uv": 0.0932,
+    "generate_total_in_process": 1.6584
+   },
+   "spec_0.3.0_correctives_v1": {
+    "forward": 0.0085,
+    "corrective_apply": 0.0005,
+    "corrective_detect": 0.4031,
+    "corrective_reserve": 0.0,
+    "anthropometry": 0.2077,
+    "anatomy_qc": 1.2735,
+    "export_glb": 0.0148,
+    "qc_glb": 0.0191,
+    "qc_uv": 0.0911,
+    "generate_total_in_process": 2.0569
+   },
+   "ratio_total": 1.24
+  }
+ },
+ "reserve_stress": {
+  "case": "toe field x0.5, age 30, sex 0.5, height 0.5 (declared stress case)",
+  "reserve_used": true,
+  "status": "corrected_with_reserve",
+  "reserve_s_median": 0.2551
+ },
+ "full_detector_s_median": 1.1438,
+ "note": "same process, model and corrective data warm; median of alternating runs; Windows 11 x86_64, torch CPU; anatomy_qc (full detector, advisory) runs on both paths as in v0.2A"
+}

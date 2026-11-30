@@ -1,0 +1,120 @@
+{
+ "cl-b05-m79-short-slight-cv1": {
+  "source": "specs/characters/v0.1B/cl-b05-m79-short-slight.json",
+  "geometry_sha256": "5d8164d86ad1c690f0fcc5808ba8e7af5b1db645f396cbdd4478b3c408cfa30d",
+  "glb_sha256": "e278fe7b8582eb6c8a2e56d9fc41f111d40d939fb3c10681776e710687defe03",
+  "status": "clean",
+  "applied": [
+   "lips.commissure_separation"
+  ],
+  "regions": {
+   "toes.lateral_separation:left_foot": [
+    0,
+    0
+   ],
+   "toes.lateral_separation:right_foot": [
+    0,
+    0
+   ],
+   "lips.commissure_separation:mouth": [
+    16,
+    0
+   ]
+  },
+  "total_max_displacement_mm": 0.2738,
+  "anatomy_qc_by_kind": {
+   "body_body": 0,
+   "body_part": 596,
+   "part_part": 0
+  }
+ },
+ "cl-b05-m79-short-slight-h024-cv1": {
+  "source": "specs/characters/v0.1B/variants/cl-b05-m79-short-slight-h024.json",
+  "geometry_sha256": "640c760f4f5df19fc0ea2ccd2ffc9d045da12aeab159c90d1829f46953616897",
+  "glb_sha256": "b3a823be395a3d997330575eb6715052dcb969dc0a8893ccd620b40a92dab8fc",
+  "status": "clean",
+  "applied": [
+   "lips.commissure_separation"
+  ],
+  "regions": {
+   "toes.lateral_separation:left_foot": [
+    0,
+    0
+   ],
+   "toes.lateral_separation:right_foot": [
+    0,
+    0
+   ],
+   "lips.commissure_separation:mouth": [
+    16,
+    0
+   ]
+  },
+  "total_max_displacement_mm": 0.2537,
+  "anatomy_qc_by_kind": {
+   "body_body": 0,
+   "body_part": 596,
+   "part_part": 0
+  }
+ },
+ "cl-b04-f36-athletic-cv1": {
+  "source": "specs/characters/v0.1B/cl-b04-f36-athletic.json",
+  "geometry_sha256": "ce51a9c93b4f7c7c966ea0a0657c0353d651e576e5884ad5a9203cb95a3571f9",
+  "glb_sha256": "7d8b4d92d98f9da7ea07428b275fe1b242f0150b0d9830a496ce9fa1e0fa3063",
+  "status": "clean",
+  "applied": [
+   "toes.lateral_separation",
+   "lips.commissure_separation"
+  ],
+  "regions": {
+   "toes.lateral_separation:left_foot": [
+    15,
+    0
+   ],
+   "toes.lateral_separation:right_foot": [
+    15,
+    0
+   ],
+   "lips.commissure_separation:mouth": [
+    0,
+    0
+   ]
+  },
+  "total_max_displacement_mm": 0.3218,
+  "anatomy_qc_by_kind": {
+   "body_body": 0,
+   "body_part": 696,
+   "part_part": 0
+  }
+ },
+ "cl-c03-x41-measured-cv1": {
+  "source": "artifacts/v0.2A/fits/authored/cl-c03-x41-measured/cl-c03-x41-measured.spec.json",
+  "geometry_sha256": "01b6b89b5e94c876d06b563758cfc4224bab8d289e04c6a08606646a54d1c248",
+  "glb_sha256": "667cdd63c5d9cb83c222887afd18b58fe8e2713f716e9206e5d453155543bbee",
+  "status": "clean",
+  "applied": [
+   "toes.lateral_separation",
+   "lips.commissure_separation"
+  ],
+  "regions": {
+   "toes.lateral_separation:left_foot": [
+    26,
+    0
+   ],
+   "toes.lateral_separation:right_foot": [
+    26,
+    0
+   ],
+   "lips.commissure_separation:mouth": [
+    0,
+    0
+   ]
+  },
+  "total_max_displacement_mm": 0.558,
+  "anatomy_qc_by_kind": {
+   "body_body": 0,
+   "body_part": 988,
+   "part_part": 0
+  }
+ }
+}

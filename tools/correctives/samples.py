@@ -72,12 +72,17 @@ def lips_grid() -> dict[str, Body]:
 
 
 def repository_bodies() -> dict[str, Body]:
-    """Effective bodies of every character spec and every resolved v0.2A fit spec in the repository."""
-    paths = sorted((REPO / "specs" / "characters").rglob("*.json")) + \
+    """Effective bodies of every character spec and every resolved v0.2A fit spec in the repository.
+
+    Pinned to the set that existed when the samples were fixed (11ff3ca): the v0.1A/v0.1B character specs
+    and the v0.2A fits (18 bodies). Later specs (specs/characters/v0.2B, spec 0.3.0) are NOT added."""
+    paths = sorted(p for p in (REPO / "specs" / "characters").rglob("*.json") if "v0.2B" not in p.parts) + \
         sorted((REPO / "artifacts" / "v0.2A" / "fits").rglob("*.spec.json"))
     out = {}
     for p in paths:
         spec = load_spec(p)
+        if spec.schema_version not in ("0.1.0", "0.2.0"):
+            continue
         b = spec.body if spec.schema_version == "0.1.0" else apply_variation(spec.seed, spec.body, spec.body_variation)[0]
         out[f"repo_{spec.character_id}"] = b
     return out
