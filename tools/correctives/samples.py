@@ -111,11 +111,69 @@ def describe() -> dict:
     }
 
 
+# ============================================================================== revision 2 (data r2)
+# Added after round 1 (artifacts/v0.2B/correctives/round1) failed CL-B04 and showed mouth contact in
+# female-ish bodies at very low height and old age. Round-1 validation bodies are no longer independent
+# for r2: they are re-run as a REGRESSION set. The round-2 sets below were fixed together with the r2
+# training, before the r2 data was built or evaluated, and share no body with any r2 training set.
+SAMPLES_VERSION_R2 = "agi-forge.corrective-samples.v2"
+TOES_TRAINING_R2 = {**{f"toes_r2_age30_s{s}_h{h}": body(age=30, sex=s, height=h)
+                       for s, h in product((0.25, 0.5, 0.75, 1.0), (0.0, 0.25, 0.5, 0.75, 1.0))},
+                    **{f"toes_r2_age70_s{s}_h{h}": body(age=70, sex=s, height=h)
+                       for s, h in product((0.5, 1.0), (0.0, 0.5, 1.0))}}
+LIPS_TRAINING_R2 = {**LIPS_TRAINING,
+                    "lips_r2_s1_age85_h0.00": body(age=85, sex=1.0, height=0.0),
+                    "lips_r2_s1_age90_h0.00": body(age=90, sex=1.0, height=0.0),
+                    "lips_r2_s0.75_age79_h0.00": body(age=79, sex=0.75, height=0.0)}
+TOES2_SEX = tuple(0.0625 + 0.125 * k for k in range(8)) + (1.0,)
+TOES2_HEIGHT = (0.02, 0.15, 0.4, 0.6, 0.85, 0.98)
+TOES2_AGE = (25, 55, 80)
+LIPS2_SEX = (0.0, 0.125, 0.375, 0.625, 0.875, 1.0)
+LIPS2_AGE = (24, 48, 72, 86)
+LIPS2_HEIGHT = (0.02, 0.08, 0.14, 0.21, 0.35, 0.45)
+LIPS2_EXTREME_BASE = tuple(product((24, 86), (0.02, 0.21)))
+
+
+def toes_grid_r2() -> dict[str, Body]:
+    return {f"toes2_s{s:.4f}_h{h}_age{a}": body(age=a, sex=s, height=h)
+            for s, h, a in product(TOES2_SEX, TOES2_HEIGHT, TOES2_AGE)}
+
+
+def lips_grid_r2() -> dict[str, Body]:
+    out = {f"lips2_s{s}_age{a}_h{h:.2f}": body(age=a, sex=s, height=h)
+           for s, a, h in product(LIPS2_SEX, LIPS2_AGE, LIPS2_HEIGHT)}
+    for (a, h), (ctrl, v) in product(LIPS2_EXTREME_BASE, product(("muscle", "weight", "proportions"), (0.0, 1.0))):
+        out[f"lips2_extreme_{ctrl}{v:.0f}_age{a}_h{h:.2f}"] = body(age=a, height=h, **{ctrl: v})
+    return out
+
+
+def describe_r2() -> dict:
+    return {
+        "version": SAMPLES_VERSION_R2,
+        "reason": "round 1 failed CL-B04 (toe 2/3 contact at height 0.05, residual at sex 0.5) and showed mouth "
+                  "contact at sex 0.625-1, height 0.05, age 90; r2 changes the training and the gates, so a new "
+                  "independent validation sample is required",
+        "toes": {"training": {k: vars(v) for k, v in TOES_TRAINING_R2.items()},
+                 "validation_independent": {"sex_morph": list(TOES2_SEX), "height": list(TOES2_HEIGHT),
+                                            "age_years": list(TOES2_AGE), "other_controls": 0.5,
+                                            "count": len(toes_grid_r2())},
+                 "regression_seen_in_round_1": "round-1 toe validation set (180 grid + 18 repository bodies)"},
+        "lips": {"training": {k: vars(v) for k, v in LIPS_TRAINING_R2.items()},
+                 "validation_independent": {"sex_morph": list(LIPS2_SEX), "age_years": list(LIPS2_AGE),
+                                            "height": list(LIPS2_HEIGHT), "other_controls": 0.5,
+                                            "extremes_at_sex0": {"age_height": [list(x) for x in LIPS2_EXTREME_BASE],
+                                                                 "one_at_a_time": ["muscle", "weight", "proportions"]},
+                                            "count": len(lips_grid_r2()), "jaw_open": list(JAW_OPEN)},
+                 "regression_seen_in_round_1": "round-1 lip validation set, both pinned bodies, repository bodies"},
+    }
+
+
 def _assert_independent():
     """Per corrective: no validation body of a corrective is one of ITS training bodies. (A toe training
     body may appear in the lip grid: the lip corrective never saw it; only lip regions are judged there.)"""
     key = lambda b: tuple(vars(b).values())  # noqa: E731
-    for train, val in ((TOES_TRAINING, toes_validation()), (LIPS_TRAINING, lips_validation())):
+    for train, val in ((TOES_TRAINING, toes_validation()), (LIPS_TRAINING, lips_validation()),
+                       (TOES_TRAINING_R2, toes_grid_r2()), (LIPS_TRAINING_R2, lips_grid_r2())):
         seen = {key(b) for b in train.values()}
         for name, b in val.items():
             assert key(b) not in seen, f"validation body {name} is a training body of the same corrective"
