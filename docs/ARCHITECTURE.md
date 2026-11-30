@@ -83,7 +83,7 @@ Nenhum deles existe ainda. Não há pacotes vazios.
 |---|---|
 | Population Model | Produz `Body` (e depois overrides locais) a partir de seed + parâmetros populacionais, usando `seeds.stream_rng`. Fica antes de `generate`. |
 | Anthropometry Engine | B2A (`anthropometry.py`) e A2B (`a2b.py`, `fit.py`, v0.2A) existem. Faltam ajuste de idade e sexo, landmarks de pele, pose de medição e calibração contra antropometria de pessoas. |
-| Morphology Engine | Local changes / morphs autorais além dos fenótipos. Viabilidade avaliada em `artifacts/v0.1B/analysis/local_changes_feasibility.json`; não implementado. |
+| Morphology Engine | Proposta em [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md) §4: spec 0.3.0 com bloco `morphology`, catálogo semântico no domínio e vínculo com os rótulos do Anny em `backends/`, corretivos de fenótipo (CL-B03/CL-B04) e A2B estendido. Sondagens em `tools/probes/{defect_correctives,morphology_capacity}.py`; não implementado. |
 | Geometry & Rig | UVs feitas (`static-uv-v1`). Faltam skin/joints (104 ossos não exportados) e LODs. |
 | Appearance Lab | Materiais/texturas sobre `TEXCOORD_0` (já exportado). Só existe a textura de diagnóstico. |
 | Quality Control | `qc.py` + `anatomy_qc.py`. Falta revisão humana registrada e expressões/poses. |

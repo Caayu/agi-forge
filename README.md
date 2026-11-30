@@ -6,6 +6,8 @@ Primeiro laboratório: **Character Lab** — gerador de seres humanos 3D a parti
 
 Estado: **v0.2A concluída localmente** (sem push). A Anthropometry Engine ganhou o A2B: dado um objetivo com medidas B2A, idade e sexo, o `character fit` encontra os controles do corpo por mínimos quadrados regularizados com limites e gera o GLB. Ida e volta dos seis corpos v0.1B (26 medidas cada), três objetivos autorados e um negativo honesto; resultados em [docs/VALIDATION_v0.2A.md](docs/VALIDATION_v0.2A.md) e matemática em [docs/A2B_MATH.md](docs/A2B_MATH.md).
 
+v0.2B (Morphology Engine): **investigação concluída, implementação aguardando revisão**. Capacidade dos controles do Anny, diagnóstico e correção local prototipada de CL-B03 e CL-B04, arquitetura, critérios de aceitação e etapas em [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md). Nenhum asset, spec ou golden mudou.
+
 Na v0.1B: seis humanos adultos contrastantes gerados com o Anny em CPU num único processo, com UVs exportadas, medidas B2A verificáveis, QC geométrico, de UV e anatômico, folhas de contato no Blender e golden hashes. Resultados e números medidos em [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md); a v0.1A continua reproduzível byte a byte ([docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md)).
 
 ![v0.1B collection](artifacts/v0.1B/collection_contact_sheet.png)
@@ -99,6 +101,7 @@ A primeira execução constrói o cache do Anny (~60–80 s). Defina `AGI_FORGE_
 - [docs/VALIDATION_v0.2A.md](docs/VALIDATION_v0.2A.md) — A2B: ida e volta, autorados, negativo, orçamento, tolerâncias, Khronos, Blender.
 - [docs/A2B_MATH.md](docs/A2B_MATH.md) — formulação, método, multi-início, orçamento de avaliações, identificabilidade.
 - [docs/HANDOFF_v0.2A.md](docs/HANDOFF_v0.2A.md) — estado, como inspecionar, pendências.
+- [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md) — v0.2B: capacidade do modelo, CL-B03/CL-B04, proposta da Morphology Engine, critérios e decisões pendentes.
 - [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md) — parametrização, lote, B2A, UVs, QC visual e anatômico, licenças.
 - [docs/HANDOFF_v0.1B.md](docs/HANDOFF_v0.1B.md) — estado, como inspecionar, pendências e decisões.
 - [docs/BACKLOG_CHARACTER_LAB.md](docs/BACKLOG_CHARACTER_LAB.md) — problemas encontrados, classificados (sobreposição intencional × defeito × limitação), casos de regressão.

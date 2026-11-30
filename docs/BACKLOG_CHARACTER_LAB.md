@@ -57,3 +57,12 @@ A revisão r1 (registros 0.2.0) dizia "height ≤ 0,22 … ausente a partir de 0
 O `xfail` estrito (`test_future_fix_removes_mouth_intersection_without_changing_the_body`) passa a **falhar** quando a interseção desaparecer nos corpos fixados. Isso obriga a registrar a correção e atualizar os goldens de forma consciente. Mudar idade, altura ou proporções desses corpos quebra `test_negative_regression_bodies_are_pinned`.
 
 Quando uma correção mudar uma contagem fixada, o teste deve falhar e a mudança deve ser explicada no commit, como qualquer mudança de asset (AGENTS.md).
+
+## Investigação v0.2B (30/11/2026)
+
+Detalhes, números e figuras em [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md) §3. Nenhuma correção foi integrada: classificações, `FINDING_DIAGNOSES` (r2), registros, goldens e o `xfail` estrito continuam como estão.
+
+- **CL-B03**: contato pele/pele de repouso nas comissuras, com profundidade ≤ 0,36 mm. O limiar de altura sobe com a idade no morph masculino: a hipótese r2 foi confirmada e ampliada, mas continua sem regra simples. A frase "tende a aparecer com a boca aberta" foi **refutada**: `jawOpen` ≥ 0,25 elimina a interseção em todos os corpos testados. Correção local prototipada (corretivo de fenótipo de duas bases, ≤ 0,33 mm): zero em 23 corpos não vistos.
+- **CL-B04**: defeito dos dados do modelo-base (alvos femininos: −0,27 mm em `sex_morph` 1), agravado pela interpolação masculino/feminino (−0,78 mm em 0,5). Não é topológico e não depende de músculo nem de peso. Correção local prototipada (corretivo de duas bases, ≤ 0,46 mm; masculinos bit a bit iguais): zero em 14 corpos não vistos.
+- **CL-B01**: seis presets de local changes num único corpo têm distância de forma da cabeça média de 2,54 mm, contra 2,73 mm dos seis personagens v0.1B com corpos diferentes, sem interseções novas.
+- **Novo achado, candidato à v0.6**: as expressões de sorriso das Face Units interpenetram os lábios em todos os corpos (80–138 pares, até 1,18 mm), inclusive nos que não têm CL-B03. Fica para os corretivos de expressão.
