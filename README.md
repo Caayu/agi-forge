@@ -8,6 +8,8 @@ Estado: **v0.2A concluída localmente** (sem push). A Anthropometry Engine ganho
 
 v0.2B (Morphology Engine): **investigação concluída, implementação aguardando revisão**. Capacidade dos controles do Anny, diagnóstico e correção local prototipada de CL-B03 e CL-B04, arquitetura, critérios de aceitação e etapas em [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md). Nenhum asset, spec ou golden mudou.
 
+v0.2B etapa **B0 (contratos) concluída localmente, aguardando revisão independente**: spec 0.3.0 com `correctives` obrigatório e bloco `morphology` opcional, catálogo semântico neutro (rascunho), assimetria bilateral, normalização de escala, conjuntos de compensação, precedência, contratos dos corretivos, migração explícita (`agi-forge character migrate`) e adaptador-rascunho do Anny. Nenhuma geometria nova: pedidos não neutros e corretivos são recusados até as etapas B1/B2. Detalhes em [docs/MORPHOLOGY_CONTRACT.md](docs/MORPHOLOGY_CONTRACT.md).
+
 Na v0.1B: seis humanos adultos contrastantes gerados com o Anny em CPU num único processo, com UVs exportadas, medidas B2A verificáveis, QC geométrico, de UV e anatômico, folhas de contato no Blender e golden hashes. Resultados e números medidos em [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md); a v0.1A continua reproduzível byte a byte ([docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md)).
 
 ![v0.1B collection](artifacts/v0.1B/collection_contact_sheet.png)
@@ -53,6 +55,12 @@ Cada objetivo grava `<id>.fit.json` (medidas pedidas e obtidas, convergência, i
 uv run python tools/blender/run_fit_inspection.py out/v02a/authored out/v02a-blender/authored
 ```
 
+Migração explícita de uma spec 0.1.0/0.2.0 para 0.3.0 (relatório no stderr; o arquivo de origem nunca é sobrescrito). Sem `--corrective-profile`, a geometria gerada é a mesma:
+
+```powershell
+uv run agi-forge character migrate specs/characters/v0.1B/cl-b02-f26-average.json --out out/specs/cl-b02-f26-average.030.json
+```
+
 ```powershell
 uv run agi-forge character validate out/run1/cl-adult-neutral-0001.glb
 ```
@@ -91,7 +99,7 @@ A primeira execução constrói o cache do Anny (~60–80 s). Defina `AGI_FORGE_
 
 - **Coordenadas** (iguais ao glTF): +Y para cima, personagem olhando para +Z, destro, metros, pés em Y = 0, plano sagital em X = 0.
 - **Seeds**: uint64 como string decimal canônica (`"11400714819323198485"`), nunca número JSON.
-- **Spec**: [`0.2.0`](schemas/character-spec-0.2.0.schema.json) (atual) e [`0.1.0`](schemas/character-spec-0.1.0.schema.json) (aceita). `age_years` em anos; os demais controles são normalizados do backend em [0, 1] e **não** são medidas antropométricas. As medidas ficam no registro (`anthropometry`), com método e unidade.
+- **Spec**: [`0.3.0`](schemas/character-spec-0.3.0.schema.json) (atual; `correctives` e `morphology`, ver [contrato](docs/MORPHOLOGY_CONTRACT.md)), [`0.2.0`](schemas/character-spec-0.2.0.schema.json) e [`0.1.0`](schemas/character-spec-0.1.0.schema.json) (aceitas sem mudança de bytes nem de hash; migração só explícita). `age_years` em anos; os demais controles são normalizados do backend em [0, 1] e **não** são medidas antropométricas. As medidas ficam no registro (`anthropometry`), com método e unidade.
 - **UVs**: `TEXCOORD_0` na convenção glTF (origem no canto superior esquerdo); vértices duplicados só nas costuras UV.
 - **Licenças**: só configurações liberadas para uso comercial (rig e topologia `anny`). Veja [docs/LICENSING.md](docs/LICENSING.md) e o manifesto [`provenance/anny-0.6.2.manifest.json`](provenance/anny-0.6.2.manifest.json).
 
@@ -101,7 +109,10 @@ A primeira execução constrói o cache do Anny (~60–80 s). Defina `AGI_FORGE_
 - [docs/VALIDATION_v0.2A.md](docs/VALIDATION_v0.2A.md) — A2B: ida e volta, autorados, negativo, orçamento, tolerâncias, Khronos, Blender.
 - [docs/A2B_MATH.md](docs/A2B_MATH.md) — formulação, método, multi-início, orçamento de avaliações, identificabilidade.
 - [docs/HANDOFF_v0.2A.md](docs/HANDOFF_v0.2A.md) — estado, como inspecionar, pendências.
-- [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md) — v0.2B: capacidade do modelo, CL-B03/CL-B04, proposta da Morphology Engine, critérios e decisões pendentes.
+- [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md) — v0.2B: capacidade do modelo, CL-B03/CL-B04, proposta da Morphology Engine, critérios e decisões (aprovadas, ver contrato).
+- [docs/MORPHOLOGY_CONTRACT.md](docs/MORPHOLOGY_CONTRACT.md) — v0.2B B0: spec 0.3.0, catálogo, camadas, assimetria, normalização, compensação, precedência, corretivos, critérios, migração.
+- [docs/HANDOFF_v0.2B_B0.md](docs/HANDOFF_v0.2B_B0.md) — handoff da B0 e escopo proposto da B1.
+- [docs/PROPOSAL_NPC-01.md](docs/PROPOSAL_NPC-01.md) — proposta do vertical slice NPC-01 (primeiro NPC de referência completo) e dependências reais.
 - [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md) — parametrização, lote, B2A, UVs, QC visual e anatômico, licenças.
 - [docs/HANDOFF_v0.1B.md](docs/HANDOFF_v0.1B.md) — estado, como inspecionar, pendências e decisões.
 - [docs/BACKLOG_CHARACTER_LAB.md](docs/BACKLOG_CHARACTER_LAB.md) — problemas encontrados, classificados (sobreposição intencional × defeito × limitação), casos de regressão.
