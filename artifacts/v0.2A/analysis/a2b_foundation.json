@@ -1,0 +1,3314 @@
+{
+  "description": "A2B foundation probe: how the B2A measurements respond to the four free body controls.",
+  "b2a_method": "agi-forge.b2a.v1",
+  "free_controls": [
+    "muscle",
+    "weight",
+    "height",
+    "proportions"
+  ],
+  "fixed": [
+    "age_years",
+    "sex_morph"
+  ],
+  "measurements": [
+    "stature",
+    "shoulder_joint_height",
+    "hip_joint_height",
+    "knee_joint_height",
+    "shoulder_joint_breadth",
+    "hip_joint_breadth",
+    "upper_arm_length_left",
+    "upper_arm_length_right",
+    "forearm_length_left",
+    "forearm_length_right",
+    "thigh_length_left",
+    "thigh_length_right",
+    "shank_length_left",
+    "shank_length_right",
+    "waist_circumference_tape",
+    "waist_circumference_contour",
+    "waist_loop_length",
+    "hip_circumference_tape",
+    "hip_circumference_contour",
+    "thigh_left_circumference_tape",
+    "thigh_left_circumference_contour",
+    "thigh_right_circumference_tape",
+    "thigh_right_circumference_contour",
+    "body_volume",
+    "total_closed_volume",
+    "body_surface_area"
+  ],
+  "tolerances": {
+    "stature": 0.001,
+    "shoulder_joint_height": 0.001,
+    "hip_joint_height": 0.001,
+    "knee_joint_height": 0.001,
+    "shoulder_joint_breadth": 0.001,
+    "hip_joint_breadth": 0.001,
+    "upper_arm_length_left": 0.001,
+    "upper_arm_length_right": 0.001,
+    "forearm_length_left": 0.001,
+    "forearm_length_right": 0.001,
+    "thigh_length_left": 0.001,
+    "thigh_length_right": 0.001,
+    "shank_length_left": 0.001,
+    "shank_length_right": 0.001,
+    "waist_circumference_tape": 0.005,
+    "waist_circumference_contour": 0.005,
+    "waist_loop_length": 0.002,
+    "hip_circumference_tape": 0.005,
+    "hip_circumference_contour": 0.005,
+    "thigh_left_circumference_tape": 0.005,
+    "thigh_left_circumference_contour": 0.005,
+    "thigh_right_circumference_tape": 0.005,
+    "thigh_right_circumference_contour": 0.005,
+    "body_volume": 0.0001,
+    "total_closed_volume": 0.0001,
+    "body_surface_area": 0.002
+  },
+  "finite_difference_step": 0.001,
+  "points": {
+    "cl-b01-m22-lean-tall": {
+      "body": {
+        "age_years": 22.0,
+        "sex_morph": 0.0,
+        "muscle": 0.7,
+        "weight": 0.25,
+        "height": 0.45,
+        "proportions": 0.6
+      },
+      "measured": {
+        "stature": 1.844016,
+        "shoulder_joint_height": 1.50206,
+        "hip_joint_height": 0.959884,
+        "knee_joint_height": 0.533737,
+        "shoulder_joint_breadth": 0.347303,
+        "hip_joint_breadth": 0.196622,
+        "upper_arm_length_left": 0.293704,
+        "upper_arm_length_right": 0.293704,
+        "forearm_length_left": 0.270072,
+        "forearm_length_right": 0.270072,
+        "thigh_length_left": 0.431433,
+        "thigh_length_right": 0.431433,
+        "shank_length_left": 0.438501,
+        "shank_length_right": 0.438501,
+        "waist_circumference_tape": 0.837965,
+        "waist_circumference_contour": 0.841247,
+        "waist_loop_length": 0.859509,
+        "hip_circumference_tape": 0.978419,
+        "hip_circumference_contour": 1.013666,
+        "thigh_left_circumference_tape": 0.50667,
+        "thigh_left_circumference_contour": 0.506739,
+        "thigh_right_circumference_tape": 0.50667,
+        "thigh_right_circumference_contour": 0.506739,
+        "body_volume": 0.072708,
+        "total_closed_volume": 0.072775,
+        "body_surface_area": 1.968738
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          0.0,
+          0.0,
+          1.089633,
+          0.0
+        ],
+        "shoulder_joint_height": [
+          -0.005135,
+          -8.7e-05,
+          0.959363,
+          0.0003
+        ],
+        "hip_joint_height": [
+          -0.000256,
+          -0.000531,
+          0.685821,
+          -0.036334
+        ],
+        "knee_joint_height": [
+          -0.00264,
+          0.001944,
+          0.341888,
+          -0.028886
+        ],
+        "shoulder_joint_breadth": [
+          -0.013848,
+          0.011877,
+          0.133844,
+          -0.091777
+        ],
+        "hip_joint_breadth": [
+          -0.006342,
+          0.019175,
+          0.075478,
+          0.009536
+        ],
+        "upper_arm_length_left": [
+          0.002863,
+          -0.003373,
+          0.202238,
+          -0.000651
+        ],
+        "upper_arm_length_right": [
+          0.002863,
+          -0.003373,
+          0.202238,
+          -0.000651
+        ],
+        "forearm_length_left": [
+          -0.004512,
+          -0.000109,
+          0.1416,
+          0.007791
+        ],
+        "forearm_length_right": [
+          -0.004512,
+          -0.000109,
+          0.1416,
+          0.007791
+        ],
+        "thigh_length_left": [
+          0.0016,
+          -0.003824,
+          0.343499,
+          -0.007462
+        ],
+        "thigh_length_right": [
+          0.0016,
+          -0.003824,
+          0.343499,
+          -0.007462
+        ],
+        "shank_length_left": [
+          -0.002156,
+          0.001577,
+          0.294268,
+          -0.029113
+        ],
+        "shank_length_right": [
+          -0.002156,
+          0.001577,
+          0.294268,
+          -0.029113
+        ],
+        "waist_circumference_tape": [
+          0.056601,
+          0.097651,
+          0.303722,
+          0.052093
+        ],
+        "waist_circumference_contour": [
+          0.064472,
+          0.096147,
+          0.304015,
+          0.051906
+        ],
+        "waist_loop_length": [
+          0.074526,
+          0.104374,
+          0.301578,
+          0.053853
+        ],
+        "hip_circumference_tape": [
+          -0.053806,
+          0.083354,
+          0.384308,
+          0.0471
+        ],
+        "hip_circumference_contour": [
+          -0.068589,
+          0.081877,
+          0.393816,
+          0.046279
+        ],
+        "thigh_left_circumference_tape": [
+          -0.014532,
+          0.09352,
+          0.173958,
+          -0.02477
+        ],
+        "thigh_left_circumference_contour": [
+          -0.014394,
+          0.093482,
+          0.174086,
+          -0.024687
+        ],
+        "thigh_right_circumference_tape": [
+          -0.014532,
+          0.09352,
+          0.173958,
+          -0.02477
+        ],
+        "thigh_right_circumference_contour": [
+          -0.014394,
+          0.093482,
+          0.174086,
+          -0.024687
+        ],
+        "body_volume": [
+          -0.007944,
+          0.013645,
+          0.097221,
+          -0.003289
+        ],
+        "total_closed_volume": [
+          -0.007945,
+          0.013645,
+          0.097307,
+          -0.003289
+        ],
+        "body_surface_area": [
+          -0.11675,
+          0.168682,
+          1.917895,
+          -0.080222
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 0.13,
+        "weight": 0.02,
+        "height": 0.85,
+        "proportions": 0.02
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2478.267,
+          188.848,
+          116.449,
+          59.996
+        ],
+        "condition_number": 41.31,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1089.633,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1091.325,
+            24.823,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1094.031,
+            29.209,
+            15.516,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1464.276,
+            120.016,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1102.237,
+            93.689,
+            26.931,
+            15.417
+          ],
+          "condition_number": 71.49,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            108.845,
+            16.501,
+            13.11,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            515.688,
+            24.189,
+            6.7,
+            0.267
+          ],
+          "condition_number": 1928.72,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "height",
+        "waist_circumference_contour": "height",
+        "waist_loop_length": "height",
+        "hip_circumference_tape": "height",
+        "hip_circumference_contour": "height",
+        "thigh_left_circumference_tape": "height",
+        "thigh_left_circumference_contour": "height",
+        "thigh_right_circumference_tape": "height",
+        "thigh_right_circumference_contour": "height",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    },
+    "cl-b02-f26-average": {
+      "body": {
+        "age_years": 26.0,
+        "sex_morph": 1.0,
+        "muscle": 0.5,
+        "weight": 0.4,
+        "height": 0.38,
+        "proportions": 0.5
+      },
+      "measured": {
+        "stature": 1.633458,
+        "shoulder_joint_height": 1.317976,
+        "hip_joint_height": 0.831147,
+        "knee_joint_height": 0.461706,
+        "shoulder_joint_breadth": 0.304138,
+        "hip_joint_breadth": 0.184628,
+        "upper_arm_length_left": 0.257003,
+        "upper_arm_length_right": 0.257003,
+        "forearm_length_left": 0.221387,
+        "forearm_length_right": 0.221387,
+        "thigh_length_left": 0.372507,
+        "thigh_length_right": 0.372507,
+        "shank_length_left": 0.367239,
+        "shank_length_right": 0.367239,
+        "waist_circumference_tape": 0.707282,
+        "waist_circumference_contour": 0.707813,
+        "waist_loop_length": 0.709848,
+        "hip_circumference_tape": 0.937586,
+        "hip_circumference_contour": 0.965796,
+        "thigh_left_circumference_tape": 0.458359,
+        "thigh_left_circumference_contour": 0.458373,
+        "thigh_right_circumference_tape": 0.458359,
+        "thigh_right_circumference_contour": 0.458373,
+        "body_volume": 0.050574,
+        "total_closed_volume": 0.050629,
+        "body_surface_area": 1.547426
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          -0.000417,
+          0.000179,
+          1.089573,
+          -0.015914
+        ],
+        "shoulder_joint_height": [
+          -0.002483,
+          0.011875,
+          0.96408,
+          -0.003235
+        ],
+        "hip_joint_height": [
+          0.001949,
+          0.002698,
+          0.69371,
+          -0.046765
+        ],
+        "knee_joint_height": [
+          -0.00206,
+          0.006158,
+          0.344637,
+          -0.046944
+        ],
+        "shoulder_joint_breadth": [
+          0.003807,
+          0.011865,
+          0.129161,
+          -0.022521
+        ],
+        "hip_joint_breadth": [
+          -0.009081,
+          -0.005872,
+          0.072404,
+          0.003613
+        ],
+        "upper_arm_length_left": [
+          -0.003788,
+          0.009294,
+          0.206847,
+          -0.00292
+        ],
+        "upper_arm_length_right": [
+          -0.003788,
+          0.009294,
+          0.206847,
+          -0.00292
+        ],
+        "forearm_length_left": [
+          4.8e-05,
+          0.00121,
+          0.140507,
+          -0.011842
+        ],
+        "forearm_length_right": [
+          4.8e-05,
+          0.00121,
+          0.140507,
+          -0.011842
+        ],
+        "thigh_length_left": [
+          0.004094,
+          -0.002481,
+          0.349062,
+          -0.000219
+        ],
+        "thigh_length_right": [
+          0.004094,
+          -0.002481,
+          0.349062,
+          -0.000219
+        ],
+        "shank_length_left": [
+          -0.001761,
+          0.008512,
+          0.297509,
+          -0.054462
+        ],
+        "shank_length_right": [
+          -0.001761,
+          0.008512,
+          0.297509,
+          -0.054462
+        ],
+        "waist_circumference_tape": [
+          -0.079545,
+          0.116226,
+          0.289993,
+          0.072453
+        ],
+        "waist_circumference_contour": [
+          -0.079605,
+          0.116513,
+          0.290199,
+          0.072143
+        ],
+        "waist_loop_length": [
+          -0.072586,
+          0.105342,
+          0.290354,
+          0.072201
+        ],
+        "hip_circumference_tape": [
+          -0.076162,
+          0.13155,
+          0.366612,
+          0.020823
+        ],
+        "hip_circumference_contour": [
+          -0.073196,
+          0.157941,
+          0.377498,
+          0.022399
+        ],
+        "thigh_left_circumference_tape": [
+          0.009331,
+          0.109855,
+          0.151547,
+          -0.006615
+        ],
+        "thigh_left_circumference_contour": [
+          0.009335,
+          0.10984,
+          0.151563,
+          -0.006624
+        ],
+        "thigh_right_circumference_tape": [
+          0.009331,
+          0.109855,
+          0.151547,
+          -0.006615
+        ],
+        "thigh_right_circumference_contour": [
+          0.009335,
+          0.10984,
+          0.151563,
+          -0.006624
+        ],
+        "body_volume": [
+          -0.002227,
+          0.014131,
+          0.075131,
+          0.004468
+        ],
+        "total_closed_volume": [
+          -0.002227,
+          0.014128,
+          0.075203,
+          0.004468
+        ],
+        "body_surface_area": [
+          -0.021519,
+          0.206873,
+          1.686575,
+          0.074826
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 37.57,
+        "weight": 0.12,
+        "height": 0.72,
+        "proportions": 0.12
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2278.438,
+          220.293,
+          87.669,
+          38.207
+        ],
+        "condition_number": 59.63,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1089.689,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1091.222,
+            32.009,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1093.684,
+            43.689,
+            7.425,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1326.072,
+            126.004,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1101.325,
+            43.69,
+            25.003,
+            1.388
+          ],
+          "condition_number": 793.67,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            108.672,
+            14.794,
+            7.945,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            523.646,
+            43.453,
+            10.283,
+            0.428
+          ],
+          "condition_number": 1224.8,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "height",
+        "waist_circumference_contour": "height",
+        "waist_loop_length": "height",
+        "hip_circumference_tape": "height",
+        "hip_circumference_contour": "height",
+        "thigh_left_circumference_tape": "height",
+        "thigh_left_circumference_contour": "height",
+        "thigh_right_circumference_tape": "height",
+        "thigh_right_circumference_contour": "height",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    },
+    "cl-b03-m47-heavy": {
+      "body": {
+        "age_years": 47.0,
+        "sex_morph": 0.0,
+        "muscle": 0.35,
+        "weight": 0.95,
+        "height": 0.32,
+        "proportions": 0.4
+      },
+      "measured": {
+        "stature": 1.699358,
+        "shoulder_joint_height": 1.378773,
+        "hip_joint_height": 0.872286,
+        "knee_joint_height": 0.498637,
+        "shoulder_joint_breadth": 0.358774,
+        "hip_joint_breadth": 0.207499,
+        "upper_arm_length_left": 0.26833,
+        "upper_arm_length_right": 0.26833,
+        "forearm_length_left": 0.242166,
+        "forearm_length_right": 0.242166,
+        "thigh_length_left": 0.378133,
+        "thigh_length_right": 0.378133,
+        "shank_length_left": 0.408482,
+        "shank_length_right": 0.408482,
+        "waist_circumference_tape": 0.993955,
+        "waist_circumference_contour": 0.996231,
+        "waist_loop_length": 1.003994,
+        "hip_circumference_tape": 1.078263,
+        "hip_circumference_contour": 1.107784,
+        "thigh_left_circumference_tape": 0.556856,
+        "thigh_left_circumference_contour": 0.556899,
+        "thigh_right_circumference_tape": 0.556856,
+        "thigh_right_circumference_contour": 0.556899,
+        "body_volume": 0.082485,
+        "total_closed_volume": 0.082541,
+        "body_surface_area": 1.954019
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          0.0,
+          0.0,
+          1.088798,
+          0.0
+        ],
+        "shoulder_joint_height": [
+          0.000492,
+          0.005183,
+          0.959363,
+          0.000294
+        ],
+        "hip_joint_height": [
+          0.041789,
+          -0.013898,
+          0.685821,
+          -0.036555
+        ],
+        "knee_joint_height": [
+          -0.015424,
+          0.00681,
+          0.341888,
+          -0.028886
+        ],
+        "shoulder_joint_breadth": [
+          -0.034873,
+          0.021224,
+          0.133844,
+          -0.091859
+        ],
+        "hip_joint_breadth": [
+          -0.053018,
+          0.030906,
+          0.075478,
+          0.011233
+        ],
+        "upper_arm_length_left": [
+          -0.00795,
+          0.006395,
+          0.202142,
+          -0.000527
+        ],
+        "upper_arm_length_right": [
+          -0.00795,
+          0.006395,
+          0.202142,
+          -0.000527
+        ],
+        "forearm_length_left": [
+          0.022107,
+          -0.010635,
+          0.141582,
+          0.007777
+        ],
+        "forearm_length_right": [
+          0.022107,
+          -0.010635,
+          0.141582,
+          0.007777
+        ],
+        "thigh_length_left": [
+          0.057972,
+          -0.021575,
+          0.343581,
+          -0.007629
+        ],
+        "thigh_length_right": [
+          0.057972,
+          -0.021575,
+          0.343581,
+          -0.007629
+        ],
+        "shank_length_left": [
+          -0.009593,
+          0.004753,
+          0.29445,
+          -0.029159
+        ],
+        "shank_length_right": [
+          -0.009593,
+          0.004753,
+          0.29445,
+          -0.029159
+        ],
+        "waist_circumference_tape": [
+          -0.737939,
+          0.327326,
+          0.303375,
+          0.052084
+        ],
+        "waist_circumference_contour": [
+          -0.745576,
+          0.331571,
+          0.302859,
+          0.051699
+        ],
+        "waist_loop_length": [
+          -0.713054,
+          0.323562,
+          0.302592,
+          0.053319
+        ],
+        "hip_circumference_tape": [
+          -0.465273,
+          0.228691,
+          0.384335,
+          0.049643
+        ],
+        "hip_circumference_contour": [
+          -0.406013,
+          0.212866,
+          0.393513,
+          0.047893
+        ],
+        "thigh_left_circumference_tape": [
+          -0.238752,
+          0.096454,
+          0.169946,
+          -0.021092
+        ],
+        "thigh_left_circumference_contour": [
+          -0.238411,
+          0.096429,
+          0.170045,
+          -0.021078
+        ],
+        "thigh_right_circumference_tape": [
+          -0.238752,
+          0.096454,
+          0.169946,
+          -0.021092
+        ],
+        "thigh_right_circumference_contour": [
+          -0.238411,
+          0.096429,
+          0.170045,
+          -0.021078
+        ],
+        "body_volume": [
+          -0.083962,
+          0.036032,
+          0.108594,
+          -0.002947
+        ],
+        "total_closed_volume": [
+          -0.083962,
+          0.036032,
+          0.108671,
+          -0.002947
+        ],
+        "body_surface_area": [
+          -0.734375,
+          0.353173,
+          1.958767,
+          -0.075314
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 0.58,
+        "weight": 0.1,
+        "height": 0.92,
+        "proportions": 0.01
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2770.897,
+          1014.046,
+          114.34,
+          21.791
+        ],
+        "condition_number": 127.16,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1088.798,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1090.525,
+            161.535,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1093.318,
+            191.658,
+            4.378,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1689.143,
+            589.246,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1101.609,
+            194.976,
+            92.441,
+            3.563
+          ],
+          "condition_number": 309.2,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            222.443,
+            29.741,
+            8.726,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            517.216,
+            58.266,
+            18.874,
+            2.829
+          ],
+          "condition_number": 182.81,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "muscle",
+        "waist_circumference_contour": "muscle",
+        "waist_loop_length": "muscle",
+        "hip_circumference_tape": "muscle",
+        "hip_circumference_contour": "muscle",
+        "thigh_left_circumference_tape": "muscle",
+        "thigh_left_circumference_contour": "muscle",
+        "thigh_right_circumference_tape": "muscle",
+        "thigh_right_circumference_contour": "muscle",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    },
+    "cl-b04-f36-athletic": {
+      "body": {
+        "age_years": 36.0,
+        "sex_morph": 1.0,
+        "muscle": 0.9,
+        "weight": 0.55,
+        "height": 0.45,
+        "proportions": 0.65
+      },
+      "measured": {
+        "stature": 1.712904,
+        "shoulder_joint_height": 1.388437,
+        "hip_joint_height": 0.873919,
+        "knee_joint_height": 0.478429,
+        "shoulder_joint_breadth": 0.314663,
+        "hip_joint_breadth": 0.195758,
+        "upper_arm_length_left": 0.269606,
+        "upper_arm_length_right": 0.269606,
+        "forearm_length_left": 0.230704,
+        "forearm_length_right": 0.230704,
+        "thigh_length_left": 0.398395,
+        "thigh_length_right": 0.398395,
+        "shank_length_left": 0.379293,
+        "shank_length_right": 0.379293,
+        "waist_circumference_tape": 0.715135,
+        "waist_circumference_contour": 0.716501,
+        "waist_loop_length": 0.719122,
+        "hip_circumference_tape": 0.943823,
+        "hip_circumference_contour": 0.974564,
+        "thigh_left_circumference_tape": 0.507951,
+        "thigh_left_circumference_contour": 0.507974,
+        "thigh_right_circumference_tape": 0.507951,
+        "thigh_right_circumference_contour": 0.507974,
+        "body_volume": 0.05924,
+        "total_closed_volume": 0.059302,
+        "body_surface_area": 1.721176
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          0.01514,
+          0.122786,
+          1.078248,
+          -0.015855
+        ],
+        "shoulder_joint_height": [
+          0.005702,
+          0.112664,
+          0.950416,
+          -0.003205
+        ],
+        "hip_joint_height": [
+          0.002213,
+          0.082185,
+          0.680281,
+          -0.046799
+        ],
+        "knee_joint_height": [
+          -0.002997,
+          0.043408,
+          0.338622,
+          -0.046961
+        ],
+        "shoulder_joint_breadth": [
+          0.010656,
+          0.045299,
+          0.131495,
+          -0.022704
+        ],
+        "hip_joint_breadth": [
+          0.01173,
+          0.019861,
+          0.074052,
+          0.003533
+        ],
+        "upper_arm_length_left": [
+          -0.005772,
+          0.020273,
+          0.201593,
+          -0.00284
+        ],
+        "upper_arm_length_right": [
+          -0.005771,
+          0.020284,
+          0.201592,
+          -0.00284
+        ],
+        "forearm_length_left": [
+          0.002491,
+          0.012572,
+          0.139533,
+          -0.011855
+        ],
+        "forearm_length_right": [
+          0.002491,
+          0.012572,
+          0.139533,
+          -0.011855
+        ],
+        "thigh_length_left": [
+          0.004886,
+          0.038544,
+          0.341852,
+          -0.000262
+        ],
+        "thigh_length_right": [
+          0.004886,
+          0.038544,
+          0.341852,
+          -0.000262
+        ],
+        "shank_length_left": [
+          -0.004057,
+          0.037213,
+          0.291677,
+          -0.054461
+        ],
+        "shank_length_right": [
+          -0.004057,
+          0.037213,
+          0.291677,
+          -0.054461
+        ],
+        "waist_circumference_tape": [
+          -0.101847,
+          0.040774,
+          0.297138,
+          0.068249
+        ],
+        "waist_circumference_contour": [
+          -0.098185,
+          0.045737,
+          0.297291,
+          0.067801
+        ],
+        "waist_loop_length": [
+          -0.091308,
+          0.039103,
+          0.296137,
+          0.065691
+        ],
+        "hip_circumference_tape": [
+          -0.101462,
+          0.074538,
+          0.37558,
+          0.022345
+        ],
+        "hip_circumference_contour": [
+          -0.099879,
+          0.073241,
+          0.386217,
+          0.025565
+        ],
+        "thigh_left_circumference_tape": [
+          0.069704,
+          0.138032,
+          0.152712,
+          -0.007633
+        ],
+        "thigh_left_circumference_contour": [
+          0.069771,
+          0.138005,
+          0.152645,
+          -0.007629
+        ],
+        "thigh_right_circumference_tape": [
+          0.069704,
+          0.138032,
+          0.152712,
+          -0.007633
+        ],
+        "thigh_right_circumference_contour": [
+          0.069771,
+          0.138005,
+          0.152645,
+          -0.007629
+        ],
+        "body_volume": [
+          0.001165,
+          0.033315,
+          0.084092,
+          0.00463
+        ],
+        "total_closed_volume": [
+          0.00117,
+          0.033324,
+          0.084171,
+          0.00463
+        ],
+        "body_surface_area": [
+          0.057373,
+          0.511502,
+          1.777608,
+          0.078058
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 0.05,
+        "weight": 0.15,
+        "height": 0.77,
+        "proportions": 0.6
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2387.112,
+          297.898,
+          103.325,
+          67.81
+        ],
+        "condition_number": 35.2,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1085.438,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1087.067,
+            25.697,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1089.72,
+            33.656,
+            6.924,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1401.108,
+            188.364,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1098.209,
+            41.478,
+            29.114,
+            3.561
+          ],
+          "condition_number": 308.4,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            106.526,
+            31.486,
+            6.935,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            516.458,
+            43.278,
+            7.844,
+            4.217
+          ],
+          "condition_number": 122.47,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "height",
+        "waist_circumference_contour": "height",
+        "waist_loop_length": "height",
+        "hip_circumference_tape": "height",
+        "hip_circumference_contour": "height",
+        "thigh_left_circumference_tape": "height",
+        "thigh_left_circumference_contour": "height",
+        "thigh_right_circumference_tape": "height",
+        "thigh_right_circumference_contour": "height",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    },
+    "cl-b05-m79-short-slight": {
+      "body": {
+        "age_years": 79.0,
+        "sex_morph": 0.0,
+        "muscle": 0.2,
+        "weight": 0.3,
+        "height": 0.18,
+        "proportions": 0.3
+      },
+      "measured": {
+        "stature": 1.540073,
+        "shoulder_joint_height": 1.238683,
+        "hip_joint_height": 0.786202,
+        "knee_joint_height": 0.451919,
+        "shoulder_joint_breadth": 0.332722,
+        "hip_joint_breadth": 0.178413,
+        "upper_arm_length_left": 0.236002,
+        "upper_arm_length_right": 0.236002,
+        "forearm_length_left": 0.215936,
+        "forearm_length_right": 0.215936,
+        "thigh_length_left": 0.339287,
+        "thigh_length_right": 0.339287,
+        "shank_length_left": 0.36863,
+        "shank_length_right": 0.36863,
+        "waist_circumference_tape": 0.754019,
+        "waist_circumference_contour": 0.75558,
+        "waist_loop_length": 0.767619,
+        "hip_circumference_tape": 0.8793,
+        "hip_circumference_contour": 0.914973,
+        "thigh_left_circumference_tape": 0.438403,
+        "thigh_left_circumference_contour": 0.438463,
+        "thigh_right_circumference_tape": 0.438403,
+        "thigh_right_circumference_contour": 0.438463,
+        "body_volume": 0.048821,
+        "total_closed_volume": 0.048867,
+        "body_surface_area": 1.458657
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          0.0,
+          0.0,
+          1.088798,
+          0.0
+        ],
+        "shoulder_joint_height": [
+          0.00071,
+          -0.001807,
+          0.959363,
+          7.5e-05
+        ],
+        "hip_joint_height": [
+          -0.002642,
+          -0.001409,
+          0.685821,
+          -0.035605
+        ],
+        "knee_joint_height": [
+          -0.00808,
+          -0.01111,
+          0.341871,
+          -0.028886
+        ],
+        "shoulder_joint_breadth": [
+          0.018168,
+          0.01608,
+          0.133844,
+          -0.09217
+        ],
+        "hip_joint_breadth": [
+          -0.005819,
+          0.026049,
+          0.075478,
+          0.008636
+        ],
+        "upper_arm_length_left": [
+          -0.011433,
+          -0.013665,
+          0.201953,
+          -0.0007
+        ],
+        "upper_arm_length_right": [
+          -0.011433,
+          -0.013665,
+          0.201953,
+          -0.0007
+        ],
+        "forearm_length_left": [
+          0.009593,
+          0.012449,
+          0.141243,
+          0.007758
+        ],
+        "forearm_length_right": [
+          0.009593,
+          0.012449,
+          0.141243,
+          0.007758
+        ],
+        "thigh_length_left": [
+          0.006708,
+          0.008587,
+          0.34306,
+          -0.006511
+        ],
+        "thigh_length_right": [
+          0.006708,
+          0.008587,
+          0.34306,
+          -0.006511
+        ],
+        "shank_length_left": [
+          -0.006001,
+          -0.00803,
+          0.294508,
+          -0.029133
+        ],
+        "shank_length_right": [
+          -0.006001,
+          -0.00803,
+          0.294508,
+          -0.029133
+        ],
+        "waist_circumference_tape": [
+          -0.011155,
+          0.415616,
+          0.304695,
+          0.051365
+        ],
+        "waist_circumference_contour": [
+          -0.009765,
+          0.415872,
+          0.304882,
+          0.051293
+        ],
+        "waist_loop_length": [
+          0.009776,
+          0.421639,
+          0.301516,
+          0.052144
+        ],
+        "hip_circumference_tape": [
+          0.017879,
+          0.311102,
+          0.381745,
+          0.047083
+        ],
+        "hip_circumference_contour": [
+          0.022901,
+          0.335067,
+          0.389779,
+          0.046493
+        ],
+        "thigh_left_circumference_tape": [
+          0.082663,
+          0.257568,
+          0.176148,
+          -0.01459
+        ],
+        "thigh_left_circumference_contour": [
+          0.082423,
+          0.257079,
+          0.176037,
+          -0.014721
+        ],
+        "thigh_right_circumference_tape": [
+          0.082663,
+          0.257568,
+          0.176148,
+          -0.01459
+        ],
+        "thigh_right_circumference_contour": [
+          0.082423,
+          0.257079,
+          0.176037,
+          -0.014721
+        ],
+        "body_volume": [
+          0.007502,
+          0.032829,
+          0.074565,
+          -0.002146
+        ],
+        "total_closed_volume": [
+          0.007504,
+          0.032831,
+          0.074632,
+          -0.002146
+        ],
+        "body_surface_area": [
+          0.132341,
+          0.402541,
+          1.650424,
+          -0.068309
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 0.04,
+        "weight": 0.12,
+        "height": 0.75,
+        "proportions": 0.01
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2280.582,
+          489.147,
+          117.762,
+          52.317
+        ],
+        "condition_number": 43.59,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1088.798,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1090.512,
+            83.654,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1093.209,
+            104.357,
+            4.416,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1333.972,
+            275.419,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1101.437,
+            104.543,
+            94.358,
+            4.382
+          ],
+          "condition_number": 251.36,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            154.934,
+            21.203,
+            16.07,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            515.294,
+            32.104,
+            18.331,
+            0.046
+          ],
+          "condition_number": 11147.89,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "weight",
+        "waist_circumference_contour": "weight",
+        "waist_loop_length": "weight",
+        "hip_circumference_tape": "height",
+        "hip_circumference_contour": "height",
+        "thigh_left_circumference_tape": "weight",
+        "thigh_left_circumference_contour": "weight",
+        "thigh_right_circumference_tape": "weight",
+        "thigh_right_circumference_contour": "weight",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    },
+    "cl-b06-f71-heavy": {
+      "body": {
+        "age_years": 71.0,
+        "sex_morph": 1.0,
+        "muscle": 0.25,
+        "weight": 0.85,
+        "height": 0.28,
+        "proportions": 0.35
+      },
+      "measured": {
+        "stature": 1.523852,
+        "shoulder_joint_height": 1.221732,
+        "hip_joint_height": 0.766834,
+        "knee_joint_height": 0.43164,
+        "shoulder_joint_breadth": 0.298067,
+        "hip_joint_breadth": 0.194007,
+        "upper_arm_length_left": 0.237852,
+        "upper_arm_length_right": 0.237852,
+        "forearm_length_left": 0.208157,
+        "forearm_length_right": 0.208157,
+        "thigh_length_left": 0.337465,
+        "thigh_length_right": 0.337465,
+        "shank_length_left": 0.343754,
+        "shank_length_right": 0.343754,
+        "waist_circumference_tape": 0.848097,
+        "waist_circumference_contour": 0.848987,
+        "waist_loop_length": 0.84576,
+        "hip_circumference_tape": 1.03632,
+        "hip_circumference_contour": 1.057624,
+        "thigh_left_circumference_tape": 0.524407,
+        "thigh_left_circumference_contour": 0.524454,
+        "thigh_right_circumference_tape": 0.524407,
+        "thigh_right_circumference_contour": 0.524454,
+        "body_volume": 0.057417,
+        "total_closed_volume": 0.057465,
+        "body_surface_area": 1.540283
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          6e-05,
+          -0.000119,
+          1.089454,
+          -0.015914
+        ],
+        "shoulder_joint_height": [
+          0.001119,
+          -0.001426,
+          0.960696,
+          -0.003203
+        ],
+        "hip_joint_height": [
+          -3.9e-05,
+          -0.000437,
+          0.688144,
+          -0.046645
+        ],
+        "knee_joint_height": [
+          0.01507,
+          -0.010938,
+          0.342607,
+          -0.046944
+        ],
+        "shoulder_joint_breadth": [
+          -0.015035,
+          0.022439,
+          0.132384,
+          -0.022682
+        ],
+        "hip_joint_breadth": [
+          -0.031387,
+          0.018535,
+          0.074519,
+          0.003358
+        ],
+        "upper_arm_length_left": [
+          -0.005918,
+          0.00109,
+          0.203915,
+          -0.002841
+        ],
+        "upper_arm_length_right": [
+          -0.005918,
+          0.00109,
+          0.203915,
+          -0.002841
+        ],
+        "forearm_length_left": [
+          0.005237,
+          -0.005449,
+          0.141095,
+          -0.011886
+        ],
+        "forearm_length_right": [
+          0.005237,
+          -0.005449,
+          0.141095,
+          -0.011886
+        ],
+        "thigh_length_left": [
+          -0.012681,
+          0.009128,
+          0.345853,
+          -4.9e-05
+        ],
+        "thigh_length_right": [
+          -0.012681,
+          0.009128,
+          0.345853,
+          -4.9e-05
+        ],
+        "shank_length_left": [
+          0.012516,
+          -0.009282,
+          0.295223,
+          -0.054333
+        ],
+        "shank_length_right": [
+          0.012516,
+          -0.009282,
+          0.295223,
+          -0.054333
+        ],
+        "waist_circumference_tape": [
+          -0.535899,
+          0.393553,
+          0.29308,
+          0.063891
+        ],
+        "waist_circumference_contour": [
+          -0.534528,
+          0.393306,
+          0.293037,
+          0.063295
+        ],
+        "waist_loop_length": [
+          -0.52259,
+          0.392295,
+          0.295868,
+          0.068805
+        ],
+        "hip_circumference_tape": [
+          -0.281816,
+          0.24086,
+          0.375757,
+          0.026093
+        ],
+        "hip_circumference_contour": [
+          -0.258414,
+          0.224656,
+          0.385238,
+          0.029046
+        ],
+        "thigh_left_circumference_tape": [
+          -0.186935,
+          0.132471,
+          0.151559,
+          -0.003699
+        ],
+        "thigh_left_circumference_contour": [
+          -0.187105,
+          0.132606,
+          0.151591,
+          -0.003739
+        ],
+        "thigh_right_circumference_tape": [
+          -0.186935,
+          0.132471,
+          0.151559,
+          -0.003699
+        ],
+        "thigh_right_circumference_contour": [
+          -0.187105,
+          0.132606,
+          0.151591,
+          -0.003739
+        ],
+        "body_volume": [
+          -0.042491,
+          0.034285,
+          0.084853,
+          0.005048
+        ],
+        "total_closed_volume": [
+          -0.042492,
+          0.034287,
+          0.084921,
+          0.005048
+        ],
+        "body_surface_area": [
+          -0.440164,
+          0.371324,
+          1.726641,
+          0.069406
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 0.17,
+        "weight": 0.1,
+        "height": 0.79,
+        "proportions": 0.12
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2410.05,
+          732.792,
+          88.051,
+          19.169
+        ],
+        "condition_number": 125.73,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1089.57,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1091.158,
+            133.486,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1093.783,
+            152.421,
+            4.901,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1425.208,
+            420.235,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1101.842,
+            154.003,
+            24.462,
+            4.05
+          ],
+          "condition_number": 272.05,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            185.44,
+            32.583,
+            4.873,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            519.156,
+            48.694,
+            6.611,
+            1.818
+          ],
+          "condition_number": 285.55,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "muscle",
+        "waist_circumference_contour": "muscle",
+        "waist_loop_length": "muscle",
+        "hip_circumference_tape": "height",
+        "hip_circumference_contour": "height",
+        "thigh_left_circumference_tape": "muscle",
+        "thigh_left_circumference_contour": "muscle",
+        "thigh_right_circumference_tape": "muscle",
+        "thigh_right_circumference_contour": "muscle",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    },
+    "reference-male-30": {
+      "body": {
+        "age_years": 30.0,
+        "sex_morph": 0.0,
+        "muscle": 0.5,
+        "weight": 0.5,
+        "height": 0.5,
+        "proportions": 0.5
+      },
+      "measured": {
+        "stature": 1.897515,
+        "shoulder_joint_height": 1.550152,
+        "hip_joint_height": 0.998237,
+        "knee_joint_height": 0.554493,
+        "shoulder_joint_breadth": 0.366933,
+        "hip_joint_breadth": 0.207002,
+        "upper_arm_length_left": 0.302147,
+        "upper_arm_length_right": 0.302147,
+        "forearm_length_left": 0.276243,
+        "forearm_length_right": 0.276243,
+        "thigh_length_left": 0.448705,
+        "thigh_length_right": 0.448705,
+        "shank_length_left": 0.456753,
+        "shank_length_right": 0.456753,
+        "waist_circumference_tape": 0.868725,
+        "waist_circumference_contour": 0.870458,
+        "waist_loop_length": 0.888286,
+        "hip_circumference_tape": 1.028681,
+        "hip_circumference_contour": 1.066998,
+        "thigh_left_circumference_tape": 0.545647,
+        "thigh_left_circumference_contour": 0.54569,
+        "thigh_right_circumference_tape": 0.545647,
+        "thigh_right_circumference_contour": 0.54569,
+        "body_volume": 0.083381,
+        "total_closed_volume": 0.083452,
+        "body_surface_area": 2.142983
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          0.0,
+          0.0,
+          1.089633,
+          0.0
+        ],
+        "shoulder_joint_height": [
+          -0.001664,
+          0.001938,
+          0.959363,
+          0.000315
+        ],
+        "hip_joint_height": [
+          -0.001928,
+          0.000797,
+          0.685821,
+          -0.037355
+        ],
+        "knee_joint_height": [
+          -0.000913,
+          0.00152,
+          0.341888,
+          -0.028886
+        ],
+        "shoulder_joint_breadth": [
+          0.004474,
+          0.005344,
+          0.133844,
+          -0.091182
+        ],
+        "hip_joint_breadth": [
+          -0.011335,
+          0.02075,
+          0.075478,
+          0.013153
+        ],
+        "upper_arm_length_left": [
+          -0.002723,
+          0.001672,
+          0.202275,
+          -0.000898
+        ],
+        "upper_arm_length_right": [
+          -0.002723,
+          0.001672,
+          0.202275,
+          -0.000898
+        ],
+        "forearm_length_left": [
+          0.000206,
+          -0.002213,
+          0.141647,
+          0.007813
+        ],
+        "forearm_length_right": [
+          0.000206,
+          -0.002213,
+          0.141647,
+          0.007813
+        ],
+        "thigh_length_left": [
+          -0.000705,
+          -0.002085,
+          0.343729,
+          -0.008567
+        ],
+        "thigh_length_right": [
+          -0.000705,
+          -0.002085,
+          0.343729,
+          -0.008567
+        ],
+        "shank_length_left": [
+          -0.000895,
+          0.001411,
+          0.294354,
+          -0.029199
+        ],
+        "shank_length_right": [
+          -0.000895,
+          0.001411,
+          0.294354,
+          -0.029199
+        ],
+        "waist_circumference_tape": [
+          -0.106788,
+          0.145778,
+          0.304609,
+          0.052843
+        ],
+        "waist_circumference_contour": [
+          -0.104834,
+          0.145985,
+          0.304826,
+          0.052606
+        ],
+        "waist_loop_length": [
+          -0.090332,
+          0.145056,
+          0.303642,
+          0.052825
+        ],
+        "hip_circumference_tape": [
+          -0.11264,
+          0.107915,
+          0.384535,
+          0.049853
+        ],
+        "hip_circumference_contour": [
+          -0.128379,
+          0.109422,
+          0.394818,
+          0.045596
+        ],
+        "thigh_left_circumference_tape": [
+          -0.015799,
+          0.062735,
+          0.174587,
+          -0.024185
+        ],
+        "thigh_left_circumference_contour": [
+          -0.015764,
+          0.062733,
+          0.174719,
+          -0.024095
+        ],
+        "thigh_right_circumference_tape": [
+          -0.015799,
+          0.062735,
+          0.174587,
+          -0.024185
+        ],
+        "thigh_right_circumference_contour": [
+          -0.015764,
+          0.062733,
+          0.174719,
+          -0.024095
+        ],
+        "body_volume": [
+          -0.011563,
+          0.014119,
+          0.107192,
+          -0.003699
+        ],
+        "total_closed_volume": [
+          -0.011563,
+          0.014119,
+          0.107282,
+          -0.003699
+        ],
+        "body_surface_area": [
+          -0.105711,
+          0.154067,
+          2.013589,
+          -0.08437
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 131.12,
+        "weight": 29.62,
+        "height": 0.91,
+        "proportions": 0.03
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2580.09,
+          218.374,
+          115.448,
+          19.559
+        ],
+        "condition_number": 131.91,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1089.633,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1091.336,
+            37.596,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1094.05,
+            49.538,
+            4.165,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1534.112,
+            132.256,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1102.25,
+            92.395,
+            46.739,
+            4.055
+          ],
+          "condition_number": 271.84,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            115.358,
+            12.108,
+            8.534,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            515.948,
+            23.836,
+            3.647,
+            0.323
+          ],
+          "condition_number": 1597.09,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "height",
+        "waist_circumference_contour": "height",
+        "waist_loop_length": "height",
+        "hip_circumference_tape": "height",
+        "hip_circumference_contour": "height",
+        "thigh_left_circumference_tape": "height",
+        "thigh_left_circumference_contour": "height",
+        "thigh_right_circumference_tape": "height",
+        "thigh_right_circumference_contour": "height",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    },
+    "reference-female-30": {
+      "body": {
+        "age_years": 30.0,
+        "sex_morph": 1.0,
+        "muscle": 0.5,
+        "weight": 0.5,
+        "height": 0.5,
+        "proportions": 0.5
+      },
+      "measured": {
+        "stature": 1.764031,
+        "shoulder_joint_height": 1.435102,
+        "hip_joint_height": 0.915079,
+        "knee_joint_height": 0.503908,
+        "shoulder_joint_breadth": 0.320198,
+        "hip_joint_breadth": 0.192632,
+        "upper_arm_length_left": 0.283004,
+        "upper_arm_length_right": 0.283004,
+        "forearm_length_left": 0.238466,
+        "forearm_length_right": 0.238466,
+        "thigh_length_left": 0.414328,
+        "thigh_length_right": 0.414328,
+        "shank_length_left": 0.404032,
+        "shank_length_right": 0.404032,
+        "waist_circumference_tape": 0.753493,
+        "waist_circumference_contour": 0.754118,
+        "waist_loop_length": 0.755186,
+        "hip_circumference_tape": 0.994247,
+        "hip_circumference_contour": 1.026571,
+        "thigh_left_circumference_tape": 0.486888,
+        "thigh_left_circumference_contour": 0.486905,
+        "thigh_right_circumference_tape": 0.486888,
+        "thigh_right_circumference_contour": 0.486905,
+        "body_volume": 0.061631,
+        "total_closed_volume": 0.061694,
+        "body_surface_area": 1.778391
+      },
+      "jacobian_central_si_per_control_unit": {
+        "stature": [
+          0.0,
+          0.0,
+          1.089633,
+          -0.015914
+        ],
+        "shoulder_joint_height": [
+          -0.001386,
+          0.003441,
+          0.965591,
+          -0.003203
+        ],
+        "hip_joint_height": [
+          0.001602,
+          -0.002063,
+          0.696196,
+          -0.04664
+        ],
+        "knee_joint_height": [
+          -0.002619,
+          0.00189,
+          0.345543,
+          -0.046944
+        ],
+        "shoulder_joint_breadth": [
+          0.002427,
+          0.012298,
+          0.127722,
+          -0.022727
+        ],
+        "hip_joint_breadth": [
+          -0.014995,
+          0.011694,
+          0.071459,
+          0.003369
+        ],
+        "upper_arm_length_left": [
+          -0.002867,
+          0.001436,
+          0.208339,
+          -0.002828
+        ],
+        "upper_arm_length_right": [
+          -0.002867,
+          0.001436,
+          0.208339,
+          -0.002828
+        ],
+        "forearm_length_left": [
+          0.000633,
+          0.000306,
+          0.14084,
+          -0.011852
+        ],
+        "forearm_length_right": [
+          0.000633,
+          0.000306,
+          0.14084,
+          -0.011852
+        ],
+        "thigh_length_left": [
+          0.004791,
+          -0.003935,
+          0.350677,
+          -6.2e-05
+        ],
+        "thigh_length_right": [
+          0.004791,
+          -0.003935,
+          0.350677,
+          -6.2e-05
+        ],
+        "shank_length_left": [
+          -0.002721,
+          0.002994,
+          0.298493,
+          -0.054441
+        ],
+        "shank_length_right": [
+          -0.002721,
+          0.002994,
+          0.298493,
+          -0.054441
+        ],
+        "waist_circumference_tape": [
+          -0.126174,
+          0.132465,
+          0.286227,
+          0.072943
+        ],
+        "waist_circumference_contour": [
+          -0.125987,
+          0.133365,
+          0.2867,
+          0.072733
+        ],
+        "waist_loop_length": [
+          -0.120994,
+          0.126331,
+          0.287222,
+          0.074077
+        ],
+        "hip_circumference_tape": [
+          -0.134391,
+          0.147393,
+          0.361135,
+          0.020096
+        ],
+        "hip_circumference_contour": [
+          -0.13322,
+          0.154524,
+          0.372244,
+          0.021632
+        ],
+        "thigh_left_circumference_tape": [
+          -0.025482,
+          0.102803,
+          0.150307,
+          -0.006539
+        ],
+        "thigh_left_circumference_contour": [
+          -0.025464,
+          0.102806,
+          0.150351,
+          -0.006532
+        ],
+        "thigh_right_circumference_tape": [
+          -0.025482,
+          0.102803,
+          0.150307,
+          -0.006539
+        ],
+        "thigh_right_circumference_contour": [
+          -0.025464,
+          0.102806,
+          0.150351,
+          -0.006532
+        ],
+        "body_volume": [
+          -0.007,
+          0.01549,
+          0.085156,
+          0.005119
+        ],
+        "total_closed_volume": [
+          -0.007,
+          0.01549,
+          0.085235,
+          0.005119
+        ],
+        "body_surface_area": [
+          -0.083569,
+          0.206099,
+          1.801998,
+          0.080277
+        ]
+      },
+      "one_sided_slope_change_max_tolerance_units_per_control_unit": {
+        "muscle": 116.76,
+        "weight": 37.53,
+        "height": 0.76,
+        "proportions": 0.12
+      },
+      "full_target_set": {
+        "singular_values_tolerance_units_per_control_unit": [
+          2373.285,
+          256.202,
+          86.943,
+          38.017
+        ],
+        "condition_number": 62.43,
+        "directions_resolving_more_than_one_tolerance_per_unit": 4,
+        "null_space_dimension": 0
+      },
+      "partial_sets": {
+        "stature": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1089.749,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 1,
+          "null_space_dimension": 3
+        },
+        "stature+waist": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1091.242,
+            39.651,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1093.633,
+            55.79,
+            7.696,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "stature+volume": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1387.044,
+            142.599,
+            0.0,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 2,
+          "null_space_dimension": 2
+        },
+        "stature+waist+hip+shoulders": {
+          "singular_values_tolerance_units_per_control_unit": [
+            1101.108,
+            55.805,
+            25.165,
+            2.563
+          ],
+          "condition_number": 429.55,
+          "directions_resolving_more_than_one_tolerance_per_unit": 4,
+          "null_space_dimension": 0
+        },
+        "girths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            113.131,
+            12.45,
+            7.309,
+            0.0
+          ],
+          "condition_number": null,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 1
+        },
+        "lengths only": {
+          "singular_values_tolerance_units_per_control_unit": [
+            525.899,
+            43.481,
+            5.556,
+            0.505
+          ],
+          "condition_number": 1041.27,
+          "directions_resolving_more_than_one_tolerance_per_unit": 3,
+          "null_space_dimension": 0
+        }
+      },
+      "dominant_control": {
+        "stature": "height",
+        "shoulder_joint_height": "height",
+        "hip_joint_height": "height",
+        "knee_joint_height": "height",
+        "shoulder_joint_breadth": "height",
+        "hip_joint_breadth": "height",
+        "upper_arm_length_left": "height",
+        "upper_arm_length_right": "height",
+        "forearm_length_left": "height",
+        "forearm_length_right": "height",
+        "thigh_length_left": "height",
+        "thigh_length_right": "height",
+        "shank_length_left": "height",
+        "shank_length_right": "height",
+        "waist_circumference_tape": "height",
+        "waist_circumference_contour": "height",
+        "waist_loop_length": "height",
+        "hip_circumference_tape": "height",
+        "hip_circumference_contour": "height",
+        "thigh_left_circumference_tape": "height",
+        "thigh_left_circumference_contour": "height",
+        "thigh_right_circumference_tape": "height",
+        "thigh_right_circumference_contour": "height",
+        "body_volume": "height",
+        "total_closed_volume": "height",
+        "body_surface_area": "height"
+      }
+    }
+  },
+  "redundant_pairs_parallel_rows_at_every_point": [
+    {
+      "a": "stature",
+      "b": "shoulder_joint_height",
+      "min_abs_cosine_over_points": 0.99986
+    },
+    {
+      "a": "upper_arm_length_left",
+      "b": "upper_arm_length_right",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "forearm_length_left",
+      "b": "forearm_length_right",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "thigh_length_left",
+      "b": "thigh_length_right",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "shank_length_left",
+      "b": "shank_length_right",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "waist_circumference_tape",
+      "b": "waist_circumference_contour",
+      "min_abs_cosine_over_points": 0.99971
+    },
+    {
+      "a": "waist_circumference_contour",
+      "b": "waist_loop_length",
+      "min_abs_cosine_over_points": 0.999217
+    },
+    {
+      "a": "thigh_left_circumference_tape",
+      "b": "thigh_left_circumference_contour",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "thigh_left_circumference_tape",
+      "b": "thigh_right_circumference_tape",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "thigh_left_circumference_tape",
+      "b": "thigh_right_circumference_contour",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "thigh_left_circumference_contour",
+      "b": "thigh_right_circumference_tape",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "thigh_left_circumference_contour",
+      "b": "thigh_right_circumference_contour",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "thigh_right_circumference_tape",
+      "b": "thigh_right_circumference_contour",
+      "min_abs_cosine_over_points": 1.0
+    },
+    {
+      "a": "body_volume",
+      "b": "total_closed_volume",
+      "min_abs_cosine_over_points": 1.0
+    }
+  ],
+  "curvature_within_cell": {
+    "cl-b01-m22-lean-tall": {
+      "note": "max |second difference| over a 0.04 span of one control (SI units)",
+      "muscle": {
+        "stature": 0.0,
+        "shoulder_joint_height": 0.0,
+        "hip_joint_height": 0.0,
+        "knee_joint_height": 0.0,
+        "shoulder_joint_breadth": 0.0,
+        "hip_joint_breadth": 0.0,
+        "upper_arm_length_left": 4.7e-08,
+        "upper_arm_length_right": 4.7e-08,
+        "forearm_length_left": 1.3e-08,
+        "forearm_length_right": 1.3e-08,
+        "thigh_length_left": 3.64e-07,
+        "thigh_length_right": 3.64e-07,
+        "shank_length_left": 9e-08,
+        "shank_length_right": 9e-08,
+        "waist_circumference_tape": 9.29e-07,
+        "waist_circumference_contour": 6.747e-06,
+        "waist_loop_length": 1.6442e-05,
+        "hip_circumference_tape": 1.4621e-05,
+        "hip_circumference_contour": 2.507e-05,
+        "thigh_left_circumference_tape": 1.0182e-05,
+        "thigh_left_circumference_contour": 1.0036e-05,
+        "thigh_right_circumference_tape": 1.0182e-05,
+        "thigh_right_circumference_contour": 1.0036e-05,
+        "body_volume": 1.197e-06,
+        "total_closed_volume": 1.197e-06,
+        "body_surface_area": 9.5889e-05
+      },
+      "weight": {
+        "stature": 0.0,
+        "shoulder_joint_height": 0.0,
+        "hip_joint_height": 0.0,
+        "knee_joint_height": 0.0,
+        "shoulder_joint_breadth": 0.0,
+        "hip_joint_breadth": 0.0,
+        "upper_arm_length_left": 1.2e-08,
+        "upper_arm_length_right": 1.2e-08,
+        "forearm_length_left": 9e-09,
+        "forearm_length_right": 9e-09,
+        "thigh_length_left": 2.28e-07,
+        "thigh_length_right": 2.28e-07,
+        "shank_length_left": 7.8e-08,
+        "shank_length_right": 7.8e-08,
+        "waist_circumference_tape": 5.128e-06,
+        "waist_circumference_contour": 6.157e-06,
+        "waist_loop_length": 7.091e-06,
+        "hip_circumference_tape": 8.85e-06,
+        "hip_circumference_contour": 1.1437e-05,
+        "thigh_left_circumference_tape": 2.844e-06,
+        "thigh_left_circumference_contour": 2.886e-06,
+        "thigh_right_circumference_tape": 2.844e-06,
+        "thigh_right_circumference_contour": 2.886e-06,
+        "body_volume": 7.02e-07,
+        "total_closed_volume": 7.02e-07,
+        "body_surface_area": 1.3605e-05
+      },
+      "height": {
+        "stature": 1.19e-07,
+        "shoulder_joint_height": 0.0,
+        "hip_joint_height": 0.0,
+        "knee_joint_height": 0.0,
+        "shoulder_joint_breadth": 0.0,
+        "hip_joint_breadth": 0.0,
+        "upper_arm_length_left": 3.6e-07,
+        "upper_arm_length_right": 3.6e-07,
+        "forearm_length_left": 3.58e-07,
+        "forearm_length_right": 3.58e-07,
+        "thigh_length_left": 8.74e-07,
+        "thigh_length_right": 8.74e-07,
+        "shank_length_left": 2.49e-07,
+        "shank_length_right": 2.49e-07,
+        "waist_circumference_tape": 1.176e-06,
+        "waist_circumference_contour": 8.85e-07,
+        "waist_loop_length": 2.401e-06,
+        "hip_circumference_tape": 6.27e-07,
+        "hip_circumference_contour": 1.126e-06,
+        "thigh_left_circumference_tape": 7.047e-06,
+        "thigh_left_circumference_contour": 6.792e-06,
+        "thigh_right_circumference_tape": 7.047e-06,
+        "thigh_right_circumference_contour": 6.792e-06,
+        "body_volume": 3.4408e-05,
+        "total_closed_volume": 3.4437e-05,
+        "body_surface_area": 0.000364373
+      },
+      "proportions": {
+        "stature": 0.0,
+        "shoulder_joint_height": 0.0,
+        "hip_joint_height": 0.0,
+        "knee_joint_height": 0.0,
+        "shoulder_joint_breadth": 0.0,
+        "hip_joint_breadth": 0.0,
+        "upper_arm_length_left": 1.9e-08,
+        "upper_arm_length_right": 1.9e-08,
+        "forearm_length_left": 4e-09,
+        "forearm_length_right": 4e-09,
+        "thigh_length_left": 0.0,
+        "thigh_length_right": 0.0,
+        "shank_length_left": 3e-09,
+        "shank_length_right": 3e-09,
+        "waist_circumference_tape": 5.38e-07,
+        "waist_circumference_contour": 5.62e-07,
+        "waist_loop_length": 1.577e-06,
+        "hip_circumference_tape": 8.98e-07,
+        "hip_circumference_contour": 1.025e-06,
+        "thigh_left_circumference_tape": 1.939e-06,
+        "thigh_left_circumference_contour": 2.038e-06,
+        "thigh_right_circumference_tape": 1.939e-06,
+        "thigh_right_circumference_contour": 2.038e-06,
+        "body_volume": 2.55e-07,
+        "total_closed_volume": 2.55e-07,
+        "body_surface_area": 8.598e-06
+      }
+    },
+    "cl-b02-f26-average": {
+      "note": "max |second difference| over a 0.04 span of one control (SI units)",
+      "muscle": "span crosses the 0.5 anchor; skipped",
+      "weight": {
+        "stature": 1.19e-07,
+        "shoulder_joint_height": 0.0,
+        "hip_joint_height": 0.0,
+        "knee_joint_height": 0.0,
+        "shoulder_joint_breadth": 0.0,
+        "hip_joint_breadth": 0.0,
+        "upper_arm_length_left": 2.63e-07,
+        "upper_arm_length_right": 2.63e-07,
+        "forearm_length_left": 2.12e-07,
+        "forearm_length_right": 2.12e-07,
+        "thigh_length_left": 4.1e-07,
+        "thigh_length_right": 4.1e-07,
+        "shank_length_left": 5.16e-07,
+        "shank_length_right": 5.16e-07,
+        "waist_circumference_tape": 1.8822e-05,
+        "waist_circumference_contour": 2.2254e-05,
+        "waist_loop_length": 2.5724e-05,
+        "hip_circumference_tape": 2.0474e-05,
+        "hip_circumference_contour": 2.7504e-05,
+        "thigh_left_circumference_tape": 4.57e-06,
+        "thigh_left_circumference_contour": 4.649e-06,
+        "thigh_right_circumference_tape": 4.57e-06,
+        "thigh_right_circumference_contour": 4.649e-06,
+        "body_volume": 1.501e-06,
+        "total_closed_volume": 1.501e-06,
+        "body_surface_area": 7.7135e-05
+      },
+      "height": {
+        "stature": 0.0,
+        "shoulder_joint_height": 0.0,
+        "hip_joint_height": 0.0,
+        "knee_joint_height": 0.0,
+        "shoulder_joint_breadth": 0.0,
+        "hip_joint_breadth": 0.0,
+        "upper_arm_length_left": 4.13e-07,
+        "upper_arm_length_right": 4.13e-07,
+        "forearm_length_left": 9.98e-07,
+        "forearm_length_right": 9.98e-07,
+        "thigh_length_left": 6.27e-07,
+        "thigh_length_right": 6.27e-07,
+        "shank_length_left": 2.36e-07,
+        "shank_length_right": 2.36e-07,
+        "waist_circumference_tape": 2.584e-06,
+        "waist_circumference_contour": 2.672e-06,
+        "waist_loop_length": 2.957e-06,
+        "hip_circumference_tape": 1.705e-06,
+        "hip_circumference_contour": 1.923e-06,
+        "thigh_left_circumference_tape": 1.3163e-05,
+        "thigh_left_circumference_contour": 1.5488e-05,
+        "thigh_right_circumference_tape": 1.3163e-05,
+        "thigh_right_circumference_contour": 1.5488e-05,
+        "body_volume": 2.9372e-05,
+        "total_closed_volume": 2.9398e-05,
+        "body_surface_area": 0.000355822
+      },
+      "proportions": "span crosses the 0.5 anchor; skipped"
+    }
+  },
+  "micro_roughness": {
+    "cl-b01-m22-lean-tall": {
+      "note": "max deviation from a least-squares line over 11 samples spanning 1e-4 of one control (SI units); float32 vertices and section-plane events",
+      "muscle": {
+        "stature": 6.66e-16,
+        "shoulder_joint_height": 1.55e-15,
+        "hip_joint_height": 8.88e-16,
+        "knee_joint_height": 7.77e-16,
+        "shoulder_joint_breadth": 3.33e-16,
+        "hip_joint_breadth": 1.94e-16,
+        "upper_arm_length_left": 8.82e-14,
+        "upper_arm_length_right": 8.81e-14,
+        "forearm_length_left": 2.46e-14,
+        "forearm_length_right": 2.43e-14,
+        "thigh_length_left": 6.81e-13,
+        "thigh_length_right": 6.81e-13,
+        "shank_length_left": 1.69e-13,
+        "shank_length_right": 1.7e-13,
+        "waist_circumference_tape": 1.04e-08,
+        "waist_circumference_contour": 1.78e-08,
+        "waist_loop_length": 6.99e-08,
+        "hip_circumference_tape": 1.26e-08,
+        "hip_circumference_contour": 1.82e-08,
+        "thigh_left_circumference_tape": 6.7e-09,
+        "thigh_left_circumference_contour": 6.71e-09,
+        "thigh_right_circumference_tape": 6.7e-09,
+        "thigh_right_circumference_contour": 6.71e-09,
+        "body_volume": 6.12e-10,
+        "total_closed_volume": 6.12e-10,
+        "body_surface_area": 1.37e-08
+      },
+      "weight": {
+        "stature": 6.66e-16,
+        "shoulder_joint_height": 1.55e-15,
+        "hip_joint_height": 8.88e-16,
+        "knee_joint_height": 5.55e-16,
+        "shoulder_joint_breadth": 3.89e-16,
+        "hip_joint_breadth": 1.67e-16,
+        "upper_arm_length_left": 2.36e-14,
+        "upper_arm_length_right": 2.26e-14,
+        "forearm_length_left": 1.59e-14,
+        "forearm_length_right": 1.59e-14,
+        "thigh_length_left": 4.27e-13,
+        "thigh_length_right": 4.27e-13,
+        "shank_length_left": 1.47e-13,
+        "shank_length_right": 1.47e-13,
+        "waist_circumference_tape": 6.8e-09,
+        "waist_circumference_contour": 1.33e-08,
+        "waist_loop_length": 3.07e-08,
+        "hip_circumference_tape": 7.2e-09,
+        "hip_circumference_contour": 1.42e-08,
+        "thigh_left_circumference_tape": 6.68e-09,
+        "thigh_left_circumference_contour": 6.58e-09,
+        "thigh_right_circumference_tape": 6.68e-09,
+        "thigh_right_circumference_contour": 6.58e-09,
+        "body_volume": 4.91e-10,
+        "total_closed_volume": 4.91e-10,
+        "body_surface_area": 2.04e-08
+      },
+      "height": {
+        "stature": 5.2e-08,
+        "shoulder_joint_height": 1.33e-15,
+        "hip_joint_height": 8.88e-16,
+        "knee_joint_height": 4.44e-16,
+        "shoulder_joint_breadth": 3.89e-16,
+        "hip_joint_breadth": 1.39e-16,
+        "upper_arm_length_left": 6.48e-13,
+        "upper_arm_length_right": 6.48e-13,
+        "forearm_length_left": 6.5e-13,
+        "forearm_length_right": 6.5e-13,
+        "thigh_length_left": 1.56e-12,
+        "thigh_length_right": 1.56e-12,
+        "shank_length_left": 4.48e-13,
+        "shank_length_right": 4.48e-13,
+        "waist_circumference_tape": 1.04e-08,
+        "waist_circumference_contour": 1.36e-08,
+        "waist_loop_length": 5.86e-08,
+        "hip_circumference_tape": 5.92e-09,
+        "hip_circumference_contour": 1.74e-08,
+        "thigh_left_circumference_tape": 6.76e-09,
+        "thigh_left_circumference_contour": 6.83e-09,
+        "thigh_right_circumference_tape": 6.76e-09,
+        "thigh_right_circumference_contour": 6.83e-09,
+        "body_volume": 9.6e-10,
+        "total_closed_volume": 9.97e-10,
+        "body_surface_area": 2.64e-08
+      },
+      "proportions": {
+        "stature": 6.66e-16,
+        "shoulder_joint_height": 2e-15,
+        "hip_joint_height": 9.99e-16,
+        "knee_joint_height": 4.44e-16,
+        "shoulder_joint_breadth": 3.33e-16,
+        "hip_joint_breadth": 1.11e-16,
+        "upper_arm_length_left": 3.52e-14,
+        "upper_arm_length_right": 3.52e-14,
+        "forearm_length_left": 6.16e-15,
+        "forearm_length_right": 6.33e-15,
+        "thigh_length_left": 1.11e-15,
+        "thigh_length_right": 8.33e-16,
+        "shank_length_left": 5.77e-15,
+        "shank_length_right": 5.61e-15,
+        "waist_circumference_tape": 1.59e-08,
+        "waist_circumference_contour": 1.18e-08,
+        "waist_loop_length": 4.01e-08,
+        "hip_circumference_tape": 1.05e-08,
+        "hip_circumference_contour": 1.3e-08,
+        "thigh_left_circumference_tape": 4.97e-09,
+        "thigh_left_circumference_contour": 4.92e-09,
+        "thigh_right_circumference_tape": 4.97e-09,
+        "thigh_right_circumference_contour": 4.92e-09,
+        "body_volume": 5.67e-10,
+        "total_closed_volume": 5.67e-10,
+        "body_surface_area": 2.39e-08
+      }
+    },
+    "cl-b02-f26-average": {
+      "note": "max deviation from a least-squares line over 11 samples spanning 1e-4 of one control (SI units); float32 vertices and section-plane events",
+      "muscle": {
+        "stature": 4.44e-16,
+        "shoulder_joint_height": 5.77e-08,
+        "hip_joint_height": 1.13e-07,
+        "knee_joint_height": 1.32e-07,
+        "shoulder_joint_breadth": 1.34e-08,
+        "hip_joint_breadth": 5.12e-07,
+        "upper_arm_length_left": 4.14e-08,
+        "upper_arm_length_right": 4.14e-08,
+        "forearm_length_left": 7.31e-09,
+        "forearm_length_right": 7.31e-09,
+        "thigh_length_left": 2.71e-09,
+        "thigh_length_right": 2.71e-09,
+        "shank_length_left": 1.39e-07,
+        "shank_length_right": 1.39e-07,
+        "waist_circumference_tape": 1.58e-08,
+        "waist_circumference_contour": 9.27e-09,
+        "waist_loop_length": 1.3e-07,
+        "hip_circumference_tape": 5.11e-07,
+        "hip_circumference_contour": 7.61e-07,
+        "thigh_left_circumference_tape": 1.13e-06,
+        "thigh_left_circumference_contour": 1.13e-06,
+        "thigh_right_circumference_tape": 1.13e-06,
+        "thigh_right_circumference_contour": 1.13e-06,
+        "body_volume": 3.51e-08,
+        "total_closed_volume": 3.52e-08,
+        "body_surface_area": 2.44e-08
+      },
+      "weight": {
+        "stature": 4.44e-16,
+        "shoulder_joint_height": 1.55e-15,
+        "hip_joint_height": 6.66e-16,
+        "knee_joint_height": 5e-16,
+        "shoulder_joint_breadth": 2.78e-16,
+        "hip_joint_breadth": 1.67e-16,
+        "upper_arm_length_left": 4.93e-13,
+        "upper_arm_length_right": 4.93e-13,
+        "forearm_length_left": 3.97e-13,
+        "forearm_length_right": 3.97e-13,
+        "thigh_length_left": 7.69e-13,
+        "thigh_length_right": 7.69e-13,
+        "shank_length_left": 9.66e-13,
+        "shank_length_right": 9.67e-13,
+        "waist_circumference_tape": 1.29e-08,
+        "waist_circumference_contour": 1.24e-08,
+        "waist_loop_length": 3.23e-08,
+        "hip_circumference_tape": 7.09e-09,
+        "hip_circumference_contour": 1.91e-08,
+        "thigh_left_circumference_tape": 5.85e-09,
+        "thigh_left_circumference_contour": 5.95e-09,
+        "thigh_right_circumference_tape": 5.85e-09,
+        "thigh_right_circumference_contour": 5.95e-09,
+        "body_volume": 5.11e-10,
+        "total_closed_volume": 5.07e-10,
+        "body_surface_area": 1.46e-08
+      },
+      "height": {
+        "stature": 5.09e-08,
+        "shoulder_joint_height": 1.33e-15,
+        "hip_joint_height": 7.77e-16,
+        "knee_joint_height": 4.44e-16,
+        "shoulder_joint_breadth": 2.78e-16,
+        "hip_joint_breadth": 1.94e-16,
+        "upper_arm_length_left": 7.37e-13,
+        "upper_arm_length_right": 7.38e-13,
+        "forearm_length_left": 1.8e-12,
+        "forearm_length_right": 1.8e-12,
+        "thigh_length_left": 1.11e-12,
+        "thigh_length_right": 1.11e-12,
+        "shank_length_left": 4.21e-13,
+        "shank_length_right": 4.21e-13,
+        "waist_circumference_tape": 1.6e-08,
+        "waist_circumference_contour": 1.63e-08,
+        "waist_loop_length": 5.16e-08,
+        "hip_circumference_tape": 9.59e-09,
+        "hip_circumference_contour": 2.33e-08,
+        "thigh_left_circumference_tape": 5.88e-09,
+        "thigh_left_circumference_contour": 6.05e-09,
+        "thigh_right_circumference_tape": 5.88e-09,
+        "thigh_right_circumference_contour": 6.05e-09,
+        "body_volume": 5.25e-10,
+        "total_closed_volume": 5.34e-10,
+        "body_surface_area": 1.8e-08
+      },
+      "proportions": {
+        "stature": 4.55e-08,
+        "shoulder_joint_height": 1.11e-15,
+        "hip_joint_height": 4.44e-16,
+        "knee_joint_height": 5.55e-16,
+        "shoulder_joint_breadth": 3.89e-16,
+        "hip_joint_breadth": 2.22e-16,
+        "upper_arm_length_left": 1.5e-15,
+        "upper_arm_length_right": 1.5e-15,
+        "forearm_length_left": 1.94e-14,
+        "forearm_length_right": 1.95e-14,
+        "thigh_length_left": 2.55e-14,
+        "thigh_length_right": 2.51e-14,
+        "shank_length_left": 3.34e-13,
+        "shank_length_right": 3.34e-13,
+        "waist_circumference_tape": 1.5e-08,
+        "waist_circumference_contour": 1.15e-08,
+        "waist_loop_length": 3.81e-08,
+        "hip_circumference_tape": 1.16e-08,
+        "hip_circumference_contour": 2.2e-08,
+        "thigh_left_circumference_tape": 6.66e-09,
+        "thigh_left_circumference_contour": 6.69e-09,
+        "thigh_right_circumference_tape": 6.66e-09,
+        "thigh_right_circumference_contour": 6.69e-09,
+        "body_volume": 4.47e-10,
+        "total_closed_volume": 4.6e-10,
+        "body_surface_area": 1.94e-08
+      }
+    }
+  },
+  "micro_roughness_worst": {
+    "stature": 5.2e-08,
+    "shoulder_joint_height": 5.77e-08,
+    "hip_joint_height": 1.13e-07,
+    "knee_joint_height": 1.32e-07,
+    "shoulder_joint_breadth": 1.34e-08,
+    "hip_joint_breadth": 5.12e-07,
+    "upper_arm_length_left": 4.14e-08,
+    "upper_arm_length_right": 4.14e-08,
+    "forearm_length_left": 7.31e-09,
+    "forearm_length_right": 7.31e-09,
+    "thigh_length_left": 2.71e-09,
+    "thigh_length_right": 2.71e-09,
+    "shank_length_left": 1.39e-07,
+    "shank_length_right": 1.39e-07,
+    "waist_circumference_tape": 1.6e-08,
+    "waist_circumference_contour": 1.78e-08,
+    "waist_loop_length": 1.3e-07,
+    "hip_circumference_tape": 5.11e-07,
+    "hip_circumference_contour": 7.61e-07,
+    "thigh_left_circumference_tape": 1.13e-06,
+    "thigh_left_circumference_contour": 1.13e-06,
+    "thigh_right_circumference_tape": 1.13e-06,
+    "thigh_right_circumference_contour": 1.13e-06,
+    "body_volume": 3.51e-08,
+    "total_closed_volume": 3.52e-08,
+    "body_surface_area": 2.64e-08
+  },
+  "tolerance_over_worst_roughness": {
+    "stature": 19230.8,
+    "shoulder_joint_height": 17331.0,
+    "hip_joint_height": 8849.6,
+    "knee_joint_height": 7575.8,
+    "shoulder_joint_breadth": 74626.9,
+    "hip_joint_breadth": 1953.1,
+    "upper_arm_length_left": 24154.6,
+    "upper_arm_length_right": 24154.6,
+    "forearm_length_left": 136798.9,
+    "forearm_length_right": 136798.9,
+    "thigh_length_left": 369003.7,
+    "thigh_length_right": 369003.7,
+    "shank_length_left": 7194.2,
+    "shank_length_right": 7194.2,
+    "waist_circumference_tape": 312500.0,
+    "waist_circumference_contour": 280898.9,
+    "waist_loop_length": 15384.6,
+    "hip_circumference_tape": 9784.7,
+    "hip_circumference_contour": 6570.3,
+    "thigh_left_circumference_tape": 4424.8,
+    "thigh_left_circumference_contour": 4424.8,
+    "thigh_right_circumference_tape": 4424.8,
+    "thigh_right_circumference_contour": 4424.8,
+    "body_volume": 2849.0,
+    "total_closed_volume": 2840.9,
+    "body_surface_area": 75757.6
+  },
+  "forward_difference_step_check": {
+    "point": "cl-b04-f36-athletic",
+    "max_relative_difference_to_step_1e-3": {
+      "0.01": 0.03134,
+      "0.001": 0.0,
+      "0.0001": 0.10792,
+      "1e-05": 0.24812
+    }
+  },
+  "section_level_sensitivity": {
+    "note": "d(girth)/d(plane height): a 5 mm error in the level changes the girth by 5 mm times this slope",
+    "cl-b01-m22-lean-tall": {
+      "waist": {
+        "tape_m_per_m_of_level": -0.7248,
+        "contour_m_per_m_of_level": -0.7161
+      },
+      "hip": {
+        "tape_m_per_m_of_level": 0.0407,
+        "contour_m_per_m_of_level": -0.0637
+      },
+      "thigh_left": {
+        "tape_m_per_m_of_level": 0.5848,
+        "contour_m_per_m_of_level": 0.58
+      },
+      "thigh_right": {
+        "tape_m_per_m_of_level": 0.5848,
+        "contour_m_per_m_of_level": 0.58
+      }
+    },
+    "cl-b02-f26-average": {
+      "waist": {
+        "tape_m_per_m_of_level": -1.5623,
+        "contour_m_per_m_of_level": -1.574
+      },
+      "hip": {
+        "tape_m_per_m_of_level": -0.7316,
+        "contour_m_per_m_of_level": -1.0745
+      },
+      "thigh_left": {
+        "tape_m_per_m_of_level": 0.6661,
+        "contour_m_per_m_of_level": 0.6684
+      },
+      "thigh_right": {
+        "tape_m_per_m_of_level": 0.6661,
+        "contour_m_per_m_of_level": 0.6684
+      }
+    },
+    "cl-b03-m47-heavy": {
+      "waist": {
+        "tape_m_per_m_of_level": -0.1334,
+        "contour_m_per_m_of_level": -0.1956
+      },
+      "hip": {
+        "tape_m_per_m_of_level": 0.0517,
+        "contour_m_per_m_of_level": -0.2801
+      },
+      "thigh_left": {
+        "tape_m_per_m_of_level": 0.647,
+        "contour_m_per_m_of_level": 0.646
+      },
+      "thigh_right": {
+        "tape_m_per_m_of_level": 0.647,
+        "contour_m_per_m_of_level": 0.646
+      }
+    },
+    "cl-b04-f36-athletic": {
+      "waist": {
+        "tape_m_per_m_of_level": -1.6331,
+        "contour_m_per_m_of_level": -1.6452
+      },
+      "hip": {
+        "tape_m_per_m_of_level": -0.6473,
+        "contour_m_per_m_of_level": -1.1218
+      },
+      "thigh_left": {
+        "tape_m_per_m_of_level": 0.7367,
+        "contour_m_per_m_of_level": 0.7395
+      },
+      "thigh_right": {
+        "tape_m_per_m_of_level": 0.7367,
+        "contour_m_per_m_of_level": 0.7395
+      }
+    },
+    "cl-b05-m79-short-slight": {
+      "waist": {
+        "tape_m_per_m_of_level": -0.7305,
+        "contour_m_per_m_of_level": -0.7234
+      },
+      "hip": {
+        "tape_m_per_m_of_level": 0.2822,
+        "contour_m_per_m_of_level": 0.0595
+      },
+      "thigh_left": {
+        "tape_m_per_m_of_level": 0.3556,
+        "contour_m_per_m_of_level": 0.3646
+      },
+      "thigh_right": {
+        "tape_m_per_m_of_level": 0.3556,
+        "contour_m_per_m_of_level": 0.3646
+      }
+    },
+    "cl-b06-f71-heavy": {
+      "waist": {
+        "tape_m_per_m_of_level": -2.1384,
+        "contour_m_per_m_of_level": -2.2107
+      },
+      "hip": {
+        "tape_m_per_m_of_level": -0.3168,
+        "contour_m_per_m_of_level": -0.8375
+      },
+      "thigh_left": {
+        "tape_m_per_m_of_level": 0.8281,
+        "contour_m_per_m_of_level": 0.8302
+      },
+      "thigh_right": {
+        "tape_m_per_m_of_level": 0.8281,
+        "contour_m_per_m_of_level": 0.8302
+      }
+    }
+  },
+  "autograd": {
+    "reaches_rest_vertices": true,
+    "d_stature_d_controls_autograd": [
+      0.0,
+      0.0,
+      1.0896,
+      0.0
+    ],
+    "d_stature_d_controls_finite_difference": [
+      0.0,
+      0.0,
+      1.089633,
+      0.0
+    ],
+    "seconds_forward_plus_one_backward": 0.0588
+  },
+  "cost": {
+    "evaluations": 217,
+    "seconds_in_evaluations": 4.669,
+    "mean_seconds_per_evaluation": 0.0215,
+    "probe_wall_seconds": 12.31,
+    "evaluation": "backend.generate (cached model) + anthropometry.measure_values (cached topology)"
+  }
+}
