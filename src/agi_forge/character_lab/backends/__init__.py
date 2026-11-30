@@ -38,3 +38,13 @@ def get_backend(name: str) -> BodyBackend:
 
         return AnnyBackend()
     raise ValueError(f"unknown body backend {name!r} (available: anny)")
+
+
+def get_morphology_adapter(name: str):
+    """The adapter that translates the Forge morphology contract for backend `name`
+    (`morphology.MorphologyAdapter`). It does not import the backend library."""
+    if name == "anny":
+        from agi_forge.character_lab.backends.anny_morphology import AnnyMorphologyAdapter
+
+        return AnnyMorphologyAdapter()
+    raise ValueError(f"no morphology adapter for backend {name!r} (available: anny)")

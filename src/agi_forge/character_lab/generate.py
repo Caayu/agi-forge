@@ -11,8 +11,8 @@ import sys
 import time
 from pathlib import Path
 
-from agi_forge.character_lab import anatomy_qc, anthropometry, qc
-from agi_forge.character_lab.backends import get_backend
+from agi_forge.character_lab import anatomy_qc, anthropometry, morphology, qc
+from agi_forge.character_lab.backends import get_backend, get_morphology_adapter
 from agi_forge.character_lab.export_glb import (
     EXPORT_PROFILE_STATIC,
     EXPORT_PROFILE_UV,
@@ -20,11 +20,14 @@ from agi_forge.character_lab.export_glb import (
     uv_checker_png,
     write_glb,
 )
+from agi_forge.character_lab.morphology import MorphologyNotRealizable
 from agi_forge.character_lab.spec import CharacterSpec, canonical_dumps
 from agi_forge.character_lab.variation import apply_variation
 
 RECORD_SCHEMA = "agi-forge.character-lab.generation-record"
 RECORD_VERSION = "0.2.1"  # 0.2.1: anatomy_qc diagnosis r2 (structured findings); 0.2.0 kept in history
+# Records of spec 0.3.0 add the `morphology` section (morphology.report); specs 0.1.0/0.2.0 keep 0.2.1.
+RECORD_VERSION_MORPHOLOGY = "0.3.0"
 BATCH_SCHEMA = "agi-forge.character-lab.batch-record"
 BATCH_VERSION = "0.1.0"
 # Fields that legitimately differ between identical runs.
@@ -65,6 +68,19 @@ def _seed_usage(spec: CharacterSpec, variation_report: dict | None) -> dict:
             "body_variation": {k: variation_report[k] for k in ("method", "amplitude", "effective_body")}}
 
 
+def morphology_plan(spec: CharacterSpec):
+    """The adapter's plan for a spec 0.3.0 (None for older specs). Raises `MorphologyNotRealizable`
+    if the backend adapter cannot realize the morphology or corrective profile."""
+    if spec.schema_version != "0.3.0":
+        return None
+    plan = get_morphology_adapter(spec.backend.name).plan(spec.morphology, spec.corrective_profile)
+    if not plan.realizable:
+        raise MorphologyNotRealizable(
+            f"{spec.character_id}: morphology/correctives not realizable by {plan.adapter} {plan.adapter_version}: "
+            + "; ".join(plan.blockers), plan.blockers)
+    return plan
+
+
 def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = False,
              skip_glb: str | None = None) -> dict:
     """Generate one character. The backend keeps its loaded model between calls in
@@ -74,6 +90,10 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
     `skip_glb` (a reason) stops after measurements, anatomical QC and geometry QC: the
     record is written with `glb_skipped` and no GLB. Used by `fit` when a result does
     not meet its export criteria."""
+    # Resolved before anything is written or the backend runs: a request the adapter
+    # cannot realize produces no geometry and no files.
+    plan = morphology_plan(spec)
+    morph_section = None if plan is None else morphology.report(spec.morphology, spec.corrective_profile, plan)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
@@ -95,7 +115,7 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
 
     record = {
         "schema": RECORD_SCHEMA,
-        "schema_version": RECORD_VERSION,
+        "schema_version": RECORD_VERSION if morph_section is None else RECORD_VERSION_MORPHOLOGY,
         "character_id": spec.character_id,
         "spec": spec.to_json_dict(),
         "spec_sha256": spec.sha256(),
@@ -114,6 +134,7 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
             **mesh.info,
         },
         "licenses": LICENSE_SUMMARY,
+        **({"morphology": morph_section} if morph_section is not None else {}),
         "output_dir": str(out_dir),
         "generated_at_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
     }
@@ -231,6 +252,8 @@ def generate_batch(specs: list[CharacterSpec], out_root: str | Path, *, uv_check
     ids = [s.character_id for s in specs]
     if len(set(ids)) != len(ids):
         raise ValueError(f"duplicate character_id in batch: {sorted({i for i in ids if ids.count(i) > 1})}")
+    for spec in specs:  # refuse the whole batch up front rather than stopping half-way
+        morphology_plan(spec)
     t_batch = time.perf_counter()
     entries, failures = [], []
     for spec in specs:

@@ -24,6 +24,7 @@ def _print_checks(checks: list[dict]) -> None:
 
 def cmd_generate(args) -> int:
     from agi_forge.character_lab.generate import GenerationError, generate
+    from agi_forge.character_lab.morphology import MorphologyNotRealizable
     from agi_forge.character_lab.spec import SpecError, load_spec
 
     try:
@@ -34,6 +35,9 @@ def cmd_generate(args) -> int:
     out = Path(args.out) if args.out else Path("out") / spec.character_id
     try:
         record = generate(spec, out, uv_checker=args.uv_checker)
+    except MorphologyNotRealizable as e:
+        print(f"not realizable (no geometry generated): {e}", file=sys.stderr)
+        return 1
     except GenerationError as e:
         print(f"generation failed: {e}", file=sys.stderr)
         for group in e.record.get("qc", {}).values():
@@ -73,6 +77,7 @@ def _collect_specs(paths: list[str]) -> list[Path]:
 
 def cmd_batch(args) -> int:
     from agi_forge.character_lab.generate import generate_batch
+    from agi_forge.character_lab.morphology import MorphologyNotRealizable
     from agi_forge.character_lab.spec import SpecError, load_spec
 
     t_proc = time.perf_counter()
@@ -99,7 +104,11 @@ def cmd_batch(args) -> int:
             render_glb(d / rec["glb"]["file"], d / f"{spec.character_id}.preview.png",
                        title=f"{spec.character_id} — exported GLB, software preview")
 
-    batch = generate_batch(specs, out, uv_checker=args.uv_checker, on_record=on_record)
+    try:
+        batch = generate_batch(specs, out, uv_checker=args.uv_checker, on_record=on_record)
+    except MorphologyNotRealizable as e:
+        print(f"not realizable (no geometry generated): {e}", file=sys.stderr)
+        return 1
     print(f"batch      {out / 'batch.record.json'} ({len(specs)} characters, {len(batch['failures'])} failed)")
     print(f"timings_s  in-process {batch['timings_s']['batch_total_in_process']:.2f}, "
           f"process wall incl. imports {time.perf_counter() - t_proc:.2f}")
@@ -212,6 +221,32 @@ def cmd_compare(args) -> int:
     return 0 if result["same_geometry"] and result["same_canonical_record"] else 1
 
 
+def cmd_migrate(args) -> int:
+    """Explicit spec migration. Exit codes: 0 written, 2 invalid input or refused migration."""
+    from agi_forge.character_lab.spec import SpecError, load_spec, migrate_spec
+
+    try:
+        spec = load_spec(args.spec)
+        migrated, report = migrate_spec(spec, args.to, corrective_profile=args.corrective_profile)
+    except SpecError as e:
+        print(f"invalid input: {e}", file=sys.stderr)
+        return 2
+    text = json.dumps(migrated.to_json_dict(), indent=2, ensure_ascii=False) + "\n"
+    if args.out:
+        out = Path(args.out)
+        if out.resolve() == Path(args.spec).resolve():
+            print("invalid input: --out must differ from the source spec (sources are never overwritten)",
+                  file=sys.stderr)
+            return 2
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8", newline="\n")
+        print(f"spec       {out}")
+    else:
+        sys.stdout.write(text)
+    print(json.dumps(report, indent=2), file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agi-forge")
     sub = parser.add_subparsers(dest="lab", required=True)
@@ -242,6 +277,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--export-outside-tolerance", action="store_true",
                    help="write the GLB even when the measurements are not within tolerance (the report still says so)")
     p.set_defaults(func=cmd_fit)
+
+    p = ch.add_parser("migrate", help="explicitly migrate a 0.1.0/0.2.0 spec to 0.3.0 (report on stderr)")
+    p.add_argument("spec")
+    p.add_argument("--to", default="0.3.0", help="target schema version (only 0.3.0)")
+    p.add_argument("--corrective-profile", default="none",
+                   help="corrective profile of the migrated spec; anything but 'none' changes the geometry")
+    p.add_argument("--out", help="write the migrated spec here (default: stdout); never the source file")
+    p.set_defaults(func=cmd_migrate)
 
     p = ch.add_parser("validate", help="validate a GLB file")
     p.add_argument("glb")
