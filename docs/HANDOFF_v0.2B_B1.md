@@ -34,7 +34,7 @@ Aprovação **regional** dos dois corretivos numa amostra independente: 0 pares,
 
 ## Commits desta etapa
 
-`11ff3ca` (amostras 1), `388cd15` (maquinaria e integração), `03cd8e9` (gerador e dados r1), `ff91e5f` (rodada 1), `7f98270` (amostras 2 e treino r2), `0e8b2a7` (dados r2), o commit da rodada 2 e da regressão, e os commits de evidências, testes e documentação que seguem.
+`11ff3ca` (amostras 1), `388cd15` (maquinaria e integração), `03cd8e9` (gerador e dados r1), `ff91e5f` (rodada 1), `7f98270` (amostras 2 e treino r2), `0e8b2a7` (dados r2), `cddc43f` (rodada 2 e regressão), `8bfc177` (evidências, GLBs, performance e fixação dos corpos do repositório), `3824f2c` (testes com o Anny), `b29de73` (documentação) e o commit que registra estes hashes.
 
 ## Para a revisão independente
 
