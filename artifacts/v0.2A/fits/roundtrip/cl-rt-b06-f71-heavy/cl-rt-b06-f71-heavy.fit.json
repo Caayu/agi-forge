@@ -1,0 +1,906 @@
+{
+  "schema": "agi-forge.character-lab.fit-report",
+  "schema_version": "0.1.0",
+  "character_id": "cl-rt-b06-f71-heavy",
+  "goal": {
+    "schema": "agi-forge.character-lab.anthropometry-goal",
+    "schema_version": "0.1.0",
+    "character_id": "cl-rt-b06-f71-heavy",
+    "seed": "4200000000000000006",
+    "backend": {
+      "name": "anny",
+      "version": "0.6.2",
+      "rig": "anny",
+      "topology": "anny"
+    },
+    "measurement_method": "agi-forge.b2a.v1",
+    "fixed": {
+      "age_years": 71.0,
+      "sex_morph": 1.0
+    },
+    "reference": {
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+    },
+    "free_parameters": [
+      "muscle",
+      "weight",
+      "height",
+      "proportions"
+    ],
+    "bounds": {
+      "muscle": [
+        0.0,
+        1.0
+      ],
+      "weight": [
+        0.0,
+        1.0
+      ],
+      "height": [
+        0.0,
+        1.0
+      ],
+      "proportions": [
+        0.0,
+        1.0
+      ]
+    },
+    "initial": {
+      "muscle": 0.8,
+      "weight": 0.3,
+      "height": 0.6,
+      "proportions": 0.8
+    },
+    "targets": {
+      "stature": {
+        "value": 1.523852,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "shoulder_joint_height": {
+        "value": 1.221732,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "hip_joint_height": {
+        "value": 0.766834,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "knee_joint_height": {
+        "value": 0.43164,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "shoulder_joint_breadth": {
+        "value": 0.298067,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "hip_joint_breadth": {
+        "value": 0.194007,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "upper_arm_length_left": {
+        "value": 0.237852,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "upper_arm_length_right": {
+        "value": 0.237852,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "forearm_length_left": {
+        "value": 0.208157,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "forearm_length_right": {
+        "value": 0.208157,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "thigh_length_left": {
+        "value": 0.337465,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "thigh_length_right": {
+        "value": 0.337465,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "shank_length_left": {
+        "value": 0.343754,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "shank_length_right": {
+        "value": 0.343754,
+        "unit": "m",
+        "tolerance": 0.001,
+        "weight": 1.0
+      },
+      "waist_circumference_tape": {
+        "value": 0.848097,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "waist_circumference_contour": {
+        "value": 0.848987,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "waist_loop_length": {
+        "value": 0.84576,
+        "unit": "m",
+        "tolerance": 0.002,
+        "weight": 1.0
+      },
+      "hip_circumference_tape": {
+        "value": 1.03632,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "hip_circumference_contour": {
+        "value": 1.057624,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "thigh_left_circumference_tape": {
+        "value": 0.524407,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "thigh_left_circumference_contour": {
+        "value": 0.524454,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "thigh_right_circumference_tape": {
+        "value": 0.524407,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "thigh_right_circumference_contour": {
+        "value": 0.524454,
+        "unit": "m",
+        "tolerance": 0.005,
+        "weight": 1.0
+      },
+      "body_volume": {
+        "value": 0.057417,
+        "unit": "m^3",
+        "tolerance": 0.0001,
+        "weight": 1.0
+      },
+      "total_closed_volume": {
+        "value": 0.057465,
+        "unit": "m^3",
+        "tolerance": 0.0001,
+        "weight": 1.0
+      },
+      "body_surface_area": {
+        "value": 1.540283,
+        "unit": "m^2",
+        "tolerance": 0.002,
+        "weight": 1.0
+      }
+    },
+    "regularization": {
+      "weight": 0.05
+    },
+    "solver": {
+      "max_evaluations": 1200,
+      "multistart": "subbox_centres.v1"
+    },
+    "export": {
+      "texcoords": true
+    },
+    "pose": "rest"
+  },
+  "goal_sha256": "8be2d8e0377cda8a90771045f953cc2a9c3a4b47eddb6d1cc927eb8d42094a0c",
+  "solver": {
+    "version": "agi-forge.a2b.v1",
+    "method": "scipy.optimize.least_squares, method trf (bounds), linear loss",
+    "jacobian": "one-sided finite differences, fixed step 0.001 per control",
+    "residual": "weight * (measured - requested) / tolerance per target, plus regularization.weight * (control - reference) per free control",
+    "tolerances": {
+      "xtol": 1e-06,
+      "ftol": 1e-10,
+      "gtol": 1e-10
+    },
+    "parameter_decimals": 6,
+    "measurement_operator": "agi-forge.b2a.v1"
+  },
+  "status": {
+    "numeric": "within_tolerance",
+    "numeric_meaning": "every requested measurement of the final geometry is within its tolerance",
+    "termination": "converged",
+    "termination_detail": "2 local solve(s) finished (scipy.optimize.least_squares, method trf)",
+    "anatomy": "harmful_findings",
+    "export": "glb_written",
+    "artistic_review": "not_declared"
+  },
+  "parameters": {
+    "fitted": {
+      "muscle": 0.249996,
+      "weight": 0.849994,
+      "height": 0.28,
+      "proportions": 0.349997
+    },
+    "locked": {},
+    "fixed": {
+      "age_years": 71.0,
+      "sex_morph": 1.0
+    },
+    "active_bounds": {},
+    "distance_to_reference": {
+      "muscle": -0.250004,
+      "weight": 0.349994,
+      "height": -0.22,
+      "proportions": -0.150003
+    },
+    "uniqueness": "not claimed: this is the body a bounded local solver reached; other controls may give measurements within the same tolerances"
+  },
+  "resolved_spec": {
+    "schema": "agi-forge.character-lab.character-spec",
+    "schema_version": "0.2.0",
+    "character_id": "cl-rt-b06-f71-heavy",
+    "seed": "4200000000000000006",
+    "backend": {
+      "name": "anny",
+      "version": "0.6.2",
+      "rig": "anny",
+      "topology": "anny"
+    },
+    "body": {
+      "age_years": 71.0,
+      "sex_morph": 1.0,
+      "muscle": 0.249996,
+      "weight": 0.849994,
+      "height": 0.28,
+      "proportions": 0.349997
+    },
+    "body_variation": {
+      "method": "uniform_jitter.v1",
+      "amplitude": 0.0
+    },
+    "export": {
+      "texcoords": true
+    },
+    "pose": "rest"
+  },
+  "resolved_spec_sha256": "7c471cfa66f224bb4284670df8a7cee8d0a1fd04593b283faeb015c53d9b098b",
+  "resolved_spec_file": "cl-rt-b06-f71-heavy.spec.json",
+  "measurements": [
+    {
+      "name": "stature",
+      "group": "stature",
+      "unit": "m",
+      "requested": 1.523852,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 1.523852,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 1.523852,
+      "achieved_si": 1.523852
+    },
+    {
+      "name": "shoulder_joint_height",
+      "group": "shoulder_joint_height",
+      "unit": "m",
+      "requested": 1.221732,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 1.221732,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 1.221732,
+      "achieved_si": 1.221732
+    },
+    {
+      "name": "hip_joint_height",
+      "group": "hip_joint_height",
+      "unit": "m",
+      "requested": 0.766834,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.766834,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.766834,
+      "achieved_si": 0.766834
+    },
+    {
+      "name": "knee_joint_height",
+      "group": "knee_joint_height",
+      "unit": "m",
+      "requested": 0.43164,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.43164,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.43164,
+      "achieved_si": 0.43164
+    },
+    {
+      "name": "shoulder_joint_breadth",
+      "group": "shoulder_joint_breadth",
+      "unit": "m",
+      "requested": 0.298067,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.298067,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.298067,
+      "achieved_si": 0.298067
+    },
+    {
+      "name": "hip_joint_breadth",
+      "group": "hip_joint_breadth",
+      "unit": "m",
+      "requested": 0.194007,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.194007,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.194007,
+      "achieved_si": 0.194007
+    },
+    {
+      "name": "upper_arm_length_left",
+      "group": "upper_arm_length",
+      "unit": "m",
+      "requested": 0.237852,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.237852,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.237852,
+      "achieved_si": 0.237852
+    },
+    {
+      "name": "upper_arm_length_right",
+      "group": "upper_arm_length",
+      "unit": "m",
+      "requested": 0.237852,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.237852,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.237852,
+      "achieved_si": 0.237852
+    },
+    {
+      "name": "forearm_length_left",
+      "group": "forearm_length",
+      "unit": "m",
+      "requested": 0.208157,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.208157,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.208157,
+      "achieved_si": 0.208157
+    },
+    {
+      "name": "forearm_length_right",
+      "group": "forearm_length",
+      "unit": "m",
+      "requested": 0.208157,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.208157,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.208157,
+      "achieved_si": 0.208157
+    },
+    {
+      "name": "thigh_length_left",
+      "group": "thigh_length",
+      "unit": "m",
+      "requested": 0.337465,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.337465,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.337465,
+      "achieved_si": 0.337465
+    },
+    {
+      "name": "thigh_length_right",
+      "group": "thigh_length",
+      "unit": "m",
+      "requested": 0.337465,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.337465,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.337465,
+      "achieved_si": 0.337465
+    },
+    {
+      "name": "shank_length_left",
+      "group": "shank_length",
+      "unit": "m",
+      "requested": 0.343754,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.343754,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.343754,
+      "achieved_si": 0.343754
+    },
+    {
+      "name": "shank_length_right",
+      "group": "shank_length",
+      "unit": "m",
+      "requested": 0.343754,
+      "tolerance": 0.001,
+      "weight": 1.0,
+      "achieved": 0.343754,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.343754,
+      "achieved_si": 0.343754
+    },
+    {
+      "name": "waist_circumference_tape",
+      "group": "waist_girth",
+      "unit": "m",
+      "requested": 0.848097,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 0.848096,
+      "error": -1e-06,
+      "abs_error": 1e-06,
+      "relative_error": 1.179e-06,
+      "error_in_tolerances": -0.0002,
+      "within_tolerance": true,
+      "requested_si": 0.848097,
+      "achieved_si": 0.848096
+    },
+    {
+      "name": "waist_circumference_contour",
+      "group": "waist_girth",
+      "unit": "m",
+      "requested": 0.848987,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 0.848986,
+      "error": -1e-06,
+      "abs_error": 1e-06,
+      "relative_error": 1.178e-06,
+      "error_in_tolerances": -0.0002,
+      "within_tolerance": true,
+      "requested_si": 0.848987,
+      "achieved_si": 0.848986
+    },
+    {
+      "name": "waist_loop_length",
+      "group": "waist_girth",
+      "unit": "m",
+      "requested": 0.84576,
+      "tolerance": 0.002,
+      "weight": 1.0,
+      "achieved": 0.845759,
+      "error": -1e-06,
+      "abs_error": 1e-06,
+      "relative_error": 1.182e-06,
+      "error_in_tolerances": -0.0005,
+      "within_tolerance": true,
+      "requested_si": 0.84576,
+      "achieved_si": 0.845759
+    },
+    {
+      "name": "hip_circumference_tape",
+      "group": "hip_girth",
+      "unit": "m",
+      "requested": 1.03632,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 1.036319,
+      "error": -1e-06,
+      "abs_error": 1e-06,
+      "relative_error": 9.65e-07,
+      "error_in_tolerances": -0.0002,
+      "within_tolerance": true,
+      "requested_si": 1.03632,
+      "achieved_si": 1.036319
+    },
+    {
+      "name": "hip_circumference_contour",
+      "group": "hip_girth",
+      "unit": "m",
+      "requested": 1.057624,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 1.057624,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 1.057624,
+      "achieved_si": 1.057624
+    },
+    {
+      "name": "thigh_left_circumference_tape",
+      "group": "thigh_girth",
+      "unit": "m",
+      "requested": 0.524407,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 0.524407,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.524407,
+      "achieved_si": 0.524407
+    },
+    {
+      "name": "thigh_left_circumference_contour",
+      "group": "thigh_girth",
+      "unit": "m",
+      "requested": 0.524454,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 0.524454,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.524454,
+      "achieved_si": 0.524454
+    },
+    {
+      "name": "thigh_right_circumference_tape",
+      "group": "thigh_girth",
+      "unit": "m",
+      "requested": 0.524407,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 0.524407,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.524407,
+      "achieved_si": 0.524407
+    },
+    {
+      "name": "thigh_right_circumference_contour",
+      "group": "thigh_girth",
+      "unit": "m",
+      "requested": 0.524454,
+      "tolerance": 0.005,
+      "weight": 1.0,
+      "achieved": 0.524454,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.524454,
+      "achieved_si": 0.524454
+    },
+    {
+      "name": "body_volume",
+      "group": "volume",
+      "unit": "m^3",
+      "requested": 0.057417,
+      "tolerance": 0.0001,
+      "weight": 1.0,
+      "achieved": 0.057417,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.057417,
+      "achieved_si": 0.057417
+    },
+    {
+      "name": "total_closed_volume",
+      "group": "volume",
+      "unit": "m^3",
+      "requested": 0.057465,
+      "tolerance": 0.0001,
+      "weight": 1.0,
+      "achieved": 0.057465,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.057465,
+      "achieved_si": 0.057465
+    },
+    {
+      "name": "body_surface_area",
+      "group": "body_surface_area",
+      "unit": "m^2",
+      "requested": 1.540283,
+      "tolerance": 0.002,
+      "weight": 1.0,
+      "achieved": 1.540282,
+      "error": -1e-06,
+      "abs_error": 1e-06,
+      "relative_error": 6.49e-07,
+      "error_in_tolerances": -0.0005,
+      "within_tolerance": true,
+      "requested_si": 1.540283,
+      "achieved_si": 1.540282
+    }
+  ],
+  "summary": {
+    "targets": 26,
+    "within_tolerance": 26,
+    "max_abs_error_in_tolerances": 0.0005,
+    "unavailable": []
+  },
+  "convergence": {
+    "evaluations": 117,
+    "max_evaluations": 1200,
+    "jacobian_evaluations": 19,
+    "cost_initial": 186322.6428244562,
+    "cost_final": 0.00032277532066906696,
+    "optimality": 0.002538554316978195,
+    "chosen_start": "subbox_centre_5",
+    "starts": [
+      {
+        "start": "initial",
+        "x0": [
+          0.8,
+          0.3,
+          0.6,
+          0.8
+        ],
+        "outcome": "converged",
+        "evaluations": 54,
+        "x": [
+          0.505813,
+          1.0,
+          0.312122,
+          0.99425
+        ],
+        "cost": 2675.7102132625937,
+        "within_tolerance": false,
+        "scipy_status": 3,
+        "scipy_message": "`xtol` termination condition is satisfied."
+      },
+      {
+        "start": "subbox_centre_5",
+        "x0": [
+          0.25,
+          0.75,
+          0.25,
+          0.75
+        ],
+        "outcome": "converged",
+        "evaluations": 45,
+        "x": [
+          0.249996,
+          0.849994,
+          0.28,
+          0.349997
+        ],
+        "cost": 0.00032257406410740423,
+        "within_tolerance": true,
+        "scipy_status": 3,
+        "scipy_message": "`xtol` termination condition is satisfied."
+      }
+    ],
+    "screening": {
+      "method": "subbox_centres.v1",
+      "starts": 16,
+      "evaluations": 16,
+      "order_by_cost": [
+        5,
+        4,
+        13,
+        12,
+        9,
+        1,
+        8,
+        0,
+        3,
+        2,
+        11,
+        10,
+        14,
+        15,
+        6,
+        7
+      ]
+    },
+    "local_identifiability": {
+      "singular_values_tolerance_units_per_control_unit": [
+        2410.444,
+        732.627,
+        88.037,
+        19.164
+      ],
+      "weakly_determined_directions": 0,
+      "note": "every direction of the free controls is constrained by the targets near this solution; this is a local statement, other solutions may exist elsewhere in the domain"
+    }
+  },
+  "consistency": {
+    "solver_vs_final_geometry_max_abs_difference_si": 0.0,
+    "same_availability": true,
+    "note": "the solver's last evaluation and the final B2A report measure the same controls with the same operator; any difference means the final geometry is not the one the solver evaluated"
+  },
+  "anatomy": {
+    "status": "harmful_findings",
+    "note": "advisory QC of the rest-pose mesh (self-intersections, folds, needle triangles); it does not gate the export and is not an artistic approval",
+    "geometry_qc_ok": true,
+    "geometry_qc_failed": [],
+    "harmful_findings": 2,
+    "findings": [
+      {
+        "area": "right eyeball vs eye socket / eyelids",
+        "kind": "body_part",
+        "triangle_pairs": 323,
+        "classification": "under_investigation",
+        "backlog": "CL-B05"
+      },
+      {
+        "area": "left eyeball vs eye socket / eyelids",
+        "kind": "body_part",
+        "triangle_pairs": 323,
+        "classification": "under_investigation",
+        "backlog": "CL-B05"
+      },
+      {
+        "area": "right 4th/5th toes interpenetrate",
+        "kind": "body_body",
+        "triangle_pairs": 11,
+        "classification": "harmful_geometric_defect",
+        "backlog": "CL-B04"
+      },
+      {
+        "area": "left 4th/5th toes interpenetrate",
+        "kind": "body_body",
+        "triangle_pairs": 11,
+        "classification": "harmful_geometric_defect",
+        "backlog": "CL-B04"
+      }
+    ],
+    "self_intersections_by_kind": {
+      "body_body": 22,
+      "body_part": 646,
+      "part_part": 0
+    },
+    "diagnostic_revision": "agi-forge.anatomy-diagnosis.r2"
+  },
+  "export": {
+    "criteria": "the geometry QC of the final body passes, the written GLB passes the GLB/UV QC, and the numeric status is within_tolerance (or export_outside_tolerance was requested)",
+    "glb_written": true,
+    "glb": {
+      "file": "cl-rt-b06-f71-heavy.glb",
+      "bytes": 807920,
+      "sha256": "cc385e3a955ba24fbd47d353ae753c4dab7b39e5f01f0575fe770ec703959721"
+    },
+    "profile": "static-uv-v1"
+  },
+  "diagnostics": [
+    "targets ['upper_arm_length_left', 'upper_arm_length_right'] are near-duplicates (group 'upper_arm_length'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met",
+    "targets ['forearm_length_left', 'forearm_length_right'] are near-duplicates (group 'forearm_length'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met",
+    "targets ['thigh_length_left', 'thigh_length_right'] are near-duplicates (group 'thigh_length'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met",
+    "targets ['shank_length_left', 'shank_length_right'] are near-duplicates (group 'shank_length'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met",
+    "targets ['waist_circumference_tape', 'waist_circumference_contour', 'waist_loop_length'] are near-duplicates (group 'waist_girth'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met",
+    "targets ['hip_circumference_tape', 'hip_circumference_contour'] are near-duplicates (group 'hip_girth'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met",
+    "targets ['thigh_left_circumference_tape', 'thigh_left_circumference_contour', 'thigh_right_circumference_tape', 'thigh_right_circumference_contour'] are near-duplicates (group 'thigh_girth'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met",
+    "targets ['body_volume', 'total_closed_volume'] are near-duplicates (group 'volume'): they respond to the controls almost identically, so values that are not mutually consistent cannot all be met"
+  ],
+  "geometry_sha256": "3baa51db391d0abbfe7afef6ac749b290f73260b29aa5be4014093ef06db0189",
+  "record_file": "cl-rt-b06-f71-heavy.record.json",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "agi-forge": "0.1.0",
+    "anny": "0.6.2",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "pygltflib": "1.16.5",
+    "trimesh": "5.2.2",
+    "roma": "1.8.0",
+    "warp-lang": "1.19.0",
+    "scipy": "1.18.1"
+  },
+  "output_dir": "out\\v02a\\roundtrip\\cl-rt-b06-f71-heavy",
+  "generated_at_utc": "2026-11-30T00:10:36+00:00",
+  "timings_s": {
+    "solve_total": 3.8002,
+    "evaluations_total": 3.7773,
+    "first_evaluation": 0.2174,
+    "evaluation_mean_after_first": 0.0307,
+    "backend_forward_total": 1.1856,
+    "backend_model_load_total": 0.0008,
+    "final_generation_and_qc": 1.8226,
+    "fit_total_in_process": 5.6486
+  }
+}

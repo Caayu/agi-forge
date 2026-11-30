@@ -104,5 +104,88 @@
     "artifacts/v0.1B/characters/cl-b05-m79-short-slight/cl-b05-m79-short-slight.record.json": "1027d0947db23f253f46273cb4903640814a1147de3db9e0d965c7c86833c675",
     "artifacts/v0.1B/characters/cl-b06-f71-heavy/cl-b06-f71-heavy.record.json": "c0eb41dcd3d11d2f06fb4048b25a97d3e4023974d44951198feb545e44154d52",
     "artifacts/v0.1B/variants/cl-b05-m79-short-slight-h024/cl-b05-m79-short-slight-h024.record.json": "a9b69317fbf0cd9d9f880e37ac691d3e68a7406a5e402cb0a69cf7cebfd9fb0e"
+  },
+  "v0.2A-fits": {
+    "_note": "A2B fits of specs/goals/v0.2A (agi-forge.a2b.v1, B2A agi-forge.b2a.v1); artifacts in artifacts/v0.2A/fits. glb_sha256 is null when the fit did not export.",
+    "cl-c01-m34-measured": {
+      "group": "authored",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 36,
+      "geometry_sha256": "25986b5157e73d46e50da91d42e56c15d6868cbd1a19c170cd7cf25563ca8fd6",
+      "glb_sha256": "2f2d224d4b67500724c4b85738e246a5ac8e6fb1d4f683e705f91c59beff65f2"
+    },
+    "cl-c02-f52-measured": {
+      "group": "authored",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 222,
+      "geometry_sha256": "32681f3d85264c953f9286fbcf51a7b8e5def8d5a265c60d38872b6655a729b8",
+      "glb_sha256": "dee35c2ac39b7abd878c5a2e7de33277e22ba369a0ca30ebb40981a7ace2a6c9"
+    },
+    "cl-c03-x41-measured": {
+      "group": "authored",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 110,
+      "geometry_sha256": "c71191a4f26104279d0fc4b20fc6b226d53f66a9ab1e650b4a98242da17ce396",
+      "glb_sha256": "b99b0d870ce2263ac5fe070c215dfef7df5b24a8f3f381b676d935d7f86751b9"
+    },
+    "cl-n01-f52-thigh-not-found": {
+      "group": "negative",
+      "numeric_status": "converged_outside_tolerance",
+      "export": "not_exported",
+      "evaluations": 1113,
+      "geometry_sha256": "b0ee9f5e36094407c5eac48acc32beaa5c576cc875d9278f5c3e269a4ebf9a2b",
+      "glb_sha256": null
+    },
+    "cl-rt-b01-m22-lean-tall": {
+      "group": "roundtrip",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 37,
+      "geometry_sha256": "22fccec95dd3b6bce712ee9484d63d1d597050791150dfb295c83b571ce534aa",
+      "glb_sha256": "5801b1387dbf4dc937b3b24c326923101f74e7256d45bed1ccf742d037b28288"
+    },
+    "cl-rt-b02-f26-average": {
+      "group": "roundtrip",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 53,
+      "geometry_sha256": "06516a483968d6ca12ac100311b75cd1255be3f60453a564ade01c53f72092a2",
+      "glb_sha256": "537b95eb965139b741c18d3c788be8e03a7f4a1a03bbf2f0df177c83df16f12f"
+    },
+    "cl-rt-b03-m47-heavy": {
+      "group": "roundtrip",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 53,
+      "geometry_sha256": "1a100fbd91be4f5f5e53f2e9bf4bf9d162b38cd9303235f62b2cc0b634fd6780",
+      "glb_sha256": "6d6566d57b2e39b519994ef1bce428e87b9911ba1974b92593da6345fae8073a"
+    },
+    "cl-rt-b04-f36-athletic": {
+      "group": "roundtrip",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 56,
+      "geometry_sha256": "debf1e97e852ae43e5f57d30505a3240b4c0fb1b6a6af73d788c1058ab41fbb5",
+      "glb_sha256": "dc8dbd138c98e723c0220170008aae295d5267286d6be41fca501e0fa8a7c2ca"
+    },
+    "cl-rt-b05-m79-short-slight": {
+      "group": "roundtrip",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 103,
+      "geometry_sha256": "62e8f24c683fcd6481a65b668d9973f329d148c43308469b3ed2a6fb95eef280",
+      "glb_sha256": "0fb8e647ad68dd78186afe2511992164ddeae9059699c71744aa54eb5e06e754"
+    },
+    "cl-rt-b06-f71-heavy": {
+      "group": "roundtrip",
+      "numeric_status": "within_tolerance",
+      "export": "glb_written",
+      "evaluations": 117,
+      "geometry_sha256": "3baa51db391d0abbfe7afef6ac749b290f73260b29aa5be4014093ef06db0189",
+      "glb_sha256": "cc385e3a955ba24fbd47d353ae753c4dab7b39e5f01f0575fe770ec703959721"
+    }
   }
 }

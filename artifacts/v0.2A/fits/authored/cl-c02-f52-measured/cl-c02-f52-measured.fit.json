@@ -1,0 +1,348 @@
+{
+  "schema": "agi-forge.character-lab.fit-report",
+  "schema_version": "0.1.0",
+  "character_id": "cl-c02-f52-measured",
+  "goal": {
+    "schema": "agi-forge.character-lab.anthropometry-goal",
+    "schema_version": "0.1.0",
+    "character_id": "cl-c02-f52-measured",
+    "seed": "4300000000000000002",
+    "backend": {
+      "name": "anny",
+      "version": "0.6.2",
+      "rig": "anny",
+      "topology": "anny"
+    },
+    "measurement_method": "agi-forge.b2a.v1",
+    "fixed": {
+      "age_years": 52.0,
+      "sex_morph": 1.0
+    },
+    "reference": {
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+    },
+    "free_parameters": [
+      "muscle",
+      "weight",
+      "height",
+      "proportions"
+    ],
+    "bounds": {
+      "muscle": [
+        0.0,
+        1.0
+      ],
+      "weight": [
+        0.0,
+        1.0
+      ],
+      "height": [
+        0.0,
+        1.0
+      ],
+      "proportions": [
+        0.0,
+        1.0
+      ]
+    },
+    "initial": {
+      "muscle": 0.5,
+      "weight": 0.5,
+      "height": 0.5,
+      "proportions": 0.5
+    },
+    "targets": {
+      "stature": {
+        "value": 1620.0,
+        "unit": "mm",
+        "tolerance": 1.0,
+        "weight": 1.0
+      },
+      "waist_circumference_tape": {
+        "value": 780.0,
+        "unit": "mm",
+        "tolerance": 5.0,
+        "weight": 1.0
+      },
+      "hip_circumference_tape": {
+        "value": 1020.0,
+        "unit": "mm",
+        "tolerance": 5.0,
+        "weight": 1.0
+      }
+    },
+    "regularization": {
+      "weight": 0.05
+    },
+    "solver": {
+      "max_evaluations": 1200,
+      "multistart": "subbox_centres.v1"
+    },
+    "export": {
+      "texcoords": true
+    },
+    "pose": "rest"
+  },
+  "goal_sha256": "56c3986112719ce92c1194ca6da78c18b12f5a52c1a6d309c2b178e91c93b131",
+  "solver": {
+    "version": "agi-forge.a2b.v1",
+    "method": "scipy.optimize.least_squares, method trf (bounds), linear loss",
+    "jacobian": "one-sided finite differences, fixed step 0.001 per control",
+    "residual": "weight * (measured - requested) / tolerance per target, plus regularization.weight * (control - reference) per free control",
+    "tolerances": {
+      "xtol": 1e-06,
+      "ftol": 1e-10,
+      "gtol": 1e-10
+    },
+    "parameter_decimals": 6,
+    "measurement_operator": "agi-forge.b2a.v1"
+  },
+  "status": {
+    "numeric": "within_tolerance",
+    "numeric_meaning": "every requested measurement of the final geometry is within its tolerance",
+    "termination": "converged",
+    "termination_detail": "1 local solve(s) finished (scipy.optimize.least_squares, method trf)",
+    "anatomy": "harmful_findings",
+    "export": "glb_written",
+    "artistic_review": "not_declared"
+  },
+  "parameters": {
+    "fitted": {
+      "muscle": 0.031345,
+      "weight": 0.5,
+      "height": 0.366911,
+      "proportions": 0.360844
+    },
+    "locked": {},
+    "fixed": {
+      "age_years": 52.0,
+      "sex_morph": 1.0
+    },
+    "active_bounds": {},
+    "distance_to_reference": {
+      "muscle": -0.468655,
+      "weight": 0.0,
+      "height": -0.133089,
+      "proportions": -0.139156
+    },
+    "uniqueness": "not claimed: this is the body a bounded local solver reached; other controls may give measurements within the same tolerances"
+  },
+  "resolved_spec": {
+    "schema": "agi-forge.character-lab.character-spec",
+    "schema_version": "0.2.0",
+    "character_id": "cl-c02-f52-measured",
+    "seed": "4300000000000000002",
+    "backend": {
+      "name": "anny",
+      "version": "0.6.2",
+      "rig": "anny",
+      "topology": "anny"
+    },
+    "body": {
+      "age_years": 52.0,
+      "sex_morph": 1.0,
+      "muscle": 0.031345,
+      "weight": 0.5,
+      "height": 0.366911,
+      "proportions": 0.360844
+    },
+    "body_variation": {
+      "method": "uniform_jitter.v1",
+      "amplitude": 0.0
+    },
+    "export": {
+      "texcoords": true
+    },
+    "pose": "rest"
+  },
+  "resolved_spec_sha256": "a2cd31ceefa66f5fc493a1e9dee4131007a1d0e56dc6480e0ea32325c863e5d0",
+  "resolved_spec_file": "cl-c02-f52-measured.spec.json",
+  "measurements": [
+    {
+      "name": "stature",
+      "group": "stature",
+      "unit": "mm",
+      "requested": 1620.0,
+      "tolerance": 1.0,
+      "weight": 1.0,
+      "achieved": 1620.0,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 1.62,
+      "achieved_si": 1.62
+    },
+    {
+      "name": "waist_circumference_tape",
+      "group": "waist_girth",
+      "unit": "mm",
+      "requested": 780.0,
+      "tolerance": 5.0,
+      "weight": 1.0,
+      "achieved": 780.0,
+      "error": 0.0,
+      "abs_error": 0.0,
+      "relative_error": 0.0,
+      "error_in_tolerances": 0.0,
+      "within_tolerance": true,
+      "requested_si": 0.78,
+      "achieved_si": 0.78
+    },
+    {
+      "name": "hip_circumference_tape",
+      "group": "hip_girth",
+      "unit": "mm",
+      "requested": 1020.0,
+      "tolerance": 5.0,
+      "weight": 1.0,
+      "achieved": 1019.999,
+      "error": -0.001,
+      "abs_error": 0.001,
+      "relative_error": 9.8e-07,
+      "error_in_tolerances": -0.0002,
+      "within_tolerance": true,
+      "requested_si": 1.02,
+      "achieved_si": 1.019999
+    }
+  ],
+  "summary": {
+    "targets": 3,
+    "within_tolerance": 3,
+    "max_abs_error_in_tolerances": 0.0002,
+    "unavailable": []
+  },
+  "convergence": {
+    "evaluations": 222,
+    "max_evaluations": 1200,
+    "jacobian_evaluations": 41,
+    "cost_initial": 10241.54641722392,
+    "cost_final": 0.0003209676488817446,
+    "optimality": 0.0005252912027142495,
+    "chosen_start": "initial",
+    "starts": [
+      {
+        "start": "initial",
+        "x0": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "outcome": "converged",
+        "evaluations": 220,
+        "x": [
+          0.031345,
+          0.5,
+          0.366911,
+          0.360844
+        ],
+        "cost": 0.00032089893921596224,
+        "within_tolerance": true,
+        "scipy_status": 3,
+        "scipy_message": "`xtol` termination condition is satisfied."
+      }
+    ],
+    "screening": null,
+    "local_identifiability": {
+      "singular_values_tolerance_units_per_control_unit": [
+        1093.903,
+        127.788,
+        12.043,
+        0.0
+      ],
+      "weakly_determined_directions": 1,
+      "note": "directions of control space along which a full-range move changes every target by less than one tolerance. If > 0 the targets do not pin every free control near this solution: other bodies meet them too, and the regularization (distance to the reference) chose this one. Local statement only."
+    }
+  },
+  "consistency": {
+    "solver_vs_final_geometry_max_abs_difference_si": 0.0,
+    "same_availability": true,
+    "note": "the solver's last evaluation and the final B2A report measure the same controls with the same operator; any difference means the final geometry is not the one the solver evaluated"
+  },
+  "anatomy": {
+    "status": "harmful_findings",
+    "note": "advisory QC of the rest-pose mesh (self-intersections, folds, needle triangles); it does not gate the export and is not an artistic approval",
+    "geometry_qc_ok": true,
+    "geometry_qc_failed": [],
+    "harmful_findings": 2,
+    "findings": [
+      {
+        "area": "right eyeball vs eye socket / eyelids",
+        "kind": "body_part",
+        "triangle_pairs": 324,
+        "classification": "under_investigation",
+        "backlog": "CL-B05"
+      },
+      {
+        "area": "left eyeball vs eye socket / eyelids",
+        "kind": "body_part",
+        "triangle_pairs": 324,
+        "classification": "under_investigation",
+        "backlog": "CL-B05"
+      },
+      {
+        "area": "right 4th/5th toes interpenetrate",
+        "kind": "body_body",
+        "triangle_pairs": 15,
+        "classification": "harmful_geometric_defect",
+        "backlog": "CL-B04"
+      },
+      {
+        "area": "left 4th/5th toes interpenetrate",
+        "kind": "body_body",
+        "triangle_pairs": 15,
+        "classification": "harmful_geometric_defect",
+        "backlog": "CL-B04"
+      }
+    ],
+    "self_intersections_by_kind": {
+      "body_body": 30,
+      "body_part": 648,
+      "part_part": 0
+    },
+    "diagnostic_revision": "agi-forge.anatomy-diagnosis.r2"
+  },
+  "export": {
+    "criteria": "the geometry QC of the final body passes, the written GLB passes the GLB/UV QC, and the numeric status is within_tolerance (or export_outside_tolerance was requested)",
+    "glb_written": true,
+    "glb": {
+      "file": "cl-c02-f52-measured.glb",
+      "bytes": 807920,
+      "sha256": "dee35c2ac39b7abd878c5a2e7de33277e22ba369a0ca30ebb40981a7ace2a6c9"
+    },
+    "profile": "static-uv-v1"
+  },
+  "diagnostics": [],
+  "geometry_sha256": "32681f3d85264c953f9286fbcf51a7b8e5def8d5a265c60d38872b6655a729b8",
+  "record_file": "cl-c02-f52-measured.record.json",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "agi-forge": "0.1.0",
+    "anny": "0.6.2",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "pygltflib": "1.16.5",
+    "trimesh": "5.2.2",
+    "roma": "1.8.0",
+    "warp-lang": "1.19.0",
+    "scipy": "1.18.1"
+  },
+  "output_dir": "out\\v02a\\authored\\cl-c02-f52-measured",
+  "generated_at_utc": "2026-11-30T00:11:08+00:00",
+  "timings_s": {
+    "solve_total": 13.6285,
+    "evaluations_total": 13.5879,
+    "first_evaluation": 0.2104,
+    "evaluation_mean_after_first": 0.0605,
+    "backend_forward_total": 9.1462,
+    "backend_model_load_total": 0.0017,
+    "final_generation_and_qc": 3.2032,
+    "fit_total_in_process": 16.878
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.2.0",
+  "character_id": "cl-rt-b04-f36-athletic",
+  "seed": "4200000000000000004",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 36.0,
+    "sex_morph": 1.0,
+    "muscle": 0.899997,
+    "weight": 0.550002,
+    "height": 0.45,
+    "proportions": 0.649998
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "pose": "rest"
+}

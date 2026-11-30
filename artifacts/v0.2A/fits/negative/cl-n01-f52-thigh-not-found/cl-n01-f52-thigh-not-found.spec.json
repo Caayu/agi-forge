@@ -1,0 +1,28 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.2.0",
+  "character_id": "cl-n01-f52-thigh-not-found",
+  "seed": "4300000000000000101",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 52.0,
+    "sex_morph": 1.0,
+    "muscle": 0.0,
+    "weight": 0.547146,
+    "height": 0.361638,
+    "proportions": 0.0
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "pose": "rest"
+}
