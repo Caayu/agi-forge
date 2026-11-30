@@ -28,7 +28,7 @@ Códigos de saída de `fit`: 0 quando todos os objetivos ficam dentro da tolerâ
 
 ## Commits desta etapa
 
-`bf81d20` (checkpoint do solver, CLI e objetivos), testes do A2B, artefatos e goldens v0.2A, sondagem refeita e documentação. Veja `git log`.
+`bf81d20` (checkpoint: solver, CLI e objetivos), `e48ec33` e `19bd3de` (testes do A2B e do orçamento), `335d470` (artefatos, goldens, Khronos e Blender), `0bcfd7e` (sondagem refeita), `5adf3ab` e o commit seguinte (documentação). Suíte completa: 175 aprovados e 1 xfail estrito (CL-B03).
 
 ## Pendências e decisões para o responsável
 
