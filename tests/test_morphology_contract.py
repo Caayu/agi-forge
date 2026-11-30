@@ -167,14 +167,17 @@ def _recorded_specs():
 
 
 def test_every_recorded_spec_keeps_its_hash():
-    """Every spec 0.1.0/0.2.0 recorded in artifacts/ still parses to the recorded spec_sha256."""
+    """Every spec recorded in artifacts/ still parses to the recorded spec_sha256: the 0.1.0/0.2.0 history
+    (at least 20 records) and, since B1, the 0.3.0 records of artifacts/v0.2B."""
     n = 0
     for rec_file, rec in _recorded_specs():
         spec = parse_spec(rec["spec"])
-        assert spec.schema_version in ("0.1.0", "0.2.0"), rec_file
         assert spec.sha256() == rec["spec_sha256"], rec_file
         assert spec.to_json_dict() == rec["spec"], rec_file
-        n += 1
+        if spec.schema_version == "0.3.0":
+            assert "v0.2B" in rec_file.parts, rec_file  # no historical record became 0.3.0
+        else:
+            n += 1
     assert n >= 20
 
 
