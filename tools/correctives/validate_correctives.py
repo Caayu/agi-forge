@@ -100,25 +100,85 @@ class Validator:
         return {"body_body": int((a & bb).sum()), "body_part": int((a ^ bb).sum()), "part_part": int((~a & ~bb).sum())}
 
 
-def main(out_dir: str, quick: bool = False) -> int:
+def corners(bodies: dict) -> set:
+    """Bodies at the extremes of sex, height and age of a grid (full-detector cases)."""
+    if not bodies:
+        return set()
+    out = set()
+    for key in ("sex_morph", "height", "age_years"):
+        vals = [getattr(b, key) for b in bodies.values()]
+        lo, hi = min(vals), max(vals)
+        out |= {n for n, b in bodies.items() if getattr(b, key) in (lo, hi)}
+    return {n for n in out if all(getattr(bodies[n], k) in (min(getattr(b, k) for b in bodies.values()),
+                                                           max(getattr(b, k) for b in bodies.values()))
+                                  for k in ("sex_morph", "height", "age_years"))}
+
+
+def boundary_jump(V, b, fid, drv, data=None, max_steps=25):
+    """Walk from a body that uses the reserve of corrective `fid` along `drv` (both directions) until the
+    reserve is off, bisect the switching point to 1e-4 (0.01 year for age) and return the change of the
+    corrective delta across it, next to the change over the same distance where it does not switch."""
+    step = 1.0 if drv == "age_years" else 0.01
+    tol = 0.01 if drv == "age_years" else 1e-4
+    lo_dom, hi_dom = (18.0, 90.0) if drv == "age_years" else (0.0, 1.0)
+
+    def state(v):
+        bb = replace(b, **{drv: v})
+        rep, fin = V.body("boundary", bb, data=data)
+        return fid in rep["reserve"]["fields"], fin - V.rest(bb)
+
+    found = {}
+    for sgn in (-1, 1):
+        v0 = getattr(b, drv)
+        on = True
+        for k in range(1, max_steps + 1):
+            v1 = v0 + sgn * k * step
+            if not lo_dom <= v1 <= hi_dom:
+                break
+            on, _ = state(v1)
+            if not on:
+                a, c = v0 + sgn * (k - 1) * step, v1
+                while abs(c - a) > tol:
+                    m = (a + c) / 2
+                    if state(m)[0]:
+                        a = m
+                    else:
+                        c = m
+                (_, da), (_, dc) = state(a), state(c)
+                ref = state(a - sgn * abs(c - a))[1]
+                found["+" if sgn > 0 else "-"] = {
+                    "switch_between": [r(a, 6), r(c, 6)],
+                    "corrective_change_across_switch_mm": r(np.linalg.norm(dc - da, axis=1).max() * 1000),
+                    "corrective_change_same_distance_no_switch_mm": r(np.linalg.norm(da - ref, axis=1).max() * 1000)}
+                break
+        else:
+            found["+" if sgn > 0 else "-"] = {"switch_between": None, "note": f"reserve still on after {max_steps} steps"}
+    return found
+
+
+def main(out_dir: str, quick: bool = False, samples: str = "r1") -> int:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     t_all = time.perf_counter()
     V = Validator()
     timings: dict = {}
-    toes_val, lips_val = S.toes_validation(), S.lips_validation()
+    if samples == "r2":
+        repo = S.repository_bodies()
+        toes_val = {**S.toes_grid_r2(), **repo}
+        lips_val = {**S.lips_grid_r2(), **{f"pinned_{k}": v for k, v in S.PINNED_CL_B03.items()}, **repo}
+    else:
+        toes_val, lips_val = S.toes_validation(), S.lips_validation()
     if quick:  # smoke run of the tool itself, never a validation result
         toes_val = {k: toes_val[k] for k in sorted(toes_val)[::45]}
         lips_val = {k: lips_val[k] for k in sorted(lips_val)[::60]}
-    corners = {k for k in S.toes_grid() if ("_s0.000_" in k or "_s1.000_" in k) and ("_h0.05_" in k or "_h0.95_" in k)
-               and ("age18" in k or "age90" in k)}
-    corners |= {k for k in S.lips_grid() if k.startswith("lips_grid_s0.0_") and ("age18_" in k or "age90_" in k)
-                and ("h0.00" in k or "h0.50" in k)}
+    grid_t = {k: v for k, v in toes_val.items() if k.startswith(("toes_grid", "toes2_"))}
+    grid_l = {k: v for k, v in lips_val.items() if k.startswith(("lips_grid", "lips2_s"))}
+    corner_names = corners(grid_t) | corners(grid_l)
     bodies = {**toes_val, **lips_val}
     results, finals = {}, {}
     t0 = time.perf_counter()
     for name, b in bodies.items():
-        full = name.startswith(("repo_", "pinned_")) or name in corners
+        full = name.startswith(("repo_", "pinned_")) or name in corner_names
         results[name], finals[name] = V.body(name, b, jaw=name in lips_val, full=full)
         if results[name]["reserve"]["used"] or results[name]["status"] in C.FAILED_STATUSES:
             if "full_detector" not in results[name]:
@@ -128,7 +188,11 @@ def main(out_dir: str, quick: bool = False) -> int:
     report = {
         "profile": CORRECTIVE_PROFILE_V1,
         "manifest_sha256": V.data.manifest_sha256,
-        "samples": S.SAMPLES_VERSION,
+        "samples": S.SAMPLES_VERSION if samples == "r1" else S.SAMPLES_VERSION_R2,
+        "data_revision": V.data.manifest.get("data_revision", "r1"),
+        "independence": ("round-1 sets: independent of the r1 training" if samples == "r1" else
+                         "round-2 grids: independent of the r2 training and never seen before; repository and pinned "
+                         "bodies were already seen in round 1"),
         "method": {"production_path": "correctives.apply_profile + anny_backend.corrective_gates on production rest geometry",
                    "new_pairs": "correctives.new_pairs_near: every pair involving a moved triangle (exact)",
                    "b2a": "26 round-trip measurements, |after - before| / default tolerance",
@@ -184,6 +248,11 @@ def main(out_dir: str, quick: bool = False) -> int:
     t0 = time.perf_counter()
     natural = sorted(n for n in bodies if results[n]["reserve"]["used"])
     rc = {"natural_activations": natural}
+    rc["boundaries"] = {}
+    for fid, drivers in (("toes.lateral_separation", ("sex_morph", "height")),
+                         ("lips.commissure_separation", ("sex_morph", "height", "age_years"))):
+        users = [n for n in natural if fid in results[n]["reserve"]["fields"]][:6]
+        rc["boundaries"][fid] = {n: {drv: boundary_jump(V, bodies[n], fid, drv) for drv in drivers} for n in users}
     if natural:
         jumps = {}
         for n in natural[:10]:
@@ -312,4 +381,4 @@ def stress(V) -> dict:
 if __name__ == "__main__":
     if "--resummarize" in sys.argv[2:]:
         sys.exit(resummarize(sys.argv[1]))
-    sys.exit(main(sys.argv[1], quick="--quick" in sys.argv[2:]))
+    sys.exit(main(sys.argv[1], quick="--quick" in sys.argv[2:], samples="r2" if "--r2" in sys.argv[2:] else "r1"))

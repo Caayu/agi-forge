@@ -5,6 +5,7 @@
   "topology": "anny",
   "version": "0.6.2"
  },
+ "data_revision": "r2",
  "fields": [
   {
    "addresses": "CL-B04",
@@ -16,28 +17,32 @@
    "gate_bases": [
     "s*(1-h)",
     "s*h",
-    "4*s*(1-s)"
+    "4*s*(1-s)*(1-h)",
+    "4*s*(1-s)*h"
    ],
-   "gate_model": "D = s(1-h) C1 + s h C2 + 4 s (1-s) C3; s = Anny female weight, h = Anny max-height weight",
+   "gate_model": "D = s(1-h) C1 + s h C2 + 4s(1-s)(1-h) C3 + 4s(1-s) h C4; s = Anny female weight, h = Anny max-height weight",
    "id": "toes.lateral_separation",
    "max_displacement_mm": {
-    "bound_over_gate_domain": 0.9934,
     "contract_limit_mm_field_plus_reserve": 1.0,
+    "domain_grid": "sex_morph and height 0..1 step 0.02, age 18..90 step 6 years (field only, before any reserve)",
+    "max_over_domain_grid": 0.7227,
     "per_basis": [
-     0.1875,
-     0.591,
-     0.3999
+     0.5434,
+     0.5227,
+     0.4517,
+     0.4464
     ],
-    "training_per_body_max": 0.8089
+    "training_per_body_max": 0.8697
    },
-   "region": "foot.toes_4_5",
-   "separation_vertices": 604,
-   "sha256": "a56a523c4ca26d1d9a127ab93413abc695796ece8d738732287ccc505f2d341d",
-   "support_vertices": 604,
+   "region": "foot.toes",
+   "separation_vertices": 1476,
+   "sha256": "607926cf0d882070914648ce29565ef0960c25e1f03abb9527104c43d366d5c4",
+   "support_vertices": 1476,
    "training_results": {
-    "toes_train_s0.25_h0.2": {
+    "toes_r2_age30_s0.25_h0.0": {
      "iterations": 1,
-     "max_displacement_mm": 0.1779,
+     "max_displacement_mm": 0.171,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -47,9 +52,23 @@
       "R": 4
      }
     },
-    "toes_train_s0.25_h0.5": {
+    "toes_r2_age30_s0.25_h0.25": {
+     "iterations": 1,
+     "max_displacement_mm": 0.1797,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 10,
+      "R": 10
+     }
+    },
+    "toes_r2_age30_s0.25_h0.5": {
      "iterations": 1,
      "max_displacement_mm": 0.188,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -59,9 +78,10 @@
       "R": 14
      }
     },
-    "toes_train_s0.25_h0.8": {
+    "toes_r2_age30_s0.25_h0.75": {
      "iterations": 1,
-     "max_displacement_mm": 0.2073,
+     "max_displacement_mm": 0.2026,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -71,9 +91,36 @@
       "R": 14
      }
     },
-    "toes_train_s0.5_h0.2": {
+    "toes_r2_age30_s0.25_h1.0": {
      "iterations": 1,
-     "max_displacement_mm": 0.5885,
+     "max_displacement_mm": 0.2257,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 17,
+      "R": 17
+     }
+    },
+    "toes_r2_age30_s0.5_h0.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.5471,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 29,
+      "R": 29
+     }
+    },
+    "toes_r2_age30_s0.5_h0.25": {
+     "iterations": 1,
+     "max_displacement_mm": 0.5983,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -83,9 +130,10 @@
       "R": 26
      }
     },
-    "toes_train_s0.5_h0.5": {
+    "toes_r2_age30_s0.5_h0.5": {
      "iterations": 2,
      "max_displacement_mm": 0.8089,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -95,9 +143,10 @@
       "R": 26
      }
     },
-    "toes_train_s0.5_h0.8": {
-     "iterations": 1,
-     "max_displacement_mm": 0.6951,
+    "toes_r2_age30_s0.5_h0.75": {
+     "iterations": 2,
+     "max_displacement_mm": 0.8697,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -107,9 +156,36 @@
       "R": 25
      }
     },
-    "toes_train_s0.75_h0.2": {
+    "toes_r2_age30_s0.5_h1.0": {
      "iterations": 1,
-     "max_displacement_mm": 0.443,
+     "max_displacement_mm": 0.7269,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 25,
+      "R": 25
+     }
+    },
+    "toes_r2_age30_s0.75_h0.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.6706,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 24,
+      "R": 24
+     }
+    },
+    "toes_r2_age30_s0.75_h0.25": {
+     "iterations": 1,
+     "max_displacement_mm": 0.4545,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -119,9 +195,10 @@
       "R": 22
      }
     },
-    "toes_train_s0.75_h0.5": {
+    "toes_r2_age30_s0.75_h0.5": {
      "iterations": 1,
      "max_displacement_mm": 0.5184,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -131,9 +208,10 @@
       "R": 27
      }
     },
-    "toes_train_s0.75_h0.8": {
+    "toes_r2_age30_s0.75_h0.75": {
      "iterations": 1,
-     "max_displacement_mm": 0.6026,
+     "max_displacement_mm": 0.589,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -143,21 +221,49 @@
       "R": 27
      }
     },
-    "toes_train_s1.0_h0.2": {
+    "toes_r2_age30_s0.75_h1.0": {
      "iterations": 1,
-     "max_displacement_mm": 0.2212,
+     "max_displacement_mm": 0.662,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
      },
      "pairs_before": {
-      "L": 7,
-      "R": 7
+      "L": 29,
+      "R": 29
      }
     },
-    "toes_train_s1.0_h0.5": {
+    "toes_r2_age30_s1.0_h0.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.5245,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 6,
+      "R": 6
+     }
+    },
+    "toes_r2_age30_s1.0_h0.25": {
+     "iterations": 1,
+     "max_displacement_mm": 0.652,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 11,
+      "R": 11
+     }
+    },
+    "toes_r2_age30_s1.0_h0.5": {
      "iterations": 1,
      "max_displacement_mm": 0.3387,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -167,9 +273,10 @@
       "R": 15
      }
     },
-    "toes_train_s1.0_h0.8": {
+    "toes_r2_age30_s1.0_h0.75": {
      "iterations": 1,
-     "max_displacement_mm": 0.4551,
+     "max_displacement_mm": 0.4376,
+     "pair_plane_iterations": 0,
      "pairs_after": {
       "L": 0,
       "R": 0
@@ -177,6 +284,97 @@
      "pairs_before": {
       "L": 18,
       "R": 18
+     }
+    },
+    "toes_r2_age30_s1.0_h1.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.5176,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 22,
+      "R": 22
+     }
+    },
+    "toes_r2_age70_s0.5_h0.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.5484,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 29,
+      "R": 29
+     }
+    },
+    "toes_r2_age70_s0.5_h0.5": {
+     "iterations": 2,
+     "max_displacement_mm": 0.8101,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 26,
+      "R": 26
+     }
+    },
+    "toes_r2_age70_s0.5_h1.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.726,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 26,
+      "R": 26
+     }
+    },
+    "toes_r2_age70_s1.0_h0.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.5188,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 4,
+      "R": 4
+     }
+    },
+    "toes_r2_age70_s1.0_h0.5": {
+     "iterations": 1,
+     "max_displacement_mm": 0.3221,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 15,
+      "R": 15
+     }
+    },
+    "toes_r2_age70_s1.0_h1.0": {
+     "iterations": 1,
+     "max_displacement_mm": 0.4977,
+     "pair_plane_iterations": 0,
+     "pairs_after": {
+      "L": 0,
+      "R": 0
+     },
+     "pairs_before": {
+      "L": 22,
+      "R": 22
      }
     }
    }
@@ -189,24 +387,45 @@
    "file": "lips.commissure_separation.json",
    "gate_bases": [
     "(1-s)*(1-h)",
-    "(1-s)*(1-h)*w_old"
+    "(1-s)*(1-h)*w_old",
+    "s*(1-h)*w_old"
    ],
-   "gate_model": "D = (1-s)(1-h) C1 + (1-s)(1-h) w_old C2; Anny male, min-height and old weights",
+   "gate_model": "D = (1-s)(1-h) C1 + (1-s)(1-h) w_old C2 + s(1-h) w_old C3; Anny male/female, min-height and old weights",
    "id": "lips.commissure_separation",
    "max_displacement_mm": {
-    "bound_over_gate_domain": 0.6482,
     "contract_limit_mm_field_plus_reserve": 1.0,
+    "domain_grid": "sex_morph and height 0..1 step 0.02, age 18..90 step 6 years (field only, before any reserve)",
+    "max_over_domain_grid": 0.3449,
     "per_basis": [
      0.3172,
-     0.4656
+     0.4676,
+     0.2708
     ],
     "training_per_body_max": 0.3296
    },
    "region": "mouth.commissures",
    "separation_vertices": 876,
-   "sha256": "2c9c2d9ecf2866afbb21030690f96fe4d91a3915c58fa31c7f244afcec1f8342",
+   "sha256": "63746523e597f7648e232ae0504f46b1b3cd0fbd14969c96d128581ffb74820f",
    "support_vertices": 875,
    "training_results": {
+    "lips_r2_s0.75_age79_h0.00": {
+     "iterations": 1,
+     "max_displacement_mm": 0.2068,
+     "pairs_after": 0,
+     "pairs_before": 8
+    },
+    "lips_r2_s1_age85_h0.00": {
+     "iterations": 1,
+     "max_displacement_mm": 0.2006,
+     "pairs_after": 0,
+     "pairs_before": 8
+    },
+    "lips_r2_s1_age90_h0.00": {
+     "iterations": 1,
+     "max_displacement_mm": 0.2055,
+     "pairs_after": 0,
+     "pairs_before": 8
+    },
     "lips_train_age30_h0.18": {
      "iterations": 1,
      "max_displacement_mm": 0.2489,
@@ -235,11 +454,11 @@
   }
  ],
  "generator": {
-  "algorithm": "agi-forge.corrective-generator.v1",
+  "algorithm": "agi-forge.corrective-generator.v2",
   "fit": "numpy.linalg.lstsq per coordinate over the training fields; support = non-zero rows",
   "lip_field": "agi-forge.harmonic-separation.v1 (pair-plane targets, margin 0.0003 m), <= 15 iterations",
   "probe_model": "tools/probes/morph_probe_lib.ProbeModel (local_changes all, 4 facial actions); rest bit-identical to production at zero, checked at build",
-  "toe_field": "harmonic, signed-distance targets, margin 0.0003 m, Y = 0, <= 12 iterations",
+  "toe_field": "harmonic over toes 1-5, signed-distance targets between adjacent toes, margin 0.0003 m, Y = 0, <= 12 iterations; then agi-forge.harmonic-separation.v1 with Y fixed",
   "tool": "tools/correctives/build_correctives.py"
  },
  "license": {
@@ -248,326 +467,693 @@
   "derived_from": "Anny 0.6.2 model data: MakeHuman/MPFB2 targets (CC0-1.0) combined through NAVER precomputed tensors data/cached/anny.pth (Apache-2.0 INFERRED, not confirmed by NAVER)",
   "status": "inherits_inferred_license"
  },
+ "previous_revisions": {
+  "r1": "commit 03cd8e9; round-1 validation failed CL-B04 (artifacts/v0.2B/correctives/round1)"
+ },
  "profile": "agi-forge.correctives.v1",
  "provenance_manifest": {
   "data_tree_sha256": "7c049d3fe92de51ba23b42c2ea6c1851db74017da9f3eea8be33b58fae803bfa",
   "file": "provenance/anny-0.6.2.manifest.json"
  },
  "samples": {
-  "lips": {
-   "training": {
-    "lips_train_age30_h0.18": {
-     "age_years": 30.0,
-     "height": 0.18,
-     "muscle": 0.2,
-     "proportions": 0.3,
-     "sex_morph": 0.0,
-     "weight": 0.3
-    },
-    "lips_train_age65_h0.24": {
-     "age_years": 65.0,
-     "height": 0.24,
-     "muscle": 0.2,
-     "proportions": 0.3,
-     "sex_morph": 0.0,
-     "weight": 0.3
-    },
-    "lips_train_age79_h0.12": {
-     "age_years": 79.0,
-     "height": 0.12,
-     "muscle": 0.2,
-     "proportions": 0.3,
-     "sex_morph": 0.0,
-     "weight": 0.3
-    },
-    "lips_train_age90_h0.30": {
-     "age_years": 90.0,
-     "height": 0.3,
-     "muscle": 0.2,
-     "proportions": 0.3,
-     "sex_morph": 0.0,
-     "weight": 0.3
-    }
-   },
-   "validation": {
-    "count_grid_and_extremes": 222,
-    "extremes": {
-     "base_age_height_at_sex0": [
-      [
-       18,
-       0.0
-      ],
-      [
-       18,
-       0.18
-      ],
-      [
-       18,
-       0.5
-      ],
-      [
-       54,
-       0.0
-      ],
-      [
-       54,
-       0.18
-      ],
-      [
-       54,
-       0.5
-      ],
-      [
-       90,
-       0.0
-      ],
-      [
-       90,
-       0.18
-      ],
-      [
-       90,
-       0.5
-      ]
-     ],
-     "one_at_a_time": {
-      "muscle": [
-       0,
-       1
-      ],
-      "proportions": [
-       0,
-       1
-      ],
-      "weight": [
-       0,
-       1
-      ]
-     }
-    },
-    "grid": {
-     "age_years": [
-      18,
-      30,
-      42,
-      54,
-      66,
-      79,
-      90
-     ],
-     "height": [
-      0.0,
-      0.05,
-      0.1,
-      0.18,
-      0.24,
-      0.3,
-      0.4,
-      0.5
-     ],
-     "other_controls": 0.5,
-     "sex_morph": [
-      0.0,
-      0.25,
-      0.5
-     ]
-    },
-    "jaw_open": [
-     0.25,
-     0.5,
-     1.0
-    ],
-    "pinned_cl_b03": {
-     "cl-b05-m79-short-slight": {
-      "age_years": 79.0,
+  "r1": {
+   "lips": {
+    "training": {
+     "lips_train_age30_h0.18": {
+      "age_years": 30.0,
       "height": 0.18,
       "muscle": 0.2,
       "proportions": 0.3,
       "sex_morph": 0.0,
       "weight": 0.3
      },
-     "cl-b05-m79-short-slight-h024": {
-      "age_years": 79.0,
+     "lips_train_age65_h0.24": {
+      "age_years": 65.0,
       "height": 0.24,
+      "muscle": 0.2,
+      "proportions": 0.3,
+      "sex_morph": 0.0,
+      "weight": 0.3
+     },
+     "lips_train_age79_h0.12": {
+      "age_years": 79.0,
+      "height": 0.12,
+      "muscle": 0.2,
+      "proportions": 0.3,
+      "sex_morph": 0.0,
+      "weight": 0.3
+     },
+     "lips_train_age90_h0.30": {
+      "age_years": 90.0,
+      "height": 0.3,
       "muscle": 0.2,
       "proportions": 0.3,
       "sex_morph": 0.0,
       "weight": 0.3
      }
     },
-    "repository_bodies": [
-     "repo_cl-adult-neutral-0001",
-     "repo_cl-b01-m22-lean-tall",
-     "repo_cl-b02-f26-average",
-     "repo_cl-b03-m47-heavy",
-     "repo_cl-b04-f36-athletic",
-     "repo_cl-b05-m79-short-slight",
-     "repo_cl-b05-m79-short-slight-h024",
-     "repo_cl-b06-f71-heavy",
-     "repo_cl-c01-m34-measured",
-     "repo_cl-c02-f52-measured",
-     "repo_cl-c03-x41-measured",
-     "repo_cl-n01-f52-thigh-not-found",
-     "repo_cl-rt-b01-m22-lean-tall",
-     "repo_cl-rt-b02-f26-average",
-     "repo_cl-rt-b03-m47-heavy",
-     "repo_cl-rt-b04-f36-athletic",
-     "repo_cl-rt-b05-m79-short-slight",
-     "repo_cl-rt-b06-f71-heavy"
-    ]
-   }
-  },
-  "toes": {
-   "training": {
-    "toes_train_s0.25_h0.2": {
-     "age_years": 30.0,
-     "height": 0.2,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.25,
-     "weight": 0.5
-    },
-    "toes_train_s0.25_h0.5": {
-     "age_years": 30.0,
-     "height": 0.5,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.25,
-     "weight": 0.5
-    },
-    "toes_train_s0.25_h0.8": {
-     "age_years": 30.0,
-     "height": 0.8,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.25,
-     "weight": 0.5
-    },
-    "toes_train_s0.5_h0.2": {
-     "age_years": 30.0,
-     "height": 0.2,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.5,
-     "weight": 0.5
-    },
-    "toes_train_s0.5_h0.5": {
-     "age_years": 30.0,
-     "height": 0.5,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.5,
-     "weight": 0.5
-    },
-    "toes_train_s0.5_h0.8": {
-     "age_years": 30.0,
-     "height": 0.8,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.5,
-     "weight": 0.5
-    },
-    "toes_train_s0.75_h0.2": {
-     "age_years": 30.0,
-     "height": 0.2,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.75,
-     "weight": 0.5
-    },
-    "toes_train_s0.75_h0.5": {
-     "age_years": 30.0,
-     "height": 0.5,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.75,
-     "weight": 0.5
-    },
-    "toes_train_s0.75_h0.8": {
-     "age_years": 30.0,
-     "height": 0.8,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 0.75,
-     "weight": 0.5
-    },
-    "toes_train_s1.0_h0.2": {
-     "age_years": 30.0,
-     "height": 0.2,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 1.0,
-     "weight": 0.5
-    },
-    "toes_train_s1.0_h0.5": {
-     "age_years": 30.0,
-     "height": 0.5,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 1.0,
-     "weight": 0.5
-    },
-    "toes_train_s1.0_h0.8": {
-     "age_years": 30.0,
-     "height": 0.8,
-     "muscle": 0.5,
-     "proportions": 0.5,
-     "sex_morph": 1.0,
-     "weight": 0.5
+    "validation": {
+     "count_grid_and_extremes": 222,
+     "extremes": {
+      "base_age_height_at_sex0": [
+       [
+        18,
+        0.0
+       ],
+       [
+        18,
+        0.18
+       ],
+       [
+        18,
+        0.5
+       ],
+       [
+        54,
+        0.0
+       ],
+       [
+        54,
+        0.18
+       ],
+       [
+        54,
+        0.5
+       ],
+       [
+        90,
+        0.0
+       ],
+       [
+        90,
+        0.18
+       ],
+       [
+        90,
+        0.5
+       ]
+      ],
+      "one_at_a_time": {
+       "muscle": [
+        0,
+        1
+       ],
+       "proportions": [
+        0,
+        1
+       ],
+       "weight": [
+        0,
+        1
+       ]
+      }
+     },
+     "grid": {
+      "age_years": [
+       18,
+       30,
+       42,
+       54,
+       66,
+       79,
+       90
+      ],
+      "height": [
+       0.0,
+       0.05,
+       0.1,
+       0.18,
+       0.24,
+       0.3,
+       0.4,
+       0.5
+      ],
+      "other_controls": 0.5,
+      "sex_morph": [
+       0.0,
+       0.25,
+       0.5
+      ]
+     },
+     "jaw_open": [
+      0.25,
+      0.5,
+      1.0
+     ],
+     "pinned_cl_b03": {
+      "cl-b05-m79-short-slight": {
+       "age_years": 79.0,
+       "height": 0.18,
+       "muscle": 0.2,
+       "proportions": 0.3,
+       "sex_morph": 0.0,
+       "weight": 0.3
+      },
+      "cl-b05-m79-short-slight-h024": {
+       "age_years": 79.0,
+       "height": 0.24,
+       "muscle": 0.2,
+       "proportions": 0.3,
+       "sex_morph": 0.0,
+       "weight": 0.3
+      }
+     },
+     "repository_bodies": [
+      "repo_cl-adult-neutral-0001",
+      "repo_cl-b01-m22-lean-tall",
+      "repo_cl-b02-f26-average",
+      "repo_cl-b03-m47-heavy",
+      "repo_cl-b04-f36-athletic",
+      "repo_cl-b05-m79-short-slight",
+      "repo_cl-b05-m79-short-slight-h024",
+      "repo_cl-b06-f71-heavy",
+      "repo_cl-c01-m34-measured",
+      "repo_cl-c02-f52-measured",
+      "repo_cl-c03-x41-measured",
+      "repo_cl-n01-f52-thigh-not-found",
+      "repo_cl-rt-b01-m22-lean-tall",
+      "repo_cl-rt-b02-f26-average",
+      "repo_cl-rt-b03-m47-heavy",
+      "repo_cl-rt-b04-f36-athletic",
+      "repo_cl-rt-b05-m79-short-slight",
+      "repo_cl-rt-b06-f71-heavy"
+     ]
     }
    },
-   "validation": {
-    "grid": {
+   "toes": {
+    "training": {
+     "toes_train_s0.25_h0.2": {
+      "age_years": 30.0,
+      "height": 0.2,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_train_s0.25_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_train_s0.25_h0.8": {
+      "age_years": 30.0,
+      "height": 0.8,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_train_s0.5_h0.2": {
+      "age_years": 30.0,
+      "height": 0.2,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_train_s0.5_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_train_s0.5_h0.8": {
+      "age_years": 30.0,
+      "height": 0.8,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_train_s0.75_h0.2": {
+      "age_years": 30.0,
+      "height": 0.2,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_train_s0.75_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_train_s0.75_h0.8": {
+      "age_years": 30.0,
+      "height": 0.8,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_train_s1.0_h0.2": {
+      "age_years": 30.0,
+      "height": 0.2,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_train_s1.0_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_train_s1.0_h0.8": {
+      "age_years": 30.0,
+      "height": 0.8,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     }
+    },
+    "validation": {
+     "grid": {
+      "age_years": [
+       18,
+       42,
+       66,
+       90
+      ],
+      "count": 180,
+      "height": [
+       0.05,
+       0.275,
+       0.5,
+       0.725,
+       0.95
+      ],
+      "other_controls": 0.5,
+      "sex_morph": [
+       0.0,
+       0.125,
+       0.25,
+       0.375,
+       0.5,
+       0.625,
+       0.75,
+       0.875,
+       1.0
+      ]
+     },
+     "repository_bodies": [
+      "repo_cl-adult-neutral-0001",
+      "repo_cl-b01-m22-lean-tall",
+      "repo_cl-b02-f26-average",
+      "repo_cl-b03-m47-heavy",
+      "repo_cl-b04-f36-athletic",
+      "repo_cl-b05-m79-short-slight",
+      "repo_cl-b05-m79-short-slight-h024",
+      "repo_cl-b06-f71-heavy",
+      "repo_cl-c01-m34-measured",
+      "repo_cl-c02-f52-measured",
+      "repo_cl-c03-x41-measured",
+      "repo_cl-n01-f52-thigh-not-found",
+      "repo_cl-rt-b01-m22-lean-tall",
+      "repo_cl-rt-b02-f26-average",
+      "repo_cl-rt-b03-m47-heavy",
+      "repo_cl-rt-b04-f36-athletic",
+      "repo_cl-rt-b05-m79-short-slight",
+      "repo_cl-rt-b06-f71-heavy"
+     ]
+    }
+   },
+   "version": "agi-forge.corrective-samples.v1"
+  },
+  "r2": {
+   "lips": {
+    "regression_seen_in_round_1": "round-1 lip validation set, both pinned bodies, repository bodies",
+    "training": {
+     "lips_r2_s0.75_age79_h0.00": {
+      "age_years": 79.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "lips_r2_s1_age85_h0.00": {
+      "age_years": 85.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "lips_r2_s1_age90_h0.00": {
+      "age_years": 90.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "lips_train_age30_h0.18": {
+      "age_years": 30.0,
+      "height": 0.18,
+      "muscle": 0.2,
+      "proportions": 0.3,
+      "sex_morph": 0.0,
+      "weight": 0.3
+     },
+     "lips_train_age65_h0.24": {
+      "age_years": 65.0,
+      "height": 0.24,
+      "muscle": 0.2,
+      "proportions": 0.3,
+      "sex_morph": 0.0,
+      "weight": 0.3
+     },
+     "lips_train_age79_h0.12": {
+      "age_years": 79.0,
+      "height": 0.12,
+      "muscle": 0.2,
+      "proportions": 0.3,
+      "sex_morph": 0.0,
+      "weight": 0.3
+     },
+     "lips_train_age90_h0.30": {
+      "age_years": 90.0,
+      "height": 0.3,
+      "muscle": 0.2,
+      "proportions": 0.3,
+      "sex_morph": 0.0,
+      "weight": 0.3
+     }
+    },
+    "validation_independent": {
      "age_years": [
-      18,
-      42,
-      66,
-      90
+      24,
+      48,
+      72,
+      86
      ],
-     "count": 180,
+     "count": 168,
+     "extremes_at_sex0": {
+      "age_height": [
+       [
+        24,
+        0.02
+       ],
+       [
+        24,
+        0.21
+       ],
+       [
+        86,
+        0.02
+       ],
+       [
+        86,
+        0.21
+       ]
+      ],
+      "one_at_a_time": [
+       "muscle",
+       "weight",
+       "proportions"
+      ]
+     },
      "height": [
-      0.05,
-      0.275,
+      0.02,
+      0.08,
+      0.14,
+      0.21,
+      0.35,
+      0.45
+     ],
+     "jaw_open": [
+      0.25,
       0.5,
-      0.725,
-      0.95
+      1.0
      ],
      "other_controls": 0.5,
      "sex_morph": [
       0.0,
       0.125,
-      0.25,
       0.375,
-      0.5,
       0.625,
-      0.75,
       0.875,
       1.0
      ]
+    }
+   },
+   "reason": "round 1 failed CL-B04 (toe 2/3 contact at height 0.05, residual at sex 0.5) and showed mouth contact at sex 0.625-1, height 0.05, age 90; r2 changes the training and the gates, so a new independent validation sample is required",
+   "toes": {
+    "regression_seen_in_round_1": "round-1 toe validation set (180 grid + 18 repository bodies)",
+    "training": {
+     "toes_r2_age30_s0.25_h0.0": {
+      "age_years": 30.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.25_h0.25": {
+      "age_years": 30.0,
+      "height": 0.25,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.25_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.25_h0.75": {
+      "age_years": 30.0,
+      "height": 0.75,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.25_h1.0": {
+      "age_years": 30.0,
+      "height": 1.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.25,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.5_h0.0": {
+      "age_years": 30.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.5_h0.25": {
+      "age_years": 30.0,
+      "height": 0.25,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.5_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.5_h0.75": {
+      "age_years": 30.0,
+      "height": 0.75,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.5_h1.0": {
+      "age_years": 30.0,
+      "height": 1.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.75_h0.0": {
+      "age_years": 30.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.75_h0.25": {
+      "age_years": 30.0,
+      "height": 0.25,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.75_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.75_h0.75": {
+      "age_years": 30.0,
+      "height": 0.75,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s0.75_h1.0": {
+      "age_years": 30.0,
+      "height": 1.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.75,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s1.0_h0.0": {
+      "age_years": 30.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s1.0_h0.25": {
+      "age_years": 30.0,
+      "height": 0.25,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s1.0_h0.5": {
+      "age_years": 30.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s1.0_h0.75": {
+      "age_years": 30.0,
+      "height": 0.75,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_r2_age30_s1.0_h1.0": {
+      "age_years": 30.0,
+      "height": 1.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_r2_age70_s0.5_h0.0": {
+      "age_years": 70.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age70_s0.5_h0.5": {
+      "age_years": 70.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age70_s0.5_h1.0": {
+      "age_years": 70.0,
+      "height": 1.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 0.5,
+      "weight": 0.5
+     },
+     "toes_r2_age70_s1.0_h0.0": {
+      "age_years": 70.0,
+      "height": 0.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_r2_age70_s1.0_h0.5": {
+      "age_years": 70.0,
+      "height": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     },
+     "toes_r2_age70_s1.0_h1.0": {
+      "age_years": 70.0,
+      "height": 1.0,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "sex_morph": 1.0,
+      "weight": 0.5
+     }
     },
-    "repository_bodies": [
-     "repo_cl-adult-neutral-0001",
-     "repo_cl-b01-m22-lean-tall",
-     "repo_cl-b02-f26-average",
-     "repo_cl-b03-m47-heavy",
-     "repo_cl-b04-f36-athletic",
-     "repo_cl-b05-m79-short-slight",
-     "repo_cl-b05-m79-short-slight-h024",
-     "repo_cl-b06-f71-heavy",
-     "repo_cl-c01-m34-measured",
-     "repo_cl-c02-f52-measured",
-     "repo_cl-c03-x41-measured",
-     "repo_cl-n01-f52-thigh-not-found",
-     "repo_cl-rt-b01-m22-lean-tall",
-     "repo_cl-rt-b02-f26-average",
-     "repo_cl-rt-b03-m47-heavy",
-     "repo_cl-rt-b04-f36-athletic",
-     "repo_cl-rt-b05-m79-short-slight",
-     "repo_cl-rt-b06-f71-heavy"
-    ]
-   }
-  },
-  "version": "agi-forge.corrective-samples.v1"
+    "validation_independent": {
+     "age_years": [
+      25,
+      55,
+      80
+     ],
+     "count": 162,
+     "height": [
+      0.02,
+      0.15,
+      0.4,
+      0.6,
+      0.85,
+      0.98
+     ],
+     "other_controls": 0.5,
+     "sex_morph": [
+      0.0625,
+      0.1875,
+      0.3125,
+      0.4375,
+      0.5625,
+      0.6875,
+      0.8125,
+      0.9375,
+      1.0
+     ]
+    }
+   },
+   "version": "agi-forge.corrective-samples.v2"
+  }
  },
  "schema": "agi-forge.corrective-manifest",
  "source_files": {

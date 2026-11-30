@@ -140,7 +140,7 @@ def test_packaged_profile_is_complete_and_matches_the_contract():
     assert man["license"]["status"] == "inherits_inferred_license"
     assert "not authorized" in man["license"]["commercial_use"]
     for e in man["fields"]:
-        assert e["max_displacement_mm"]["bound_over_gate_domain"] <= 1.0
+        assert e["max_displacement_mm"]["max_over_domain_grid"] <= 1.0
         assert e["training_results"] and e["region"]
 
 

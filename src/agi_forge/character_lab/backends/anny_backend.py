@@ -49,10 +49,12 @@ AGE_CALIBRATION_FILES = ("boys.pth", "girls.pth")
 # Corrective gates (contract: morphology.CORRECTIVE_PROFILES). They are products of Anny's own
 # interpolation weights: female weight s = gender (2 anchors), min/max-height weights 1 - h and h
 # (2 anchors), old-age weight w_old = clip(3 * (anny_age - 2/3), 0, 1) (anchors young 2/3, old 1).
-# The toe gates all carry s, so they are exactly zero for sex_morph = 0.
+# The toe gates all carry s, so they are exactly zero for sex_morph = 0. Data r2 (after round 1):
+# the quadratic sex term is split by the height weights, and the lip model gains s*(1-h)*w_old
+# (mouth contact also exists in female-ish bodies at very low height and old age).
 CORRECTIVE_GATE_MODELS = {
-    "toes.lateral_separation": ("s*(1-h)", "s*h", "4*s*(1-s)"),
-    "lips.commissure_separation": ("(1-s)*(1-h)", "(1-s)*(1-h)*w_old"),
+    "toes.lateral_separation": ("s*(1-h)", "s*h", "4*s*(1-s)*(1-h)", "4*s*(1-s)*h"),
+    "lips.commissure_separation": ("(1-s)*(1-h)", "(1-s)*(1-h)*w_old", "s*(1-h)*w_old"),
 }
 SOURCE_MODEL_BUFFERS = ("template_vertices", "blendshapes", "phenotype_blendshape_projection",
                         "stacked_phenotype_blend_shapes_mask", "anchors.age", "anchors.gender", "anchors.muscle",
@@ -64,9 +66,10 @@ def corrective_gates(body: Body) -> dict[str, list[float]]:
     s, h = float(body.sex_morph), float(body.height)
     anny_age, _ = AnnyBackend.age_years_to_anny(body.age_years)
     w_old = min(1.0, max(0.0, 3.0 * (anny_age - 2.0 / 3.0)))
+    q = 4.0 * s * (1.0 - s)
     return {
-        "toes.lateral_separation": [s * (1.0 - h), s * h, 4.0 * s * (1.0 - s)],
-        "lips.commissure_separation": [(1.0 - s) * (1.0 - h), (1.0 - s) * (1.0 - h) * w_old],
+        "toes.lateral_separation": [s * (1.0 - h), s * h, q * (1.0 - h), q * h],
+        "lips.commissure_separation": [(1.0 - s) * (1.0 - h), (1.0 - s) * (1.0 - h) * w_old, s * (1.0 - h) * w_old],
     }
 
 

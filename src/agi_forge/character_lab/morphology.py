@@ -290,13 +290,15 @@ class CorrectiveDef:
 
 
 _CORRECTIVES_V1 = (
-    CorrectiveDef("toes.lateral_separation", "CL-B04", "foot.toes_4_5", "continuous", ("sex_morph", "height"),
+    # Region widened from the 4th/5th toes to all toes of each foot in B1 (round 1 found toe 2/3 contact at
+    # sex 1 and very low height; CL-B04 acceptance covers "the toes"). Contract change recorded in B1 docs.
+    CorrectiveDef("toes.lateral_separation", "CL-B04", "foot.toes", "continuous", ("sex_morph", "height"),
                   "sex_morph = 0 (male bodies stay bit-identical)", 1.0, 0.05,
                   "regional toe detector; residual pairs -> deterministic per-body separation, recorded"),
     CorrectiveDef("lips.commissure_separation", "CL-B03", "mouth.commissures", "continuous",
                   ("sex_morph", "height", "age_years"),
-                  "gate (1 - sex)(1 - height) = 0; otherwise always applied (decision 1: continuous, not "
-                  "detector-triggered)", 1.0, 0.05,
+                  "height = 1 (every gate carries 1 - height); otherwise always applied (decision 1: continuous, "
+                  "not detector-triggered)", 1.0, 0.05,
                   "regional mouth detector, also with jaw open; residual pairs -> deterministic per-body separation, "
                   "recorded"),
 )
