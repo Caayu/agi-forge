@@ -28,7 +28,9 @@ uv run pytest tests/test_morphology_contract.py tests/test_spec_030_neutrality.p
 
 ## Commits desta etapa
 
-`3a28fcb` (contrato e spec 0.3.0), `fa7a15b` (adaptador, registro 0.3.0, CLI), `a1e2a05` (testes), `78ddc83` (documentação do contrato e backlog), `45d4847` (proposta NPC-01) e o commit deste handoff.
+`3a28fcb` (contrato e spec 0.3.0), `fa7a15b` (adaptador, registro 0.3.0, CLI), `a1e2a05` (testes), `78ddc83` (documentação do contrato e backlog), `45d4847` (proposta NPC-01), `44132fc` (este handoff e README) e o commit que registra o Knowlogy.
+
+No Knowlogy (documentação, a pedido do responsável): `c26771e`, local, com o resumo da proposta NPC-01 e o estado da v0.2B em `knowledge/roadmaps/CHARACTER_LAB.md`, a entrada `IDEA-0038` em `REGISTRY.md` e a linha de 30/11/2026 em `knowledge/history/TIMELINE.md`.
 
 ## Para a revisão independente
 
