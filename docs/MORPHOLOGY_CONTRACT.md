@@ -1,6 +1,6 @@
 # Contrato de morfologia — spec 0.3.0 (v0.2B, etapa B0)
 
-Estado: **contratos implementados; nenhuma geometria nova** (30/11/2026). Fundação: [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md), aprovada pelo responsável com as decisões listadas na seção 1. Código: [`morphology.py`](../src/agi_forge/character_lab/morphology.py) (domínio), [`spec.py`](../src/agi_forge/character_lab/spec.py) (spec 0.3.0 e migração), [`backends/anny_morphology.py`](../src/agi_forge/character_lab/backends/anny_morphology.py) (adaptador-rascunho), [schema 0.3.0](../schemas/character-spec-0.3.0.schema.json). Testes: [`test_morphology_contract.py`](../tests/test_morphology_contract.py) (108, sem Anny) e [`test_spec_030_neutrality.py`](../tests/test_spec_030_neutrality.py) (2, com Anny).
+Estado: **contratos implementados (B0); corretivos implementados e validados regionalmente (B1, ver [CORRECTIVES_v0.2B_B1.md](CORRECTIVES_v0.2B_B1.md)); controles semânticos ainda sem deformação (B2)** (30/11/2026). Fundação: [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md), aprovada pelo responsável com as decisões listadas na seção 1. Código: [`morphology.py`](../src/agi_forge/character_lab/morphology.py) (domínio), [`spec.py`](../src/agi_forge/character_lab/spec.py) (spec 0.3.0 e migração), [`backends/anny_morphology.py`](../src/agi_forge/character_lab/backends/anny_morphology.py) (adaptador-rascunho), [schema 0.3.0](../schemas/character-spec-0.3.0.schema.json). Testes: [`test_morphology_contract.py`](../tests/test_morphology_contract.py) (108, sem Anny) e [`test_spec_030_neutrality.py`](../tests/test_spec_030_neutrality.py) (2, com Anny).
 
 O que a B0 **não** faz: nenhuma deformação, nenhum corretivo aplicado, nenhum limite validado. Todo pedido não neutro, e todo pedido com corretivos, é recusado antes de o backend rodar (`MorphologyNotRealizable`), sem gravar arquivos.
 
@@ -158,12 +158,14 @@ Ordem de avaliação da geometria (`EVALUATION_ORDER`): macro → morfologia →
 Justificativa: referências medidas na investigação — seis presets autorais num corpo: média 2,54 mm, mínimo 1,49 mm; seis personagens v0.1B com corpos diferentes: 2,73 e 0,13 mm (CL-B01). Os limiares pedem diversidade acima dos presets, vinda só do rosto.
 Limitações: o Procrustes remove escala, então a diferença de tamanho da cabeça não conta; a métrica é geométrica, não perceptiva, e por isso a revisão humana continua obrigatória; as regiões vêm do suporte dos controles do backend, não de landmarks anatômicos.
 
+**Revisão da B1 (responsável):** os critérios iniciais de diversidade estão aprovados como **métricas geométricas, não como garantia de diversidade perceptiva**. As amplitudes de assimetria de 0,25 (rosto) e 0,10 (membros) estão aprovadas **provisoriamente** (`approved_provisional`). O índice de assimetria por região será definido na B4.
+
 ### Assimetria (`ASYMMETRY_CRITERIA`)
 
 | Critério | Unidade | Valor | Status | Justificativa |
 |---|---|---|---|---|
-| amplitude no rosto | normalizada | \|a\| ≤ 0,25 | provisório | escolha artística: a peso 1, os alvos de assimetria do modelo movem 0,9–10,5 mm no rosto, o que a investigação julgou excessivo |
-| amplitude nos membros | normalizada | \|a\| ≤ 0,10 | provisório | escolha artística: diferenças de segmento inteiro são visíveis e afetam a simetria do rig |
+| amplitude no rosto | normalizada | \|a\| ≤ 0,25 | aprovado provisoriamente (B1) | escolha artística: a peso 1, os alvos de assimetria do modelo movem 0,9–10,5 mm no rosto, o que a investigação julgou excessivo |
+| amplitude nos membros | normalizada | \|a\| ≤ 0,10 | aprovado provisoriamente (B1) | escolha artística: diferenças de segmento inteiro são visíveis e afetam a simetria do rig |
 | piso do índice | mm | > 0,01 quando há assimetria pedida | provisório | piso numérico: os corpos atuais medem 0,0 (máx. 0,0026 mm RMS no cl-b04) |
 | faixa do índice por região | mm | **pendente** | `pending_B4` | a investigação não propôs números e nenhuma fonte publicada foi verificada; definir após a primeira coleção semeada e a revisão humana |
 | interseções novas | pares | = 0 | aprovado | investigação §7.2 item 8 |
@@ -183,10 +185,12 @@ Contrato de cada corretivo (`CorrectiveDef`): defeito tratado, região, ativaç�
 
 | Corretivo | Gate (investigação §3) | Zero quando |
 |---|---|---|
-| CL-B04 dedos 4/5 | `sex_morph`, `height` | `sex_morph = 0` (masculinos bit a bit iguais) |
-| CL-B03 comissuras | `sex_morph`, `height`, `age_years` | `(1 − sexo)(1 − altura) = 0`; senão sempre aplicado (decisão 1) |
+| CL-B04 dedos (região `foot.toes`; até a rodada 1 eram só os dedos 4/5) | `s(1−h)`, `s·h`, `4s(1−s)(1−h)`, `4s(1−s)·h` (dados r2) | `sex_morph = 0` (masculinos bit a bit iguais) |
+| CL-B03 comissuras | `(1−s)(1−h)`, `(1−s)(1−h)·w_old`, `s(1−h)·w_old` (dados r2) | `height = 1`; senão sempre aplicado (decisão 1) |
 
-Os dados dos corretivos (campos esparsos, manifesto, hash e gerador) são da B1. Critério de não regressão a demonstrar na B1: zero pares na grade de validação e nos corpos fixados, nenhum par novo com `jawOpen`, B2A ≤ 0,05 tolerância.
+**Mudanças de contrato na B1** (antes de qualquer asset do perfil): a região do CL-B04 passou de `foot.toes_4_5` para `foot.toes`, porque a rodada 1 encontrou contato entre os dedos 2 e 3 com s 1 e altura 0,05, e o critério do backlog cobre "os dedos"; a condição de zero do CL-B03 passou de `(1−s)(1−h) = 0` para `h = 1`, porque a rodada 1 encontrou contato labial também em corpos femininos baixos e idosos.
+
+Dados, validação, continuidade, evidências e performance: [CORRECTIVES_v0.2B_B1.md](CORRECTIVES_v0.2B_B1.md). Resultado da B1: aprovação **regional** dos dois corretivos numa amostra independente; aprovação anatômica completa não concedida (CL-B05 em investigação); reserva dos dedos com salto de até 0,28 mm numa zona delimitada.
 
 ---
 

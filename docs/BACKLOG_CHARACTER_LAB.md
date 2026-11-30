@@ -71,3 +71,12 @@ Detalhes, números e figuras em [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATIO
 ## v0.2B B0 — contratos (30/11/2026)
 
 Decisões do responsável sobre a investigação: corretivo labial contínuo e sempre ativo no perfil `agi-forge.correctives.v1` (validação na B1); `xfail` estrito do CL-B03 mantido nas specs 0.2.0, com testes positivos dos mesmos corpos em spec 0.3.0 a partir da B1 (na B0 esse pedido é recusado explicitamente); critérios de diversidade e faixas de assimetria documentados em [MORPHOLOGY_CONTRACT.md](MORPHOLOGY_CONTRACT.md) §7; eixos `race` excluídos; CL-B06 acima. Nenhuma classificação, contagem fixada, golden ou registro mudou.
+
+## v0.2B B1 — corretivos (30/11/2026)
+
+Detalhes em [CORRECTIVES_v0.2B_B1.md](CORRECTIVES_v0.2B_B1.md). As classificações, os goldens, os registros históricos e o `xfail` estrito do CL-B03 (specs 0.2.0) não mudaram.
+
+- **CL-B03**: corrigido regionalmente pelo perfil `agi-forge.correctives.v1` em spec 0.3.0 (corretivo contínuo, sempre ativo). Rodada 2 independente: 0 pares na boca em 188 corpos, inclusive os dois corpos fixados (16 → 0 pares, corpo inalterado, testes positivos), sem pares com `jawOpen` 0,25, 0,5 e 1,0. Novo fato: o contato também ocorre em corpos femininos ou intermediários com altura muito baixa e idade avançada (s 0,625–1, h ≤ 0,05, 85–90 anos); o gate r2 cobre esse caso.
+- **CL-B04**: corrigido regionalmente (0 pares em 180 corpos independentes). Novo fato: com s = 1 e altura ≤ 0,05, o contato muda para os dedos 2/3 (e dentro do dedo 2); a região passou a cobrir todos os dedos. **Pendência**: a reserva por corpo atua numa zona delimitada (s ≈ 0,53–0,74, h ≤ ≈ 0,24) e cria um salto de 0,15–0,28 mm no deslocamento corretivo na fronteira de ativação. Candidato a r3 (treino na zona, nova amostra independente) por decisão do revisor.
+- **CL-B05**: inalterado; impede a aprovação anatômica completa (o contato olho/pálpebra continua em todos os corpos).
+- **CL-B06** (sorriso, v0.6): preservado; nada foi feito nas expressões.

@@ -323,6 +323,9 @@ class Criterion:
 
 # Acceptance criteria approved in direction by the owner (decision 3). Changing a value
 # is an owner decision recorded in docs/MORPHOLOGY_CONTRACT.md, never a test fix.
+# Owner, B1 review: the diversity criteria are approved as GEOMETRIC metrics, not as a guarantee
+# of perceptual diversity; the asymmetry amplitudes 0.25 (face) and 0.10 (limbs) are approved
+# provisionally; the per-region asymmetry index is defined in B4.
 DIVERSITY_CRITERIA = (
     Criterion("diversity.collection_size", "faces in the reference collection, all on the same body", "count", ">=", 10,
               "approved", "investigation §7.2 item 6"),
@@ -338,11 +341,11 @@ DIVERSITY_CRITERIA = (
 )
 ASYMMETRY_CRITERIA = (
     Criterion("asymmetry.control_limit_face", "|a| of facial bilateral and antisymmetric controls", "normalized",
-              "<=", ASYMMETRY_LIMIT_FACE, "provisional",
+              "<=", ASYMMETRY_LIMIT_FACE, "approved_provisional",
               "artistic choice: at weight 1 the backend's facial asymmetry targets move 0.9-10.5 mm, judged too much "
               "(investigation §6.3)"),
     Criterion("asymmetry.control_limit_limbs", "|a| of limb bilateral controls", "normalized", "<=",
-              ASYMMETRY_LIMIT_LIMBS, "provisional",
+              ASYMMETRY_LIMIT_LIMBS, "approved_provisional",
               "artistic choice: whole-segment differences are visible and affect rig symmetry; trunk asymmetry excluded"),
     Criterion("asymmetry.index_floor", "regional asymmetry index RMS(|p - M(p)|/2), mirror M about X = 0, when any "
               "asymmetry is requested", "mm", ">", 0.01, "provisional",

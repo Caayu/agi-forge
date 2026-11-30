@@ -17,6 +17,14 @@ A lista exata de arquivos lidos ao gerar a spec da v0.1A e os seis personagens d
 
 Arquivos lidos apenas por testes ou sondagens, fora da geração: `data/segmentation/body_parts_segmentation.png` e `.yaml` (teste de orientação UV) e, na sondagem de local changes, alvos de `data/mpfb2/targets/` (CC0) já cobertos pela licença declarada. As sondagens da v0.2B (`tools/probes/defect_correctives.py`, `morphology_capacity.py`) leem também os 62 alvos `data/mpfb2/targets/asym/` (CC0, mesmo `LICENSE.md` da pasta `mpfb2`; não são carregados pelo Anny), quatro ações faciais de `data/faceunits01` (CC0 segundo o README do Anny; a pasta não tem licença própria), `face_segmentation` com o mapa de segmentação e os alvos macro `race` (CC0) com `phenotypes="all"`. Nada disso entra em geração ou asset. Os corretivos prototipados derivam da geometria do Anny e, se adotados, herdam o status *inferido* de `cached/anny.pth`.
 
+## Dados derivados: corretivos anatômicos (v0.2B B1)
+
+| Item | Origem | Status |
+|---|---|---|
+| `src/agi_forge/character_lab/data/correctives/agi-forge.correctives.v1/` (`toes.lateral_separation.json`, `lips.commissure_separation.json`, `manifest.json`) | Gerados por `tools/correctives/build_correctives.py` (código do AGI Forge, sem código GPL) a partir da geometria de repouso do Anny 0.6.2: alvos MakeHuman/MPFB2 (CC0), combinados pelos tensores NAVER de `data/cached/anny.pth`; a região da boca vem do suporte dos alvos `mpfb2/targets/mouth/*` (CC0) | **Herda a licença inferida** de `cached/anny.pth`. O manifesto registra os hashes dos arquivos de origem, do modelo de origem e da topologia, e o status `inherits_inferred_license` |
+
+As ações faciais (`faceunits01`, CC0 segundo o README) e o modelo de sondagem com todos os local changes são usados só na geração dos dados e na validação (`jawOpen`), não na geometria exportada. Os corretivos **não** mudam o status comercial: continuam sem autorização comercial definitiva enquanto a licença dos tensores NAVER for inferida.
+
 ## Excluídos
 
 | Componente | Motivo | Controle |
@@ -45,7 +53,7 @@ Versões exatas e hashes de todas as dependências Python estão em `uv.lock`.
 
 ## Status comercial
 
-**Não há autorização comercial definitiva.** O código do Anny (Apache-2.0) e os assets MakeHuman/MPFB2 e Face Units (CC0) têm licença declarada. Os tensores NAVER que entram na geração (`cached/anny.pth`, `shape_calibration/*.pth`) e os pesos de keypoints usados nas medidas (`keypoints/coco.pth`) têm licença apenas **inferida** do wheel. A confirmação por escrito da NAVER, incluindo a situação dos dados da OMS por trás da calibração, continua pendente e bloqueia a declaração de uso comercial em produção.
+**Não há autorização comercial definitiva.** O código do Anny (Apache-2.0) e os assets MakeHuman/MPFB2 e Face Units (CC0) têm licença declarada. Os tensores NAVER que entram na geração (`cached/anny.pth`, `shape_calibration/*.pth`), e os dados de corretivos derivados deles (v0.2B B1), e os pesos de keypoints usados nas medidas (`keypoints/coco.pth`) têm licença apenas **inferida** do wheel. A confirmação por escrito da NAVER, incluindo a situação dos dados da OMS por trás da calibração, continua pendente e bloqueia a declaração de uso comercial em produção.
 
 ## Obrigações práticas
 

@@ -1,6 +1,6 @@
 # Proposta — vertical slice NPC-01 (primeiro NPC de referência completo)
 
-Estado: **proposta, não aprovada, nada implementado** (30/11/2026). Pedido do responsável na revisão da v0.2B: planejar um primeiro NPC completo — identidade facial, pele realista, cabelo, barba, vestuário, rig e animações — sem implementá-lo agora. O resumo vai para o roadmap do Knowlogy (`knowledge/roadmaps/CHARACTER_LAB.md`), que governa a ordem dos marcos; este documento guarda o detalhe técnico.
+Estado: **aprovada pelo responsável na revisão da B1 (30/11/2026); nada implementado.** Após a B2 e uma validação anatômica direcionada, poderá ser congelada uma anatomia de referência e iniciadas aparência e vestuário em paralelo com B3/B4. O NPC não é implementado antes disso. Pedido do responsável na revisão da v0.2B: planejar um primeiro NPC completo — identidade facial, pele realista, cabelo, barba, vestuário, rig e animações — sem implementá-lo agora. O resumo vai para o roadmap do Knowlogy (`knowledge/roadmaps/CHARACTER_LAB.md`), que governa a ordem dos marcos; este documento guarda o detalhe técnico.
 
 ## Objetivo e limites
 
@@ -27,7 +27,7 @@ Marcos do roadmap do Character Lab (Knowlogy) e etapas da v0.2B ([investigação
 | Marco | Para o NPC-01 | Motivo |
 |---|---|---|
 | v0.2B **B0** contratos | ✅ concluída | spec 0.3.0, catálogo, corretivos como contrato |
-| v0.2B **B1** corretivos CL-B03/CL-B04 | **dependência real** | rosto em close-up (comissuras) e pés descalços ou visíveis; o critério de zero interseções exige |
+| v0.2B **B1** corretivos CL-B03/CL-B04 | **dependência real — concluída (aprovação regional; pendência da reserva dos dedos)** | rosto em close-up (comissuras) e pés descalços ou visíveis; o critério de zero interseções exige |
 | v0.2B **B2** vínculos validados, limites, normalização, assimetria | **dependência real** | identidade facial e assimetria explícita só existem com vínculos validados |
 | v0.2B **B3** A2B estendido com compensação | adiável | um NPC autoral não precisa casar medidas-alvo com intenção morfológica; o A2B v1 basta para o corpo |
 | v0.2B **B4** diversidade semeada, seleção de coleção | adiável (parcial) | é recurso de população. O NPC-01 usa assimetria explícita (B2); só o **índice de assimetria** como QC é necessário, e é pequeno |
