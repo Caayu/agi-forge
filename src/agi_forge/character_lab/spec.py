@@ -7,6 +7,11 @@ Supported versions:
 - 0.2.0 (v0.1B): adds `body_variation` (seeded, versioned jitter of the
   normalized body controls) and `export` (`texcoords`: write TEXCOORD_0 with
   seam vertices split).
+- 0.3.0 (v0.2B, B0): adds the required `correctives` block (`profile`) and the
+  optional `morphology` block (`morphology.py`). A 0.3.0 spec with no morphology
+  (or a neutral one) and `correctives.profile = "none"` asks for the same geometry
+  as the 0.2.0 spec it was migrated from. Older specs are never upgraded on load:
+  `migrate_spec` is the only path to 0.3.0, and it is explicit and reported.
 
 The spec is the domain-level request. It is backend-agnostic except for the
 `backend` block, which pins the parametric model used to realize it. The
@@ -20,14 +25,19 @@ import hashlib
 import json
 import math
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from agi_forge.seeds import format_seed, parse_seed
 
+if TYPE_CHECKING:  # morphology imports SpecError from this module
+    from agi_forge.character_lab.morphology import MorphologySpec
+
 SCHEMA_ID = "agi-forge.character-lab.character-spec"
-SCHEMA_VERSION = "0.2.0"  # current version, written by new specs
-SUPPORTED_SCHEMA_VERSIONS = ("0.1.0", "0.2.0")
+SCHEMA_VERSION = "0.3.0"  # current version
+SUPPORTED_SCHEMA_VERSIONS = ("0.1.0", "0.2.0", "0.3.0")
+MIGRATION_METHOD = "agi-forge.spec-migration.v1"
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 
 ADULT_MIN_YEARS = 18.0
@@ -95,6 +105,15 @@ class CharacterSpec:
     schema_version: str = SCHEMA_VERSION
     body_variation: BodyVariation = BodyVariation("uniform_jitter.v1", 0.0)
     export: ExportOptions = ExportOptions(texcoords=True)
+    # spec >= 0.3.0 only; older versions must keep the defaults (checked in __post_init__)
+    corrective_profile: str = "none"
+    morphology: MorphologySpec | None = None
+
+    def __post_init__(self):
+        if self.schema_version not in SUPPORTED_SCHEMA_VERSIONS:
+            raise SpecError(f"unsupported schema_version {self.schema_version!r}")
+        if self.schema_version != "0.3.0" and (self.corrective_profile != "none" or self.morphology is not None):
+            raise SpecError(f"spec {self.schema_version} has no correctives or morphology; migrate it to 0.3.0")
 
     def to_json_dict(self) -> dict:
         d = {
@@ -108,6 +127,10 @@ class CharacterSpec:
         if self.schema_version != "0.1.0":
             d["body_variation"] = asdict(self.body_variation)
             d["export"] = asdict(self.export)
+        if self.schema_version == "0.3.0":
+            d["correctives"] = {"profile": self.corrective_profile}
+            if self.morphology is not None:
+                d["morphology"] = self.morphology.to_json_dict()
         d["pose"] = self.pose
         return d
 
@@ -152,6 +175,7 @@ def _string(obj: dict, key: str, where: str) -> str:
 
 _KEYS_V010 = {"schema", "schema_version", "character_id", "seed", "backend", "body", "pose"}
 _KEYS_V020 = _KEYS_V010 | {"body_variation", "export"}
+_KEYS_V030 = _KEYS_V020 | {"correctives"}  # + optional "morphology"
 
 
 def parse_spec(data: dict) -> CharacterSpec:
@@ -160,7 +184,11 @@ def parse_spec(data: dict) -> CharacterSpec:
     version = data.get("schema_version")
     if version not in SUPPORTED_SCHEMA_VERSIONS:
         raise SpecError(f"unsupported schema_version {version!r} (supported: {', '.join(SUPPORTED_SCHEMA_VERSIONS)})")
-    root = _expect_keys(data, "spec", _KEYS_V010 if version == "0.1.0" else _KEYS_V020)
+    if version == "0.3.0":
+        keys = _KEYS_V030 | ({"morphology"} if "morphology" in data else set())
+    else:
+        keys = _KEYS_V010 if version == "0.1.0" else _KEYS_V020
+    root = _expect_keys(data, "spec", keys)
     if root["schema"] != SCHEMA_ID:
         raise SpecError(f"spec.schema must be {SCHEMA_ID!r}")
     cid = _string(root, "character_id", "spec")
@@ -198,8 +226,61 @@ def parse_spec(data: dict) -> CharacterSpec:
     ex = _expect_keys(root["export"], "spec.export", {"texcoords"})
     if not isinstance(ex["texcoords"], bool):
         raise SpecError("spec.export.texcoords: expected boolean")
+    extra = {}
+    if version == "0.3.0":
+        from agi_forge.character_lab.morphology import CORRECTIVE_PROFILES, parse_morphology
+
+        cor = _expect_keys(root["correctives"], "spec.correctives", {"profile"})
+        profile = _string(cor, "profile", "spec.correctives")
+        if profile not in CORRECTIVE_PROFILES:
+            raise SpecError(f"spec.correctives.profile {profile!r} not in {list(CORRECTIVE_PROFILES)}")
+        extra["corrective_profile"] = profile
+        if "morphology" in root:
+            extra["morphology"] = parse_morphology(root["morphology"])
     return CharacterSpec(character_id=cid, seed=seed, backend=backend, body=body_v, pose=pose,
-                         schema_version=version, body_variation=variation, export=ExportOptions(ex["texcoords"]))
+                         schema_version=version, body_variation=variation, export=ExportOptions(ex["texcoords"]),
+                         **extra)
+
+
+def migrate_spec(spec: CharacterSpec, to_version: str = "0.3.0", *,
+                 corrective_profile: str = "none") -> tuple[CharacterSpec, dict]:
+    """Explicit, deterministic migration of a 0.1.0/0.2.0 spec to 0.3.0.
+
+    Every field keeps its value. The 0.1.0 defaults that were implicit become explicit
+    (`body_variation` amplitude 0, `export.texcoords` false, so the static-v1 export
+    profile is kept). No morphology block is added. With `corrective_profile="none"`
+    (the default) the migrated spec asks for exactly the same geometry; choosing
+    another profile is a geometry change, and the report says so."""
+    from agi_forge.character_lab.morphology import CORRECTIVE_PROFILES
+
+    if to_version != "0.3.0":
+        raise SpecError(f"migration target {to_version!r} not supported (only '0.3.0')")
+    if corrective_profile not in CORRECTIVE_PROFILES:
+        raise SpecError(f"corrective profile {corrective_profile!r} not in {list(CORRECTIVE_PROFILES)}")
+    if spec.schema_version == "0.3.0":
+        raise SpecError("spec is already 0.3.0; nothing to migrate")
+    changes = [{"field": "schema_version", "from": spec.schema_version, "to": "0.3.0"}]
+    if spec.schema_version == "0.1.0":
+        changes += [
+            {"field": "body_variation", "from": "implicit (no variation)", "to": asdict(spec.body_variation)},
+            {"field": "export", "from": "implicit (static-v1, no TEXCOORD_0)", "to": asdict(spec.export)},
+        ]
+    changes.append({"field": "correctives", "from": "absent (no correctives)", "to": {"profile": corrective_profile}})
+    migrated = replace(spec, schema_version="0.3.0", corrective_profile=corrective_profile, morphology=None)
+    preserving = corrective_profile == "none"
+    report = {
+        "method": MIGRATION_METHOD,
+        "from_version": spec.schema_version,
+        "to_version": "0.3.0",
+        "source_spec_sha256": spec.sha256(),
+        "migrated_spec_sha256": migrated.sha256(),
+        "changes": changes,
+        "morphology": "not added (absent = neutral)",
+        "geometry_preserving": preserving,
+        "note": ("same body, variation and export: the generated geometry is unchanged" if preserving else
+                 f"corrective profile {corrective_profile!r} changes the geometry of the affected bodies"),
+    }
+    return migrated, report
 
 
 def load_spec(path: str | Path) -> CharacterSpec:

@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agi-forge.character-lab.character-spec/0.3.0",
+  "title": "AGI Forge Character Lab — character spec v0.3.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "character_id",
+    "seed",
+    "backend",
+    "body",
+    "body_variation",
+    "export",
+    "correctives",
+    "pose"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agi-forge.character-lab.character-spec"
+    },
+    "schema_version": {
+      "const": "0.3.0"
+    },
+    "character_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "seed": {
+      "description": "uint64 as canonical decimal STRING (JS numbers lose precision above 2^53). Range 0..18446744073709551615 is enforced by the loader.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "rig",
+        "topology"
+      ],
+      "properties": {
+        "name": {
+          "const": "anny"
+        },
+        "version": {
+          "type": "string"
+        },
+        "rig": {
+          "enum": [
+            "anny"
+          ]
+        },
+        "topology": {
+          "enum": [
+            "anny"
+          ]
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "age_years",
+        "sex_morph",
+        "muscle",
+        "weight",
+        "height",
+        "proportions"
+      ],
+      "properties": {
+        "age_years": {
+          "type": "number",
+          "minimum": 18,
+          "maximum": 90
+        },
+        "sex_morph": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = male morph targets, 1 = female morph targets (backend-normalized)"
+        },
+        "muscle": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "backend-normalized control, NOT an anthropometric unit"
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "backend-normalized control, NOT an anthropometric unit"
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "backend-normalized control, NOT an anthropometric unit"
+        },
+        "proportions": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "backend-normalized control, NOT an anthropometric unit"
+        }
+      }
+    },
+    "body_variation": {
+      "description": "Seeded perturbation of muscle/weight/height/proportions. Offsets drawn from the named stream 'body.variation.<method>' derived from the seed; amplitude 0 consumes no stream.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "amplitude"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "uniform_jitter.v1"
+          ]
+        },
+        "amplitude": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "texcoords"
+      ],
+      "properties": {
+        "texcoords": {
+          "type": "boolean",
+          "description": "Write TEXCOORD_0 (vertices split at UV seams)."
+        }
+      }
+    },
+    "correctives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "enum": [
+            "none",
+            "agi-forge.correctives.v1"
+          ],
+          "description": "'none': no anatomical correctives (0.2.0 geometry). 'agi-forge.correctives.v1': CL-B04 toes and CL-B03 lips, continuous (stage B1)."
+        }
+      }
+    },
+    "morphology": {
+      "description": "Optional. Absent = neutral. Values are dimensionless in [-1, 1], 0 neutral; bilateral: left = s + a, right = s - a (+X is the character's left).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "version",
+        "catalog",
+        "scale_normalization"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agi-forge.character-lab.morphology"
+        },
+        "version": {
+          "enum": [
+            "0.1.0"
+          ]
+        },
+        "catalog": {
+          "enum": [
+            "agi-forge.morphology-catalog.v1-draft.1"
+          ]
+        },
+        "scale_normalization": {
+          "enum": [
+            "anatomical_dimension.v1",
+            "none"
+          ]
+        },
+        "controls": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "adiposity.abdominal",
+              "adiposity.gluteofemoral",
+              "adiposity.lower_leg",
+              "adiposity.submental",
+              "adiposity.upper_limb",
+              "brow.angle",
+              "brow.height",
+              "brow.ridge_projection",
+              "cheeks.malar_volume",
+              "cheeks.zygomatic_prominence",
+              "chin.height",
+              "chin.projection",
+              "chin.width",
+              "craniofacial.head_depth",
+              "craniofacial.head_height",
+              "craniofacial.head_width",
+              "craniofacial.occiput_depth",
+              "ears.lobe_size",
+              "ears.protrusion",
+              "ears.size",
+              "ears.vertical_position",
+              "eyes.aperture",
+              "eyes.canthal_tilt",
+              "eyes.depth",
+              "eyes.epicanthal_fold",
+              "eyes.size",
+              "eyes.spacing",
+              "eyes.upper_lid_fold",
+              "eyes.vertical_position",
+              "forehead.height",
+              "forehead.projection",
+              "forehead.temple_width",
+              "frame.foot_size",
+              "frame.forearm_length",
+              "frame.hand_size",
+              "frame.neck_length",
+              "frame.pelvis_width",
+              "frame.shank_length",
+              "frame.shoulder_breadth",
+              "frame.thigh_length",
+              "frame.torso_length",
+              "frame.upper_arm_length",
+              "jaw.mandible_width",
+              "jaw.prognathism",
+              "lips.cupids_bow",
+              "lips.lower_volume",
+              "lips.mouth_width",
+              "lips.philtrum_depth",
+              "lips.upper_volume",
+              "muscle.back",
+              "muscle.chest",
+              "muscle.leg",
+              "muscle.shoulder_arm",
+              "nose.alar_flare",
+              "nose.base_width",
+              "nose.bridge_width",
+              "nose.dorsum_convexity",
+              "nose.length",
+              "nose.projection",
+              "nose.tip_rotation",
+              "nose.tip_width"
+            ]
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        },
+        "asymmetry": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "adiposity.lower_leg",
+              "adiposity.upper_limb",
+              "asymmetry.brow_height",
+              "asymmetry.jaw_deviation",
+              "asymmetry.mouth_tilt",
+              "asymmetry.nose_deviation",
+              "cheeks.malar_volume",
+              "cheeks.zygomatic_prominence",
+              "ears.lobe_size",
+              "ears.protrusion",
+              "ears.size",
+              "ears.vertical_position",
+              "eyes.aperture",
+              "eyes.canthal_tilt",
+              "eyes.depth",
+              "eyes.epicanthal_fold",
+              "eyes.size",
+              "eyes.upper_lid_fold",
+              "eyes.vertical_position",
+              "frame.foot_size",
+              "frame.forearm_length",
+              "frame.hand_size",
+              "frame.shank_length",
+              "frame.thigh_length",
+              "frame.upper_arm_length",
+              "muscle.leg",
+              "muscle.shoulder_arm"
+            ]
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        },
+        "compensation_sets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "frame.lower_limb",
+              "frame.trunk",
+              "frame.upper_limb",
+              "soft_tissue.adiposity",
+              "soft_tissue.muscle"
+            ]
+          }
+        }
+      }
+    },
+    "pose": {
+      "const": "rest"
+    }
+  },
+  "description": "0.2.0 + required `correctives` + optional `morphology` (docs/MORPHOLOGY_CONTRACT.md). Without morphology (or with a neutral one) and with correctives.profile 'none' the geometry equals the 0.2.0 spec it was migrated from. Cross-field rules the loader enforces and this schema cannot express: |s| + |a| <= 1 for bilateral controls; per-control asymmetry limits; compensation sets disjoint from the controls the request sets."
+}
