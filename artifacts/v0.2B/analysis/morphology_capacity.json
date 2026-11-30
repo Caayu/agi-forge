@@ -1,0 +1,7944 @@
+{
+ "anny": "0.6.2",
+ "head_vertices": 4128,
+ "shape_distance": "RMS residual (mm) after similarity Procrustes over head-dominant vertices; scale = size ratio (centroid size)",
+ "face_macro_controls": {
+  "sex_morph:0.0->1.0": {
+   "shape_rms_mm": 4.015,
+   "scale": 0.9003,
+   "stature_ratio": 0.9297,
+   "head_to_stature_exponent": 1.44
+  },
+  "age_years:18.0->90.0": {
+   "shape_rms_mm": 0.993,
+   "scale": 0.9969,
+   "stature_ratio": 0.9926,
+   "head_to_stature_exponent": null
+  },
+  "muscle:0.0->1.0": {
+   "shape_rms_mm": 1.005,
+   "scale": 0.9986,
+   "stature_ratio": 1.0,
+   "head_to_stature_exponent": null
+  },
+  "weight:0.0->1.0": {
+   "shape_rms_mm": 0.455,
+   "scale": 1.0,
+   "stature_ratio": 1.0,
+   "head_to_stature_exponent": null
+  },
+  "height:0.0->1.0": {
+   "shape_rms_mm": 1.001,
+   "scale": 1.4485,
+   "stature_ratio": 1.8052,
+   "head_to_stature_exponent": 0.627
+  },
+  "proportions:0.0->1.0": {
+   "shape_rms_mm": 0.001,
+   "scale": 1.0,
+   "stature_ratio": 1.0,
+   "head_to_stature_exponent": null
+  }
+ },
+ "face_v01b_pairwise": {
+  "pairs": {
+   "cl-b01-m22-lean-tall|cl-b02-f26-average": 4.079,
+   "cl-b01-m22-lean-tall|cl-b03-m47-heavy": 0.808,
+   "cl-b01-m22-lean-tall|cl-b04-f36-athletic": 4.025,
+   "cl-b01-m22-lean-tall|cl-b05-m79-short-slight": 1.006,
+   "cl-b01-m22-lean-tall|cl-b06-f71-heavy": 4.216,
+   "cl-b02-f26-average|cl-b03-m47-heavy": 3.78,
+   "cl-b02-f26-average|cl-b04-f36-athletic": 0.127,
+   "cl-b02-f26-average|cl-b05-m79-short-slight": 3.789,
+   "cl-b02-f26-average|cl-b06-f71-heavy": 1.165,
+   "cl-b03-m47-heavy|cl-b04-f36-athletic": 4.053,
+   "cl-b03-m47-heavy|cl-b05-m79-short-slight": 0.9,
+   "cl-b03-m47-heavy|cl-b06-f71-heavy": 4.086,
+   "cl-b04-f36-athletic|cl-b05-m79-short-slight": 3.88,
+   "cl-b04-f36-athletic|cl-b06-f71-heavy": 1.149,
+   "cl-b05-m79-short-slight|cl-b06-f71-heavy": 3.901
+  },
+  "min": 0.127,
+  "max": 4.216,
+  "mean": 2.731
+ },
+ "face_local_changes": {
+  "labels": 129,
+  "groups": {
+   "nose": 21,
+   "mouth": 22,
+   "eye": 32,
+   "ear": 22,
+   "chin": 7,
+   "cheek": 8,
+   "forehead": 4,
+   "eyebrows": 3,
+   "head": 10
+  },
+  "effects_at_pm1": {
+   "l-cheek-trans-up": {
+    "minus": {
+     "max_mm": 6.6,
+     "shape_rms_mm": 0.549
+    },
+    "plus": {
+     "max_mm": 7.67,
+     "shape_rms_mm": 0.461
+    }
+   },
+   "r-cheek-trans-up": {
+    "minus": {
+     "max_mm": 6.6,
+     "shape_rms_mm": 0.549
+    },
+    "plus": {
+     "max_mm": 7.67,
+     "shape_rms_mm": 0.461
+    }
+   },
+   "l-cheek-volume-incr": {
+    "minus": {
+     "max_mm": 6.92,
+     "shape_rms_mm": 0.391
+    },
+    "plus": {
+     "max_mm": 9.46,
+     "shape_rms_mm": 0.691
+    }
+   },
+   "r-cheek-volume-incr": {
+    "minus": {
+     "max_mm": 6.92,
+     "shape_rms_mm": 0.391
+    },
+    "plus": {
+     "max_mm": 9.46,
+     "shape_rms_mm": 0.691
+    }
+   },
+   "l-cheek-inner-incr": {
+    "minus": {
+     "max_mm": 2.86,
+     "shape_rms_mm": 0.139
+    },
+    "plus": {
+     "max_mm": 8.2,
+     "shape_rms_mm": 0.401
+    }
+   },
+   "r-cheek-inner-incr": {
+    "minus": {
+     "max_mm": 2.86,
+     "shape_rms_mm": 0.139
+    },
+    "plus": {
+     "max_mm": 8.2,
+     "shape_rms_mm": 0.401
+    }
+   },
+   "l-cheek-bones-incr": {
+    "minus": {
+     "max_mm": 2.58,
+     "shape_rms_mm": 0.174
+    },
+    "plus": {
+     "max_mm": 8.1,
+     "shape_rms_mm": 0.407
+    }
+   },
+   "r-cheek-bones-incr": {
+    "minus": {
+     "max_mm": 2.58,
+     "shape_rms_mm": 0.174
+    },
+    "plus": {
+     "max_mm": 8.1,
+     "shape_rms_mm": 0.407
+    }
+   },
+   "chin-jaw-drop-incr": {
+    "minus": {
+     "max_mm": 4.26,
+     "shape_rms_mm": 0.251
+    },
+    "plus": {
+     "max_mm": 5.63,
+     "shape_rms_mm": 0.314
+    }
+   },
+   "chin-height-incr": {
+    "minus": {
+     "max_mm": 9.9,
+     "shape_rms_mm": 1.52
+    },
+    "plus": {
+     "max_mm": 20.5,
+     "shape_rms_mm": 4.772
+    }
+   },
+   "chin-prominent-incr": {
+    "minus": {
+     "max_mm": 9.1,
+     "shape_rms_mm": 1.091
+    },
+    "plus": {
+     "max_mm": 11.9,
+     "shape_rms_mm": 1.266
+    }
+   },
+   "chin-bones-incr": {
+    "minus": {
+     "max_mm": 8.51,
+     "shape_rms_mm": 0.718
+    },
+    "plus": {
+     "max_mm": 13.99,
+     "shape_rms_mm": 1.626
+    }
+   },
+   "chin-width-incr": {
+    "minus": {
+     "max_mm": 5.11,
+     "shape_rms_mm": 0.41
+    },
+    "plus": {
+     "max_mm": 11.9,
+     "shape_rms_mm": 1.057
+    }
+   },
+   "chin-cleft-incr": {
+    "minus": {
+     "max_mm": 3.45,
+     "shape_rms_mm": 0.166
+    },
+    "plus": {
+     "max_mm": 3.5,
+     "shape_rms_mm": 0.223
+    }
+   },
+   "chin-prognathism-incr": {
+    "minus": {
+     "max_mm": 7.9,
+     "shape_rms_mm": 1.552
+    },
+    "plus": {
+     "max_mm": 7.0,
+     "shape_rms_mm": 1.422
+    }
+   },
+   "l-ear-lobe-incr": {
+    "minus": {
+     "max_mm": 7.11,
+     "shape_rms_mm": 0.254
+    },
+    "plus": {
+     "max_mm": 9.59,
+     "shape_rms_mm": 0.362
+    }
+   },
+   "r-ear-lobe-incr": {
+    "minus": {
+     "max_mm": 7.11,
+     "shape_rms_mm": 0.254
+    },
+    "plus": {
+     "max_mm": 9.59,
+     "shape_rms_mm": 0.362
+    }
+   },
+   "l-ear-shape-round": {
+    "minus": {
+     "max_mm": 7.96,
+     "shape_rms_mm": 0.481
+    },
+    "plus": {
+     "max_mm": 8.51,
+     "shape_rms_mm": 1.16
+    }
+   },
+   "r-ear-shape-round": {
+    "minus": {
+     "max_mm": 7.96,
+     "shape_rms_mm": 0.481
+    },
+    "plus": {
+     "max_mm": 8.51,
+     "shape_rms_mm": 1.16
+    }
+   },
+   "l-ear-trans-forward": {
+    "minus": {
+     "max_mm": 10.0,
+     "shape_rms_mm": 2.545
+    },
+    "plus": {
+     "max_mm": 12.5,
+     "shape_rms_mm": 3.248
+    }
+   },
+   "r-ear-trans-forward": {
+    "minus": {
+     "max_mm": 10.0,
+     "shape_rms_mm": 2.545
+    },
+    "plus": {
+     "max_mm": 12.5,
+     "shape_rms_mm": 3.248
+    }
+   },
+   "l-ear-rot-forward": {
+    "minus": {
+     "max_mm": 10.29,
+     "shape_rms_mm": 1.58
+    },
+    "plus": {
+     "max_mm": 7.88,
+     "shape_rms_mm": 1.246
+    }
+   },
+   "r-ear-rot-forward": {
+    "minus": {
+     "max_mm": 10.29,
+     "shape_rms_mm": 1.58
+    },
+    "plus": {
+     "max_mm": 7.88,
+     "shape_rms_mm": 1.246
+    }
+   },
+   "l-ear-trans-up": {
+    "minus": {
+     "max_mm": 20.0,
+     "shape_rms_mm": 4.917
+    },
+    "plus": {
+     "max_mm": 20.0,
+     "shape_rms_mm": 4.898
+    }
+   },
+   "r-ear-trans-up": {
+    "minus": {
+     "max_mm": 20.0,
+     "shape_rms_mm": 4.917
+    },
+    "plus": {
+     "max_mm": 20.0,
+     "shape_rms_mm": 4.898
+    }
+   },
+   "l-ear-scale-vert-incr": {
+    "minus": {
+     "max_mm": 8.7,
+     "shape_rms_mm": 1.101
+    },
+    "plus": {
+     "max_mm": 8.7,
+     "shape_rms_mm": 1.099
+    }
+   },
+   "r-ear-scale-vert-incr": {
+    "minus": {
+     "max_mm": 8.7,
+     "shape_rms_mm": 1.101
+    },
+    "plus": {
+     "max_mm": 8.7,
+     "shape_rms_mm": 1.099
+    }
+   },
+   "l-ear-flap-incr": {
+    "minus": {
+     "max_mm": 6.9,
+     "shape_rms_mm": 0.674
+    },
+    "plus": {
+     "max_mm": 16.6,
+     "shape_rms_mm": 1.598
+    }
+   },
+   "r-ear-flap-incr": {
+    "minus": {
+     "max_mm": 6.9,
+     "shape_rms_mm": 0.674
+    },
+    "plus": {
+     "max_mm": 16.6,
+     "shape_rms_mm": 1.598
+    }
+   },
+   "l-ear-shape-triangle": {
+    "minus": {
+     "max_mm": 23.63,
+     "shape_rms_mm": 1.069
+    },
+    "plus": {
+     "max_mm": 19.06,
+     "shape_rms_mm": 1.62
+    }
+   },
+   "r-ear-shape-triangle": {
+    "minus": {
+     "max_mm": 23.63,
+     "shape_rms_mm": 1.069
+    },
+    "plus": {
+     "max_mm": 19.06,
+     "shape_rms_mm": 1.62
+    }
+   },
+   "l-ear-scale-incr": {
+    "minus": {
+     "max_mm": 10.52,
+     "shape_rms_mm": 1.769
+    },
+    "plus": {
+     "max_mm": 10.85,
+     "shape_rms_mm": 1.844
+    }
+   },
+   "r-ear-scale-incr": {
+    "minus": {
+     "max_mm": 10.52,
+     "shape_rms_mm": 1.769
+    },
+    "plus": {
+     "max_mm": 10.85,
+     "shape_rms_mm": 1.844
+    }
+   },
+   "l-ear-scale-depth-incr": {
+    "minus": {
+     "max_mm": 6.7,
+     "shape_rms_mm": 0.859
+    },
+    "plus": {
+     "max_mm": 6.7,
+     "shape_rms_mm": 0.859
+    }
+   },
+   "r-ear-scale-depth-incr": {
+    "minus": {
+     "max_mm": 6.7,
+     "shape_rms_mm": 0.859
+    },
+    "plus": {
+     "max_mm": 6.7,
+     "shape_rms_mm": 0.859
+    }
+   },
+   "l-ear-wing-incr": {
+    "minus": {
+     "max_mm": 12.01,
+     "shape_rms_mm": 1.567
+    },
+    "plus": {
+     "max_mm": 13.2,
+     "shape_rms_mm": 1.78
+    }
+   },
+   "r-ear-wing-incr": {
+    "minus": {
+     "max_mm": 12.01,
+     "shape_rms_mm": 1.567
+    },
+    "plus": {
+     "max_mm": 13.2,
+     "shape_rms_mm": 1.78
+    }
+   },
+   "eyebrows-angle-up": {
+    "minus": {
+     "max_mm": 9.2,
+     "shape_rms_mm": 0.999
+    },
+    "plus": {
+     "max_mm": 8.08,
+     "shape_rms_mm": 0.759
+    }
+   },
+   "eyebrows-trans-up": {
+    "minus": {
+     "max_mm": 8.4,
+     "shape_rms_mm": 0.906
+    },
+    "plus": {
+     "max_mm": 7.13,
+     "shape_rms_mm": 0.828
+    }
+   },
+   "eyebrows-trans-forward": {
+    "minus": {
+     "max_mm": 4.51,
+     "shape_rms_mm": 0.496
+    },
+    "plus": {
+     "max_mm": 16.41,
+     "shape_rms_mm": 1.552
+    }
+   },
+   "l-eye-corner1-up": {
+    "minus": {
+     "max_mm": 2.1,
+     "shape_rms_mm": 0.242
+    },
+    "plus": {
+     "max_mm": 1.82,
+     "shape_rms_mm": 0.201
+    }
+   },
+   "r-eye-corner1-up": {
+    "minus": {
+     "max_mm": 2.1,
+     "shape_rms_mm": 0.242
+    },
+    "plus": {
+     "max_mm": 1.82,
+     "shape_rms_mm": 0.201
+    }
+   },
+   "l-eye-height1-incr": {
+    "minus": {
+     "max_mm": 1.55,
+     "shape_rms_mm": 0.097
+    },
+    "plus": {
+     "max_mm": 3.0,
+     "shape_rms_mm": 0.272
+    }
+   },
+   "r-eye-height1-incr": {
+    "minus": {
+     "max_mm": 1.55,
+     "shape_rms_mm": 0.097
+    },
+    "plus": {
+     "max_mm": 3.0,
+     "shape_rms_mm": 0.271
+    }
+   },
+   "l-eye-scale-incr": {
+    "minus": {
+     "max_mm": 3.78,
+     "shape_rms_mm": 0.633
+    },
+    "plus": {
+     "max_mm": 2.41,
+     "shape_rms_mm": 0.501
+    }
+   },
+   "r-eye-scale-incr": {
+    "minus": {
+     "max_mm": 3.78,
+     "shape_rms_mm": 0.633
+    },
+    "plus": {
+     "max_mm": 2.4,
+     "shape_rms_mm": 0.501
+    }
+   },
+   "l-eye-push1-out": {
+    "minus": {
+     "max_mm": 3.82,
+     "shape_rms_mm": 0.519
+    },
+    "plus": {
+     "max_mm": 4.08,
+     "shape_rms_mm": 0.593
+    }
+   },
+   "r-eye-push1-out": {
+    "minus": {
+     "max_mm": 3.82,
+     "shape_rms_mm": 0.519
+    },
+    "plus": {
+     "max_mm": 4.08,
+     "shape_rms_mm": 0.593
+    }
+   },
+   "l-eye-eyefold-up": {
+    "minus": {
+     "max_mm": 3.95,
+     "shape_rms_mm": 0.191
+    },
+    "plus": {
+     "max_mm": 2.1,
+     "shape_rms_mm": 0.098
+    }
+   },
+   "r-eye-eyefold-up": {
+    "minus": {
+     "max_mm": 3.95,
+     "shape_rms_mm": 0.191
+    },
+    "plus": {
+     "max_mm": 2.1,
+     "shape_rms_mm": 0.098
+    }
+   },
+   "l-eye-height3-incr": {
+    "minus": {
+     "max_mm": 2.2,
+     "shape_rms_mm": 0.22
+    },
+    "plus": {
+     "max_mm": 3.4,
+     "shape_rms_mm": 0.411
+    }
+   },
+   "r-eye-height3-incr": {
+    "minus": {
+     "max_mm": 2.2,
+     "shape_rms_mm": 0.22
+    },
+    "plus": {
+     "max_mm": 3.4,
+     "shape_rms_mm": 0.411
+    }
+   },
+   "l-eye-height2-incr": {
+    "minus": {
+     "max_mm": 2.1,
+     "shape_rms_mm": 0.234
+    },
+    "plus": {
+     "max_mm": 2.9,
+     "shape_rms_mm": 0.306
+    }
+   },
+   "r-eye-height2-incr": {
+    "minus": {
+     "max_mm": 2.1,
+     "shape_rms_mm": 0.234
+    },
+    "plus": {
+     "max_mm": 2.9,
+     "shape_rms_mm": 0.305
+    }
+   },
+   "l-eye-bag-incr": {
+    "minus": {
+     "max_mm": 2.16,
+     "shape_rms_mm": 0.065
+    },
+    "plus": {
+     "max_mm": 4.04,
+     "shape_rms_mm": 0.155
+    }
+   },
+   "r-eye-bag-incr": {
+    "minus": {
+     "max_mm": 2.16,
+     "shape_rms_mm": 0.065
+    },
+    "plus": {
+     "max_mm": 4.04,
+     "shape_rms_mm": 0.155
+    }
+   },
+   "l-eye-push2-out": {
+    "minus": {
+     "max_mm": 2.8,
+     "shape_rms_mm": 0.387
+    },
+    "plus": {
+     "max_mm": 3.27,
+     "shape_rms_mm": 0.383
+    }
+   },
+   "r-eye-push2-out": {
+    "minus": {
+     "max_mm": 2.8,
+     "shape_rms_mm": 0.387
+    },
+    "plus": {
+     "max_mm": 3.27,
+     "shape_rms_mm": 0.383
+    }
+   },
+   "l-eye-trans-up": {
+    "minus": {
+     "max_mm": 2.9,
+     "shape_rms_mm": 0.682
+    },
+    "plus": {
+     "max_mm": 6.1,
+     "shape_rms_mm": 1.431
+    }
+   },
+   "r-eye-trans-up": {
+    "minus": {
+     "max_mm": 2.9,
+     "shape_rms_mm": 0.682
+    },
+    "plus": {
+     "max_mm": 6.1,
+     "shape_rms_mm": 1.431
+    }
+   },
+   "l-eye-bag-height-incr": {
+    "minus": {
+     "max_mm": 6.05,
+     "shape_rms_mm": 0.348
+    },
+    "plus": {
+     "max_mm": 6.87,
+     "shape_rms_mm": 0.421
+    }
+   },
+   "r-eye-bag-height-incr": {
+    "minus": {
+     "max_mm": 6.05,
+     "shape_rms_mm": 0.348
+    },
+    "plus": {
+     "max_mm": 6.87,
+     "shape_rms_mm": 0.421
+    }
+   },
+   "l-eye-epicanthus-out": {
+    "minus": {
+     "max_mm": 3.05,
+     "shape_rms_mm": 0.147
+    },
+    "plus": {
+     "max_mm": 7.87,
+     "shape_rms_mm": 0.507
+    }
+   },
+   "r-eye-epicanthus-out": {
+    "minus": {
+     "max_mm": 3.05,
+     "shape_rms_mm": 0.147
+    },
+    "plus": {
+     "max_mm": 7.87,
+     "shape_rms_mm": 0.507
+    }
+   },
+   "l-eye-eyefold-angle-up": {
+    "minus": {
+     "max_mm": 2.23,
+     "shape_rms_mm": 0.117
+    },
+    "plus": {
+     "max_mm": 2.86,
+     "shape_rms_mm": 0.12
+    }
+   },
+   "r-eye-eyefold-angle-up": {
+    "minus": {
+     "max_mm": 2.23,
+     "shape_rms_mm": 0.117
+    },
+    "plus": {
+     "max_mm": 2.86,
+     "shape_rms_mm": 0.12
+    }
+   },
+   "l-eye-bag-out": {
+    "minus": {
+     "max_mm": 4.89,
+     "shape_rms_mm": 0.155
+    },
+    "plus": {
+     "max_mm": 4.41,
+     "shape_rms_mm": 0.206
+    }
+   },
+   "r-eye-bag-out": {
+    "minus": {
+     "max_mm": 4.89,
+     "shape_rms_mm": 0.155
+    },
+    "plus": {
+     "max_mm": 4.41,
+     "shape_rms_mm": 0.206
+    }
+   },
+   "l-eye-corner2-up": {
+    "minus": {
+     "max_mm": 2.5,
+     "shape_rms_mm": 0.304
+    },
+    "plus": {
+     "max_mm": 2.5,
+     "shape_rms_mm": 0.304
+    }
+   },
+   "r-eye-corner2-up": {
+    "minus": {
+     "max_mm": 2.5,
+     "shape_rms_mm": 0.304
+    },
+    "plus": {
+     "max_mm": 2.5,
+     "shape_rms_mm": 0.304
+    }
+   },
+   "l-eye-trans-out": {
+    "minus": {
+     "max_mm": 3.4,
+     "shape_rms_mm": 0.793
+    },
+    "plus": {
+     "max_mm": 4.6,
+     "shape_rms_mm": 1.106
+    }
+   },
+   "r-eye-trans-out": {
+    "minus": {
+     "max_mm": 3.4,
+     "shape_rms_mm": 0.793
+    },
+    "plus": {
+     "max_mm": 4.6,
+     "shape_rms_mm": 1.106
+    }
+   },
+   "forehead-temple-incr": {
+    "minus": {
+     "max_mm": 8.1,
+     "shape_rms_mm": 0.507
+    },
+    "plus": {
+     "max_mm": 6.5,
+     "shape_rms_mm": 0.544
+    }
+   },
+   "forehead-trans-forward": {
+    "minus": {
+     "max_mm": 15.07,
+     "shape_rms_mm": 1.176
+    },
+    "plus": {
+     "max_mm": 14.4,
+     "shape_rms_mm": 1.528
+    }
+   },
+   "forehead-scale-vert-incr": {
+    "minus": {
+     "max_mm": 21.8,
+     "shape_rms_mm": 1.938
+    },
+    "plus": {
+     "max_mm": 37.9,
+     "shape_rms_mm": 3.319
+    }
+   },
+   "forehead-nubian-incr": {
+    "minus": {
+     "max_mm": 44.63,
+     "shape_rms_mm": 4.419
+    },
+    "plus": {
+     "max_mm": 58.95,
+     "shape_rms_mm": 5.656
+    }
+   },
+   "head-angle-out": {
+    "minus": {
+     "max_mm": 15.81,
+     "shape_rms_mm": 4.336
+    },
+    "plus": {
+     "max_mm": 25.4,
+     "shape_rms_mm": 6.625
+    }
+   },
+   "head-scale-vert-incr": {
+    "minus": {
+     "max_mm": 23.1,
+     "shape_rms_mm": 6.503
+    },
+    "plus": {
+     "max_mm": 23.1,
+     "shape_rms_mm": 5.932
+    }
+   },
+   "head-trans-forward": {
+    "minus": {
+     "max_mm": 20.0,
+     "shape_rms_mm": 0.11
+    },
+    "plus": {
+     "max_mm": 30.0,
+     "shape_rms_mm": 0.163
+    }
+   },
+   "head-trans-up": {
+    "minus": {
+     "max_mm": 30.0,
+     "shape_rms_mm": 0.156
+    },
+    "plus": {
+     "max_mm": 30.0,
+     "shape_rms_mm": 0.155
+    }
+   },
+   "head-fat-incr": {
+    "minus": {
+     "max_mm": 7.43,
+     "shape_rms_mm": 0.964
+    },
+    "plus": {
+     "max_mm": 14.23,
+     "shape_rms_mm": 1.821
+    }
+   },
+   "head-trans-out": {
+    "minus": {
+     "max_mm": 20.0,
+     "shape_rms_mm": 0.109
+    },
+    "plus": {
+     "max_mm": 20.0,
+     "shape_rms_mm": 0.109
+    }
+   },
+   "head-back-scale-depth-incr": {
+    "minus": {
+     "max_mm": 27.12,
+     "shape_rms_mm": 2.844
+    },
+    "plus": {
+     "max_mm": 29.84,
+     "shape_rms_mm": 4.38
+    }
+   },
+   "head-age-incr": {
+    "minus": {
+     "max_mm": 5.46,
+     "shape_rms_mm": 1.213
+    },
+    "plus": {
+     "max_mm": 3.28,
+     "shape_rms_mm": 0.66
+    }
+   },
+   "head-scale-depth-incr": {
+    "minus": {
+     "max_mm": 7.7,
+     "shape_rms_mm": 3.589
+    },
+    "plus": {
+     "max_mm": 11.3,
+     "shape_rms_mm": 4.923
+    }
+   },
+   "head-scale-horiz-incr": {
+    "minus": {
+     "max_mm": 17.0,
+     "shape_rms_mm": 7.632
+    },
+    "plus": {
+     "max_mm": 17.0,
+     "shape_rms_mm": 6.797
+    }
+   },
+   "mouth-lowerlip-height-incr": {
+    "minus": {
+     "max_mm": 4.6,
+     "shape_rms_mm": 0.268
+    },
+    "plus": {
+     "max_mm": 6.1,
+     "shape_rms_mm": 0.295
+    }
+   },
+   "mouth-scale-horiz-incr": {
+    "minus": {
+     "max_mm": 5.5,
+     "shape_rms_mm": 1.215
+    },
+    "plus": {
+     "max_mm": 5.01,
+     "shape_rms_mm": 1.218
+    }
+   },
+   "mouth-cupidsbow-incr": {
+    "minus": {
+     "max_mm": 1.0,
+     "shape_rms_mm": 0.038
+    },
+    "plus": {
+     "max_mm": 3.04,
+     "shape_rms_mm": 0.176
+    }
+   },
+   "mouth-laugh-lines-out": {
+    "minus": {
+     "max_mm": 2.44,
+     "shape_rms_mm": 0.161
+    },
+    "plus": {
+     "max_mm": 3.69,
+     "shape_rms_mm": 0.279
+    }
+   },
+   "mouth-scale-depth-incr": {
+    "minus": {
+     "max_mm": 4.0,
+     "shape_rms_mm": 0.706
+    },
+    "plus": {
+     "max_mm": 3.0,
+     "shape_rms_mm": 0.527
+    }
+   },
+   "mouth-lowerlip-volume-incr": {
+    "minus": {
+     "max_mm": 2.32,
+     "shape_rms_mm": 0.159
+    },
+    "plus": {
+     "max_mm": 4.79,
+     "shape_rms_mm": 0.322
+    }
+   },
+   "mouth-angles-up": {
+    "minus": {
+     "max_mm": 4.3,
+     "shape_rms_mm": 0.861
+    },
+    "plus": {
+     "max_mm": 5.3,
+     "shape_rms_mm": 1.044
+    }
+   },
+   "mouth-upperlip-ext-up": {
+    "minus": {
+     "max_mm": 1.9,
+     "shape_rms_mm": 0.145
+    },
+    "plus": {
+     "max_mm": 3.3,
+     "shape_rms_mm": 0.215
+    }
+   },
+   "mouth-lowerlip-width-incr": {
+    "minus": {
+     "max_mm": 5.9,
+     "shape_rms_mm": 0.4
+    },
+    "plus": {
+     "max_mm": 4.1,
+     "shape_rms_mm": 0.329
+    }
+   },
+   "mouth-trans-forward": {
+    "minus": {
+     "max_mm": 6.4,
+     "shape_rms_mm": 1.729
+    },
+    "plus": {
+     "max_mm": 10.3,
+     "shape_rms_mm": 2.684
+    }
+   },
+   "mouth-upperlip-width-incr": {
+    "minus": {
+     "max_mm": 3.1,
+     "shape_rms_mm": 0.264
+    },
+    "plus": {
+     "max_mm": 5.5,
+     "shape_rms_mm": 0.897
+    }
+   },
+   "mouth-scale-vert-incr": {
+    "minus": {
+     "max_mm": 3.5,
+     "shape_rms_mm": 0.46
+    },
+    "plus": {
+     "max_mm": 4.1,
+     "shape_rms_mm": 0.651
+    }
+   },
+   "mouth-dimples-out": {
+    "minus": {
+     "max_mm": 2.26,
+     "shape_rms_mm": 0.13
+    },
+    "plus": {
+     "max_mm": 1.85,
+     "shape_rms_mm": 0.111
+    }
+   },
+   "mouth-upperlip-height-incr": {
+    "minus": {
+     "max_mm": 3.5,
+     "shape_rms_mm": 0.333
+    },
+    "plus": {
+     "max_mm": 2.4,
+     "shape_rms_mm": 0.238
+    }
+   },
+   "mouth-upperlip-volume-incr": {
+    "minus": {
+     "max_mm": 2.31,
+     "shape_rms_mm": 0.178
+    },
+    "plus": {
+     "max_mm": 2.97,
+     "shape_rms_mm": 0.311
+    }
+   },
+   "mouth-cupidsbow-width-incr": {
+    "minus": {
+     "max_mm": 1.81,
+     "shape_rms_mm": 0.134
+    },
+    "plus": {
+     "max_mm": 2.2,
+     "shape_rms_mm": 0.149
+    }
+   },
+   "mouth-lowerlip-ext-up": {
+    "minus": {
+     "max_mm": 2.6,
+     "shape_rms_mm": 0.126
+    },
+    "plus": {
+     "max_mm": 3.83,
+     "shape_rms_mm": 0.198
+    }
+   },
+   "mouth-upperlip-middle-up": {
+    "minus": {
+     "max_mm": 2.3,
+     "shape_rms_mm": 0.153
+    },
+    "plus": {
+     "max_mm": 3.6,
+     "shape_rms_mm": 0.338
+    }
+   },
+   "mouth-trans-up": {
+    "minus": {
+     "max_mm": 9.1,
+     "shape_rms_mm": 2.496
+    },
+    "plus": {
+     "max_mm": 6.48,
+     "shape_rms_mm": 1.79
+    }
+   },
+   "mouth-trans-out": {
+    "minus": {
+     "max_mm": 6.0,
+     "shape_rms_mm": 1.533
+    },
+    "plus": {
+     "max_mm": 6.0,
+     "shape_rms_mm": 1.545
+    }
+   },
+   "mouth-lowerlip-middle-up": {
+    "minus": {
+     "max_mm": 2.75,
+     "shape_rms_mm": 0.144
+    },
+    "plus": {
+     "max_mm": 5.0,
+     "shape_rms_mm": 0.215
+    }
+   },
+   "mouth-philtrum-volume-incr": {
+    "minus": {
+     "max_mm": 2.31,
+     "shape_rms_mm": 0.086
+    },
+    "plus": {
+     "max_mm": 2.53,
+     "shape_rms_mm": 0.084
+    }
+   },
+   "nose-nostrils-angle-up": {
+    "minus": {
+     "max_mm": 5.0,
+     "shape_rms_mm": 0.471
+    },
+    "plus": {
+     "max_mm": 4.34,
+     "shape_rms_mm": 0.507
+    }
+   },
+   "nose-flaring-incr": {
+    "minus": {
+     "max_mm": 3.22,
+     "shape_rms_mm": 0.266
+    },
+    "plus": {
+     "max_mm": 4.61,
+     "shape_rms_mm": 0.397
+    }
+   },
+   "nose-curve-convex": {
+    "minus": {
+     "max_mm": 5.26,
+     "shape_rms_mm": 0.336
+    },
+    "plus": {
+     "max_mm": 6.65,
+     "shape_rms_mm": 0.323
+    }
+   },
+   "nose-scale-depth-incr": {
+    "minus": {
+     "max_mm": 11.8,
+     "shape_rms_mm": 1.45
+    },
+    "plus": {
+     "max_mm": 8.6,
+     "shape_rms_mm": 1.642
+    }
+   },
+   "nose-scale-vert-incr": {
+    "minus": {
+     "max_mm": 7.7,
+     "shape_rms_mm": 1.459
+    },
+    "plus": {
+     "max_mm": 5.5,
+     "shape_rms_mm": 1.012
+    }
+   },
+   "nose-point-width-incr": {
+    "minus": {
+     "max_mm": 2.41,
+     "shape_rms_mm": 0.149
+    },
+    "plus": {
+     "max_mm": 1.53,
+     "shape_rms_mm": 0.096
+    }
+   },
+   "nose-scale-horiz-incr": {
+    "minus": {
+     "max_mm": 4.6,
+     "shape_rms_mm": 0.7
+    },
+    "plus": {
+     "max_mm": 3.4,
+     "shape_rms_mm": 0.549
+    }
+   },
+   "nose-width1-incr": {
+    "minus": {
+     "max_mm": 1.82,
+     "shape_rms_mm": 0.12
+    },
+    "plus": {
+     "max_mm": 2.3,
+     "shape_rms_mm": 0.129
+    }
+   },
+   "nose-trans-forward": {
+    "minus": {
+     "max_mm": 3.4,
+     "shape_rms_mm": 0.952
+    },
+    "plus": {
+     "max_mm": 5.9,
+     "shape_rms_mm": 1.561
+    }
+   },
+   "nose-trans-up": {
+    "minus": {
+     "max_mm": 3.7,
+     "shape_rms_mm": 0.965
+    },
+    "plus": {
+     "max_mm": 4.1,
+     "shape_rms_mm": 1.118
+    }
+   },
+   "nose-hump-incr": {
+    "minus": {
+     "max_mm": 3.33,
+     "shape_rms_mm": 0.116
+    },
+    "plus": {
+     "max_mm": 4.47,
+     "shape_rms_mm": 0.951
+    }
+   },
+   "nose-nostrils-width-incr": {
+    "minus": {
+     "max_mm": 2.43,
+     "shape_rms_mm": 0.329
+    },
+    "plus": {
+     "max_mm": 5.0,
+     "shape_rms_mm": 0.646
+    }
+   },
+   "nose-trans-out": {
+    "minus": {
+     "max_mm": 3.0,
+     "shape_rms_mm": 0.811
+    },
+    "plus": {
+     "max_mm": 3.0,
+     "shape_rms_mm": 0.811
+    }
+   },
+   "nose-greek-incr": {
+    "minus": {
+     "max_mm": 3.6,
+     "shape_rms_mm": 0.151
+    },
+    "plus": {
+     "max_mm": 3.4,
+     "shape_rms_mm": 0.202
+    }
+   },
+   "nose-point-up": {
+    "minus": {
+     "max_mm": 15.39,
+     "shape_rms_mm": 0.943
+    },
+    "plus": {
+     "max_mm": 4.6,
+     "shape_rms_mm": 0.227
+    }
+   },
+   "nose-width2-incr": {
+    "minus": {
+     "max_mm": 2.31,
+     "shape_rms_mm": 0.142
+    },
+    "plus": {
+     "max_mm": 2.91,
+     "shape_rms_mm": 0.205
+    }
+   },
+   "nose-width3-incr": {
+    "minus": {
+     "max_mm": 3.1,
+     "shape_rms_mm": 0.386
+    },
+    "plus": {
+     "max_mm": 4.9,
+     "shape_rms_mm": 0.799
+    }
+   },
+   "nose-septumangle-incr": {
+    "minus": {
+     "max_mm": 4.5,
+     "shape_rms_mm": 0.616
+    },
+    "plus": {
+     "max_mm": 4.1,
+     "shape_rms_mm": 0.545
+    }
+   },
+   "nose-base-up": {
+    "minus": {
+     "max_mm": 4.9,
+     "shape_rms_mm": 1.103
+    },
+    "plus": {
+     "max_mm": 4.1,
+     "shape_rms_mm": 0.882
+    }
+   },
+   "nose-compression-uncompress": {
+    "minus": {
+     "max_mm": 5.75,
+     "shape_rms_mm": 0.341
+    },
+    "plus": {
+     "max_mm": 2.73,
+     "shape_rms_mm": 0.107
+    }
+   },
+   "nose-volume-incr": {
+    "minus": {
+     "max_mm": 7.7,
+     "shape_rms_mm": 0.4
+    },
+    "plus": {
+     "max_mm": 5.15,
+     "shape_rms_mm": 0.459
+    }
+   }
+  },
+  "basis": {
+   "one_sided_vectors": 258,
+   "rank_tol_1e-9": 247,
+   "components_for_90_95_99_percent_energy": [
+    6,
+    10,
+    32
+   ]
+  },
+  "near_duplicates_abs_cos_gt_0.95": [
+   [
+    "nose-scale-vert-incr-",
+    "nose-base-up-",
+    -0.959
+   ],
+   [
+    "nose-scale-vert-incr+",
+    "nose-base-up-",
+    0.963
+   ],
+   [
+    "nose-scale-vert-incr+",
+    "nose-base-up+",
+    -0.963
+   ],
+   [
+    "nose-trans-up-",
+    "nose-hump-incr+",
+    0.983
+   ],
+   [
+    "nose-trans-up+",
+    "nose-hump-incr+",
+    -0.961
+   ]
+  ],
+  "region_vertex_counts": {
+   "nose": 338,
+   "mouth": 555,
+   "eye": 872,
+   "ear": 900,
+   "chin": 513,
+   "cheek": 122,
+   "forehead": 248,
+   "eyebrows": 226
+  },
+  "same_absolute_delta_on_every_body_max_dev_m": {
+   "nose-scale-horiz-incr": 0.0,
+   "chin-prominent-incr": 0.0,
+   "l-ear-flap-incr": 0.0
+  }
+ },
+ "face_race_macro_blends": {
+  "default_equals_all_at_equal_weights_max_dev_m": 1.7034290644701855e-13,
+  "build_s": 0.0,
+  "african=1_vs_equal_blend": {
+   "shape_rms_mm": 2.694,
+   "scale": 1.0164,
+   "max_b2a_change_in_tolerances": 111.44
+  },
+  "asian=1_vs_equal_blend": {
+   "shape_rms_mm": 3.271,
+   "scale": 0.9867,
+   "max_b2a_change_in_tolerances": 121.44
+  },
+  "caucasian=1_vs_equal_blend": {
+   "shape_rms_mm": 1.948,
+   "scale": 0.9986,
+   "max_b2a_change_in_tolerances": 21.94
+  }
+ },
+ "face_presets_on_male30": {
+  "presets": {
+   "p1_long_narrow": {
+    "controls": {
+     "chin-height-incr": 0.6,
+     "chin-width-incr": -0.5,
+     "l-cheek-bones-incr": -0.3,
+     "r-cheek-bones-incr": -0.3,
+     "nose-scale-vert-incr": 0.5,
+     "forehead-scale-vert-incr": 0.4
+    },
+    "shape_rms_mm": 3.167,
+    "scale": 1.0149,
+    "body_body_pairs_delta": 0,
+    "max_b2a_change_in_tolerances": 15.16,
+    "regional_rms_mm_no_alignment": {
+     "nose": 1.84,
+     "mouth": 0.24,
+     "eye": 0.06,
+     "ear": 0.18,
+     "chin": 9.39,
+     "cheek": 0.45,
+     "forehead": 5.71,
+     "eyebrows": 0.0
+    }
+   },
+   "p2_broad_jaw": {
+    "controls": {
+     "chin-width-incr": 0.7,
+     "chin-prominent-incr": 0.6,
+     "l-cheek-bones-incr": 0.4,
+     "r-cheek-bones-incr": 0.4,
+     "nose-width1-incr": 0.3,
+     "eyebrows-angle-up": -0.3
+    },
+    "shape_rms_mm": 1.124,
+    "scale": 1.0013,
+    "body_body_pairs_delta": 0,
+    "max_b2a_change_in_tolerances": 0.694,
+    "regional_rms_mm_no_alignment": {
+     "nose": 0.27,
+     "mouth": 0.25,
+     "eye": 0.13,
+     "ear": 0.11,
+     "chin": 3.05,
+     "cheek": 1.26,
+     "forehead": 0.18,
+     "eyebrows": 1.21
+    }
+   },
+   "p3_aquiline": {
+    "controls": {
+     "nose-hump-incr": 0.8,
+     "nose-scale-vert-incr": 0.3,
+     "nose-point-width-incr": -0.4,
+     "nose-trans-forward": 0.3,
+     "l-cheek-volume-incr": -0.4,
+     "r-cheek-volume-incr": -0.4,
+     "chin-prominent-incr": 0.3
+    },
+    "shape_rms_mm": 1.232,
+    "scale": 1.002,
+    "body_body_pairs_delta": 0,
+    "max_b2a_change_in_tolerances": 0.126,
+    "regional_rms_mm_no_alignment": {
+     "nose": 4.21,
+     "mouth": 0.56,
+     "eye": 0.12,
+     "ear": 0.01,
+     "chin": 1.14,
+     "cheek": 1.14,
+     "forehead": 0.0,
+     "eyebrows": 0.63
+    }
+   },
+   "p4_deep_set_eyes": {
+    "controls": {
+     "forehead-trans-forward": 0.5,
+     "eyebrows-trans-forward": 0.5,
+     "l-eye-push1-out": -0.5,
+     "r-eye-push1-out": -0.5,
+     "nose-scale-vert-incr": -0.4,
+     "nose-point-up": 0.4,
+     "chin-prominent-incr": -0.3
+    },
+    "shape_rms_mm": 1.387,
+    "scale": 1.0004,
+    "body_body_pairs_delta": 0,
+    "max_b2a_change_in_tolerances": 0.945,
+    "regional_rms_mm_no_alignment": {
+     "nose": 2.29,
+     "mouth": 0.09,
+     "eye": 0.85,
+     "ear": 0.05,
+     "chin": 0.96,
+     "cheek": 0.05,
+     "forehead": 3.19,
+     "eyebrows": 3.79
+    }
+   },
+   "p5_full_face": {
+    "controls": {
+     "head-fat-incr": 0.6,
+     "l-cheek-volume-incr": 0.4,
+     "r-cheek-volume-incr": 0.4,
+     "chin-width-incr": 0.4,
+     "nose-flaring-incr": 0.4,
+     "neck-double-incr": 0.3
+    },
+    "shape_rms_mm": 1.485,
+    "scale": 1.0058,
+    "body_body_pairs_delta": 0,
+    "max_b2a_change_in_tolerances": 1.744,
+    "regional_rms_mm_no_alignment": {
+     "nose": 0.56,
+     "mouth": 0.37,
+     "eye": 0.22,
+     "ear": 0.58,
+     "chin": 3.71,
+     "cheek": 4.39,
+     "forehead": 0.06,
+     "eyebrows": 0.22
+    }
+   },
+   "p6_ears_wide_nose_thin_lips": {
+    "controls": {
+     "l-ear-flap-incr": 0.7,
+     "r-ear-flap-incr": 0.7,
+     "l-ear-scale-incr": 0.3,
+     "r-ear-scale-incr": 0.3,
+     "nose-width2-incr": 0.5,
+     "nose-nostrils-width-incr": 0.4,
+     "mouth-upperlip-height-incr": -0.4,
+     "mouth-lowerlip-height-incr": -0.4
+    },
+    "shape_rms_mm": 1.841,
+    "scale": 1.0043,
+    "body_body_pairs_delta": 0,
+    "max_b2a_change_in_tolerances": 0.677,
+    "regional_rms_mm_no_alignment": {
+     "nose": 0.94,
+     "mouth": 0.46,
+     "eye": 0.03,
+     "ear": 3.96,
+     "chin": 0.49,
+     "cheek": 0.34,
+     "forehead": 0.27,
+     "eyebrows": 0.05
+    }
+   }
+  },
+  "pairwise": {
+   "min": 1.491,
+   "max": 3.802,
+   "mean": 2.544
+  }
+ },
+ "face_seconds": 16.5,
+ "b2a_coupling": {
+  "unit": "max over the 26 measurements of |change| / default tolerance, at local change +-0.5",
+  "summary": {
+   "cl-b01-m22-lean-tall": {
+    "neutral_lt_0.1": 97,
+    "weak_0.1_to_1": 37,
+    "coupled_ge_1": 122,
+    "facial_coupled_ge_1": [
+     "chin-height-incr",
+     "forehead-nubian-incr",
+     "forehead-scale-vert-incr",
+     "head-back-scale-depth-incr",
+     "head-fat-incr",
+     "head-scale-depth-incr",
+     "head-scale-horiz-incr",
+     "head-scale-vert-incr",
+     "head-trans-forward",
+     "head-trans-up"
+    ],
+    "body_neutral_lt_0.1": [
+     "nipple-point-incr",
+     "nipple-size-incr"
+    ]
+   },
+   "cl-b02-f26-average": {
+    "neutral_lt_0.1": 98,
+    "weak_0.1_to_1": 37,
+    "coupled_ge_1": 121,
+    "facial_coupled_ge_1": [
+     "chin-height-incr",
+     "forehead-nubian-incr",
+     "forehead-scale-vert-incr",
+     "head-angle-out",
+     "head-back-scale-depth-incr",
+     "head-scale-depth-incr",
+     "head-scale-horiz-incr",
+     "head-scale-vert-incr",
+     "head-trans-up"
+    ],
+    "body_neutral_lt_0.1": [
+     "nipple-point-incr",
+     "nipple-size-incr"
+    ]
+   }
+  },
+  "per_label": {
+   "cl-b01-m22-lean-tall": {
+    "l-lowerarm-scale-depth-incr": {
+     "minus": [
+      1.392,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.254,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-scale-depth-incr": {
+     "minus": [
+      1.392,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.254,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-scale-horiz-incr": {
+     "minus": [
+      20.071,
+      "upper_arm_length_left"
+     ],
+     "plus": [
+      35.228,
+      "upper_arm_length_left"
+     ]
+    },
+    "r-upperarm-scale-horiz-incr": {
+     "minus": [
+      20.071,
+      "upper_arm_length_right"
+     ],
+     "plus": [
+      35.228,
+      "upper_arm_length_right"
+     ]
+    },
+    "l-upperarm-fat-incr": {
+     "minus": [
+      2.491,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.581,
+      "body_volume"
+     ]
+    },
+    "r-upperarm-fat-incr": {
+     "minus": [
+      2.491,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.581,
+      "body_volume"
+     ]
+    },
+    "measure-upperarm-length-incr": {
+     "minus": [
+      24.045,
+      "upper_arm_length_right"
+     ],
+     "plus": [
+      34.589,
+      "upper_arm_length_left"
+     ]
+    },
+    "l-lowerarm-fat-incr": {
+     "minus": [
+      1.513,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.38,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-fat-incr": {
+     "minus": [
+      1.513,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.38,
+      "body_surface_area"
+     ]
+    },
+    "l-lowerarm-scale-horiz-incr": {
+     "minus": [
+      24.802,
+      "forearm_length_left"
+     ],
+     "plus": [
+      31.235,
+      "forearm_length_left"
+     ]
+    },
+    "r-lowerarm-scale-horiz-incr": {
+     "minus": [
+      24.802,
+      "forearm_length_right"
+     ],
+     "plus": [
+      31.235,
+      "forearm_length_right"
+     ]
+    },
+    "l-lowerarm-muscle-incr": {
+     "minus": [
+      0.962,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.499,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-muscle-incr": {
+     "minus": [
+      0.962,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.499,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-shoulder-muscle-incr": {
+     "minus": [
+      0.989,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      1.581,
+      "body_volume"
+     ]
+    },
+    "r-upperarm-shoulder-muscle-incr": {
+     "minus": [
+      0.989,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      1.581,
+      "body_volume"
+     ]
+    },
+    "measure-upperarm-circ-incr": {
+     "minus": [
+      5.903,
+      "body_surface_area"
+     ],
+     "plus": [
+      6.269,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-scale-depth-incr": {
+     "minus": [
+      1.36,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.449,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-scale-depth-incr": {
+     "minus": [
+      1.36,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.449,
+      "body_surface_area"
+     ]
+    },
+    "l-lowerarm-scale-vert-incr": {
+     "minus": [
+      1.262,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.32,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-scale-vert-incr": {
+     "minus": [
+      1.262,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.32,
+      "body_surface_area"
+     ]
+    },
+    "measure-lowerarm-length-incr": {
+     "minus": [
+      21.551,
+      "forearm_length_left"
+     ],
+     "plus": [
+      30.865,
+      "forearm_length_right"
+     ]
+    },
+    "l-upperarm-muscle-incr": {
+     "minus": [
+      1.043,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.087,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-muscle-incr": {
+     "minus": [
+      1.043,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.087,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-scale-vert-incr": {
+     "minus": [
+      1.229,
+      "body_volume"
+     ],
+     "plus": [
+      1.208,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-scale-vert-incr": {
+     "minus": [
+      1.229,
+      "body_volume"
+     ],
+     "plus": [
+      1.208,
+      "body_surface_area"
+     ]
+    },
+    "breast-point-incr": {
+     "minus": [
+      0.51,
+      "body_volume"
+     ],
+     "plus": [
+      0.673,
+      "body_surface_area"
+     ]
+    },
+    "nipple-point-incr": {
+     "minus": [
+      0.0,
+      "stature"
+     ],
+     "plus": [
+      0.0,
+      "stature"
+     ]
+    },
+    "nipple-size-incr": {
+     "minus": [
+      0.027,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.017,
+      "body_surface_area"
+     ]
+    },
+    "breast-dist-incr": {
+     "minus": [
+      0.614,
+      "body_volume"
+     ],
+     "plus": [
+      0.154,
+      "body_surface_area"
+     ]
+    },
+    "breast-volume-vert-up": {
+     "minus": [
+      0.149,
+      "body_volume"
+     ],
+     "plus": [
+      0.259,
+      "body_volume"
+     ]
+    },
+    "breast-trans-up": {
+     "minus": [
+      0.288,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      0.155,
+      "shoulder_joint_height"
+     ]
+    },
+    "buttocks-volume-incr": {
+     "minus": [
+      4.666,
+      "hip_circumference_contour"
+     ],
+     "plus": [
+      8.43,
+      "body_volume"
+     ]
+    },
+    "l-cheek-trans-up": {
+     "minus": [
+      0.007,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "r-cheek-trans-up": {
+     "minus": [
+      0.007,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "l-cheek-volume-incr": {
+     "minus": [
+      0.064,
+      "body_volume"
+     ],
+     "plus": [
+      0.156,
+      "body_surface_area"
+     ]
+    },
+    "r-cheek-volume-incr": {
+     "minus": [
+      0.064,
+      "body_volume"
+     ],
+     "plus": [
+      0.156,
+      "body_surface_area"
+     ]
+    },
+    "l-cheek-inner-incr": {
+     "minus": [
+      0.008,
+      "body_volume"
+     ],
+     "plus": [
+      0.028,
+      "body_volume"
+     ]
+    },
+    "r-cheek-inner-incr": {
+     "minus": [
+      0.008,
+      "body_volume"
+     ],
+     "plus": [
+      0.028,
+      "body_volume"
+     ]
+    },
+    "l-cheek-bones-incr": {
+     "minus": [
+      0.026,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.059,
+      "body_surface_area"
+     ]
+    },
+    "r-cheek-bones-incr": {
+     "minus": [
+      0.026,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.059,
+      "body_surface_area"
+     ]
+    },
+    "chin-jaw-drop-incr": {
+     "minus": [
+      0.02,
+      "body_volume"
+     ],
+     "plus": [
+      0.039,
+      "body_surface_area"
+     ]
+    },
+    "chin-height-incr": {
+     "minus": [
+      0.26,
+      "body_volume"
+     ],
+     "plus": [
+      1.635,
+      "body_surface_area"
+     ]
+    },
+    "chin-prominent-incr": {
+     "minus": [
+      0.153,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.224,
+      "body_surface_area"
+     ]
+    },
+    "chin-bones-incr": {
+     "minus": [
+      0.064,
+      "body_volume"
+     ],
+     "plus": [
+      0.228,
+      "body_volume"
+     ]
+    },
+    "chin-width-incr": {
+     "minus": [
+      0.049,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.158,
+      "body_surface_area"
+     ]
+    },
+    "chin-cleft-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.051,
+      "body_surface_area"
+     ]
+    },
+    "chin-prognathism-incr": {
+     "minus": [
+      0.326,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.328,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-lobe-incr": {
+     "minus": [
+      0.035,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.062,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-lobe-incr": {
+     "minus": [
+      0.035,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.062,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-shape-round": {
+     "minus": [
+      0.103,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.129,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-shape-round": {
+     "minus": [
+      0.103,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.129,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-trans-forward": {
+     "minus": [
+      0.02,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.016,
+      "body_volume"
+     ]
+    },
+    "r-ear-trans-forward": {
+     "minus": [
+      0.02,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.016,
+      "body_volume"
+     ]
+    },
+    "l-ear-rot-forward": {
+     "minus": [
+      0.031,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "body_volume"
+     ]
+    },
+    "r-ear-rot-forward": {
+     "minus": [
+      0.031,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "body_volume"
+     ]
+    },
+    "l-ear-trans-up": {
+     "minus": [
+      0.096,
+      "body_volume"
+     ],
+     "plus": [
+      0.096,
+      "body_volume"
+     ]
+    },
+    "r-ear-trans-up": {
+     "minus": [
+      0.096,
+      "body_volume"
+     ],
+     "plus": [
+      0.096,
+      "body_volume"
+     ]
+    },
+    "l-ear-scale-vert-incr": {
+     "minus": [
+      0.072,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.08,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-scale-vert-incr": {
+     "minus": [
+      0.072,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.08,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-flap-incr": {
+     "minus": [
+      0.038,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.093,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-flap-incr": {
+     "minus": [
+      0.038,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.093,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-shape-triangle": {
+     "minus": [
+      0.205,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.278,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-shape-triangle": {
+     "minus": [
+      0.205,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.278,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-scale-incr": {
+     "minus": [
+      0.21,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.267,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-scale-incr": {
+     "minus": [
+      0.21,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.267,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-scale-depth-incr": {
+     "minus": [
+      0.061,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.07,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-scale-depth-incr": {
+     "minus": [
+      0.061,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.07,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-wing-incr": {
+     "minus": [
+      0.066,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.064,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-wing-incr": {
+     "minus": [
+      0.066,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.064,
+      "body_surface_area"
+     ]
+    },
+    "eyebrows-angle-up": {
+     "minus": [
+      0.037,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.006,
+      "body_surface_area"
+     ]
+    },
+    "eyebrows-trans-up": {
+     "minus": [
+      0.021,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.108,
+      "body_surface_area"
+     ]
+    },
+    "eyebrows-trans-forward": {
+     "minus": [
+      0.101,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.486,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-corner1-up": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.0,
+      "body_volume"
+     ]
+    },
+    "r-eye-corner1-up": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.0,
+      "body_volume"
+     ]
+    },
+    "l-eye-height1-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.013,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-height1-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.013,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-scale-incr": {
+     "minus": [
+      0.014,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.019,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-scale-incr": {
+     "minus": [
+      0.014,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.019,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-push1-out": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-push1-out": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-eyefold-up": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-eyefold-up": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-height3-incr": {
+     "minus": [
+      0.009,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.008,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-height3-incr": {
+     "minus": [
+      0.009,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.008,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-height2-incr": {
+     "minus": [
+      0.008,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.009,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-height2-incr": {
+     "minus": [
+      0.008,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.009,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-bag-incr": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-bag-incr": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-push2-out": {
+     "minus": [
+      0.009,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-push2-out": {
+     "minus": [
+      0.009,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-trans-up": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "total_closed_volume"
+     ]
+    },
+    "r-eye-trans-up": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "total_closed_volume"
+     ]
+    },
+    "l-eye-bag-height-incr": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.002,
+      "body_volume"
+     ]
+    },
+    "r-eye-bag-height-incr": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.002,
+      "body_volume"
+     ]
+    },
+    "l-eye-epicanthus-out": {
+     "minus": [
+      0.013,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_volume"
+     ]
+    },
+    "r-eye-epicanthus-out": {
+     "minus": [
+      0.013,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_volume"
+     ]
+    },
+    "l-eye-eyefold-angle-up": {
+     "minus": [
+      0.0,
+      "body_volume"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-eyefold-angle-up": {
+     "minus": [
+      0.0,
+      "body_volume"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-bag-out": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.0,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-bag-out": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.0,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-corner2-up": {
+     "minus": [
+      0.0,
+      "body_volume"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-corner2-up": {
+     "minus": [
+      0.0,
+      "body_volume"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-trans-out": {
+     "minus": [
+      0.005,
+      "body_volume"
+     ],
+     "plus": [
+      0.016,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-trans-out": {
+     "minus": [
+      0.005,
+      "body_volume"
+     ],
+     "plus": [
+      0.016,
+      "body_surface_area"
+     ]
+    },
+    "l-foot-scale-horiz-incr": {
+     "minus": [
+      3.422,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.744,
+      "body_surface_area"
+     ]
+    },
+    "r-foot-scale-horiz-incr": {
+     "minus": [
+      3.422,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.744,
+      "body_surface_area"
+     ]
+    },
+    "l-foot-trans-out": {
+     "minus": [
+      1.143,
+      "shank_length_left"
+     ],
+     "plus": [
+      1.77,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-trans-out": {
+     "minus": [
+      1.143,
+      "shank_length_right"
+     ],
+     "plus": [
+      1.77,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-scale-vert-incr": {
+     "minus": [
+      9.498,
+      "shank_length_left"
+     ],
+     "plus": [
+      9.447,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-scale-vert-incr": {
+     "minus": [
+      9.498,
+      "shank_length_right"
+     ],
+     "plus": [
+      9.447,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-trans-forward": {
+     "minus": [
+      1.539,
+      "shank_length_left"
+     ],
+     "plus": [
+      0.315,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-trans-forward": {
+     "minus": [
+      1.539,
+      "shank_length_right"
+     ],
+     "plus": [
+      0.315,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-scale-depth-incr": {
+     "minus": [
+      4.779,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.763,
+      "body_surface_area"
+     ]
+    },
+    "r-foot-scale-depth-incr": {
+     "minus": [
+      4.779,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.763,
+      "body_surface_area"
+     ]
+    },
+    "l-foot-scale-incr": {
+     "minus": [
+      10.411,
+      "shank_length_left"
+     ],
+     "plus": [
+      13.354,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-scale-incr": {
+     "minus": [
+      10.411,
+      "shank_length_right"
+     ],
+     "plus": [
+      13.354,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-trans-up": {
+     "minus": [
+      17.0,
+      "stature"
+     ],
+     "plus": [
+      25.707,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-trans-up": {
+     "minus": [
+      17.0,
+      "stature"
+     ],
+     "plus": [
+      25.707,
+      "shank_length_right"
+     ]
+    },
+    "measure-ankle-circ-incr": {
+     "minus": [
+      3.846,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.946,
+      "body_surface_area"
+     ]
+    },
+    "forehead-temple-incr": {
+     "minus": [
+      0.104,
+      "body_volume"
+     ],
+     "plus": [
+      0.146,
+      "body_volume"
+     ]
+    },
+    "forehead-trans-forward": {
+     "minus": [
+      0.55,
+      "stature"
+     ],
+     "plus": [
+      0.576,
+      "body_surface_area"
+     ]
+    },
+    "forehead-scale-vert-incr": {
+     "minus": [
+      10.9,
+      "stature"
+     ],
+     "plus": [
+      18.95,
+      "stature"
+     ]
+    },
+    "forehead-nubian-incr": {
+     "minus": [
+      12.985,
+      "stature"
+     ],
+     "plus": [
+      17.25,
+      "stature"
+     ]
+    },
+    "l-hand-trans-out": {
+     "minus": [
+      9.151,
+      "forearm_length_left"
+     ],
+     "plus": [
+      11.272,
+      "forearm_length_left"
+     ]
+    },
+    "r-hand-trans-out": {
+     "minus": [
+      9.151,
+      "forearm_length_right"
+     ],
+     "plus": [
+      11.272,
+      "forearm_length_right"
+     ]
+    },
+    "l-hand-fingers-length-incr": {
+     "minus": [
+      0.951,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.348,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-fingers-length-incr": {
+     "minus": [
+      0.951,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.348,
+      "body_surface_area"
+     ]
+    },
+    "l-hand-scale-incr": {
+     "minus": [
+      4.705,
+      "body_surface_area"
+     ],
+     "plus": [
+      5.967,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-scale-incr": {
+     "minus": [
+      4.705,
+      "body_surface_area"
+     ],
+     "plus": [
+      5.967,
+      "body_surface_area"
+     ]
+    },
+    "l-hand-fingers-diameter-incr": {
+     "minus": [
+      0.852,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.144,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-fingers-diameter-incr": {
+     "minus": [
+      0.852,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.144,
+      "body_surface_area"
+     ]
+    },
+    "l-hand-fingers-distance-incr": {
+     "minus": [
+      0.276,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.265,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-fingers-distance-incr": {
+     "minus": [
+      0.276,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.265,
+      "body_surface_area"
+     ]
+    },
+    "measure-wrist-circ-incr": {
+     "minus": [
+      1.08,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.566,
+      "body_surface_area"
+     ]
+    },
+    "head-angle-out": {
+     "minus": [
+      0.299,
+      "body_volume"
+     ],
+     "plus": [
+      0.732,
+      "body_volume"
+     ]
+    },
+    "head-scale-vert-incr": {
+     "minus": [
+      11.485,
+      "stature"
+     ],
+     "plus": [
+      11.55,
+      "stature"
+     ]
+    },
+    "head-trans-forward": {
+     "minus": [
+      0.512,
+      "body_volume"
+     ],
+     "plus": [
+      1.012,
+      "body_surface_area"
+     ]
+    },
+    "head-trans-up": {
+     "minus": [
+      15.0,
+      "stature"
+     ],
+     "plus": [
+      15.0,
+      "stature"
+     ]
+    },
+    "head-fat-incr": {
+     "minus": [
+      0.432,
+      "body_volume"
+     ],
+     "plus": [
+      1.011,
+      "body_volume"
+     ]
+    },
+    "head-trans-out": {
+     "minus": [
+      0.848,
+      "upper_arm_length_left"
+     ],
+     "plus": [
+      0.848,
+      "upper_arm_length_right"
+     ]
+    },
+    "head-back-scale-depth-incr": {
+     "minus": [
+      1.968,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.129,
+      "body_surface_area"
+     ]
+    },
+    "head-age-incr": {
+     "minus": [
+      0.604,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.175,
+      "body_surface_area"
+     ]
+    },
+    "head-scale-depth-incr": {
+     "minus": [
+      2.372,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.583,
+      "body_surface_area"
+     ]
+    },
+    "head-scale-horiz-incr": {
+     "minus": [
+      4.597,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.786,
+      "body_surface_area"
+     ]
+    },
+    "hip-trans-out": {
+     "minus": [
+      2.585,
+      "thigh_length_left"
+     ],
+     "plus": [
+      2.585,
+      "thigh_length_right"
+     ]
+    },
+    "hip-scale-horiz-incr": {
+     "minus": [
+      21.66,
+      "waist_loop_length"
+     ],
+     "plus": [
+      22.035,
+      "waist_loop_length"
+     ]
+    },
+    "hip-scale-depth-incr": {
+     "minus": [
+      33.146,
+      "body_volume"
+     ],
+     "plus": [
+      36.305,
+      "body_volume"
+     ]
+    },
+    "hip-waist-up": {
+     "minus": [
+      7.012,
+      "hip_joint_height"
+     ],
+     "plus": [
+      0.634,
+      "body_volume"
+     ]
+    },
+    "hip-trans-forward": {
+     "minus": [
+      1.141,
+      "waist_loop_length"
+     ],
+     "plus": [
+      3.897,
+      "body_volume"
+     ]
+    },
+    "hip-scale-vert-incr": {
+     "minus": [
+      4.447,
+      "body_volume"
+     ],
+     "plus": [
+      4.447,
+      "body_volume"
+     ]
+    },
+    "hip-trans-up": {
+     "minus": [
+      19.949,
+      "hip_joint_height"
+     ],
+     "plus": [
+      19.949,
+      "hip_joint_height"
+     ]
+    },
+    "measure-calf-circ-incr": {
+     "minus": [
+      10.325,
+      "body_volume"
+     ],
+     "plus": [
+      11.468,
+      "body_volume"
+     ]
+    },
+    "measure-lowerleg-height-incr": {
+     "minus": [
+      29.5,
+      "stature"
+     ],
+     "plus": [
+      40.5,
+      "stature"
+     ]
+    },
+    "l-upperleg-fat-incr": {
+     "minus": [
+      6.637,
+      "thigh_left_circumference_contour"
+     ],
+     "plus": [
+      13.231,
+      "body_volume"
+     ]
+    },
+    "r-upperleg-fat-incr": {
+     "minus": [
+      6.637,
+      "thigh_right_circumference_contour"
+     ],
+     "plus": [
+      13.231,
+      "body_volume"
+     ]
+    },
+    "l-lowerleg-muscle-incr": {
+     "minus": [
+      1.908,
+      "body_volume"
+     ],
+     "plus": [
+      4.833,
+      "body_volume"
+     ]
+    },
+    "r-lowerleg-muscle-incr": {
+     "minus": [
+      1.908,
+      "body_volume"
+     ],
+     "plus": [
+      4.832,
+      "body_volume"
+     ]
+    },
+    "l-leg-valgus-incr": {
+     "minus": [
+      1.978,
+      "thigh_length_left"
+     ],
+     "plus": [
+      2.451,
+      "shank_length_left"
+     ]
+    },
+    "r-leg-valgus-incr": {
+     "minus": [
+      1.978,
+      "thigh_length_right"
+     ],
+     "plus": [
+      2.451,
+      "shank_length_right"
+     ]
+    },
+    "l-lowerleg-scale-depth-incr": {
+     "minus": [
+      5.019,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.994,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerleg-scale-depth-incr": {
+     "minus": [
+      5.019,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.994,
+      "body_surface_area"
+     ]
+    },
+    "l-lowerleg-scale-vert-incr": {
+     "minus": [
+      36.227,
+      "shank_length_left"
+     ],
+     "plus": [
+      42.416,
+      "shank_length_left"
+     ]
+    },
+    "r-lowerleg-scale-vert-incr": {
+     "minus": [
+      36.227,
+      "shank_length_right"
+     ],
+     "plus": [
+      42.416,
+      "shank_length_right"
+     ]
+    },
+    "l-upperleg-scale-depth-incr": {
+     "minus": [
+      6.865,
+      "thigh_left_circumference_tape"
+     ],
+     "plus": [
+      7.667,
+      "thigh_left_circumference_contour"
+     ]
+    },
+    "r-upperleg-scale-depth-incr": {
+     "minus": [
+      6.865,
+      "thigh_right_circumference_tape"
+     ],
+     "plus": [
+      7.667,
+      "thigh_right_circumference_contour"
+     ]
+    },
+    "l-upperleg-scale-horiz-incr": {
+     "minus": [
+      4.974,
+      "thigh_left_circumference_contour"
+     ],
+     "plus": [
+      5.634,
+      "body_volume"
+     ]
+    },
+    "r-upperleg-scale-horiz-incr": {
+     "minus": [
+      4.974,
+      "thigh_right_circumference_contour"
+     ],
+     "plus": [
+      5.634,
+      "body_volume"
+     ]
+    },
+    "upperlegs-height-incr": {
+     "minus": [
+      37.5,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      53.249,
+      "thigh_length_right"
+     ]
+    },
+    "l-lowerleg-fat-incr": {
+     "minus": [
+      1.865,
+      "body_volume"
+     ],
+     "plus": [
+      3.832,
+      "body_volume"
+     ]
+    },
+    "r-lowerleg-fat-incr": {
+     "minus": [
+      1.865,
+      "body_volume"
+     ],
+     "plus": [
+      3.832,
+      "body_volume"
+     ]
+    },
+    "l-lowerleg-scale-horiz-incr": {
+     "minus": [
+      3.64,
+      "body_volume"
+     ],
+     "plus": [
+      2.673,
+      "body_volume"
+     ]
+    },
+    "r-lowerleg-scale-horiz-incr": {
+     "minus": [
+      3.64,
+      "body_volume"
+     ],
+     "plus": [
+      2.673,
+      "body_volume"
+     ]
+    },
+    "lowerlegs-height-incr": {
+     "minus": [
+      29.5,
+      "stature"
+     ],
+     "plus": [
+      40.5,
+      "stature"
+     ]
+    },
+    "measure-upperleg-height-incr": {
+     "minus": [
+      37.5,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      53.249,
+      "thigh_length_right"
+     ]
+    },
+    "l-upperleg-muscle-incr": {
+     "minus": [
+      5.685,
+      "thigh_left_circumference_contour"
+     ],
+     "plus": [
+      6.11,
+      "thigh_left_circumference_contour"
+     ]
+    },
+    "r-upperleg-muscle-incr": {
+     "minus": [
+      5.685,
+      "thigh_right_circumference_contour"
+     ],
+     "plus": [
+      6.11,
+      "thigh_right_circumference_contour"
+     ]
+    },
+    "measure-knee-circ-incr": {
+     "minus": [
+      5.924,
+      "body_volume"
+     ],
+     "plus": [
+      10.576,
+      "body_volume"
+     ]
+    },
+    "measure-thigh-circ-incr": {
+     "minus": [
+      10.857,
+      "body_volume"
+     ],
+     "plus": [
+      17.962,
+      "body_volume"
+     ]
+    },
+    "l-upperleg-scale-vert-incr": {
+     "minus": [
+      28.133,
+      "shank_length_left"
+     ],
+     "plus": [
+      19.334,
+      "thigh_length_left"
+     ]
+    },
+    "r-upperleg-scale-vert-incr": {
+     "minus": [
+      28.133,
+      "shank_length_right"
+     ],
+     "plus": [
+      19.334,
+      "thigh_length_right"
+     ]
+    },
+    "mouth-lowerlip-height-incr": {
+     "minus": [
+      0.019,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.009,
+      "body_surface_area"
+     ]
+    },
+    "mouth-scale-horiz-incr": {
+     "minus": [
+      0.108,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.141,
+      "body_surface_area"
+     ]
+    },
+    "mouth-cupidsbow-incr": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "mouth-laugh-lines-out": {
+     "minus": [
+      0.011,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.047,
+      "body_surface_area"
+     ]
+    },
+    "mouth-scale-depth-incr": {
+     "minus": [
+      0.03,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.037,
+      "body_surface_area"
+     ]
+    },
+    "mouth-lowerlip-volume-incr": {
+     "minus": [
+      0.029,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.094,
+      "body_surface_area"
+     ]
+    },
+    "mouth-angles-up": {
+     "minus": [
+      0.028,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.021,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-ext-up": {
+     "minus": [
+      0.004,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.001,
+      "body_volume"
+     ]
+    },
+    "mouth-lowerlip-width-incr": {
+     "minus": [
+      0.022,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.021,
+      "body_surface_area"
+     ]
+    },
+    "mouth-trans-forward": {
+     "minus": [
+      0.219,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.432,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-width-incr": {
+     "minus": [
+      0.011,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.052,
+      "body_surface_area"
+     ]
+    },
+    "mouth-scale-vert-incr": {
+     "minus": [
+      0.011,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.02,
+      "body_surface_area"
+     ]
+    },
+    "mouth-dimples-out": {
+     "minus": [
+      0.009,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.013,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-height-incr": {
+     "minus": [
+      0.015,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.019,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-volume-incr": {
+     "minus": [
+      0.018,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.054,
+      "body_surface_area"
+     ]
+    },
+    "mouth-cupidsbow-width-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.006,
+      "body_surface_area"
+     ]
+    },
+    "mouth-lowerlip-ext-up": {
+     "minus": [
+      0.004,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-middle-up": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "mouth-trans-up": {
+     "minus": [
+      0.053,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "mouth-trans-out": {
+     "minus": [
+      0.004,
+      "body_volume"
+     ],
+     "plus": [
+      0.005,
+      "body_volume"
+     ]
+    },
+    "mouth-lowerlip-middle-up": {
+     "minus": [
+      0.022,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_volume"
+     ]
+    },
+    "mouth-philtrum-volume-incr": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "measure-neck-circ-incr": {
+     "minus": [
+      0.913,
+      "body_volume"
+     ],
+     "plus": [
+      1.598,
+      "body_volume"
+     ]
+    },
+    "measure-neck-height-incr": {
+     "minus": [
+      15.0,
+      "stature"
+     ],
+     "plus": [
+      15.0,
+      "stature"
+     ]
+    },
+    "neck-scale-depth-incr": {
+     "minus": [
+      1.173,
+      "body_volume"
+     ],
+     "plus": [
+      1.173,
+      "body_volume"
+     ]
+    },
+    "neck-trans-forward": {
+     "minus": [
+      0.716,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.232,
+      "body_surface_area"
+     ]
+    },
+    "neck-double-incr": {
+     "minus": [
+      0.231,
+      "body_volume"
+     ],
+     "plus": [
+      0.262,
+      "body_volume"
+     ]
+    },
+    "neck-trans-out": {
+     "minus": [
+      0.385,
+      "upper_arm_length_left"
+     ],
+     "plus": [
+      0.372,
+      "upper_arm_length_right"
+     ]
+    },
+    "neck-back-scale-depth-incr": {
+     "minus": [
+      0.854,
+      "body_volume"
+     ],
+     "plus": [
+      0.508,
+      "body_volume"
+     ]
+    },
+    "neck-scale-horiz-incr": {
+     "minus": [
+      1.166,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      1.071,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "neck-scale-vert-incr": {
+     "minus": [
+      13.85,
+      "stature"
+     ],
+     "plus": [
+      26.9,
+      "stature"
+     ]
+    },
+    "neck-trans-up": {
+     "minus": [
+      0.43,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      0.467,
+      "shoulder_joint_height"
+     ]
+    },
+    "nose-nostrils-angle-up": {
+     "minus": [
+      0.013,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "nose-flaring-incr": {
+     "minus": [
+      0.004,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.053,
+      "body_surface_area"
+     ]
+    },
+    "nose-curve-convex": {
+     "minus": [
+      0.022,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.04,
+      "body_surface_area"
+     ]
+    },
+    "nose-scale-depth-incr": {
+     "minus": [
+      0.18,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.216,
+      "body_surface_area"
+     ]
+    },
+    "nose-scale-vert-incr": {
+     "minus": [
+      0.007,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.014,
+      "body_surface_area"
+     ]
+    },
+    "nose-point-width-incr": {
+     "minus": [
+      0.011,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.006,
+      "body_surface_area"
+     ]
+    },
+    "nose-scale-horiz-incr": {
+     "minus": [
+      0.021,
+      "body_volume"
+     ],
+     "plus": [
+      0.02,
+      "body_volume"
+     ]
+    },
+    "nose-width1-incr": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.001,
+      "body_volume"
+     ]
+    },
+    "nose-trans-forward": {
+     "minus": [
+      0.064,
+      "body_volume"
+     ],
+     "plus": [
+      0.106,
+      "body_surface_area"
+     ]
+    },
+    "nose-trans-up": {
+     "minus": [
+      0.007,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.011,
+      "body_surface_area"
+     ]
+    },
+    "nose-hump-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.012,
+      "body_surface_area"
+     ]
+    },
+    "nose-nostrils-width-incr": {
+     "minus": [
+      0.006,
+      "body_volume"
+     ],
+     "plus": [
+      0.018,
+      "body_volume"
+     ]
+    },
+    "nose-trans-out": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "nose-greek-incr": {
+     "minus": [
+      0.002,
+      "body_volume"
+     ],
+     "plus": [
+      0.008,
+      "body_surface_area"
+     ]
+    },
+    "nose-point-up": {
+     "minus": [
+      0.099,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "nose-width2-incr": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.008,
+      "body_surface_area"
+     ]
+    },
+    "nose-width3-incr": {
+     "minus": [
+      0.018,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.025,
+      "body_volume"
+     ]
+    },
+    "nose-septumangle-incr": {
+     "minus": [
+      0.022,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.023,
+      "body_surface_area"
+     ]
+    },
+    "nose-base-up": {
+     "minus": [
+      0.017,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.011,
+      "body_surface_area"
+     ]
+    },
+    "nose-compression-uncompress": {
+     "minus": [
+      0.024,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.009,
+      "body_surface_area"
+     ]
+    },
+    "nose-volume-incr": {
+     "minus": [
+      0.05,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.101,
+      "body_surface_area"
+     ]
+    },
+    "bulge-incr": {
+     "minus": [
+      0.092,
+      "body_volume"
+     ],
+     "plus": [
+      0.454,
+      "hip_circumference_contour"
+     ]
+    },
+    "pelvis-tone-incr": {
+     "minus": [
+      6.876,
+      "hip_joint_height"
+     ],
+     "plus": [
+      6.99,
+      "hip_joint_breadth"
+     ]
+    },
+    "stomach-pregnant-incr": {
+     "minus": [
+      2.961,
+      "waist_loop_length"
+     ],
+     "plus": [
+      26.081,
+      "waist_loop_length"
+     ]
+    },
+    "stomach-navel-out": {
+     "minus": [
+      2.607,
+      "waist_loop_length"
+     ],
+     "plus": [
+      0.553,
+      "waist_loop_length"
+     ]
+    },
+    "stomach-navel-up": {
+     "minus": [
+      1.858,
+      "waist_loop_length"
+     ],
+     "plus": [
+      0.818,
+      "waist_loop_length"
+     ]
+    },
+    "stomach-tone-incr": {
+     "minus": [
+      6.998,
+      "waist_loop_length"
+     ],
+     "plus": [
+      0.78,
+      "body_volume"
+     ]
+    },
+    "torso-trans-forward": {
+     "minus": [
+      1.353,
+      "waist_loop_length"
+     ],
+     "plus": [
+      0.478,
+      "body_volume"
+     ]
+    },
+    "torso-muscle-pectoral-incr": {
+     "minus": [
+      1.137,
+      "body_volume"
+     ],
+     "plus": [
+      6.443,
+      "body_volume"
+     ]
+    },
+    "measure-underbust-circ-incr": {
+     "minus": [
+      6.249,
+      "body_volume"
+     ],
+     "plus": [
+      19.719,
+      "body_volume"
+     ]
+    },
+    "torso-scale-horiz-incr": {
+     "minus": [
+      28.264,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      28.195,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "torso-scale-depth-incr": {
+     "minus": [
+      17.308,
+      "body_volume"
+     ],
+     "plus": [
+      28.69,
+      "body_volume"
+     ]
+    },
+    "measure-napetowaist-dist-incr": {
+     "minus": [
+      23.25,
+      "stature"
+     ],
+     "plus": [
+      39.0,
+      "stature"
+     ]
+    },
+    "measure-waisttohip-dist-incr": {
+     "minus": [
+      24.0,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      38.05,
+      "stature"
+     ]
+    },
+    "measure-shoulder-dist-incr": {
+     "minus": [
+      11.212,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      20.348,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "measure-hips-circ-incr": {
+     "minus": [
+      10.383,
+      "body_volume"
+     ],
+     "plus": [
+      21.909,
+      "body_volume"
+     ]
+    },
+    "torso-vshape-incr": {
+     "minus": [
+      22.458,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      22.458,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "torso-trans-up": {
+     "minus": [
+      35.1,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      50.0,
+      "stature"
+     ]
+    },
+    "torso-muscle-dorsi-incr": {
+     "minus": [
+      6.874,
+      "body_volume"
+     ],
+     "plus": [
+      7.195,
+      "body_volume"
+     ]
+    },
+    "measure-waist-circ-incr": {
+     "minus": [
+      24.636,
+      "waist_loop_length"
+     ],
+     "plus": [
+      25.114,
+      "waist_loop_length"
+     ]
+    },
+    "measure-frontchest-dist-incr": {
+     "minus": [
+      2.222,
+      "body_volume"
+     ],
+     "plus": [
+      1.64,
+      "body_volume"
+     ]
+    },
+    "torso-scale-vert-incr": {
+     "minus": [
+      21.55,
+      "stature"
+     ],
+     "plus": [
+      51.4,
+      "stature"
+     ]
+    },
+    "measure-bust-circ-incr": {
+     "minus": [
+      19.295,
+      "body_volume"
+     ],
+     "plus": [
+      30.475,
+      "body_volume"
+     ]
+    },
+    "torso-trans-out": {
+     "minus": [
+      0.279,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.279,
+      "body_surface_area"
+     ]
+    }
+   },
+   "cl-b02-f26-average": {
+    "l-lowerarm-scale-depth-incr": {
+     "minus": [
+      1.118,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.016,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-scale-depth-incr": {
+     "minus": [
+      1.118,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.016,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-scale-horiz-incr": {
+     "minus": [
+      20.091,
+      "upper_arm_length_left"
+     ],
+     "plus": [
+      35.227,
+      "upper_arm_length_left"
+     ]
+    },
+    "r-upperarm-scale-horiz-incr": {
+     "minus": [
+      20.091,
+      "upper_arm_length_right"
+     ],
+     "plus": [
+      35.227,
+      "upper_arm_length_right"
+     ]
+    },
+    "l-upperarm-fat-incr": {
+     "minus": [
+      2.199,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.023,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-fat-incr": {
+     "minus": [
+      2.199,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.023,
+      "body_surface_area"
+     ]
+    },
+    "measure-upperarm-length-incr": {
+     "minus": [
+      24.003,
+      "upper_arm_length_right"
+     ],
+     "plus": [
+      34.544,
+      "upper_arm_length_right"
+     ]
+    },
+    "l-lowerarm-fat-incr": {
+     "minus": [
+      1.31,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.616,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-fat-incr": {
+     "minus": [
+      1.31,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.616,
+      "body_surface_area"
+     ]
+    },
+    "l-lowerarm-scale-horiz-incr": {
+     "minus": [
+      24.692,
+      "forearm_length_left"
+     ],
+     "plus": [
+      31.063,
+      "forearm_length_left"
+     ]
+    },
+    "r-lowerarm-scale-horiz-incr": {
+     "minus": [
+      24.692,
+      "forearm_length_right"
+     ],
+     "plus": [
+      31.063,
+      "forearm_length_right"
+     ]
+    },
+    "l-lowerarm-muscle-incr": {
+     "minus": [
+      0.828,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.289,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-muscle-incr": {
+     "minus": [
+      0.828,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.289,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-shoulder-muscle-incr": {
+     "minus": [
+      0.988,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      1.336,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-shoulder-muscle-incr": {
+     "minus": [
+      0.988,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      1.336,
+      "body_surface_area"
+     ]
+    },
+    "measure-upperarm-circ-incr": {
+     "minus": [
+      5.105,
+      "body_surface_area"
+     ],
+     "plus": [
+      5.472,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-scale-depth-incr": {
+     "minus": [
+      1.102,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.191,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-scale-depth-incr": {
+     "minus": [
+      1.102,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.191,
+      "body_surface_area"
+     ]
+    },
+    "l-lowerarm-scale-vert-incr": {
+     "minus": [
+      1.074,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.131,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerarm-scale-vert-incr": {
+     "minus": [
+      1.074,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.131,
+      "body_surface_area"
+     ]
+    },
+    "measure-lowerarm-length-incr": {
+     "minus": [
+      21.285,
+      "forearm_length_right"
+     ],
+     "plus": [
+      30.582,
+      "forearm_length_right"
+     ]
+    },
+    "l-upperarm-muscle-incr": {
+     "minus": [
+      0.816,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.688,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-muscle-incr": {
+     "minus": [
+      0.816,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.688,
+      "body_surface_area"
+     ]
+    },
+    "l-upperarm-scale-vert-incr": {
+     "minus": [
+      1.076,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.078,
+      "body_surface_area"
+     ]
+    },
+    "r-upperarm-scale-vert-incr": {
+     "minus": [
+      1.076,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.078,
+      "body_surface_area"
+     ]
+    },
+    "breast-point-incr": {
+     "minus": [
+      0.564,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.217,
+      "body_surface_area"
+     ]
+    },
+    "nipple-point-incr": {
+     "minus": [
+      0.0,
+      "stature"
+     ],
+     "plus": [
+      0.0,
+      "stature"
+     ]
+    },
+    "nipple-size-incr": {
+     "minus": [
+      0.041,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.0,
+      "body_volume"
+     ]
+    },
+    "breast-dist-incr": {
+     "minus": [
+      0.792,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.373,
+      "body_surface_area"
+     ]
+    },
+    "breast-volume-vert-up": {
+     "minus": [
+      0.329,
+      "body_volume"
+     ],
+     "plus": [
+      0.576,
+      "body_volume"
+     ]
+    },
+    "breast-trans-up": {
+     "minus": [
+      0.288,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      0.155,
+      "shoulder_joint_height"
+     ]
+    },
+    "buttocks-volume-incr": {
+     "minus": [
+      4.92,
+      "hip_circumference_contour"
+     ],
+     "plus": [
+      9.146,
+      "body_volume"
+     ]
+    },
+    "l-cheek-trans-up": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "r-cheek-trans-up": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "l-cheek-volume-incr": {
+     "minus": [
+      0.045,
+      "body_volume"
+     ],
+     "plus": [
+      0.144,
+      "body_surface_area"
+     ]
+    },
+    "r-cheek-volume-incr": {
+     "minus": [
+      0.045,
+      "body_volume"
+     ],
+     "plus": [
+      0.144,
+      "body_surface_area"
+     ]
+    },
+    "l-cheek-inner-incr": {
+     "minus": [
+      0.005,
+      "body_volume"
+     ],
+     "plus": [
+      0.022,
+      "body_surface_area"
+     ]
+    },
+    "r-cheek-inner-incr": {
+     "minus": [
+      0.005,
+      "body_volume"
+     ],
+     "plus": [
+      0.022,
+      "body_surface_area"
+     ]
+    },
+    "l-cheek-bones-incr": {
+     "minus": [
+      0.025,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.061,
+      "body_surface_area"
+     ]
+    },
+    "r-cheek-bones-incr": {
+     "minus": [
+      0.025,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.061,
+      "body_surface_area"
+     ]
+    },
+    "chin-jaw-drop-incr": {
+     "minus": [
+      0.025,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.048,
+      "body_surface_area"
+     ]
+    },
+    "chin-height-incr": {
+     "minus": [
+      0.227,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.536,
+      "body_surface_area"
+     ]
+    },
+    "chin-prominent-incr": {
+     "minus": [
+      0.132,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.207,
+      "body_surface_area"
+     ]
+    },
+    "chin-bones-incr": {
+     "minus": [
+      0.036,
+      "body_volume"
+     ],
+     "plus": [
+      0.184,
+      "body_volume"
+     ]
+    },
+    "chin-width-incr": {
+     "minus": [
+      0.042,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.143,
+      "body_surface_area"
+     ]
+    },
+    "chin-cleft-incr": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.048,
+      "body_surface_area"
+     ]
+    },
+    "chin-prognathism-incr": {
+     "minus": [
+      0.284,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.285,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-lobe-incr": {
+     "minus": [
+      0.036,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.062,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-lobe-incr": {
+     "minus": [
+      0.036,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.062,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-shape-round": {
+     "minus": [
+      0.097,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.131,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-shape-round": {
+     "minus": [
+      0.097,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.131,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-trans-forward": {
+     "minus": [
+      0.015,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.014,
+      "body_volume"
+     ]
+    },
+    "r-ear-trans-forward": {
+     "minus": [
+      0.015,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.014,
+      "body_volume"
+     ]
+    },
+    "l-ear-rot-forward": {
+     "minus": [
+      0.017,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-rot-forward": {
+     "minus": [
+      0.017,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-trans-up": {
+     "minus": [
+      0.094,
+      "body_volume"
+     ],
+     "plus": [
+      0.094,
+      "body_volume"
+     ]
+    },
+    "r-ear-trans-up": {
+     "minus": [
+      0.094,
+      "body_volume"
+     ],
+     "plus": [
+      0.094,
+      "body_volume"
+     ]
+    },
+    "l-ear-scale-vert-incr": {
+     "minus": [
+      0.073,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.083,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-scale-vert-incr": {
+     "minus": [
+      0.073,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.083,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-flap-incr": {
+     "minus": [
+      0.033,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.079,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-flap-incr": {
+     "minus": [
+      0.033,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.079,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-shape-triangle": {
+     "minus": [
+      0.192,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.274,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-shape-triangle": {
+     "minus": [
+      0.192,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.274,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-scale-incr": {
+     "minus": [
+      0.198,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.252,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-scale-incr": {
+     "minus": [
+      0.198,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.252,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-scale-depth-incr": {
+     "minus": [
+      0.055,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.065,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-scale-depth-incr": {
+     "minus": [
+      0.055,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.065,
+      "body_surface_area"
+     ]
+    },
+    "l-ear-wing-incr": {
+     "minus": [
+      0.058,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.056,
+      "body_surface_area"
+     ]
+    },
+    "r-ear-wing-incr": {
+     "minus": [
+      0.058,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.056,
+      "body_surface_area"
+     ]
+    },
+    "eyebrows-angle-up": {
+     "minus": [
+      0.029,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "eyebrows-trans-up": {
+     "minus": [
+      0.032,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.109,
+      "body_surface_area"
+     ]
+    },
+    "eyebrows-trans-forward": {
+     "minus": [
+      0.086,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.441,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-corner1-up": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.0,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-corner1-up": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.0,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-height1-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.011,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-height1-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.011,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-scale-incr": {
+     "minus": [
+      0.015,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.022,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-scale-incr": {
+     "minus": [
+      0.015,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.022,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-push1-out": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-push1-out": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-eyefold-up": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-eyefold-up": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-height3-incr": {
+     "minus": [
+      0.007,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.01,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-height3-incr": {
+     "minus": [
+      0.007,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.01,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-height2-incr": {
+     "minus": [
+      0.008,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-height2-incr": {
+     "minus": [
+      0.008,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-bag-incr": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-bag-incr": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-push2-out": {
+     "minus": [
+      0.01,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.01,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-push2-out": {
+     "minus": [
+      0.01,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.01,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-trans-up": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "total_closed_volume"
+     ]
+    },
+    "r-eye-trans-up": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "total_closed_volume"
+     ]
+    },
+    "l-eye-bag-height-incr": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-bag-height-incr": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-epicanthus-out": {
+     "minus": [
+      0.012,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.006,
+      "body_volume"
+     ]
+    },
+    "r-eye-epicanthus-out": {
+     "minus": [
+      0.012,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.006,
+      "body_volume"
+     ]
+    },
+    "l-eye-eyefold-angle-up": {
+     "minus": [
+      0.0,
+      "body_volume"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-eyefold-angle-up": {
+     "minus": [
+      0.0,
+      "body_volume"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-bag-out": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-bag-out": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-corner2-up": {
+     "minus": [
+      0.0,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-corner2-up": {
+     "minus": [
+      0.0,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "l-eye-trans-out": {
+     "minus": [
+      0.006,
+      "total_closed_volume"
+     ],
+     "plus": [
+      0.013,
+      "body_surface_area"
+     ]
+    },
+    "r-eye-trans-out": {
+     "minus": [
+      0.006,
+      "total_closed_volume"
+     ],
+     "plus": [
+      0.013,
+      "body_surface_area"
+     ]
+    },
+    "l-foot-scale-horiz-incr": {
+     "minus": [
+      3.054,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.269,
+      "body_surface_area"
+     ]
+    },
+    "r-foot-scale-horiz-incr": {
+     "minus": [
+      3.054,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.269,
+      "body_surface_area"
+     ]
+    },
+    "l-foot-trans-out": {
+     "minus": [
+      1.248,
+      "shank_length_left"
+     ],
+     "plus": [
+      1.992,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-trans-out": {
+     "minus": [
+      1.248,
+      "shank_length_right"
+     ],
+     "plus": [
+      1.992,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-scale-vert-incr": {
+     "minus": [
+      9.45,
+      "shank_length_left"
+     ],
+     "plus": [
+      9.397,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-scale-vert-incr": {
+     "minus": [
+      9.45,
+      "shank_length_right"
+     ],
+     "plus": [
+      9.397,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-trans-forward": {
+     "minus": [
+      3.094,
+      "shank_length_left"
+     ],
+     "plus": [
+      1.399,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-trans-forward": {
+     "minus": [
+      3.094,
+      "shank_length_right"
+     ],
+     "plus": [
+      1.399,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-scale-depth-incr": {
+     "minus": [
+      4.467,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.533,
+      "body_surface_area"
+     ]
+    },
+    "r-foot-scale-depth-incr": {
+     "minus": [
+      4.467,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.533,
+      "body_surface_area"
+     ]
+    },
+    "l-foot-scale-incr": {
+     "minus": [
+      10.399,
+      "shank_length_left"
+     ],
+     "plus": [
+      13.31,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-scale-incr": {
+     "minus": [
+      10.399,
+      "shank_length_right"
+     ],
+     "plus": [
+      13.31,
+      "shank_length_right"
+     ]
+    },
+    "l-foot-trans-up": {
+     "minus": [
+      17.0,
+      "hip_joint_height"
+     ],
+     "plus": [
+      25.562,
+      "shank_length_left"
+     ]
+    },
+    "r-foot-trans-up": {
+     "minus": [
+      17.0,
+      "hip_joint_height"
+     ],
+     "plus": [
+      25.562,
+      "shank_length_right"
+     ]
+    },
+    "measure-ankle-circ-incr": {
+     "minus": [
+      3.995,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.086,
+      "body_surface_area"
+     ]
+    },
+    "forehead-temple-incr": {
+     "minus": [
+      0.083,
+      "body_volume"
+     ],
+     "plus": [
+      0.117,
+      "body_volume"
+     ]
+    },
+    "forehead-trans-forward": {
+     "minus": [
+      0.55,
+      "stature"
+     ],
+     "plus": [
+      0.522,
+      "body_surface_area"
+     ]
+    },
+    "forehead-scale-vert-incr": {
+     "minus": [
+      10.9,
+      "stature"
+     ],
+     "plus": [
+      18.95,
+      "stature"
+     ]
+    },
+    "forehead-nubian-incr": {
+     "minus": [
+      13.05,
+      "stature"
+     ],
+     "plus": [
+      17.25,
+      "stature"
+     ]
+    },
+    "l-hand-trans-out": {
+     "minus": [
+      9.145,
+      "forearm_length_left"
+     ],
+     "plus": [
+      11.299,
+      "forearm_length_left"
+     ]
+    },
+    "r-hand-trans-out": {
+     "minus": [
+      9.145,
+      "forearm_length_right"
+     ],
+     "plus": [
+      11.299,
+      "forearm_length_right"
+     ]
+    },
+    "l-hand-fingers-length-incr": {
+     "minus": [
+      0.832,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.057,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-fingers-length-incr": {
+     "minus": [
+      0.832,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.057,
+      "body_surface_area"
+     ]
+    },
+    "l-hand-scale-incr": {
+     "minus": [
+      4.141,
+      "body_surface_area"
+     ],
+     "plus": [
+      5.326,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-scale-incr": {
+     "minus": [
+      4.141,
+      "body_surface_area"
+     ],
+     "plus": [
+      5.326,
+      "body_surface_area"
+     ]
+    },
+    "l-hand-fingers-diameter-incr": {
+     "minus": [
+      0.754,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.016,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-fingers-diameter-incr": {
+     "minus": [
+      0.754,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.016,
+      "body_surface_area"
+     ]
+    },
+    "l-hand-fingers-distance-incr": {
+     "minus": [
+      0.246,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.238,
+      "body_surface_area"
+     ]
+    },
+    "r-hand-fingers-distance-incr": {
+     "minus": [
+      0.246,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.238,
+      "body_surface_area"
+     ]
+    },
+    "measure-wrist-circ-incr": {
+     "minus": [
+      0.889,
+      "body_surface_area"
+     ],
+     "plus": [
+      2.127,
+      "body_surface_area"
+     ]
+    },
+    "head-angle-out": {
+     "minus": [
+      0.291,
+      "body_surface_area"
+     ],
+     "plus": [
+      1.05,
+      "stature"
+     ]
+    },
+    "head-scale-vert-incr": {
+     "minus": [
+      11.55,
+      "stature"
+     ],
+     "plus": [
+      11.55,
+      "stature"
+     ]
+    },
+    "head-trans-forward": {
+     "minus": [
+      0.449,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.925,
+      "body_surface_area"
+     ]
+    },
+    "head-trans-up": {
+     "minus": [
+      15.0,
+      "stature"
+     ],
+     "plus": [
+      15.0,
+      "stature"
+     ]
+    },
+    "head-fat-incr": {
+     "minus": [
+      0.312,
+      "body_volume"
+     ],
+     "plus": [
+      0.741,
+      "body_volume"
+     ]
+    },
+    "head-trans-out": {
+     "minus": [
+      0.83,
+      "upper_arm_length_left"
+     ],
+     "plus": [
+      0.83,
+      "upper_arm_length_right"
+     ]
+    },
+    "head-back-scale-depth-incr": {
+     "minus": [
+      1.905,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.049,
+      "body_surface_area"
+     ]
+    },
+    "head-age-incr": {
+     "minus": [
+      0.558,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.146,
+      "body_surface_area"
+     ]
+    },
+    "head-scale-depth-incr": {
+     "minus": [
+      2.141,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.236,
+      "body_surface_area"
+     ]
+    },
+    "head-scale-horiz-incr": {
+     "minus": [
+      4.225,
+      "body_surface_area"
+     ],
+     "plus": [
+      4.403,
+      "body_surface_area"
+     ]
+    },
+    "hip-trans-out": {
+     "minus": [
+      2.062,
+      "thigh_length_left"
+     ],
+     "plus": [
+      2.062,
+      "thigh_length_right"
+     ]
+    },
+    "hip-scale-horiz-incr": {
+     "minus": [
+      21.516,
+      "waist_loop_length"
+     ],
+     "plus": [
+      21.931,
+      "waist_loop_length"
+     ]
+    },
+    "hip-scale-depth-incr": {
+     "minus": [
+      29.627,
+      "body_volume"
+     ],
+     "plus": [
+      32.449,
+      "body_volume"
+     ]
+    },
+    "hip-waist-up": {
+     "minus": [
+      7.012,
+      "hip_joint_height"
+     ],
+     "plus": [
+      0.549,
+      "waist_loop_length"
+     ]
+    },
+    "hip-trans-forward": {
+     "minus": [
+      1.518,
+      "thigh_length_right"
+     ],
+     "plus": [
+      3.852,
+      "body_volume"
+     ]
+    },
+    "hip-scale-vert-incr": {
+     "minus": [
+      6.737,
+      "body_volume"
+     ],
+     "plus": [
+      6.737,
+      "body_volume"
+     ]
+    },
+    "hip-trans-up": {
+     "minus": [
+      19.949,
+      "hip_joint_height"
+     ],
+     "plus": [
+      19.949,
+      "hip_joint_height"
+     ]
+    },
+    "measure-calf-circ-incr": {
+     "minus": [
+      7.751,
+      "body_surface_area"
+     ],
+     "plus": [
+      8.266,
+      "body_volume"
+     ]
+    },
+    "measure-lowerleg-height-incr": {
+     "minus": [
+      29.5,
+      "stature"
+     ],
+     "plus": [
+      40.5,
+      "stature"
+     ]
+    },
+    "l-upperleg-fat-incr": {
+     "minus": [
+      6.423,
+      "thigh_left_circumference_tape"
+     ],
+     "plus": [
+      10.479,
+      "body_volume"
+     ]
+    },
+    "r-upperleg-fat-incr": {
+     "minus": [
+      6.423,
+      "thigh_right_circumference_tape"
+     ],
+     "plus": [
+      10.479,
+      "body_volume"
+     ]
+    },
+    "l-lowerleg-muscle-incr": {
+     "minus": [
+      1.389,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.692,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerleg-muscle-incr": {
+     "minus": [
+      1.389,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.691,
+      "body_surface_area"
+     ]
+    },
+    "l-leg-valgus-incr": {
+     "minus": [
+      1.206,
+      "thigh_length_left"
+     ],
+     "plus": [
+      2.834,
+      "thigh_length_left"
+     ]
+    },
+    "r-leg-valgus-incr": {
+     "minus": [
+      1.206,
+      "thigh_length_right"
+     ],
+     "plus": [
+      2.834,
+      "thigh_length_right"
+     ]
+    },
+    "l-lowerleg-scale-depth-incr": {
+     "minus": [
+      3.958,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.959,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerleg-scale-depth-incr": {
+     "minus": [
+      3.958,
+      "body_surface_area"
+     ],
+     "plus": [
+      3.959,
+      "body_surface_area"
+     ]
+    },
+    "l-lowerleg-scale-vert-incr": {
+     "minus": [
+      35.949,
+      "shank_length_left"
+     ],
+     "plus": [
+      42.387,
+      "shank_length_left"
+     ]
+    },
+    "r-lowerleg-scale-vert-incr": {
+     "minus": [
+      35.949,
+      "shank_length_right"
+     ],
+     "plus": [
+      42.387,
+      "shank_length_right"
+     ]
+    },
+    "l-upperleg-scale-depth-incr": {
+     "minus": [
+      6.467,
+      "thigh_left_circumference_tape"
+     ],
+     "plus": [
+      7.347,
+      "thigh_left_circumference_contour"
+     ]
+    },
+    "r-upperleg-scale-depth-incr": {
+     "minus": [
+      6.467,
+      "thigh_right_circumference_tape"
+     ],
+     "plus": [
+      7.347,
+      "thigh_right_circumference_contour"
+     ]
+    },
+    "l-upperleg-scale-horiz-incr": {
+     "minus": [
+      4.476,
+      "thigh_left_circumference_tape"
+     ],
+     "plus": [
+      5.371,
+      "thigh_left_circumference_tape"
+     ]
+    },
+    "r-upperleg-scale-horiz-incr": {
+     "minus": [
+      4.476,
+      "thigh_right_circumference_tape"
+     ],
+     "plus": [
+      5.371,
+      "thigh_right_circumference_tape"
+     ]
+    },
+    "upperlegs-height-incr": {
+     "minus": [
+      37.5,
+      "stature"
+     ],
+     "plus": [
+      53.006,
+      "thigh_length_left"
+     ]
+    },
+    "l-lowerleg-fat-incr": {
+     "minus": [
+      1.259,
+      "body_volume"
+     ],
+     "plus": [
+      2.933,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerleg-fat-incr": {
+     "minus": [
+      1.259,
+      "body_volume"
+     ],
+     "plus": [
+      2.933,
+      "body_surface_area"
+     ]
+    },
+    "l-lowerleg-scale-horiz-incr": {
+     "minus": [
+      2.632,
+      "body_volume"
+     ],
+     "plus": [
+      2.02,
+      "body_surface_area"
+     ]
+    },
+    "r-lowerleg-scale-horiz-incr": {
+     "minus": [
+      2.632,
+      "body_volume"
+     ],
+     "plus": [
+      2.02,
+      "body_surface_area"
+     ]
+    },
+    "lowerlegs-height-incr": {
+     "minus": [
+      29.5,
+      "stature"
+     ],
+     "plus": [
+      40.5,
+      "stature"
+     ]
+    },
+    "measure-upperleg-height-incr": {
+     "minus": [
+      37.5,
+      "stature"
+     ],
+     "plus": [
+      53.006,
+      "thigh_length_left"
+     ]
+    },
+    "l-upperleg-muscle-incr": {
+     "minus": [
+      4.855,
+      "thigh_left_circumference_tape"
+     ],
+     "plus": [
+      4.866,
+      "thigh_left_circumference_contour"
+     ]
+    },
+    "r-upperleg-muscle-incr": {
+     "minus": [
+      4.855,
+      "thigh_right_circumference_tape"
+     ],
+     "plus": [
+      4.866,
+      "thigh_right_circumference_contour"
+     ]
+    },
+    "measure-knee-circ-incr": {
+     "minus": [
+      4.44,
+      "body_volume"
+     ],
+     "plus": [
+      7.94,
+      "body_volume"
+     ]
+    },
+    "measure-thigh-circ-incr": {
+     "minus": [
+      8.632,
+      "body_volume"
+     ],
+     "plus": [
+      14.395,
+      "body_volume"
+     ]
+    },
+    "l-upperleg-scale-vert-incr": {
+     "minus": [
+      28.098,
+      "thigh_length_left"
+     ],
+     "plus": [
+      19.184,
+      "thigh_length_left"
+     ]
+    },
+    "r-upperleg-scale-vert-incr": {
+     "minus": [
+      28.098,
+      "thigh_length_right"
+     ],
+     "plus": [
+      19.184,
+      "thigh_length_right"
+     ]
+    },
+    "mouth-lowerlip-height-incr": {
+     "minus": [
+      0.015,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.013,
+      "body_surface_area"
+     ]
+    },
+    "mouth-scale-horiz-incr": {
+     "minus": [
+      0.093,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.128,
+      "body_surface_area"
+     ]
+    },
+    "mouth-cupidsbow-incr": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.004,
+      "body_surface_area"
+     ]
+    },
+    "mouth-laugh-lines-out": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.045,
+      "body_surface_area"
+     ]
+    },
+    "mouth-scale-depth-incr": {
+     "minus": [
+      0.02,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.03,
+      "body_surface_area"
+     ]
+    },
+    "mouth-lowerlip-volume-incr": {
+     "minus": [
+      0.028,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.088,
+      "body_surface_area"
+     ]
+    },
+    "mouth-angles-up": {
+     "minus": [
+      0.022,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.014,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-ext-up": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.001,
+      "body_volume"
+     ]
+    },
+    "mouth-lowerlip-width-incr": {
+     "minus": [
+      0.023,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.021,
+      "body_surface_area"
+     ]
+    },
+    "mouth-trans-forward": {
+     "minus": [
+      0.194,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.401,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-width-incr": {
+     "minus": [
+      0.009,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.047,
+      "body_surface_area"
+     ]
+    },
+    "mouth-scale-vert-incr": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.014,
+      "body_surface_area"
+     ]
+    },
+    "mouth-dimples-out": {
+     "minus": [
+      0.01,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.01,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-height-incr": {
+     "minus": [
+      0.012,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.017,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-volume-incr": {
+     "minus": [
+      0.016,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.048,
+      "body_surface_area"
+     ]
+    },
+    "mouth-cupidsbow-width-incr": {
+     "minus": [
+      0.004,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.005,
+      "body_surface_area"
+     ]
+    },
+    "mouth-lowerlip-ext-up": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "mouth-upperlip-middle-up": {
+     "minus": [
+      0.001,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "mouth-trans-up": {
+     "minus": [
+      0.047,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.009,
+      "body_surface_area"
+     ]
+    },
+    "mouth-trans-out": {
+     "minus": [
+      0.003,
+      "total_closed_volume"
+     ],
+     "plus": [
+      0.004,
+      "total_closed_volume"
+     ]
+    },
+    "mouth-lowerlip-middle-up": {
+     "minus": [
+      0.02,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "mouth-philtrum-volume-incr": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.003,
+      "body_surface_area"
+     ]
+    },
+    "measure-neck-circ-incr": {
+     "minus": [
+      0.651,
+      "body_volume"
+     ],
+     "plus": [
+      1.17,
+      "body_volume"
+     ]
+    },
+    "measure-neck-height-incr": {
+     "minus": [
+      15.0,
+      "stature"
+     ],
+     "plus": [
+      15.0,
+      "stature"
+     ]
+    },
+    "neck-scale-depth-incr": {
+     "minus": [
+      0.811,
+      "body_volume"
+     ],
+     "plus": [
+      0.811,
+      "body_volume"
+     ]
+    },
+    "neck-trans-forward": {
+     "minus": [
+      0.542,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.132,
+      "body_volume"
+     ]
+    },
+    "neck-double-incr": {
+     "minus": [
+      0.17,
+      "body_volume"
+     ],
+     "plus": [
+      0.197,
+      "body_volume"
+     ]
+    },
+    "neck-trans-out": {
+     "minus": [
+      0.376,
+      "upper_arm_length_left"
+     ],
+     "plus": [
+      0.364,
+      "upper_arm_length_right"
+     ]
+    },
+    "neck-back-scale-depth-incr": {
+     "minus": [
+      0.624,
+      "body_volume"
+     ],
+     "plus": [
+      0.39,
+      "body_volume"
+     ]
+    },
+    "neck-scale-horiz-incr": {
+     "minus": [
+      1.166,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      1.071,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "neck-scale-vert-incr": {
+     "minus": [
+      13.85,
+      "stature"
+     ],
+     "plus": [
+      26.9,
+      "stature"
+     ]
+    },
+    "neck-trans-up": {
+     "minus": [
+      0.43,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      0.467,
+      "shoulder_joint_height"
+     ]
+    },
+    "nose-nostrils-angle-up": {
+     "minus": [
+      0.015,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.001,
+      "body_surface_area"
+     ]
+    },
+    "nose-flaring-incr": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.046,
+      "body_surface_area"
+     ]
+    },
+    "nose-curve-convex": {
+     "minus": [
+      0.025,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.039,
+      "body_surface_area"
+     ]
+    },
+    "nose-scale-depth-incr": {
+     "minus": [
+      0.165,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.199,
+      "body_surface_area"
+     ]
+    },
+    "nose-scale-vert-incr": {
+     "minus": [
+      0.005,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.014,
+      "body_surface_area"
+     ]
+    },
+    "nose-point-width-incr": {
+     "minus": [
+      0.01,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.006,
+      "body_surface_area"
+     ]
+    },
+    "nose-scale-horiz-incr": {
+     "minus": [
+      0.016,
+      "body_volume"
+     ],
+     "plus": [
+      0.016,
+      "body_volume"
+     ]
+    },
+    "nose-width1-incr": {
+     "minus": [
+      0.001,
+      "body_volume"
+     ],
+     "plus": [
+      0.001,
+      "body_volume"
+     ]
+    },
+    "nose-trans-forward": {
+     "minus": [
+      0.05,
+      "body_volume"
+     ],
+     "plus": [
+      0.108,
+      "body_surface_area"
+     ]
+    },
+    "nose-trans-up": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.01,
+      "body_surface_area"
+     ]
+    },
+    "nose-hump-incr": {
+     "minus": [
+      0.006,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.012,
+      "body_surface_area"
+     ]
+    },
+    "nose-nostrils-width-incr": {
+     "minus": [
+      0.004,
+      "body_volume"
+     ],
+     "plus": [
+      0.013,
+      "body_volume"
+     ]
+    },
+    "nose-trans-out": {
+     "minus": [
+      0.002,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "nose-greek-incr": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.011,
+      "body_surface_area"
+     ]
+    },
+    "nose-point-up": {
+     "minus": [
+      0.083,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.002,
+      "body_surface_area"
+     ]
+    },
+    "nose-width2-incr": {
+     "minus": [
+      0.003,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.006,
+      "body_surface_area"
+     ]
+    },
+    "nose-width3-incr": {
+     "minus": [
+      0.013,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.019,
+      "body_volume"
+     ]
+    },
+    "nose-septumangle-incr": {
+     "minus": [
+      0.014,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.015,
+      "body_surface_area"
+     ]
+    },
+    "nose-base-up": {
+     "minus": [
+      0.013,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.007,
+      "body_surface_area"
+     ]
+    },
+    "nose-compression-uncompress": {
+     "minus": [
+      0.021,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.009,
+      "body_surface_area"
+     ]
+    },
+    "nose-volume-incr": {
+     "minus": [
+      0.048,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.094,
+      "body_surface_area"
+     ]
+    },
+    "bulge-incr": {
+     "minus": [
+      0.249,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.432,
+      "body_volume"
+     ]
+    },
+    "pelvis-tone-incr": {
+     "minus": [
+      6.876,
+      "hip_joint_height"
+     ],
+     "plus": [
+      6.99,
+      "hip_joint_breadth"
+     ]
+    },
+    "stomach-pregnant-incr": {
+     "minus": [
+      3.209,
+      "waist_loop_length"
+     ],
+     "plus": [
+      32.742,
+      "waist_loop_length"
+     ]
+    },
+    "stomach-navel-out": {
+     "minus": [
+      1.468,
+      "waist_loop_length"
+     ],
+     "plus": [
+      0.017,
+      "waist_loop_length"
+     ]
+    },
+    "stomach-navel-up": {
+     "minus": [
+      2.453,
+      "waist_loop_length"
+     ],
+     "plus": [
+      0.831,
+      "waist_circumference_tape"
+     ]
+    },
+    "stomach-tone-incr": {
+     "minus": [
+      10.061,
+      "waist_loop_length"
+     ],
+     "plus": [
+      0.763,
+      "waist_loop_length"
+     ]
+    },
+    "torso-trans-forward": {
+     "minus": [
+      1.295,
+      "waist_loop_length"
+     ],
+     "plus": [
+      1.035,
+      "body_volume"
+     ]
+    },
+    "torso-muscle-pectoral-incr": {
+     "minus": [
+      0.991,
+      "body_volume"
+     ],
+     "plus": [
+      5.719,
+      "body_volume"
+     ]
+    },
+    "measure-underbust-circ-incr": {
+     "minus": [
+      4.494,
+      "body_volume"
+     ],
+     "plus": [
+      14.296,
+      "body_volume"
+     ]
+    },
+    "torso-scale-horiz-incr": {
+     "minus": [
+      28.264,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      28.195,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "torso-scale-depth-incr": {
+     "minus": [
+      12.816,
+      "body_volume"
+     ],
+     "plus": [
+      21.284,
+      "body_volume"
+     ]
+    },
+    "measure-napetowaist-dist-incr": {
+     "minus": [
+      23.25,
+      "stature"
+     ],
+     "plus": [
+      39.0,
+      "stature"
+     ]
+    },
+    "measure-waisttohip-dist-incr": {
+     "minus": [
+      24.0,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      38.05,
+      "stature"
+     ]
+    },
+    "measure-shoulder-dist-incr": {
+     "minus": [
+      11.212,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      20.348,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "measure-hips-circ-incr": {
+     "minus": [
+      10.698,
+      "body_volume"
+     ],
+     "plus": [
+      22.686,
+      "body_volume"
+     ]
+    },
+    "torso-vshape-incr": {
+     "minus": [
+      22.458,
+      "shoulder_joint_breadth"
+     ],
+     "plus": [
+      22.458,
+      "shoulder_joint_breadth"
+     ]
+    },
+    "torso-trans-up": {
+     "minus": [
+      35.1,
+      "shoulder_joint_height"
+     ],
+     "plus": [
+      50.0,
+      "stature"
+     ]
+    },
+    "torso-muscle-dorsi-incr": {
+     "minus": [
+      4.406,
+      "body_volume"
+     ],
+     "plus": [
+      4.688,
+      "body_volume"
+     ]
+    },
+    "measure-waist-circ-incr": {
+     "minus": [
+      24.617,
+      "waist_loop_length"
+     ],
+     "plus": [
+      25.135,
+      "waist_loop_length"
+     ]
+    },
+    "measure-frontchest-dist-incr": {
+     "minus": [
+      1.752,
+      "body_volume"
+     ],
+     "plus": [
+      1.462,
+      "body_volume"
+     ]
+    },
+    "torso-scale-vert-incr": {
+     "minus": [
+      21.55,
+      "stature"
+     ],
+     "plus": [
+      51.4,
+      "stature"
+     ]
+    },
+    "measure-bust-circ-incr": {
+     "minus": [
+      13.632,
+      "body_volume"
+     ],
+     "plus": [
+      22.776,
+      "body_volume"
+     ]
+    },
+    "torso-trans-out": {
+     "minus": [
+      0.227,
+      "body_surface_area"
+     ],
+     "plus": [
+      0.226,
+      "body_surface_area"
+     ]
+    }
+   }
+  },
+  "seconds": 42.3
+ },
+ "same_anthropometry": {
+  "method": "one-sided local-change coefficients; finite-difference Jacobian of the 26 B2A measurements (step 0.1, tolerance units) at the intent; bounded least squares (BVLS) keeping the coefficients close to the intent with weight 1 and the residuals with weight 30 -> 1e4 (continuation, then constant; one Gauss-Newton step each with a Broyden update of the Jacobian); macro controls unchanged",
+  "cases": {
+   "cl-b02-f26-average:upper_body_musculature": {
+    "intent": {
+     "torso-muscle-pectoral-incr": 0.7,
+     "torso-muscle-dorsi-incr": 0.7,
+     "l-upperarm-muscle-incr": 0.7,
+     "r-upperarm-muscle-incr": 0.7,
+     "l-upperarm-shoulder-muscle-incr": 0.6,
+     "r-upperarm-shoulder-muscle-incr": 0.6,
+     "l-lowerarm-muscle-incr": 0.6,
+     "r-lowerarm-muscle-incr": 0.6
+    },
+    "intent_kept_after_compensation": {
+     "torso-muscle-pectoral-incr": 0.564,
+     "torso-muscle-dorsi-incr": 0.6,
+     "l-upperarm-muscle-incr": 0.65,
+     "r-upperarm-muscle-incr": 0.65,
+     "l-upperarm-shoulder-muscle-incr": 0.574,
+     "r-upperarm-shoulder-muscle-incr": 0.574,
+     "l-lowerarm-muscle-incr": 0.566,
+     "r-lowerarm-muscle-incr": 0.566
+    },
+    "intent_only_max_abs_residual_tol": 22.963,
+    "intent_only_worst_measure": "body_volume",
+    "compensated_max_abs_residual_tol_by_iteration": [
+     2.202,
+     2.033,
+     1.734,
+     0.363
+    ],
+    "final_worst_measures_tol": [
+     [
+      "shoulder_joint_height",
+      0.363
+     ],
+     [
+      "knee_joint_height",
+      0.363
+     ],
+     [
+      "hip_joint_height",
+      0.363
+     ],
+     [
+      "stature",
+      0.362
+     ]
+    ],
+    "compensators_used": [
+     [
+      "l-foot-trans-up-",
+      0.368
+     ],
+     [
+      "r-foot-trans-up-",
+      0.368
+     ],
+     [
+      "measure-bust-circ-incr-",
+      0.222
+     ],
+     [
+      "torso-scale-depth-incr-",
+      0.17
+     ],
+     [
+      "l-lowerleg-scale-vert-incr-",
+      0.164
+     ],
+     [
+      "r-lowerleg-scale-vert-incr-",
+      0.164
+     ],
+     [
+      "measure-upperarm-circ-incr-",
+      0.147
+     ],
+     [
+      "l-lowerleg-scale-depth-incr-",
+      0.141
+     ],
+     [
+      "r-lowerleg-scale-depth-incr-",
+      0.141
+     ],
+     [
+      "torso-muscle-pectoral-incr+",
+      -0.136
+     ],
+     [
+      "measure-ankle-circ-incr-",
+      0.109
+     ],
+     [
+      "l-foot-scale-depth-incr-",
+      0.104
+     ]
+    ],
+    "compensators_count": 67,
+    "displacement_vs_original_mm": {
+     "rms": 3.06,
+     "p95": 5.91,
+     "max": 16.93,
+     "vertices_gt_2mm": 6030
+    },
+    "intent_only_displacement_max_mm": 25.1,
+    "body_body_pairs": {
+     "original": 30,
+     "final": 30
+    },
+    "evaluations": 245
+   },
+   "cl-b02-f26-average:fat_abdominal_to_gluteofemoral": {
+    "intent": {
+     "stomach-pregnant-incr": -0.5,
+     "buttocks-volume-incr": 0.6,
+     "l-upperleg-fat-incr": 0.6,
+     "r-upperleg-fat-incr": 0.6,
+     "hip-scale-horiz-incr": 0.3
+    },
+    "intent_kept_after_compensation": {
+     "stomach-pregnant-incr": -0.474,
+     "buttocks-volume-incr": 0.038,
+     "l-upperleg-fat-incr": 0.477,
+     "r-upperleg-fat-incr": 0.478,
+     "hip-scale-horiz-incr": 0.028
+    },
+    "intent_only_max_abs_residual_tol": 47.639,
+    "intent_only_worst_measure": "body_volume",
+    "compensated_max_abs_residual_tol_by_iteration": [
+     2.186,
+     0.785,
+     0.158
+    ],
+    "final_worst_measures_tol": [
+     [
+      "stature",
+      0.158
+     ],
+     [
+      "knee_joint_height",
+      0.158
+     ],
+     [
+      "hip_joint_height",
+      0.158
+     ],
+     [
+      "shoulder_joint_height",
+      0.158
+     ]
+    ],
+    "compensators_used": [
+     [
+      "buttocks-volume-incr+",
+      -0.562
+     ],
+     [
+      "hip-scale-horiz-incr+",
+      -0.272
+     ],
+     [
+      "measure-thigh-circ-incr-",
+      0.165
+     ],
+     [
+      "stomach-navel-out-",
+      0.142
+     ],
+     [
+      "r-upperleg-scale-horiz-incr-",
+      0.132
+     ],
+     [
+      "measure-hips-circ-incr-",
+      0.132
+     ],
+     [
+      "l-upperleg-scale-horiz-incr-",
+      0.131
+     ],
+     [
+      "l-upperleg-fat-incr+",
+      -0.123
+     ],
+     [
+      "r-upperleg-fat-incr+",
+      -0.122
+     ],
+     [
+      "measure-calf-circ-incr-",
+      0.12
+     ],
+     [
+      "measure-bust-circ-incr-",
+      0.093
+     ],
+     [
+      "hip-trans-forward+",
+      0.091
+     ]
+    ],
+    "compensators_count": 45,
+    "displacement_vs_original_mm": {
+     "rms": 2.97,
+     "p95": 4.13,
+     "max": 13.93,
+     "vertices_gt_2mm": 11745
+    },
+    "intent_only_displacement_max_mm": 22.1,
+    "body_body_pairs": {
+     "original": 30,
+     "final": 30
+    },
+    "evaluations": 247
+   },
+   "cl-b03-m47-heavy:upper_body_musculature": {
+    "intent": {
+     "torso-muscle-pectoral-incr": 0.7,
+     "torso-muscle-dorsi-incr": 0.7,
+     "l-upperarm-muscle-incr": 0.7,
+     "r-upperarm-muscle-incr": 0.7,
+     "l-upperarm-shoulder-muscle-incr": 0.6,
+     "r-upperarm-shoulder-muscle-incr": 0.6,
+     "l-lowerarm-muscle-incr": 0.6,
+     "r-lowerarm-muscle-incr": 0.6
+    },
+    "intent_kept_after_compensation": {
+     "torso-muscle-pectoral-incr": 1.0,
+     "torso-muscle-dorsi-incr": 0.571,
+     "l-upperarm-muscle-incr": 1.0,
+     "r-upperarm-muscle-incr": 1.0,
+     "l-upperarm-shoulder-muscle-incr": 0.0,
+     "r-upperarm-shoulder-muscle-incr": 0.0,
+     "l-lowerarm-muscle-incr": 0.0,
+     "r-lowerarm-muscle-incr": 0.0
+    },
+    "intent_only_max_abs_residual_tol": 31.357,
+    "intent_only_worst_measure": "body_volume",
+    "compensated_max_abs_residual_tol_by_iteration": [
+     1.794,
+     1.69,
+     1.445,
+     5.696,
+     0.323
+    ],
+    "final_worst_measures_tol": [
+     [
+      "body_surface_area",
+      0.323
+     ],
+     [
+      "total_closed_volume",
+      0.139
+     ],
+     [
+      "body_volume",
+      0.139
+     ],
+     [
+      "upper_arm_length_right",
+      -0.013
+     ]
+    ],
+    "compensators_used": [
+     [
+      "l-hand-fingers-length-incr-",
+      1.0
+     ],
+     [
+      "r-hand-fingers-length-incr-",
+      1.0
+     ],
+     [
+      "r-hand-fingers-diameter-incr-",
+      1.0
+     ],
+     [
+      "neck-trans-forward+",
+      1.0
+     ],
+     [
+      "measure-bust-circ-incr-",
+      0.685
+     ],
+     [
+      "l-lowerarm-muscle-incr+",
+      -0.6
+     ],
+     [
+      "r-lowerarm-muscle-incr+",
+      -0.6
+     ],
+     [
+      "l-upperarm-shoulder-muscle-incr+",
+      -0.6
+     ],
+     [
+      "r-upperarm-shoulder-muscle-incr+",
+      -0.6
+     ],
+     [
+      "l-foot-scale-depth-incr-",
+      0.396
+     ],
+     [
+      "l-upperarm-muscle-incr+",
+      0.3
+     ],
+     [
+      "r-upperarm-muscle-incr+",
+      0.3
+     ]
+    ],
+    "compensators_count": 20,
+    "displacement_vs_original_mm": {
+     "rms": 7.69,
+     "p95": 17.71,
+     "max": 27.73,
+     "vertices_gt_2mm": 6580
+    },
+    "intent_only_displacement_max_mm": 25.1,
+    "body_body_pairs": {
+     "original": 0,
+     "final": 0
+    },
+    "evaluations": 246
+   },
+   "cl-b03-m47-heavy:fat_abdominal_to_gluteofemoral": {
+    "intent": {
+     "stomach-pregnant-incr": -0.5,
+     "buttocks-volume-incr": 0.6,
+     "l-upperleg-fat-incr": 0.6,
+     "r-upperleg-fat-incr": 0.6,
+     "hip-scale-horiz-incr": 0.3
+    },
+    "intent_kept_after_compensation": {
+     "stomach-pregnant-incr": -0.486,
+     "buttocks-volume-incr": 0.028,
+     "l-upperleg-fat-incr": 0.601,
+     "r-upperleg-fat-incr": 0.601,
+     "hip-scale-horiz-incr": 0.029
+    },
+    "intent_only_max_abs_residual_tol": 54.13,
+    "intent_only_worst_measure": "body_volume",
+    "compensated_max_abs_residual_tol_by_iteration": [
+     2.205,
+     1.018,
+     1.129,
+     1.093,
+     1.004,
+     0.028
+    ],
+    "final_worst_measures_tol": [
+     [
+      "knee_joint_height",
+      -0.028
+     ],
+     [
+      "hip_joint_height",
+      -0.028
+     ],
+     [
+      "shoulder_joint_height",
+      -0.028
+     ],
+     [
+      "stature",
+      -0.028
+     ]
+    ],
+    "compensators_used": [
+     [
+      "buttocks-volume-incr+",
+      -0.572
+     ],
+     [
+      "hip-scale-horiz-incr+",
+      -0.271
+     ],
+     [
+      "measure-thigh-circ-incr-",
+      0.236
+     ],
+     [
+      "hip-trans-forward+",
+      0.21
+     ],
+     [
+      "l-upperleg-scale-depth-incr-",
+      0.152
+     ],
+     [
+      "r-upperleg-scale-depth-incr-",
+      0.152
+     ],
+     [
+      "measure-hips-circ-incr-",
+      0.147
+     ],
+     [
+      "hip-scale-depth-incr-",
+      0.121
+     ],
+     [
+      "hip-scale-vert-incr-",
+      0.114
+     ],
+     [
+      "measure-waist-circ-incr+",
+      0.11
+     ],
+     [
+      "l-leg-valgus-incr+",
+      0.104
+     ],
+     [
+      "r-leg-valgus-incr+",
+      0.104
+     ]
+    ],
+    "compensators_count": 67,
+    "displacement_vs_original_mm": {
+     "rms": 3.69,
+     "p95": 7.98,
+     "max": 18.55,
+     "vertices_gt_2mm": 11360
+    },
+    "intent_only_displacement_max_mm": 22.1,
+    "body_body_pairs": {
+     "original": 0,
+     "final": 0
+    },
+    "evaluations": 250
+   }
+  },
+  "seconds": 48.2
+ },
+ "asymmetry": {
+  "mirror_map_error_mm": {
+   "max": 0.0,
+   "p99": 0.0,
+   "share_lt_0.01mm": 1.0
+  },
+  "v01b_bodies_mirror_asymmetry": {
+   "cl-b01-m22-lean-tall": {
+    "max_mm": 0.0,
+    "rms_mm": 0.0
+   },
+   "cl-b02-f26-average": {
+    "max_mm": 0.0,
+    "rms_mm": 0.0
+   },
+   "cl-b03-m47-heavy": {
+    "max_mm": 0.0,
+    "rms_mm": 0.0
+   },
+   "cl-b04-f36-athletic": {
+    "max_mm": 0.0647,
+    "rms_mm": 0.0026
+   },
+   "cl-b05-m79-short-slight": {
+    "max_mm": 0.0,
+    "rms_mm": 0.0
+   },
+   "cl-b06-f71-heavy": {
+    "max_mm": 0.0,
+    "rms_mm": 0.0
+   }
+  },
+  "mpfb2_asym_targets": {
+   "files": 62,
+   "per_target": {
+    "asym-brown-1-l": {
+     "max_mm": 6.96,
+     "vertices_moved": 212,
+     "antisymmetric_energy_fraction": 0.7975,
+     "mean_x_of_moved_m": 0.0048,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 212
+     }
+    },
+    "asym-brown-1-r": {
+     "max_mm": 9.1,
+     "vertices_moved": 329,
+     "antisymmetric_energy_fraction": 0.8194,
+     "mean_x_of_moved_m": -0.0221,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 329
+     }
+    },
+    "asym-brown-2-l": {
+     "max_mm": 4.2,
+     "vertices_moved": 98,
+     "antisymmetric_energy_fraction": 0.963,
+     "mean_x_of_moved_m": 0.0056,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 98
+     }
+    },
+    "asym-brown-2-r": {
+     "max_mm": 5.2,
+     "vertices_moved": 102,
+     "antisymmetric_energy_fraction": 0.9624,
+     "mean_x_of_moved_m": 0.005,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 102
+     }
+    },
+    "asym-cheek-1-l": {
+     "max_mm": 3.9,
+     "vertices_moved": 150,
+     "antisymmetric_energy_fraction": 0.9279,
+     "mean_x_of_moved_m": -0.0007,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 150
+     }
+    },
+    "asym-cheek-1-r": {
+     "max_mm": 5.31,
+     "vertices_moved": 247,
+     "antisymmetric_energy_fraction": 0.9661,
+     "mean_x_of_moved_m": 0.0082,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 247
+     }
+    },
+    "asym-cheek-2-l": {
+     "max_mm": 8.1,
+     "vertices_moved": 305,
+     "antisymmetric_energy_fraction": 0.8636,
+     "mean_x_of_moved_m": 0.0093,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 305
+     }
+    },
+    "asym-cheek-2-r": {
+     "max_mm": 6.91,
+     "vertices_moved": 307,
+     "antisymmetric_energy_fraction": 0.9323,
+     "mean_x_of_moved_m": 0.0077,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 307
+     }
+    },
+    "asym-ear-1-l": {
+     "max_mm": 5.13,
+     "vertices_moved": 568,
+     "antisymmetric_energy_fraction": 0.8935,
+     "mean_x_of_moved_m": 0.0015,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 568
+     }
+    },
+    "asym-ear-1-r": {
+     "max_mm": 5.13,
+     "vertices_moved": 568,
+     "antisymmetric_energy_fraction": 0.9726,
+     "mean_x_of_moved_m": 0.0014,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 568
+     }
+    },
+    "asym-ear-2-l": {
+     "max_mm": 5.14,
+     "vertices_moved": 498,
+     "antisymmetric_energy_fraction": 0.99,
+     "mean_x_of_moved_m": 0.0123,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 498
+     }
+    },
+    "asym-ear-2-r": {
+     "max_mm": 6.13,
+     "vertices_moved": 414,
+     "antisymmetric_energy_fraction": 0.94,
+     "mean_x_of_moved_m": 0.0086,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 414
+     }
+    },
+    "asym-ear-3-l": {
+     "max_mm": 10.0,
+     "vertices_moved": 97,
+     "antisymmetric_energy_fraction": 0.8358,
+     "mean_x_of_moved_m": -0.011,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 97
+     }
+    },
+    "asym-ear-3-r": {
+     "max_mm": 10.51,
+     "vertices_moved": 73,
+     "antisymmetric_energy_fraction": 0.8101,
+     "mean_x_of_moved_m": -0.0038,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 73
+     }
+    },
+    "asym-ear-4-l": {
+     "max_mm": 8.2,
+     "vertices_moved": 273,
+     "antisymmetric_energy_fraction": 0.8485,
+     "mean_x_of_moved_m": 0.0125,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 273
+     }
+    },
+    "asym-ear-4-r": {
+     "max_mm": 8.93,
+     "vertices_moved": 267,
+     "antisymmetric_energy_fraction": 0.7172,
+     "mean_x_of_moved_m": -0.0109,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 267
+     }
+    },
+    "asym-eye-1-l": {
+     "max_mm": 3.0,
+     "vertices_moved": 1647,
+     "antisymmetric_energy_fraction": 0.913,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 1503,
+      "eye.L": 72,
+      "eye.R": 72
+     }
+    },
+    "asym-eye-1-r": {
+     "max_mm": 3.0,
+     "vertices_moved": 1647,
+     "antisymmetric_energy_fraction": 0.913,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 1503,
+      "eye.L": 72,
+      "eye.R": 72
+     }
+    },
+    "asym-eye-2-l": {
+     "max_mm": 3.0,
+     "vertices_moved": 1640,
+     "antisymmetric_energy_fraction": 0.9129,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 1496,
+      "eye.L": 72,
+      "eye.R": 72
+     }
+    },
+    "asym-eye-2-r": {
+     "max_mm": 3.0,
+     "vertices_moved": 1575,
+     "antisymmetric_energy_fraction": 0.9065,
+     "mean_x_of_moved_m": 0.0013,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 1431,
+      "eye.L": 72,
+      "eye.R": 72
+     }
+    },
+    "asym-eye-3-l": {
+     "max_mm": 1.4,
+     "vertices_moved": 312,
+     "antisymmetric_energy_fraction": 0.5002,
+     "mean_x_of_moved_m": 0.0147,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 312
+     }
+    },
+    "asym-eye-3-r": {
+     "max_mm": 1.3,
+     "vertices_moved": 382,
+     "antisymmetric_energy_fraction": 0.5015,
+     "mean_x_of_moved_m": -0.0138,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 382
+     }
+    },
+    "asym-eye-4-l": {
+     "max_mm": 1.7,
+     "vertices_moved": 336,
+     "antisymmetric_energy_fraction": 0.9748,
+     "mean_x_of_moved_m": -0.0006,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 336
+     }
+    },
+    "asym-eye-4-r": {
+     "max_mm": 1.7,
+     "vertices_moved": 412,
+     "antisymmetric_energy_fraction": 0.9196,
+     "mean_x_of_moved_m": -0.0023,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 412
+     }
+    },
+    "asym-eye-5-l": {
+     "max_mm": 1.3,
+     "vertices_moved": 261,
+     "antisymmetric_energy_fraction": 0.8755,
+     "mean_x_of_moved_m": 0.0007,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 261
+     }
+    },
+    "asym-eye-5-r": {
+     "max_mm": 1.1,
+     "vertices_moved": 269,
+     "antisymmetric_energy_fraction": 0.9017,
+     "mean_x_of_moved_m": -0.0074,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 269
+     }
+    },
+    "asym-eye-6-l": {
+     "max_mm": 1.5,
+     "vertices_moved": 132,
+     "antisymmetric_energy_fraction": 0.5,
+     "mean_x_of_moved_m": -0.003,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 132
+     }
+    },
+    "asym-eye-6-r": {
+     "max_mm": 1.2,
+     "vertices_moved": 105,
+     "antisymmetric_energy_fraction": 0.5,
+     "mean_x_of_moved_m": 0.0018,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 105
+     }
+    },
+    "asym-eye-7-l": {
+     "max_mm": 0.92,
+     "vertices_moved": 239,
+     "antisymmetric_energy_fraction": 0.8258,
+     "mean_x_of_moved_m": -0.0024,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 239
+     }
+    },
+    "asym-eye-7-r": {
+     "max_mm": 0.95,
+     "vertices_moved": 216,
+     "antisymmetric_energy_fraction": 0.6658,
+     "mean_x_of_moved_m": 0.0119,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 216
+     }
+    },
+    "asym-eye-8-l": {
+     "max_mm": 2.1,
+     "vertices_moved": 204,
+     "antisymmetric_energy_fraction": 0.9799,
+     "mean_x_of_moved_m": 0.0006,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 204
+     }
+    },
+    "asym-eye-8-r": {
+     "max_mm": 1.6,
+     "vertices_moved": 228,
+     "antisymmetric_energy_fraction": 0.9938,
+     "mean_x_of_moved_m": -0.0004,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 228
+     }
+    },
+    "asym-jaw-1-l": {
+     "max_mm": 5.36,
+     "vertices_moved": 210,
+     "antisymmetric_energy_fraction": 0.6185,
+     "mean_x_of_moved_m": -0.002,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 202,
+      "neck01": 5,
+      "neck02": 3
+     }
+    },
+    "asym-jaw-1-r": {
+     "max_mm": 4.01,
+     "vertices_moved": 190,
+     "antisymmetric_energy_fraction": 0.9118,
+     "mean_x_of_moved_m": -0.0019,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 184,
+      "neck01": 4,
+      "neck02": 2
+     }
+    },
+    "asym-jaw-2-l": {
+     "max_mm": 5.0,
+     "vertices_moved": 132,
+     "antisymmetric_energy_fraction": 0.999,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 132
+     }
+    },
+    "asym-jaw-2-r": {
+     "max_mm": 5.0,
+     "vertices_moved": 132,
+     "antisymmetric_energy_fraction": 0.999,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 132
+     }
+    },
+    "asym-jaw-3-l": {
+     "max_mm": 10.0,
+     "vertices_moved": 350,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 350
+     }
+    },
+    "asym-jaw-3-r": {
+     "max_mm": 10.0,
+     "vertices_moved": 350,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 350
+     }
+    },
+    "asym-mouth-1-l": {
+     "max_mm": 2.6,
+     "vertices_moved": 833,
+     "antisymmetric_energy_fraction": 0.9975,
+     "mean_x_of_moved_m": 0.0002,
+     "body_body_pairs_delta_at_1": 8,
+     "dominant_bones": {
+      "head": 833
+     }
+    },
+    "asym-mouth-1-r": {
+     "max_mm": 2.6,
+     "vertices_moved": 832,
+     "antisymmetric_energy_fraction": 0.9974,
+     "mean_x_of_moved_m": 0.0002,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 832
+     }
+    },
+    "asym-mouth-2-l": {
+     "max_mm": 3.0,
+     "vertices_moved": 553,
+     "antisymmetric_energy_fraction": 0.9997,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 553
+     }
+    },
+    "asym-mouth-2-r": {
+     "max_mm": 3.0,
+     "vertices_moved": 553,
+     "antisymmetric_energy_fraction": 0.9997,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 553
+     }
+    },
+    "asym-nose-1-l": {
+     "max_mm": 4.0,
+     "vertices_moved": 278,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 278
+     }
+    },
+    "asym-nose-1-r": {
+     "max_mm": 4.0,
+     "vertices_moved": 280,
+     "antisymmetric_energy_fraction": 0.9995,
+     "mean_x_of_moved_m": -0.0002,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 280
+     }
+    },
+    "asym-nose-2-l": {
+     "max_mm": 3.01,
+     "vertices_moved": 224,
+     "antisymmetric_energy_fraction": 0.9881,
+     "mean_x_of_moved_m": 0.0003,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 224
+     }
+    },
+    "asym-nose-2-r": {
+     "max_mm": 3.01,
+     "vertices_moved": 223,
+     "antisymmetric_energy_fraction": 0.9878,
+     "mean_x_of_moved_m": 0.0003,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 223
+     }
+    },
+    "asym-nose-3-l": {
+     "max_mm": 3.0,
+     "vertices_moved": 138,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 138
+     }
+    },
+    "asym-nose-3-r": {
+     "max_mm": 3.0,
+     "vertices_moved": 138,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 138
+     }
+    },
+    "asym-nose-4-l": {
+     "max_mm": 3.0,
+     "vertices_moved": 79,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 79
+     }
+    },
+    "asym-nose-4-r": {
+     "max_mm": 3.0,
+     "vertices_moved": 79,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 79
+     }
+    },
+    "asym-temple-1-l": {
+     "max_mm": 3.0,
+     "vertices_moved": 990,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 986,
+      "neck01": 4
+     }
+    },
+    "asym-temple-1-r": {
+     "max_mm": 3.0,
+     "vertices_moved": 990,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 986,
+      "neck01": 4
+     }
+    },
+    "asym-temple-2-l": {
+     "max_mm": 7.75,
+     "vertices_moved": 1028,
+     "antisymmetric_energy_fraction": 0.9983,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 1022,
+      "neck01": 6
+     }
+    },
+    "asym-temple-2-r": {
+     "max_mm": 7.75,
+     "vertices_moved": 1028,
+     "antisymmetric_energy_fraction": 0.9983,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 1022,
+      "neck01": 6
+     }
+    },
+    "asym-top-1-l": {
+     "max_mm": 10.0,
+     "vertices_moved": 269,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 269
+     }
+    },
+    "asym-top-1-r": {
+     "max_mm": 10.0,
+     "vertices_moved": 269,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": 0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 269
+     }
+    },
+    "asym-top-2-l": {
+     "max_mm": 10.0,
+     "vertices_moved": 716,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 716
+     }
+    },
+    "asym-top-2-r": {
+     "max_mm": 10.0,
+     "vertices_moved": 716,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "head": 716
+     }
+    },
+    "asymm-breast-1-l": {
+     "max_mm": 20.0,
+     "vertices_moved": 438,
+     "antisymmetric_energy_fraction": 0.7854,
+     "mean_x_of_moved_m": 0.0027,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "spine02": 369,
+      "spine01": 24,
+      "spine03": 24
+     }
+    },
+    "asymm-breast-1-r": {
+     "max_mm": 20.0,
+     "vertices_moved": 430,
+     "antisymmetric_energy_fraction": 0.8669,
+     "mean_x_of_moved_m": -0.0009,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "spine02": 369,
+      "spine03": 26,
+      "spine01": 20
+     }
+    },
+    "asymm-trunk-1-l": {
+     "max_mm": 20.0,
+     "vertices_moved": 4627,
+     "antisymmetric_energy_fraction": 1.0,
+     "mean_x_of_moved_m": -0.0,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "upperarm02.R": 197,
+      "upperarm02.L": 197,
+      "lowerarm01.R": 160
+     }
+    },
+    "asymm-trunk-1-r": {
+     "max_mm": 20.0,
+     "vertices_moved": 4638,
+     "antisymmetric_energy_fraction": 0.9999,
+     "mean_x_of_moved_m": 0.0002,
+     "body_body_pairs_delta_at_1": 0,
+     "dominant_bones": {
+      "upperarm02.R": 197,
+      "upperarm02.L": 197,
+      "lowerarm01.R": 160
+     }
+    }
+   },
+   "left_right_mirror_relative_error": {
+    "asym-brown-1": 0.3751,
+    "asym-brown-2": 0.4001,
+    "asym-cheek-1": 0.4961,
+    "asym-cheek-2": 0.6834,
+    "asym-ear-1": 0.35,
+    "asym-ear-2": 0.2626,
+    "asym-ear-3": 0.4963,
+    "asym-ear-4": 0.4521,
+    "asym-eye-1": 0.3405,
+    "asym-eye-2": 0.3556,
+    "asym-eye-3": 0.2264,
+    "asym-eye-4": 0.4667,
+    "asym-eye-5": 0.365,
+    "asym-eye-6": 0.6109,
+    "asym-eye-7": 0.5111,
+    "asym-eye-8": 0.2662,
+    "asym-jaw-1": 0.9718,
+    "asym-jaw-2": 0.0,
+    "asym-jaw-3": 0.0,
+    "asym-mouth-1": 0.0775,
+    "asym-mouth-2": 0.034,
+    "asym-nose-1": 0.0311,
+    "asym-nose-2": 0.1784,
+    "asym-nose-3": 0.0,
+    "asym-nose-4": 0.0,
+    "asym-temple-1": 0.0,
+    "asym-temple-2": 0.0,
+    "asym-top-1": 0.0,
+    "asym-top-2": 0.0,
+    "asymm-breast-1": 0.1702,
+    "asymm-trunk-1": 0.0129
+   }
+  },
+  "left_right_local_changes": {
+   "count": 130,
+   "groups": [
+    "cheek",
+    "ear",
+    "eye",
+    "foot",
+    "hand",
+    "leg",
+    "lowerarm",
+    "lowerleg",
+    "upperarm",
+    "upperleg"
+   ]
+  },
+  "seconds": 62.0
+ },
+ "seconds_total": 176.0
+}

@@ -1,0 +1,1796 @@
+{
+ "anny": "0.6.2",
+ "probe_model": {
+  "local_changes": "all",
+  "facial_actions": [
+   "jawOpen",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "eyeBlinkLeft"
+  ],
+  "rig": "anny",
+  "topology": "anny",
+  "rest_bit_identical_to_production_at_zero": true
+ },
+ "toes": {
+  "segmentation": "dominant skinning bone of each vertex (toe4-*, toe5-*, foot.*); detector = anatomy_qc.self_intersections on the foot triangles",
+  "toe_vertex_counts": {
+   "L.toe3": 155,
+   "L.toe4": 151,
+   "L.toe5": 151,
+   "R.toe3": 155,
+   "R.toe4": 151,
+   "R.toe5": 151
+  },
+  "sex_morph_sweep_age30_others05": {
+   "0.000": {
+    "L": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.867,
+     "toe4_to_toe5_min_signed_distance_mm": 0.89
+    },
+    "R": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.867,
+     "toe4_to_toe5_min_signed_distance_mm": 0.89
+    }
+   },
+   "0.125": {
+    "L": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.428,
+     "toe4_to_toe5_min_signed_distance_mm": 0.454
+    },
+    "R": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.428,
+     "toe4_to_toe5_min_signed_distance_mm": 0.454
+    }
+   },
+   "0.250": {
+    "L": {
+     "pairs": 14,
+     "by_toe_pair": {
+      "toe4/toe5": 14
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.016,
+     "toe4_to_toe5_min_signed_distance_mm": 0.057
+    },
+    "R": {
+     "pairs": 14,
+     "by_toe_pair": {
+      "toe4/toe5": 14
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.016,
+     "toe4_to_toe5_min_signed_distance_mm": 0.057
+    }
+   },
+   "0.375": {
+    "L": {
+     "pairs": 25,
+     "by_toe_pair": {
+      "toe4/toe5": 25
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.53,
+     "toe4_to_toe5_min_signed_distance_mm": -0.196
+    },
+    "R": {
+     "pairs": 25,
+     "by_toe_pair": {
+      "toe4/toe5": 25
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.53,
+     "toe4_to_toe5_min_signed_distance_mm": -0.196
+    }
+   },
+   "0.500": {
+    "L": {
+     "pairs": 26,
+     "by_toe_pair": {
+      "toe4/toe5": 26
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.776,
+     "toe4_to_toe5_min_signed_distance_mm": -0.291
+    },
+    "R": {
+     "pairs": 26,
+     "by_toe_pair": {
+      "toe4/toe5": 26
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.776,
+     "toe4_to_toe5_min_signed_distance_mm": -0.291
+    }
+   },
+   "0.625": {
+    "L": {
+     "pairs": 29,
+     "by_toe_pair": {
+      "toe4/toe5": 29
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.717,
+     "toe4_to_toe5_min_signed_distance_mm": -0.32
+    },
+    "R": {
+     "pairs": 29,
+     "by_toe_pair": {
+      "toe4/toe5": 29
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.717,
+     "toe4_to_toe5_min_signed_distance_mm": -0.32
+    }
+   },
+   "0.750": {
+    "L": {
+     "pairs": 27,
+     "by_toe_pair": {
+      "toe4/toe5": 27
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.564,
+     "toe4_to_toe5_min_signed_distance_mm": -0.351
+    },
+    "R": {
+     "pairs": 27,
+     "by_toe_pair": {
+      "toe4/toe5": 27
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.564,
+     "toe4_to_toe5_min_signed_distance_mm": -0.351
+    }
+   },
+   "0.875": {
+    "L": {
+     "pairs": 22,
+     "by_toe_pair": {
+      "toe4/toe5": 22
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.456,
+     "toe4_to_toe5_min_signed_distance_mm": -0.17
+    },
+    "R": {
+     "pairs": 22,
+     "by_toe_pair": {
+      "toe4/toe5": 22
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.456,
+     "toe4_to_toe5_min_signed_distance_mm": -0.17
+    }
+   },
+   "1.000": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.267,
+     "toe4_to_toe5_min_signed_distance_mm": -0.091
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.267,
+     "toe4_to_toe5_min_signed_distance_mm": -0.091
+    }
+   }
+  },
+  "rest_vertices_affine_in_sex_morph_max_dev_m": 2.220446049250313e-16,
+  "bodies": {
+   "cl-b01-m22-lean-tall": {
+    "L": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.886,
+     "toe4_to_toe5_min_signed_distance_mm": 0.895
+    },
+    "R": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.886,
+     "toe4_to_toe5_min_signed_distance_mm": 0.895
+    }
+   },
+   "cl-b02-f26-average": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.181,
+     "toe4_to_toe5_min_signed_distance_mm": -0.084
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.181,
+     "toe4_to_toe5_min_signed_distance_mm": -0.084
+    }
+   },
+   "cl-b03-m47-heavy": {
+    "L": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.926,
+     "toe4_to_toe5_min_signed_distance_mm": 0.9
+    },
+    "R": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.926,
+     "toe4_to_toe5_min_signed_distance_mm": 0.9
+    }
+   },
+   "cl-b04-f36-athletic": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.257,
+     "toe4_to_toe5_min_signed_distance_mm": -0.103
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.257,
+     "toe4_to_toe5_min_signed_distance_mm": -0.103
+    }
+   },
+   "cl-b05-m79-short-slight": {
+    "L": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.966,
+     "toe4_to_toe5_min_signed_distance_mm": 0.898
+    },
+    "R": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.966,
+     "toe4_to_toe5_min_signed_distance_mm": 0.898
+    }
+   },
+   "cl-b06-f71-heavy": {
+    "L": {
+     "pairs": 11,
+     "by_toe_pair": {
+      "toe4/toe5": 11
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.066,
+     "toe4_to_toe5_min_signed_distance_mm": -0.017
+    },
+    "R": {
+     "pairs": 11,
+     "by_toe_pair": {
+      "toe4/toe5": 11
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.066,
+     "toe4_to_toe5_min_signed_distance_mm": -0.017
+    }
+   },
+   "cl-c01-m34-measured": {
+    "L": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.887,
+     "toe4_to_toe5_min_signed_distance_mm": 0.892
+    },
+    "R": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.887,
+     "toe4_to_toe5_min_signed_distance_mm": 0.892
+    }
+   },
+   "cl-c02-f52-measured": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.135,
+     "toe4_to_toe5_min_signed_distance_mm": -0.052
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.135,
+     "toe4_to_toe5_min_signed_distance_mm": -0.052
+    }
+   },
+   "cl-c03-x41-measured": {
+    "L": {
+     "pairs": 26,
+     "by_toe_pair": {
+      "toe4/toe5": 26
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.741,
+     "toe4_to_toe5_min_signed_distance_mm": -0.29
+    },
+    "R": {
+     "pairs": 26,
+     "by_toe_pair": {
+      "toe4/toe5": 26
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.741,
+     "toe4_to_toe5_min_signed_distance_mm": -0.29
+    }
+   }
+  },
+  "other_controls": {
+   "sex1_h0.2": {
+    "L": {
+     "pairs": 7,
+     "by_toe_pair": {
+      "toe4/toe5": 7
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.072,
+     "toe4_to_toe5_min_signed_distance_mm": 0.011
+    },
+    "R": {
+     "pairs": 7,
+     "by_toe_pair": {
+      "toe4/toe5": 7
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.072,
+     "toe4_to_toe5_min_signed_distance_mm": 0.011
+    }
+   },
+   "sex1_h0.8": {
+    "L": {
+     "pairs": 18,
+     "by_toe_pair": {
+      "toe4/toe5": 18
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.459,
+     "toe4_to_toe5_min_signed_distance_mm": -0.188
+    },
+    "R": {
+     "pairs": 18,
+     "by_toe_pair": {
+      "toe4/toe5": 18
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.459,
+     "toe4_to_toe5_min_signed_distance_mm": -0.188
+    }
+   },
+   "sex1_age80": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.223,
+     "toe4_to_toe5_min_signed_distance_mm": -0.029
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.223,
+     "toe4_to_toe5_min_signed_distance_mm": -0.029
+    }
+   },
+   "sex1_muscle0.1": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    }
+   },
+   "sex1_muscle0.9": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    }
+   },
+   "sex1_weight0.1": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    }
+   },
+   "sex1_weight0.9": {
+    "L": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    },
+    "R": {
+     "pairs": 15,
+     "by_toe_pair": {
+      "toe4/toe5": 15
+     },
+     "toe5_to_toe4_min_signed_distance_mm": -0.268,
+     "toe4_to_toe5_min_signed_distance_mm": -0.095
+    }
+   },
+   "sex0_h0.9_w0.9": {
+    "L": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.786,
+     "toe4_to_toe5_min_signed_distance_mm": 0.825
+    },
+    "R": {
+     "pairs": 0,
+     "by_toe_pair": {},
+     "toe5_to_toe4_min_signed_distance_mm": 0.786,
+     "toe4_to_toe5_min_signed_distance_mm": 0.825
+    }
+   }
+  },
+  "corrective": {
+   "method": "harmonic separation: Dirichlet targets on toe-4/5 vertices closer than 0.3 mm to (or behind) the other toe's surface, pushed along that surface's normal, zero Y; uniform Laplacian on toe-4/5 vertices; zero outside",
+   "per_body_solve": {
+    "sex0.25": {
+     "before": {
+      "L": {
+       "pairs": 14,
+       "by_toe_pair": {
+        "toe4/toe5": 14
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.016,
+       "toe4_to_toe5_min_signed_distance_mm": 0.057
+      },
+      "R": {
+       "pairs": 14,
+       "by_toe_pair": {
+        "toe4/toe5": 14
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.016,
+       "toe4_to_toe5_min_signed_distance_mm": 0.057
+      }
+     },
+     "after": {
+      "L": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.235,
+       "toe4_to_toe5_min_signed_distance_mm": 0.318
+      },
+      "R": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.235,
+       "toe4_to_toe5_min_signed_distance_mm": 0.318
+      }
+     },
+     "iterations": 1,
+     "max_displacement_mm": 0.188,
+     "vertices_moved_gt_0.05mm": 306,
+     "max_b2a_change_in_tolerances": 0.0024
+    },
+    "sex0.5": {
+     "before": {
+      "L": {
+       "pairs": 26,
+       "by_toe_pair": {
+        "toe4/toe5": 26
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.776,
+       "toe4_to_toe5_min_signed_distance_mm": -0.291
+      },
+      "R": {
+       "pairs": 26,
+       "by_toe_pair": {
+        "toe4/toe5": 26
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.776,
+       "toe4_to_toe5_min_signed_distance_mm": -0.291
+      }
+     },
+     "after": {
+      "L": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.19,
+       "toe4_to_toe5_min_signed_distance_mm": 0.438
+      },
+      "R": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.19,
+       "toe4_to_toe5_min_signed_distance_mm": 0.438
+      }
+     },
+     "iterations": 2,
+     "max_displacement_mm": 0.809,
+     "vertices_moved_gt_0.05mm": 540,
+     "max_b2a_change_in_tolerances": 0.0063
+    },
+    "sex0.75": {
+     "before": {
+      "L": {
+       "pairs": 27,
+       "by_toe_pair": {
+        "toe4/toe5": 27
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.564,
+       "toe4_to_toe5_min_signed_distance_mm": -0.351
+      },
+      "R": {
+       "pairs": 27,
+       "by_toe_pair": {
+        "toe4/toe5": 27
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.564,
+       "toe4_to_toe5_min_signed_distance_mm": -0.351
+      }
+     },
+     "after": {
+      "L": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.192,
+       "toe4_to_toe5_min_signed_distance_mm": 0.336
+      },
+      "R": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.192,
+       "toe4_to_toe5_min_signed_distance_mm": 0.336
+      }
+     },
+     "iterations": 1,
+     "max_displacement_mm": 0.518,
+     "vertices_moved_gt_0.05mm": 550,
+     "max_b2a_change_in_tolerances": 0.008
+    },
+    "sex1.0": {
+     "before": {
+      "L": {
+       "pairs": 15,
+       "by_toe_pair": {
+        "toe4/toe5": 15
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.267,
+       "toe4_to_toe5_min_signed_distance_mm": -0.091
+      },
+      "R": {
+       "pairs": 15,
+       "by_toe_pair": {
+        "toe4/toe5": 15
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.267,
+       "toe4_to_toe5_min_signed_distance_mm": -0.091
+      }
+     },
+     "after": {
+      "L": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.241,
+       "toe4_to_toe5_min_signed_distance_mm": 0.112
+      },
+      "R": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.241,
+       "toe4_to_toe5_min_signed_distance_mm": 0.112
+      }
+     },
+     "iterations": 1,
+     "max_displacement_mm": 0.339,
+     "vertices_moved_gt_0.05mm": 406,
+     "max_b2a_change_in_tolerances": 0.0048
+    },
+    "cl-b02-f26-average": {
+     "before": {
+      "L": {
+       "pairs": 15,
+       "by_toe_pair": {
+        "toe4/toe5": 15
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.181,
+       "toe4_to_toe5_min_signed_distance_mm": -0.084
+      },
+      "R": {
+       "pairs": 15,
+       "by_toe_pair": {
+        "toe4/toe5": 15
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.181,
+       "toe4_to_toe5_min_signed_distance_mm": -0.084
+      }
+     },
+     "after": {
+      "L": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.26,
+       "toe4_to_toe5_min_signed_distance_mm": 0.087
+      },
+      "R": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.26,
+       "toe4_to_toe5_min_signed_distance_mm": 0.087
+      }
+     },
+     "iterations": 1,
+     "max_displacement_mm": 0.287,
+     "vertices_moved_gt_0.05mm": 346,
+     "max_b2a_change_in_tolerances": 0.0038
+    },
+    "cl-b04-f36-athletic": {
+     "before": {
+      "L": {
+       "pairs": 15,
+       "by_toe_pair": {
+        "toe4/toe5": 15
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.257,
+       "toe4_to_toe5_min_signed_distance_mm": -0.103
+      },
+      "R": {
+       "pairs": 15,
+       "by_toe_pair": {
+        "toe4/toe5": 15
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.257,
+       "toe4_to_toe5_min_signed_distance_mm": -0.103
+      }
+     },
+     "after": {
+      "L": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.245,
+       "toe4_to_toe5_min_signed_distance_mm": 0.109
+      },
+      "R": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.245,
+       "toe4_to_toe5_min_signed_distance_mm": 0.109
+      }
+     },
+     "iterations": 1,
+     "max_displacement_mm": 0.333,
+     "vertices_moved_gt_0.05mm": 390,
+     "max_b2a_change_in_tolerances": 0.0046
+    },
+    "cl-b06-f71-heavy": {
+     "before": {
+      "L": {
+       "pairs": 11,
+       "by_toe_pair": {
+        "toe4/toe5": 11
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.066,
+       "toe4_to_toe5_min_signed_distance_mm": -0.017
+      },
+      "R": {
+       "pairs": 11,
+       "by_toe_pair": {
+        "toe4/toe5": 11
+       },
+       "toe5_to_toe4_min_signed_distance_mm": -0.066,
+       "toe4_to_toe5_min_signed_distance_mm": -0.017
+      }
+     },
+     "after": {
+      "L": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.267,
+       "toe4_to_toe5_min_signed_distance_mm": 0.062
+      },
+      "R": {
+       "pairs": 0,
+       "by_toe_pair": {},
+       "toe5_to_toe4_min_signed_distance_mm": 0.267,
+       "toe4_to_toe5_min_signed_distance_mm": 0.062
+      }
+     },
+     "iterations": 1,
+     "max_displacement_mm": 0.218,
+     "vertices_moved_gt_0.05mm": 142,
+     "max_b2a_change_in_tolerances": 0.0026
+    }
+   },
+   "fitted_blendshape": {
+    "model": "D(s) = s*C1 + 4*s*(1-s)*C2 (s = sex_morph = Anny female interpolation weight)",
+    "training": [
+     "sex0.25",
+     "sex0.5",
+     "sex0.75",
+     "sex1.0"
+    ],
+    "held_out": {
+     "sex0.125": {
+      "sex_morph": 0.125,
+      "pairs_before": {
+       "L": 0,
+       "R": 0
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.666,
+       "R": 0.666
+      },
+      "max_b2a_change_in_tolerances": 0.0024
+     },
+     "sex0.375": {
+      "sex_morph": 0.375,
+      "pairs_before": {
+       "L": 25,
+       "R": 25
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.104,
+       "R": 0.104
+      },
+      "max_b2a_change_in_tolerances": 0.0055
+     },
+     "sex0.625": {
+      "sex_morph": 0.625,
+      "pairs_before": {
+       "L": 29,
+       "R": 29
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.111,
+       "R": 0.111
+      },
+      "max_b2a_change_in_tolerances": 0.0067
+     },
+     "sex0.875": {
+      "sex_morph": 0.875,
+      "pairs_before": {
+       "L": 22,
+       "R": 22
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.149,
+       "R": 0.149
+      },
+      "max_b2a_change_in_tolerances": 0.0064
+     },
+     "cl-b02-f26-average": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 15,
+       "R": 15
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.348,
+       "R": 0.348
+      },
+      "max_b2a_change_in_tolerances": 0.0051
+     },
+     "cl-b04-f36-athletic": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 15,
+       "R": 15
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.301,
+       "R": 0.301
+      },
+      "max_b2a_change_in_tolerances": 0.0054
+     },
+     "cl-b06-f71-heavy": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 11,
+       "R": 11
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.308,
+       "R": 0.308
+      },
+      "max_b2a_change_in_tolerances": 0.0047
+     },
+     "cl-c02-f52-measured": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 15,
+       "R": 15
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.325,
+       "R": 0.325
+      },
+      "max_b2a_change_in_tolerances": 0.005
+     },
+     "cl-c03-x41-measured": {
+      "sex_morph": 0.5,
+      "pairs_before": {
+       "L": 26,
+       "R": 26
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.043,
+       "R": 0.043
+      },
+      "max_b2a_change_in_tolerances": 0.0059
+     },
+     "sex1_h0.8": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 18,
+       "R": 18
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.102,
+       "R": 0.102
+      },
+      "max_b2a_change_in_tolerances": 0.0063
+     },
+     "sex1_h0.2": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 7,
+       "R": 7
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.344,
+       "R": 0.344
+      },
+      "max_b2a_change_in_tolerances": 0.0046
+     },
+     "sex1_age80": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 15,
+       "R": 15
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.302,
+       "R": 0.302
+      },
+      "max_b2a_change_in_tolerances": 0.0054
+     },
+     "sex1_weight0.9": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 15,
+       "R": 15
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.291,
+       "R": 0.291
+      },
+      "max_b2a_change_in_tolerances": 0.0055
+     },
+     "sex1_muscle0.9": {
+      "sex_morph": 1.0,
+      "pairs_before": {
+       "L": 15,
+       "R": 15
+      },
+      "pairs_after": {
+       "L": 0,
+       "R": 0
+      },
+      "min_signed_distance_after_mm": {
+       "L": 0.291,
+       "R": 0.291
+      },
+      "max_b2a_change_in_tolerances": 0.0055
+     }
+    },
+    "max_corrective_mm": 0.455,
+    "male_body_bit_identical": true,
+    "support_vertices": 534
+   }
+  },
+  "seconds": 19.7
+ },
+ "lips": {
+  "region": "body vertices moved > 0.1 mm by any mouth-* local change at +-1 (male, 30 y, controls 0.5)",
+  "region_vertices": 876,
+  "region_triangles": 1616,
+  "cavity_segmentation": "anny.face_segmentation 'mouth_cavity' (UV map body_parts_segmentation.png)",
+  "check_full_detector_b05_body_body": 16,
+  "b05_body_age_height_map": {
+   "age30_h0.18": {
+    "driver": 0.2927,
+    "pairs": 16,
+    "max_depth_mm": 0.198,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age30_h0.24": {
+    "driver": 0.2713,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age30_h0.30": {
+    "driver": 0.2499,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age30_h0.40": {
+    "driver": 0.2142,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age30_h0.50": {
+    "driver": 0.1785,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age50_h0.18": {
+    "driver": 0.3569,
+    "pairs": 16,
+    "max_depth_mm": 0.19,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age50_h0.24": {
+    "driver": 0.3308,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age50_h0.30": {
+    "driver": 0.3047,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age50_h0.40": {
+    "driver": 0.2611,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age50_h0.50": {
+    "driver": 0.2176,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age65_h0.18": {
+    "driver": 0.4109,
+    "pairs": 16,
+    "max_depth_mm": 0.322,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age65_h0.24": {
+    "driver": 0.3808,
+    "pairs": 8,
+    "max_depth_mm": 0.172,
+    "surfaces": {
+     "skin/skin": 8,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.6,
+     13.6
+    ]
+   },
+   "age65_h0.30": {
+    "driver": 0.3508,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age65_h0.40": {
+    "driver": 0.3007,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age65_h0.50": {
+    "driver": 0.2505,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age79_h0.18": {
+    "driver": 0.5382,
+    "pairs": 16,
+    "max_depth_mm": 0.341,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age79_h0.24": {
+    "driver": 0.4988,
+    "pairs": 16,
+    "max_depth_mm": 0.322,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.8,
+     13.8
+    ]
+   },
+   "age79_h0.30": {
+    "driver": 0.4594,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age79_h0.40": {
+    "driver": 0.3938,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age79_h0.50": {
+    "driver": 0.3282,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age90_h0.18": {
+    "driver": 0.6382,
+    "pairs": 16,
+    "max_depth_mm": 0.356,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age90_h0.24": {
+    "driver": 0.5915,
+    "pairs": 16,
+    "max_depth_mm": 0.337,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.8,
+     13.8
+    ]
+   },
+   "age90_h0.30": {
+    "driver": 0.5448,
+    "pairs": 16,
+    "max_depth_mm": 0.132,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -14.1,
+     14.1
+    ]
+   },
+   "age90_h0.40": {
+    "driver": 0.467,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age90_h0.50": {
+    "driver": 0.3891,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   }
+  },
+  "default_body_map": {
+   "age30_h0.18": {
+    "driver": 0.2927,
+    "pairs": 16,
+    "max_depth_mm": 0.196,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age30_h0.22": {
+    "driver": 0.2784,
+    "pairs": 8,
+    "max_depth_mm": 0.19,
+    "surfaces": {
+     "skin/skin": 8,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age30_h0.24": {
+    "driver": 0.2713,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age30_h0.30": {
+    "driver": 0.2499,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "age79_h0.18": {
+    "driver": 0.5382,
+    "pairs": 16,
+    "max_depth_mm": 0.341,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.4,
+     13.4
+    ]
+   },
+   "age79_h0.22": {
+    "driver": 0.5119,
+    "pairs": 16,
+    "max_depth_mm": 0.329,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.6,
+     13.6
+    ]
+   },
+   "age79_h0.24": {
+    "driver": 0.4988,
+    "pairs": 16,
+    "max_depth_mm": 0.155,
+    "surfaces": {
+     "skin/skin": 16,
+     "skin/cavity": 0,
+     "cavity/cavity": 0
+    },
+    "x_range_mm": [
+     -13.8,
+     13.8
+    ]
+   },
+   "age79_h0.30": {
+    "driver": 0.4594,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "sex0.5_age30_h0.18": {
+    "driver": 0.1464,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   },
+   "sex1.0_age30_h0.18": {
+    "driver": 0.0,
+    "pairs": 0,
+    "max_depth_mm": 0.0,
+    "surfaces": {}
+   }
+  },
+  "driver_separation": {
+   "min_driver_where_present": 0.2784,
+   "max_driver_where_absent": 0.467
+  },
+  "facial_actions": {
+   "male30_default": {
+    "rest": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen0.25": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen0.5": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen1.0": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "smile0.5": {
+     "pairs": 110,
+     "max_depth_mm": 0.99,
+     "surfaces": {
+      "skin/skin": 92,
+      "skin/cavity": 18,
+      "cavity/cavity": 0
+     },
+     "x_range_mm": [
+      -22.7,
+      22.7
+     ]
+    },
+    "smile1.0": {
+     "pairs": 130,
+     "max_depth_mm": 1.162,
+     "surfaces": {
+      "skin/skin": 106,
+      "skin/cavity": 22,
+      "cavity/cavity": 2
+     },
+     "x_range_mm": [
+      -28.7,
+      28.7
+     ]
+    }
+   },
+   "cl-b05": {
+    "rest": {
+     "pairs": 16,
+     "max_depth_mm": 0.341,
+     "surfaces": {
+      "skin/skin": 16,
+      "skin/cavity": 0,
+      "cavity/cavity": 0
+     },
+     "x_range_mm": [
+      -13.4,
+      13.4
+     ]
+    },
+    "jawOpen0.25": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen0.5": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen1.0": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "smile0.5": {
+     "pairs": 112,
+     "max_depth_mm": 1.157,
+     "surfaces": {
+      "skin/skin": 94,
+      "skin/cavity": 18,
+      "cavity/cavity": 0
+     },
+     "x_range_mm": [
+      -22.8,
+      22.8
+     ]
+    },
+    "smile1.0": {
+     "pairs": 136,
+     "max_depth_mm": 1.18,
+     "surfaces": {
+      "skin/skin": 106,
+      "skin/cavity": 12,
+      "cavity/cavity": 18
+     },
+     "x_range_mm": [
+      -27.0,
+      27.0
+     ]
+    }
+   },
+   "cl-b05_h0.24": {
+    "rest": {
+     "pairs": 16,
+     "max_depth_mm": 0.322,
+     "surfaces": {
+      "skin/skin": 16,
+      "skin/cavity": 0,
+      "cavity/cavity": 0
+     },
+     "x_range_mm": [
+      -13.8,
+      13.8
+     ]
+    },
+    "jawOpen0.25": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen0.5": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen1.0": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "smile0.5": {
+     "pairs": 104,
+     "max_depth_mm": 1.148,
+     "surfaces": {
+      "skin/skin": 86,
+      "skin/cavity": 18,
+      "cavity/cavity": 0
+     },
+     "x_range_mm": [
+      -23.0,
+      23.0
+     ]
+    },
+    "smile1.0": {
+     "pairs": 138,
+     "max_depth_mm": 1.169,
+     "surfaces": {
+      "skin/skin": 102,
+      "skin/cavity": 20,
+      "cavity/cavity": 16
+     },
+     "x_range_mm": [
+      -26.5,
+      26.5
+     ]
+    }
+   },
+   "cl-b02": {
+    "rest": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen0.25": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen0.5": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "jawOpen1.0": {
+     "pairs": 0,
+     "max_depth_mm": 0.0,
+     "surfaces": {}
+    },
+    "smile0.5": {
+     "pairs": 80,
+     "max_depth_mm": 0.941,
+     "surfaces": {
+      "skin/skin": 64,
+      "skin/cavity": 16,
+      "cavity/cavity": 0
+     },
+     "x_range_mm": [
+      -17.8,
+      17.8
+     ]
+    },
+    "smile1.0": {
+     "pairs": 94,
+     "max_depth_mm": 1.035,
+     "surfaces": {
+      "skin/skin": 72,
+      "skin/cavity": 8,
+      "cavity/cavity": 14
+     },
+     "x_range_mm": [
+      -22.8,
+      22.8
+     ]
+    }
+   }
+  },
+  "corrective": {
+   "method": "harmonic separation in the mouth region: vertices behind (or within 0.3 mm of) the other triangle's plane pushed along its normal; uniform Laplacian; zero outside the region",
+   "per_body_solve": {
+    "cl-b05": {
+     "before": {
+      "pairs": 16,
+      "max_depth_mm": 0.341,
+      "surfaces": {
+       "skin/skin": 16,
+       "skin/cavity": 0,
+       "cavity/cavity": 0
+      },
+      "x_range_mm": [
+       -13.4,
+       13.4
+      ]
+     },
+     "after": {
+      "pairs": 0,
+      "max_depth_mm": 0.0,
+      "surfaces": {}
+     },
+     "iterations": 1,
+     "full_detector_body_body_after": 0,
+     "max_displacement_mm": 0.32,
+     "vertices_moved_gt_0.05mm": 320,
+     "max_b2a_change_in_tolerances": 0.0126,
+     "after_jawOpen0.5": {
+      "pairs": 0,
+      "max_depth_mm": 0.0,
+      "surfaces": {}
+     },
+     "after_smile0.5": {
+      "pairs": 76,
+      "max_depth_mm": 0.83,
+      "surfaces": {
+       "skin/skin": 60,
+       "skin/cavity": 16,
+       "cavity/cavity": 0
+      },
+      "x_range_mm": [
+       -15.0,
+       15.0
+      ]
+     }
+    },
+    "cl-b05_h0.24": {
+     "before": {
+      "pairs": 16,
+      "max_depth_mm": 0.322,
+      "surfaces": {
+       "skin/skin": 16,
+       "skin/cavity": 0,
+       "cavity/cavity": 0
+      },
+      "x_range_mm": [
+       -13.8,
+       13.8
+      ]
+     },
+     "after": {
+      "pairs": 0,
+      "max_depth_mm": 0.0,
+      "surfaces": {}
+     },
+     "iterations": 1,
+     "full_detector_body_body_after": 0,
+     "max_displacement_mm": 0.311,
+     "vertices_moved_gt_0.05mm": 308,
+     "max_b2a_change_in_tolerances": 0.0127,
+     "after_jawOpen0.5": {
+      "pairs": 0,
+      "max_depth_mm": 0.0,
+      "surfaces": {}
+     },
+     "after_smile0.5": {
+      "pairs": 76,
+      "max_depth_mm": 0.833,
+      "surfaces": {
+       "skin/skin": 60,
+       "skin/cavity": 16,
+       "cavity/cavity": 0
+      },
+      "x_range_mm": [
+       -15.4,
+       15.4
+      ]
+     }
+    }
+   },
+   "fitted_blendshape": {
+    "model": "D = g1*C1 + g2*C2 with g1 = (1-sex_morph)*(1-height), g2 = g1*w_old(age) (Anny male, min-height and old interpolation weights)",
+    "training": [
+     "age30_h0.18",
+     "age65_h0.24",
+     "age79_h0.18",
+     "age90_h0.30"
+    ],
+    "held_out": {
+     "age30_h0.24": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.235,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age30_h0.30": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.216,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age30_h0.40": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.186,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age50_h0.18": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.26,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age50_h0.24": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.241,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age50_h0.30": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.222,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age50_h0.40": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.19,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age65_h0.18": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.265,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age65_h0.30": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.226,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age65_h0.40": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.194,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age79_h0.24": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.257,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age79_h0.30": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.237,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age79_h0.40": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.203,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age90_h0.18": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.288,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age90_h0.24": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.267,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age90_h0.40": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.211,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "default_age30_h0.22": {
+      "pairs_before": 8,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.241,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "default_age79_h0.24": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.257,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "male30_default": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.155,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "cl-b02": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 30,
+      "max_corrective_mm": 0.0,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "sex0.5_age79_h0.18": {
+      "pairs_before": 0,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 52,
+      "max_corrective_mm": 0.139,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age90_h0.05": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.334,
+      "jawOpen0.5_pairs_after": 0
+     },
+     "age18_h0.05": {
+      "pairs_before": 16,
+      "pairs_after": 0,
+      "full_detector_body_body_after": 0,
+      "max_corrective_mm": 0.29,
+      "jawOpen0.5_pairs_after": 0
+     }
+    },
+    "support_vertices": 389
+   }
+  },
+  "seconds": 37.5
+ },
+ "seconds_total": 64.3
+}
