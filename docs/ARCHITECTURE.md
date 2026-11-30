@@ -1,9 +1,11 @@
-# Arquitetura — AGI Forge / Character Lab (v0.2A)
+# Arquitetura — AGI Forge / Character Lab (v0.2A + v0.2B B0)
 
 ## Fluxo
 
 ```
-spec JSON (0.1.0 | 0.2.0) ──parse/validate──▶ CharacterSpec
+spec JSON (0.1.0 | 0.2.0 | 0.3.0) ──parse/validate──▶ CharacterSpec   (0.3.0: + correctives, + morphology opcional)
+                                  │  0.3.0: backends.get_morphology_adapter(...).plan() ANTES de gravar ou gerar;
+                                  │         não realizável ⇒ MorphologyNotRealizable, sem arquivos (B0: só neutro + "none")
                                   │  body_variation (0.2.0): stream "body.variation.<método>" da seed
                                   ▼
                        variation.apply_variation ──▶ Body efetivo (registrado)
@@ -53,7 +55,9 @@ Os estados numérico, anatômico, de exportação e de revisão artística são 
 | Módulo | Responsabilidade |
 |---|---|
 | `seeds.py` | Seeds uint64 como string; derivação versionada de streams nomeados (SHA-256 → PCG64). |
-| `character_lab/spec.py` | Specs 0.1.0 e 0.2.0: parsing estrito, JSON canônico e hash. A 0.1.0 serializa exatamente como na v0.1A. |
+| `character_lab/spec.py` | Specs 0.1.0, 0.2.0 e 0.3.0: parsing estrito, JSON canônico e hash; `migrate_spec` (0.1.0/0.2.0 → 0.3.0, explícita). A 0.1.0 serializa exatamente como na v0.1A. |
+| `character_lab/morphology.py` | Contrato de morfologia (B0): catálogo semântico neutro, camadas `frame`/`soft_tissue`/`identity`, assimetria bilateral, normalização, conjuntos de compensação, precedência, perfis de corretivos, critérios, protocolo `MorphologyAdapter` e seção `morphology` do registro 0.3.0. Não importa backend. |
+| `character_lab/backends/anny_morphology.py` | Adaptador-rascunho Forge → Anny: tabela de vínculos (rótulos `local_change` e alvos de assimetria) e `translate` puro. Não importa `anny`; recusa pedidos não neutros até a B2. |
 | `character_lab/variation.py` | Variação determinística dos controles (`uniform_jitter.v1`, stream `body.variation.uniform_jitter.v1`). Amplitude 0 não consome stream. |
 | `character_lab/backends/__init__.py` | Protocolo `BodyBackend`, `BackendResult` (inclui `landmarks`) e registro por nome. |
 | `character_lab/backends/anny_backend.py` | Adaptador Anny: allowlist de licença, conversão idade→Anny independente de sexo (verifica `boys.pth` = `girls.pth`), eixos, UVs, keypoints COCO e laço da cintura. |
@@ -83,7 +87,7 @@ Nenhum deles existe ainda. Não há pacotes vazios.
 |---|---|
 | Population Model | Produz `Body` (e depois overrides locais) a partir de seed + parâmetros populacionais, usando `seeds.stream_rng`. Fica antes de `generate`. |
 | Anthropometry Engine | B2A (`anthropometry.py`) e A2B (`a2b.py`, `fit.py`, v0.2A) existem. Faltam ajuste de idade e sexo, landmarks de pele, pose de medição e calibração contra antropometria de pessoas. |
-| Morphology Engine | Proposta em [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md) §4: spec 0.3.0 com bloco `morphology`, catálogo semântico no domínio e vínculo com os rótulos do Anny em `backends/`, corretivos de fenótipo (CL-B03/CL-B04) e A2B estendido. Sondagens em `tools/probes/{defect_correctives,morphology_capacity}.py`; não implementado. |
+| Morphology Engine | Contratos da B0 implementados ([MORPHOLOGY_CONTRACT.md](MORPHOLOGY_CONTRACT.md)): spec 0.3.0, catálogo, adaptador-rascunho. Faltam corretivos (B1), vínculos validados e deformação (B2), A2B estendido (B3), diversidade e assimetria semeadas (B4). Proposta em [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md) §4. |
 | Geometry & Rig | UVs feitas (`static-uv-v1`). Faltam skin/joints (104 ossos não exportados) e LODs. |
 | Appearance Lab | Materiais/texturas sobre `TEXCOORD_0` (já exportado). Só existe a textura de diagnóstico. |
 | Quality Control | `qc.py` + `anatomy_qc.py`. Falta revisão humana registrada e expressões/poses. |
@@ -91,7 +95,7 @@ Nenhum deles existe ainda. Não há pacotes vazios.
 
 ## Registro de geração
 
-`<id>.record.json` (`agi-forge.character-lab.generation-record` v0.2.1) contém a spec canônica, `seed_usage` (streams consumidos, sorteios e corpo efetivo), os parâmetros efetivos do Anny (idade convertida e hashes de calibração), o ambiente, a malha (contagens, `geometry_sha256`, bloco `export` com perfil, contagem de vértices exportados, `texcoord_sha256`, hash do mapa exportado→geométrico e relatório de UV), `anthropometry` (B2A com método e unidade por medida, `not_measured` e limitações), `anatomy_qc` (achados com diagnóstico estruturado e `diagnostic_revision`), o QC por grupo (`geometry`, `glb`, `uv`, `uv_checker_glb`), os hashes dos GLBs e os tempos. A reprodutibilidade é verificada pela comparação do registro sem os campos voláteis (`generated_at_utc`, `timings_s`, `output_dir`).
+`<id>.record.json` (`agi-forge.character-lab.generation-record` v0.2.1; v0.3.0 para specs 0.3.0, que acrescenta a seção `morphology`) contém a spec canônica, `seed_usage` (streams consumidos, sorteios e corpo efetivo), os parâmetros efetivos do Anny (idade convertida e hashes de calibração), o ambiente, a malha (contagens, `geometry_sha256`, bloco `export` com perfil, contagem de vértices exportados, `texcoord_sha256`, hash do mapa exportado→geométrico e relatório de UV), `anthropometry` (B2A com método e unidade por medida, `not_measured` e limitações), `anatomy_qc` (achados com diagnóstico estruturado e `diagnostic_revision`), o QC por grupo (`geometry`, `glb`, `uv`, `uv_checker_glb`), os hashes dos GLBs e os tempos. A reprodutibilidade é verificada pela comparação do registro sem os campos voláteis (`generated_at_utc`, `timings_s`, `output_dir`).
 
 Um lote grava também `batch.record.json` (`agi-forge.character-lab.batch-record` v0.1.0) com o resumo por personagem e os custos de importação, carga e forward.
 
@@ -106,5 +110,7 @@ Um lote grava também `batch.record.json` (`agi-forge.character-lab.batch-record
 | B2A | — | `agi-forge.b2a.v1` |
 | Diagnóstico anatômico | — | `agi-forge.anatomy-diagnosis.r2` (r1 só em registros históricos) |
 | Stream de variação | — | `body.variation.uniform_jitter.v1` (derivação `agi-forge.seed-stream.v1`) |
+
+Novos na v0.2B B0 (nenhum contrato anterior mudou): spec 0.3.0 ([schema](../schemas/character-spec-0.3.0.schema.json)), bloco `agi-forge.character-lab.morphology` 0.1.0, catálogo `agi-forge.morphology-catalog.v1-draft.1`, perfis de corretivos `none` e `agi-forge.correctives.v1` (só contrato), migração `agi-forge.spec-migration.v1`, adaptador `agi-forge.anny-morphology` 0.1.0-draft e registro de geração 0.3.0 (apenas para specs 0.3.0; as demais continuam 0.2.1).
 
 Novos na v0.2A (nenhum contrato anterior mudou): objetivo `agi-forge.character-lab.anthropometry-goal` 0.1.0, solver `agi-forge.a2b.v1`, multi-início `subbox_centres.v1` e o relatório `<id>.fit.json`. A spec resolvida de um ajuste é uma spec 0.2.0 comum, e o registro de geração continua 0.2.1.
