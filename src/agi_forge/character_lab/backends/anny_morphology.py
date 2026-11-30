@@ -6,6 +6,7 @@ with signs) and computes the coefficients a request would translate to. Stage B0
 it so the contract has a concrete second side; every non-neutral request is refused
 (`realizable = False`) until stage B2 validates each binding, measures the validated
 ranges, loads the asymmetry targets with their hashes and adds scale normalization.
+Corrective profiles (B1) are realizable with neutral morphology; the backend applies them.
 
 Binding semantics:
 - midline control m:        coef[label] += w * m
@@ -161,7 +162,7 @@ class AnnyMorphologyAdapter:
         return (CATALOG,)
 
     def supported_corrective_profiles(self) -> tuple[str, ...]:
-        """Profiles whose contract this adapter knows. Only "none" is realizable in B0."""
+        """Corrective profiles this adapter realizes (B1: both, with neutral morphology only)."""
         return (CORRECTIVE_PROFILE_NONE, CORRECTIVE_PROFILE_V1)
 
     def plan(self, morphology: MorphologySpec | None, corrective_profile: str) -> MorphologyPlan:
@@ -170,8 +171,7 @@ class AnnyMorphologyAdapter:
         dims: tuple[str, ...] = ()
         if corrective_profile not in self.supported_corrective_profiles():
             blockers.append(f"corrective profile {corrective_profile!r} unknown to {ADAPTER_NAME}")
-        elif corrective_profile != CORRECTIVE_PROFILE_NONE:
-            blockers.append(f"corrective profile {corrective_profile!r}: corrective data not built yet (stage B1)")
+        # agi-forge.correctives.v1 is realizable since B1 (data verified by the backend when it is applied).
         if morphology is not None:
             if morphology.catalog not in self.supported_catalogs():
                 blockers.append(f"catalog {morphology.catalog!r} not supported by {ADAPTER_NAME}")

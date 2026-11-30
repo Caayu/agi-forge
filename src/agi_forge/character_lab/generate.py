@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from agi_forge.character_lab import anatomy_qc, anthropometry, morphology, qc
+from agi_forge.character_lab import anatomy_qc, anthropometry, correctives, morphology, qc
 from agi_forge.character_lab.backends import get_backend, get_morphology_adapter
 from agi_forge.character_lab.export_glb import (
     EXPORT_PROFILE_STATIC,
@@ -109,7 +109,13 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
         raise ValueError("the UV checker GLB needs a spec with export.texcoords = true")
 
     backend = get_backend(spec.backend.name)
-    result = backend.generate(spec.backend, body, spec.pose)
+    if spec.schema_version == "0.3.0":
+        result = backend.generate(spec.backend, body, spec.pose, corrective_profile=spec.corrective_profile)
+    else:
+        result = backend.generate(spec.backend, body, spec.pose)  # 0.1.0/0.2.0: the call of v0.2A, unchanged
+    if morph_section is not None and result.correctives is not None:
+        morph_section["correctives"]["applied"] = [f["id"] for f in result.correctives["fields"] if f["active"]]
+        morph_section["correctives"]["verification"] = result.correctives
     timings.update(result.timings_s)
     mesh = result.mesh
 
@@ -148,6 +154,15 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
     timings["anatomy_qc"] = time.perf_counter() - t0
     geo_checks = qc.geometry_checks(mesh)
     record["qc"] = {"geometry": geo_checks}
+    if result.correctives is not None:
+        status = result.correctives["status"]
+        record["qc"]["correctives"] = [{
+            "name": "corrective_regional_verification", "ok": status not in correctives.FAILED_STATUSES,
+            "value": status, "expected": f"{correctives.STATUS_CLEAN} or {correctives.STATUS_RESERVE}"}]
+        if status in correctives.FAILED_STATUSES:  # never published as approved
+            record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
+            _write_record(out_dir, record)
+            raise GenerationError(f"corrective verification failed ({status}); GLB not written", record)
     if not qc.all_ok(geo_checks):
         record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
         _write_record(out_dir, record)

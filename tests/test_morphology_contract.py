@@ -334,15 +334,19 @@ def test_neutral_values():
     assert translate(m) == {"local_change": {}, "asym_target": {}}
 
 
-def test_adapter_realizes_only_neutral_requests_without_correctives_in_b0():
+def test_adapter_realizes_neutral_requests_with_or_without_correctives():
+    """B1 adaptation: agi-forge.correctives.v1 became realizable (B0 refused it); non-neutral
+    morphology is still refused until B2."""
     adapter = get_morphology_adapter("anny")
     assert adapter.plan(None, "none").realizable
     assert adapter.plan(M.MorphologySpec(), "none").realizable
     p = adapter.plan(M.parse_morphology(MORPH), "none")
     assert not p.realizable and any("B2" in b for b in p.blockers)
     assert p.scale_dimensions == ("head_height", "stature")
-    p = adapter.plan(None, M.CORRECTIVE_PROFILE_V1)
-    assert not p.realizable and any("B1" in b for b in p.blockers)
+    assert adapter.plan(None, M.CORRECTIVE_PROFILE_V1).realizable
+    assert adapter.plan(M.MorphologySpec(), M.CORRECTIVE_PROFILE_V1).realizable
+    p = adapter.plan(M.parse_morphology(MORPH), M.CORRECTIVE_PROFILE_V1)
+    assert not p.realizable and any("B2" in b for b in p.blockers)
 
 
 def test_no_validated_range_before_b2():
@@ -357,7 +361,7 @@ def test_generate_refuses_unrealizable_requests_before_the_backend_runs(tmp_path
         raise AssertionError("the backend must not run")
 
     monkeypatch.setattr(G, "get_backend", no_backend)
-    for d in (_spec_030(MORPH), _spec_030(profile=M.CORRECTIVE_PROFILE_V1)):
+    for d in (_spec_030(MORPH), _spec_030(MORPH, profile=M.CORRECTIVE_PROFILE_V1)):
         with pytest.raises(M.MorphologyNotRealizable) as e:
             G.generate(parse_spec(d), tmp_path / "one")
         assert e.value.blockers
@@ -368,16 +372,14 @@ def test_generate_refuses_unrealizable_requests_before_the_backend_runs(tmp_path
     assert not any(tmp_path.rglob("*"))
 
 
-def test_cl_b03_pinned_bodies_with_correctives_are_refused_until_b1():
-    """Decision 2: the strict xfail of CL-B03 stays on the 0.2.0 specs. The positive tests of
-    the same bodies on spec 0.3.0 arrive with the corrective data in stage B1; until then the
-    request is refused explicitly instead of producing an uncorrected mesh."""
+def test_cl_b03_pinned_bodies_with_correctives_are_realizable_since_b1():
+    """Decision 2: the strict xfail of CL-B03 stays on the 0.2.0 specs. B0 refused these requests;
+    since B1 they are planned and generated (positive tests: test_correctives_anny.py)."""
     from agi_forge.character_lab.generate import morphology_plan
 
     for path in (B05, B05_H024):
         spec, _ = migrate_spec(load_spec(path), corrective_profile=M.CORRECTIVE_PROFILE_V1)
-        with pytest.raises(M.MorphologyNotRealizable, match="B1"):
-            morphology_plan(spec)
+        assert morphology_plan(spec).realizable
     xfail = (REPO / "tests" / "test_v01b_b05_variant.py").read_text(encoding="utf-8")
     assert "@pytest.mark.xfail(strict=True" in xfail
 

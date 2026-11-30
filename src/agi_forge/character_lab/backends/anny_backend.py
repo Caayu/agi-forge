@@ -26,6 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
+from agi_forge.character_lab import correctives
 from agi_forge.character_lab.backends import BackendResult
 from agi_forge.character_lab.mesh import HumanMesh
 from agi_forge.character_lab.spec import BackendRef, Body
@@ -42,7 +43,31 @@ ANNY_TO_GLTF = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, -1.0, 0.0]])
 _MODEL_CACHE: dict[tuple, object] = {}
 _KEYPOINT_CACHE: dict[tuple, object] = {}
 _STATIC_CACHE: dict[tuple, dict] = {}
+_CORRECTIVE_CACHE: dict[tuple, object] = {}
 AGE_CALIBRATION_FILES = ("boys.pth", "girls.pth")
+
+# Corrective gates (contract: morphology.CORRECTIVE_PROFILES). They are products of Anny's own
+# interpolation weights: female weight s = gender (2 anchors), min/max-height weights 1 - h and h
+# (2 anchors), old-age weight w_old = clip(3 * (anny_age - 2/3), 0, 1) (anchors young 2/3, old 1).
+# The toe gates all carry s, so they are exactly zero for sex_morph = 0.
+CORRECTIVE_GATE_MODELS = {
+    "toes.lateral_separation": ("s*(1-h)", "s*h", "4*s*(1-s)"),
+    "lips.commissure_separation": ("(1-s)*(1-h)", "(1-s)*(1-h)*w_old"),
+}
+SOURCE_MODEL_BUFFERS = ("template_vertices", "blendshapes", "phenotype_blendshape_projection",
+                        "stacked_phenotype_blend_shapes_mask", "anchors.age", "anchors.gender", "anchors.muscle",
+                        "anchors.weight", "anchors.height", "anchors.proportions")
+
+
+def corrective_gates(body: Body) -> dict[str, list[float]]:
+    """Gate values of every corrective of agi-forge.correctives.v1 for a body."""
+    s, h = float(body.sex_morph), float(body.height)
+    anny_age, _ = AnnyBackend.age_years_to_anny(body.age_years)
+    w_old = min(1.0, max(0.0, 3.0 * (anny_age - 2.0 / 3.0)))
+    return {
+        "toes.lateral_separation": [s * (1.0 - h), s * h, 4.0 * s * (1.0 - s)],
+        "lips.commissure_separation": [(1.0 - s) * (1.0 - h), (1.0 - s) * (1.0 - h) * w_old],
+    }
 
 
 def default_cache_dir() -> Path:
@@ -174,7 +199,34 @@ class AnnyBackend:
             _STATIC_CACHE[key] = static
         return _STATIC_CACHE[key]
 
-    def generate(self, ref: BackendRef, body: Body, pose: str) -> BackendResult:
+    def source_model_sha256(self, ref: BackendRef, model) -> str:
+        """Hash of the model data the correctives were derived from (template, macro blendshapes,
+        phenotype projection and anchors, float64 little-endian, fixed order)."""
+        key = ("source", ref.rig, ref.topology)
+        if key not in _CORRECTIVE_CACHE:
+            bufs = dict(model.named_buffers())
+            h = hashlib.sha256(b"agi-forge.source-model-hash.v1\0")
+            for name in SOURCE_MODEL_BUFFERS:
+                t = bufs[name].detach().cpu().numpy()
+                h.update(f"{name}\0{t.shape}\0".encode())
+                h.update(np.ascontiguousarray(t, dtype="<f8").tobytes())
+            _CORRECTIVE_CACHE[key] = h.hexdigest()
+        return _CORRECTIVE_CACHE[key]
+
+    def corrective_data(self, ref: BackendRef, model, profile: str, root=None):
+        """The verified data of a corrective profile (CorrectiveDataError if it does not match this
+        backend, topology or source model). Cached per process for the packaged data."""
+        static = self._static(ref, model)
+        key = ("data", ref.rig, ref.topology, profile, str(root))
+        if key not in _CORRECTIVE_CACHE:
+            n = int(model.template_vertices.shape[0])
+            _CORRECTIVE_CACHE[key] = correctives.load_profile(
+                profile, backend={"name": "anny", "version": SUPPORTED_VERSION, "rig": ref.rig, "topology": ref.topology},
+                topology=correctives.topology_sha256(static["indices"], n), source=self.source_model_sha256(ref, model),
+                vertex_count=n, face_count=len(static["indices"]), root=root)
+        return _CORRECTIVE_CACHE[key]
+
+    def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none") -> BackendResult:
         if pose != "rest":
             raise ValueError("AnnyBackend v0.1A supports only the rest pose")
         timings: dict[str, float] = {}
@@ -209,6 +261,16 @@ class AnnyBackend:
         static = self._static(ref, model)
         if static["index_range"][0] < 0 or static["index_range"][1] >= len(pos):
             raise RuntimeError("anny returned out-of-range face indices")
+        corrective_report = None
+        if corrective_profile != "none":
+            # Rest-shape correctives on the grounded glTF positions, before float32 conversion and before
+            # the landmarks, so B2A measures the corrected mesh. Toe fields and their reserve never move Y.
+            data = self.corrective_data(ref, model, corrective_profile)
+            gates = corrective_gates(body)
+            outcome = correctives.apply_profile(pos, static["indices"], data, gates)
+            pos = outcome.positions
+            timings.update(outcome.timings_s)
+            corrective_report = {**outcome.report, "gate_models": {k: list(v) for k, v in CORRECTIVE_GATE_MODELS.items()}}
 
         mesh = HumanMesh(
             positions=pos.astype(np.float32),
@@ -262,5 +324,7 @@ class AnnyBackend:
             "device": "cpu",
             "anny_cache_dir": "<AGI_FORGE_CACHE_DIR or ./.cache>/anny",
         }
+        if corrective_report is not None:
+            resolved["corrective_profile"] = corrective_profile
         return BackendResult(mesh=mesh, resolved_parameters=resolved, environment=env, timings_s=timings,
-                             landmarks=landmarks)
+                             landmarks=landmarks, correctives=corrective_report)

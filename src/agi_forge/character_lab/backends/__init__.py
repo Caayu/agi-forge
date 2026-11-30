@@ -24,12 +24,14 @@ class BackendResult:
     timings_s: dict
     # Backend-specific measurement support for B2A (keypoints, ordered vertex loops), glTF frame.
     landmarks: dict | None = None
+    # Corrective verification report (correctives.apply_profile) when a corrective profile was applied.
+    correctives: dict | None = None
 
 
 class BodyBackend(Protocol):
     name: str
 
-    def generate(self, ref: BackendRef, body: Body, pose: str) -> BackendResult: ...
+    def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none") -> BackendResult: ...
 
 
 def get_backend(name: str) -> BodyBackend:

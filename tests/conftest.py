@@ -13,6 +13,7 @@ EXAMPLE_SPEC = REPO / "specs" / "characters" / "cl-adult-neutral-0001.json"
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "anny: runs the real Anny backend (slow: imports torch/warp)")
+    config.addinivalue_line("markers", "slow: rebuilds data or runs long probes (tens of seconds)")
 
 
 @pytest.fixture

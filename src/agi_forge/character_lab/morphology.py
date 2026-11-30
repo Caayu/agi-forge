@@ -568,5 +568,6 @@ def report(morphology: MorphologySpec | None, corrective_profile: str, plan: Mor
         "correctives": {"profile": corrective_profile,
                         "declared": [c.id for c in CORRECTIVE_PROFILES[corrective_profile]], "applied": []},
         "adapter": plan.to_json_dict(),
-        "geometry_effect": "none" if neutral and corrective_profile == CORRECTIVE_PROFILE_NONE else "requested",
+        "geometry_effect": ("none" if corrective_profile == CORRECTIVE_PROFILE_NONE else "correctives") if neutral
+        else "morphology",
     }
