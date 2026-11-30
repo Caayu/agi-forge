@@ -4,7 +4,9 @@ Ferramenta offline de autoria matemática de assets do ecossistema AGI. Gera ass
 
 Primeiro laboratório: **Character Lab** — gerador de seres humanos 3D a partir de especificações JSON versionadas, determinísticas e com proveniência registrada.
 
-Estado: **v0.1B concluída localmente** (sem push). Seis humanos adultos contrastantes gerados com o Anny em CPU num único processo, com UVs exportadas, medidas B2A verificáveis, QC geométrico, de UV e anatômico, folhas de contato no Blender e golden hashes. Resultados e números medidos em [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md); a v0.1A continua reproduzível byte a byte ([docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md)).
+Estado: **v0.2A concluída localmente** (sem push). A Anthropometry Engine ganhou o A2B: dado um objetivo com medidas B2A, idade e sexo, o `character fit` encontra os controles do corpo por mínimos quadrados regularizados com limites e gera o GLB. Ida e volta dos seis corpos v0.1B (26 medidas cada), três objetivos autorados e um negativo honesto; resultados em [docs/VALIDATION_v0.2A.md](docs/VALIDATION_v0.2A.md) e matemática em [docs/A2B_MATH.md](docs/A2B_MATH.md).
+
+Na v0.1B: seis humanos adultos contrastantes gerados com o Anny em CPU num único processo, com UVs exportadas, medidas B2A verificáveis, QC geométrico, de UV e anatômico, folhas de contato no Blender e golden hashes. Resultados e números medidos em [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md); a v0.1A continua reproduzível byte a byte ([docs/VALIDATION_v0.1A.md](docs/VALIDATION_v0.1A.md)).
 
 ![v0.1B collection](artifacts/v0.1B/collection_contact_sheet.png)
 
@@ -37,6 +39,18 @@ uv run agi-forge character batch specs/characters/v0.1B --out out/v01b --preview
 
 Cada personagem vai para `out/v01b/<id>/`; o resumo do lote fica em `out/v01b/batch.record.json`.
 
+Ajuste A2B a partir de objetivos antropométricos ([schema](schemas/anthropometry-goal-0.1.0.schema.json)); aceita arquivos ou diretórios:
+
+```powershell
+uv run agi-forge character fit specs/goals/v0.2A/authored --out out/v02a/authored
+```
+
+Cada objetivo grava `<id>.fit.json` (medidas pedidas e obtidas, convergência, identificabilidade e estados numérico, anatômico e de exportação, separados), a spec resolvida, o registro e o GLB, este só quando as medidas ficam dentro da tolerância e o QC geométrico e de GLB passa. Saída 0 quando todos ficam dentro da tolerância e 1 quando algum não fica. Folhas do Blender com a tabela de medidas:
+
+```powershell
+uv run python tools/blender/run_fit_inspection.py out/v02a/authored out/v02a-blender/authored
+```
+
 ```powershell
 uv run agi-forge character validate out/run1/cl-adult-neutral-0001.glb
 ```
@@ -63,7 +77,7 @@ Folha de contato da coleção, com enquadramento e luz idênticos (`--texture` u
 uv run python tools/blender/run_inspection.py --collection out/v01b out/v01b-blender
 ```
 
-Testes (≈50 s; incluem gerações reais com o Anny, os seis personagens e o validador Khronos se instalado):
+Testes (≈90 s; incluem gerações reais com o Anny, os seis personagens, ajustes A2B e o validador Khronos se instalado):
 
 ```powershell
 uv run pytest
@@ -82,6 +96,9 @@ A primeira execução constrói o cache do Anny (~60–80 s). Defina `AGI_FORGE_
 ## Documentação
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — módulos, fluxo, pontos de extensão.
+- [docs/VALIDATION_v0.2A.md](docs/VALIDATION_v0.2A.md) — A2B: ida e volta, autorados, negativo, orçamento, tolerâncias, Khronos, Blender.
+- [docs/A2B_MATH.md](docs/A2B_MATH.md) — formulação, método, multi-início, orçamento de avaliações, identificabilidade.
+- [docs/HANDOFF_v0.2A.md](docs/HANDOFF_v0.2A.md) — estado, como inspecionar, pendências.
 - [docs/VALIDATION_v0.1B.md](docs/VALIDATION_v0.1B.md) — parametrização, lote, B2A, UVs, QC visual e anatômico, licenças.
 - [docs/HANDOFF_v0.1B.md](docs/HANDOFF_v0.1B.md) — estado, como inspecionar, pendências e decisões.
 - [docs/BACKLOG_CHARACTER_LAB.md](docs/BACKLOG_CHARACTER_LAB.md) — problemas encontrados, classificados (sobreposição intencional × defeito × limitação), casos de regressão.

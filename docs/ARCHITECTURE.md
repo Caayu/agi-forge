@@ -1,4 +1,4 @@
-# Arquitetura — AGI Forge / Character Lab (v0.1B)
+# Arquitetura — AGI Forge / Character Lab (v0.2A)
 
 ## Fluxo
 
@@ -30,6 +30,24 @@ spec JSON (0.1.0 | 0.2.0) ──parse/validate──▶ CharacterSpec
 generate_batch(specs) = o mesmo `generate` em laço num único processo + batch.record.json
 ```
 
+### Ajuste A2B (v0.2A)
+
+```
+objetivo JSON (anthropometry-goal 0.1.0) ──parse/validate──▶ AnthropometryGoal
+        │  fixed (idade, sexo) · reference · free/locked · bounds · targets (valor, unidade, tol., peso)
+        ▼
+a2b.solve ── MeasurementEvaluator: backend.generate + anthropometry.measure_values
+        │      (modelo carregado uma vez, topologia em cache, sem exportação/QC; orçamento global)
+        │  least_squares trf + diferenças finitas 1e-3 + multi-início subbox_centres.v1
+        ▼
+fit.fit ── spec 0.2.0 resolvida (variação 0) ──▶ generate() (o mesmo caminho da v0.1B)
+        │  B2A final = medidas relatadas · QC anatômico consultivo · GLB só se os critérios de exportação valem
+        ▼
+<id>.fit.json + <id>.spec.json + <id>.record.json (+ <id>.glb)
+```
+
+Os estados numérico, anatômico, de exportação e de revisão artística são independentes. A matemática está em [A2B_MATH.md](A2B_MATH.md).
+
 ## Módulos (`src/agi_forge/`)
 
 | Módulo | Responsabilidade |
@@ -46,9 +64,12 @@ generate_batch(specs) = o mesmo `generate` em laço num único processo + batch.
 | `character_lab/qc.py` | Checks de integridade, escala, orientação, GLB e UV (identidade por solda, normais nas costuras, UVs por canto). |
 | `character_lab/generate.py` | Orquestração, registro 0.2.0, lote (`generate_batch`), comparação de reprodutibilidade. |
 | `character_lab/preview.py` | Render por software (matplotlib) lendo o GLB do disco. |
-| `cli.py` | `agi-forge character generate|batch|validate|preview|compare`. |
-| `tools/blender/` | Inspeção headless no Blender (fora do pacote): vistas de corpo e rosto, enquadramento fixo, folha de coleção. |
-| `tools/probes/` | Sondagens reproduzíveis: varredura de controles, close-ups de interseção, viabilidade de local changes. |
+| `character_lab/anthropometry_goal.py` | Objetivo antropométrico 0.1.0: parsing estrito, unidades, tolerâncias e pesos padrão, alvos quase duplicados. |
+| `character_lab/a2b.py` | Solver A2B `agi-forge.a2b.v1`: avaliador contado e memorizado, mínimos quadrados com limites, multi-início, identificabilidade local, estados. |
+| `character_lab/fit.py` | Ajuste ponta a ponta: spec resolvida, geração final, relatório `fit` e comparação canônica. |
+| `cli.py` | `agi-forge character generate|batch|validate|preview|compare|fit`. |
+| `tools/blender/` | Inspeção headless no Blender (fora do pacote): vistas de corpo e rosto, enquadramento fixo, folha de coleção; `run_fit_inspection.py` acrescenta a tabela de medidas pedidas e obtidas. |
+| `tools/probes/` | Sondagens reproduzíveis: varredura de controles, close-ups de interseção, viabilidade de local changes, fundamento do A2B (`a2b_foundation.py`). |
 
 ## Isolamento do backend
 
@@ -61,7 +82,7 @@ Nenhum deles existe ainda. Não há pacotes vazios.
 | Módulo previsto | Ponto de entrada provável |
 |---|---|
 | Population Model | Produz `Body` (e depois overrides locais) a partir de seed + parâmetros populacionais, usando `seeds.stream_rng`. Fica antes de `generate`. |
-| Anthropometry Engine | B2A existe (`anthropometry.py`). Falta A2B (otimização inversa, v0.2), landmarks de pele e pose de medição. |
+| Anthropometry Engine | B2A (`anthropometry.py`) e A2B (`a2b.py`, `fit.py`, v0.2A) existem. Faltam ajuste de idade e sexo, landmarks de pele, pose de medição e calibração contra antropometria de pessoas. |
 | Morphology Engine | Local changes / morphs autorais além dos fenótipos. Viabilidade avaliada em `artifacts/v0.1B/analysis/local_changes_feasibility.json`; não implementado. |
 | Geometry & Rig | UVs feitas (`static-uv-v1`). Faltam skin/joints (104 ossos não exportados) e LODs. |
 | Appearance Lab | Materiais/texturas sobre `TEXCOORD_0` (já exportado). Só existe a textura de diagnóstico. |
@@ -85,3 +106,5 @@ Um lote grava também `batch.record.json` (`agi-forge.character-lab.batch-record
 | B2A | — | `agi-forge.b2a.v1` |
 | Diagnóstico anatômico | — | `agi-forge.anatomy-diagnosis.r2` (r1 só em registros históricos) |
 | Stream de variação | — | `body.variation.uniform_jitter.v1` (derivação `agi-forge.seed-stream.v1`) |
+
+Novos na v0.2A (nenhum contrato anterior mudou): objetivo `agi-forge.character-lab.anthropometry-goal` 0.1.0, solver `agi-forge.a2b.v1`, multi-início `subbox_centres.v1` e o relatório `<id>.fit.json`. A spec resolvida de um ajuste é uma spec 0.2.0 comum, e o registro de geração continua 0.2.1.
