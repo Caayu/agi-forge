@@ -121,7 +121,9 @@ def test_locked_controls_and_the_fixed_block_never_move():
 
 # ----------------------------------------------------------------------------- limits and failures
 
-@pytest.mark.parametrize("limit", [1, 2, 7, 30])
+# cl-b05 unlimited (recorded): 1 start cost + 46 (initial solve) + 16 (screening) + 39 (2nd solve) + 1 final = 103.
+# 55 stops during the multi-start screening; 75 stops inside the second local solve (finite differences included).
+@pytest.mark.parametrize("limit", [1, 2, 7, 30, 55, 75])
 def test_never_exceeds_the_evaluation_limit(limit):
     spy = SpyBackend()
     goal, _ = roundtrip_goal("cl-b05-m79-short-slight", solver={"max_evaluations": limit})
@@ -131,6 +133,8 @@ def test_never_exceeds_the_evaluation_limit(limit):
     assert a2b.numeric_status(goal, result.measured, result.termination) == a2b.STATUS_LIMIT
     assert set(result.measured) == {t.name for t in goal.targets}  # a body is still reported, with its measurements
     assert result.local_identifiability is None or limit > 7
+    if limit == 75:
+        assert len(result.starts) >= 2 and result.starts[-1]["outcome"] == "evaluation_limit"
 
 
 def test_conflicting_near_duplicate_targets_are_reported_not_hidden(tmp_path):
