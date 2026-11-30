@@ -1,0 +1,51 @@
+{
+  "schema": "agi-forge.character-lab.anthropometry-goal",
+  "schema_version": "0.1.0",
+  "character_id": "cl-n01-f52-thigh-not-found",
+  "seed": "4300000000000000101",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "measurement_method": "agi-forge.b2a.v1",
+  "fixed": {
+    "age_years": 52.0,
+    "sex_morph": 1.0
+  },
+  "reference": {
+    "muscle": 0.5,
+    "weight": 0.5,
+    "height": 0.5,
+    "proportions": 0.5
+  },
+  "free_parameters": [
+    "muscle",
+    "weight",
+    "height",
+    "proportions"
+  ],
+  "targets": {
+    "stature": {
+      "value": 1620.0,
+      "unit": "mm"
+    },
+    "waist_circumference_tape": {
+      "value": 780.0,
+      "unit": "mm"
+    },
+    "hip_circumference_tape": {
+      "value": 1020.0,
+      "unit": "mm"
+    },
+    "thigh_left_circumference_tape": {
+      "value": 560.0,
+      "unit": "mm"
+    }
+  },
+  "export": {
+    "texcoords": true
+  },
+  "pose": "rest"
+}

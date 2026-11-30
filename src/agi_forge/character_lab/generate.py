@@ -65,10 +65,15 @@ def _seed_usage(spec: CharacterSpec, variation_report: dict | None) -> dict:
             "body_variation": {k: variation_report[k] for k in ("method", "amplitude", "effective_body")}}
 
 
-def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = False) -> dict:
+def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = False,
+             skip_glb: str | None = None) -> dict:
     """Generate one character. The backend keeps its loaded model between calls in
     the same process, so calling this repeatedly (see `generate_batch`) pays the
-    library import and model load only once."""
+    library import and model load only once.
+
+    `skip_glb` (a reason) stops after measurements, anatomical QC and geometry QC: the
+    record is written with `glb_skipped` and no GLB. Used by `fit` when a result does
+    not meet its export criteria."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
@@ -126,6 +131,12 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
         record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
         _write_record(out_dir, record)
         raise GenerationError("geometry QC failed; GLB not written", record)
+    if skip_glb is not None:
+        record["glb_skipped"] = skip_glb
+        timings["generate_total_in_process"] = time.perf_counter() - t_start
+        record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
+        _write_record(out_dir, record)
+        return record
 
     t0 = time.perf_counter()
     glb_path = out_dir / f"{spec.character_id}.glb"

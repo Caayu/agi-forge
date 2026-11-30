@@ -1,0 +1,139 @@
+{
+  "schema": "agi-forge.character-lab.anthropometry-goal",
+  "schema_version": "0.1.0",
+  "character_id": "cl-rt-b01-m22-lean-tall",
+  "seed": "4200000000000000001",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "measurement_method": "agi-forge.b2a.v1",
+  "fixed": {
+    "age_years": 22.0,
+    "sex_morph": 0.0
+  },
+  "reference": {
+    "muscle": 0.5,
+    "weight": 0.5,
+    "height": 0.5,
+    "proportions": 0.5
+  },
+  "free_parameters": [
+    "muscle",
+    "weight",
+    "height",
+    "proportions"
+  ],
+  "targets": {
+    "stature": {
+      "value": 1.844016,
+      "unit": "m"
+    },
+    "shoulder_joint_height": {
+      "value": 1.50206,
+      "unit": "m"
+    },
+    "hip_joint_height": {
+      "value": 0.959884,
+      "unit": "m"
+    },
+    "knee_joint_height": {
+      "value": 0.533737,
+      "unit": "m"
+    },
+    "shoulder_joint_breadth": {
+      "value": 0.347303,
+      "unit": "m"
+    },
+    "hip_joint_breadth": {
+      "value": 0.196622,
+      "unit": "m"
+    },
+    "upper_arm_length_left": {
+      "value": 0.293704,
+      "unit": "m"
+    },
+    "upper_arm_length_right": {
+      "value": 0.293704,
+      "unit": "m"
+    },
+    "forearm_length_left": {
+      "value": 0.270072,
+      "unit": "m"
+    },
+    "forearm_length_right": {
+      "value": 0.270072,
+      "unit": "m"
+    },
+    "thigh_length_left": {
+      "value": 0.431433,
+      "unit": "m"
+    },
+    "thigh_length_right": {
+      "value": 0.431433,
+      "unit": "m"
+    },
+    "shank_length_left": {
+      "value": 0.438501,
+      "unit": "m"
+    },
+    "shank_length_right": {
+      "value": 0.438501,
+      "unit": "m"
+    },
+    "waist_circumference_tape": {
+      "value": 0.837965,
+      "unit": "m"
+    },
+    "waist_circumference_contour": {
+      "value": 0.841247,
+      "unit": "m"
+    },
+    "waist_loop_length": {
+      "value": 0.859509,
+      "unit": "m"
+    },
+    "hip_circumference_tape": {
+      "value": 0.978419,
+      "unit": "m"
+    },
+    "hip_circumference_contour": {
+      "value": 1.013666,
+      "unit": "m"
+    },
+    "thigh_left_circumference_tape": {
+      "value": 0.50667,
+      "unit": "m"
+    },
+    "thigh_left_circumference_contour": {
+      "value": 0.506739,
+      "unit": "m"
+    },
+    "thigh_right_circumference_tape": {
+      "value": 0.50667,
+      "unit": "m"
+    },
+    "thigh_right_circumference_contour": {
+      "value": 0.506739,
+      "unit": "m"
+    },
+    "body_volume": {
+      "value": 0.072708,
+      "unit": "m^3"
+    },
+    "total_closed_volume": {
+      "value": 0.072775,
+      "unit": "m^3"
+    },
+    "body_surface_area": {
+      "value": 1.968738,
+      "unit": "m^2"
+    }
+  },
+  "export": {
+    "texcoords": true
+  },
+  "pose": "rest"
+}

@@ -2,6 +2,7 @@
 
   agi-forge character generate SPEC.json [--out DIR] [--preview] [--uv-checker]
   agi-forge character batch SPEC.json|DIR ... [--out DIR] [--preview]
+  agi-forge character fit GOAL.json|DIR ... [--out DIR] [--preview] [--export-outside-tolerance]
   agi-forge character validate FILE.glb
   agi-forge character preview FILE.glb [--png OUT.png]
   agi-forge character compare A.record.json B.record.json
@@ -105,6 +106,85 @@ def cmd_batch(args) -> int:
     return 0 if not batch["failures"] else 1
 
 
+def cmd_fit(args) -> int:
+    """Exit codes: 0 every goal within tolerance with its GLB written; 1 a fit ran but did not meet tolerance or
+    the export criteria; 2 invalid input (nothing is run)."""
+    from agi_forge.character_lab.anthropometry_goal import GoalError, load_goal
+    from agi_forge.character_lab.fit import fit
+
+    files = _collect_specs(args.goals)
+    goals = []
+    for f in files:
+        try:
+            goals.append(load_goal(f))
+        except (GoalError, OSError) as e:
+            print(f"status     invalid_input: {f}: {e}", file=sys.stderr)
+            return 2
+    if not goals:
+        print("status     invalid_input: no goal files given", file=sys.stderr)
+        return 2
+    ids = [g.character_id for g in goals]
+    if len(set(ids)) != len(ids):
+        print(f"status     invalid_input: duplicate character_id {sorted({i for i in ids if ids.count(i) > 1})}", file=sys.stderr)
+        return 2
+    single = len(files) == 1 and not Path(args.goals[0]).is_dir()
+    code = 0
+    for goal in goals:  # one process: the backend model is loaded once for all goals
+        if single:
+            out = Path(args.out) if args.out else Path("out") / goal.character_id
+        else:
+            out = (Path(args.out) if args.out else Path("out") / "fit") / goal.character_id
+        report = fit(goal, out, export_outside_tolerance=args.export_outside_tolerance)
+        code = max(code, _print_fit(report, out, args.preview))
+    return code
+
+
+def _print_fit(report: dict, out: Path, preview: bool) -> int:
+    cid = report["character_id"]
+    st, conv = report["status"], report["convergence"]
+    print(f"character  {report['character_id']}")
+    print(f"status     numeric {st['numeric']} | anatomy {st['anatomy']} | export {st['export']} | "
+          f"artistic review {st['artistic_review']}")
+    print(f"           {st['numeric_meaning']}")
+    print(f"solver     {st['termination']}: {st['termination_detail']}")
+    print(f"           {conv['evaluations']} evaluations (limit {conv['max_evaluations']}), start {conv['chosen_start']}, "
+          f"{report['timings_s']['solve_total']:.2f} s, {report['timings_s']['evaluation_mean_after_first'] * 1000:.1f} ms per evaluation")
+    fixed, locked = report["parameters"]["fixed"], report["parameters"]["locked"]
+    print(f"fixed      age_years {fixed['age_years']:g}, sex_morph {fixed['sex_morph']:g}"
+          + "".join(f", {k} {v:g} (locked)" for k, v in locked.items()))
+    print("fitted     " + ", ".join(f"{k} {v:.6f}" for k, v in report["parameters"]["fitted"].items()))
+    print(f"{'measurement':36s} {'requested':>11s} {'achieved':>11s} {'error':>10s} {'rel':>8s} {'tol':>8s}  unit  ok")
+    for r in report["measurements"]:
+        if r["achieved"] is None:
+            print(f"{r['name']:36s} {r['requested']:11.4f} {'unavailable':>11s} {'-':>10s} {'-':>8s} {r['tolerance']:8.4f}  {r['unit']:4s}  NO")
+        else:
+            print(f"{r['name']:36s} {r['requested']:11.4f} {r['achieved']:11.4f} {r['error']:+10.4f} "
+                  f"{r['relative_error'] * 100:7.3f}% {r['tolerance']:8.4f}  {r['unit']:4s}  {'yes' if r['within_tolerance'] else 'NO'}")
+    an = report["anatomy"]
+    print(f"anatomy    {an['status']} (advisory; not an artistic approval)")
+    for c in an["geometry_qc_failed"]:
+        print(f"  [FAIL] {c['name']}: {c['value']} (expected {c['expected']})")
+    for fnd in an["findings"]:
+        print(f"  {fnd['classification']:26s} {fnd['area']} ({fnd['triangle_pairs']} triangle pairs, {fnd['backlog']})")
+    for hint in report["diagnostics"]:
+        print(f"note       {hint}")
+    ex = report["export"]
+    if ex["glb_written"]:
+        print(f"glb        {out / ex['glb']['file']} ({ex['glb']['bytes']} bytes, sha256 {ex['glb']['sha256']})")
+        if preview:
+            from agi_forge.character_lab.preview import render_glb
+
+            png = render_glb(out / ex["glb"]["file"], out / f"{cid}.preview.png",
+                             title=f"{cid} - fitted from measurements, software preview")
+            print(f"preview    {png}")
+    else:
+        print(f"glb        not written: {ex['reason']}")
+    print(f"spec       {out / report['resolved_spec_file']}")
+    print(f"report     {out / (cid + '.fit.json')}", flush=True)
+    print()
+    return 0 if st["numeric"] == "within_tolerance" and ex["glb_written"] else 1
+
+
 def cmd_validate(args) -> int:
     from agi_forge.character_lab import qc
     from agi_forge.character_lab.mesh import HumanMesh
@@ -152,6 +232,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--uv-checker", action="store_true",
                    help="also write <id>.uv-checker.glb with a diagnostic checker texture (needs export.texcoords)")
     p.set_defaults(func=cmd_batch)
+
+    p = ch.add_parser("fit", help="fit body controls to requested measurements (A2B) and generate the character")
+    p.add_argument("goals", nargs="+", help="anthropometry goal JSON files and/or directories of *.json goals "
+                                              "(schema agi-forge.character-lab.anthropometry-goal)")
+    p.add_argument("--out", help="output directory for one goal file (default: out/<character_id>); with several goals "
+                                 "or a directory, the root that gets one subdirectory per character (default: out/fit)")
+    p.add_argument("--preview", action="store_true", help="also render a PNG preview of the exported GLB")
+    p.add_argument("--export-outside-tolerance", action="store_true",
+                   help="write the GLB even when the measurements are not within tolerance (the report still says so)")
+    p.set_defaults(func=cmd_fit)
 
     p = ch.add_parser("validate", help="validate a GLB file")
     p.add_argument("glb")

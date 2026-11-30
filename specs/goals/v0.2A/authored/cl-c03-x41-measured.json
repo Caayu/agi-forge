@@ -1,0 +1,46 @@
+{
+  "schema": "agi-forge.character-lab.anthropometry-goal",
+  "schema_version": "0.1.0",
+  "character_id": "cl-c03-x41-measured",
+  "seed": "4300000000000000003",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "measurement_method": "agi-forge.b2a.v1",
+  "fixed": {
+    "age_years": 41.0,
+    "sex_morph": 0.5
+  },
+  "reference": {
+    "muscle": 0.5,
+    "weight": 0.5,
+    "height": 0.5,
+    "proportions": 0.5
+  },
+  "free_parameters": [
+    "muscle",
+    "weight",
+    "height"
+  ],
+  "targets": {
+    "stature": {
+      "value": 1.7,
+      "unit": "m"
+    },
+    "body_volume": {
+      "value": 66.0,
+      "unit": "L"
+    },
+    "waist_circumference_tape": {
+      "value": 0.82,
+      "unit": "m"
+    }
+  },
+  "export": {
+    "texcoords": true
+  },
+  "pose": "rest"
+}

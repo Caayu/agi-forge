@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agi-forge.character-lab.anthropometry-goal/0.1.0",
+  "title": "AGI Forge Character Lab — anthropometry goal v0.1.0 (A2B)",
+  "description": "Requested B2A measurements (method agi-forge.b2a.v1, rest A-pose model geometry) and what the A2B solver may change to reach them. The loader also enforces: seed range, initial values inside their bounds, bounds at least 0.01 wide, bounds/initial keyed by free parameters only, and per-measurement units of the right dimension.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "character_id",
+    "seed",
+    "backend",
+    "measurement_method",
+    "fixed",
+    "reference",
+    "free_parameters",
+    "targets",
+    "export",
+    "pose"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agi-forge.character-lab.anthropometry-goal"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "character_id": {
+      "description": "Identifier of the character the fit produces.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "seed": {
+      "description": "uint64 as canonical decimal STRING, copied to the resolved character spec. The fit consumes no random stream.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "rig",
+        "topology"
+      ],
+      "properties": {
+        "name": {
+          "const": "anny"
+        },
+        "version": {
+          "type": "string"
+        },
+        "rig": {
+          "enum": [
+            "anny"
+          ]
+        },
+        "topology": {
+          "enum": [
+            "anny"
+          ]
+        }
+      }
+    },
+    "measurement_method": {
+      "description": "The B2A operator that defines every target.",
+      "const": "agi-forge.b2a.v1"
+    },
+    "fixed": {
+      "description": "Never changed by the solver in this version.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "age_years",
+        "sex_morph"
+      ],
+      "properties": {
+        "age_years": {
+          "type": "number",
+          "minimum": 18,
+          "maximum": 90
+        },
+        "sex_morph": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "reference": {
+      "description": "Reference configuration of the normalized controls: centre of the regularization, default start, and the exact value of every locked control.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "muscle",
+        "weight",
+        "height",
+        "proportions"
+      ],
+      "properties": {
+        "muscle": {
+          "$ref": "#/$defs/unit_interval"
+        },
+        "weight": {
+          "$ref": "#/$defs/unit_interval"
+        },
+        "height": {
+          "$ref": "#/$defs/unit_interval"
+        },
+        "proportions": {
+          "$ref": "#/$defs/unit_interval"
+        }
+      }
+    },
+    "free_parameters": {
+      "description": "Controls the solver may change. Every other control is locked at its reference value.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "muscle",
+          "weight",
+          "height",
+          "proportions"
+        ]
+      }
+    },
+    "bounds": {
+      "description": "Optional [min, max] per free parameter (default [0, 1]).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "muscle": {
+          "$ref": "#/$defs/bounds"
+        },
+        "weight": {
+          "$ref": "#/$defs/bounds"
+        },
+        "height": {
+          "$ref": "#/$defs/bounds"
+        },
+        "proportions": {
+          "$ref": "#/$defs/bounds"
+        }
+      }
+    },
+    "initial": {
+      "description": "Optional start value per free parameter (default: the reference value).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "muscle": {
+          "$ref": "#/$defs/unit_interval"
+        },
+        "weight": {
+          "$ref": "#/$defs/unit_interval"
+        },
+        "height": {
+          "$ref": "#/$defs/unit_interval"
+        },
+        "proportions": {
+          "$ref": "#/$defs/unit_interval"
+        }
+      }
+    },
+    "targets": {
+      "description": "Requested measurements, at least one. Lengths accept m, cm, mm; volumes m^3, L, cm^3; areas m^2, cm^2.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "stature": {
+          "$ref": "#/$defs/length_target"
+        },
+        "shoulder_joint_height": {
+          "$ref": "#/$defs/length_target"
+        },
+        "hip_joint_height": {
+          "$ref": "#/$defs/length_target"
+        },
+        "knee_joint_height": {
+          "$ref": "#/$defs/length_target"
+        },
+        "shoulder_joint_breadth": {
+          "$ref": "#/$defs/length_target"
+        },
+        "hip_joint_breadth": {
+          "$ref": "#/$defs/length_target"
+        },
+        "upper_arm_length_left": {
+          "$ref": "#/$defs/length_target"
+        },
+        "upper_arm_length_right": {
+          "$ref": "#/$defs/length_target"
+        },
+        "forearm_length_left": {
+          "$ref": "#/$defs/length_target"
+        },
+        "forearm_length_right": {
+          "$ref": "#/$defs/length_target"
+        },
+        "thigh_length_left": {
+          "$ref": "#/$defs/length_target"
+        },
+        "thigh_length_right": {
+          "$ref": "#/$defs/length_target"
+        },
+        "shank_length_left": {
+          "$ref": "#/$defs/length_target"
+        },
+        "shank_length_right": {
+          "$ref": "#/$defs/length_target"
+        },
+        "waist_circumference_tape": {
+          "$ref": "#/$defs/length_target"
+        },
+        "waist_circumference_contour": {
+          "$ref": "#/$defs/length_target"
+        },
+        "waist_loop_length": {
+          "$ref": "#/$defs/length_target"
+        },
+        "hip_circumference_tape": {
+          "$ref": "#/$defs/length_target"
+        },
+        "hip_circumference_contour": {
+          "$ref": "#/$defs/length_target"
+        },
+        "thigh_left_circumference_tape": {
+          "$ref": "#/$defs/length_target"
+        },
+        "thigh_left_circumference_contour": {
+          "$ref": "#/$defs/length_target"
+        },
+        "thigh_right_circumference_tape": {
+          "$ref": "#/$defs/length_target"
+        },
+        "thigh_right_circumference_contour": {
+          "$ref": "#/$defs/length_target"
+        },
+        "body_volume": {
+          "$ref": "#/$defs/volume_target"
+        },
+        "total_closed_volume": {
+          "$ref": "#/$defs/volume_target"
+        },
+        "body_surface_area": {
+          "$ref": "#/$defs/area_target"
+        }
+      }
+    },
+    "regularization": {
+      "description": "Weight of the pull toward the reference, per unit of control, in the same dimensionless units as the residuals (one unit = one tolerance). Default 0.05. 0 disables it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weight"
+      ],
+      "properties": {
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_evaluations": {
+          "description": "Upper limit of real geometry evaluations for the whole fit, all starts included. Default 1200.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "multistart": {
+          "description": "Deterministic extra starts tried when the first local solve misses the tolerances. Default subbox_centres.v1.",
+          "enum": [
+            "subbox_centres.v1",
+            "none"
+          ]
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "texcoords"
+      ],
+      "properties": {
+        "texcoords": {
+          "type": "boolean"
+        }
+      }
+    },
+    "pose": {
+      "const": "rest"
+    }
+  },
+  "$defs": {
+    "unit_interval": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "bounds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/unit_interval"
+      }
+    },
+    "length_target": {
+      "$ref": "#/$defs/target",
+      "properties": {
+        "unit": {
+          "enum": [
+            "m",
+            "cm",
+            "mm"
+          ]
+        }
+      }
+    },
+    "volume_target": {
+      "$ref": "#/$defs/target",
+      "properties": {
+        "unit": {
+          "enum": [
+            "m^3",
+            "L",
+            "cm^3"
+          ]
+        }
+      }
+    },
+    "area_target": {
+      "$ref": "#/$defs/target",
+      "properties": {
+        "unit": {
+          "enum": [
+            "m^2",
+            "cm^2"
+          ]
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "propertyNames": {
+        "enum": [
+          "value",
+          "unit",
+          "tolerance",
+          "weight"
+        ]
+      },
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "In the same unit as value. Default: the per-measurement default of the engine.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "weight": {
+          "description": "Multiplies this target's residual. Does not change what counts as within tolerance. Default 1.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
+      }
+    }
+  }
+}

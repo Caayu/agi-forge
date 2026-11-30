@@ -203,13 +203,26 @@ def parse_spec(data: dict) -> CharacterSpec:
 
 
 def load_spec(path: str | Path) -> CharacterSpec:
+    return parse_spec(load_json_strict(path))
+
+
+def load_json_strict(path: str | Path, *, reject_duplicate_keys: bool = False) -> object:
+    """Read a JSON contract file: NaN/Infinity constants are refused, optionally duplicate keys too."""
+    hook = _reject_duplicates if reject_duplicate_keys else None
     with open(path, encoding="utf-8") as f:
         try:
-            data = json.load(f, parse_constant=_reject_constant)
+            return json.load(f, parse_constant=_reject_constant, object_pairs_hook=hook)
         except json.JSONDecodeError as e:
             raise SpecError(f"{path}: invalid JSON: {e}") from None
-    return parse_spec(data)
 
 
 def _reject_constant(name: str):
     raise SpecError(f"non-finite JSON constant {name} is not allowed")
+
+
+def _reject_duplicates(pairs: list) -> dict:
+    keys = [k for k, _ in pairs]
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup:
+        raise SpecError(f"duplicate JSON keys {dup}")
+    return dict(pairs)
