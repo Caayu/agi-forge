@@ -212,7 +212,7 @@ def render_views(out_dir, views, engine=False, samples=96):
     eye = Vector(to_bl(np.array(lm['origin'])))
     head = eye + Vector((0, -0.01, 0.01))
     for v in views:
-        name, kind, light, az, el, dist, lens, res = v
+        name, kind, light, az, el, dist, lens, res = v[:8]
         if engine:
             light = 'engine'
         tgt = head if kind == 'face' else (Vector((0, 0, 0.95)) if kind == 'body' else Vector(v[8]) if len(v) > 8 else head)

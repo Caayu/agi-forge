@@ -98,12 +98,21 @@ Cópia: `git clone` local de `ag-engine` em `C:\Users\kaio-\workspace\agi-engine
 
 - `agi_motion_character_tests --character …\npc-01-ulfar-engine.glb`: **all passed** (o relatório imprime `npc-01-ulfar-engine.glb: 53 joints, 141324 vertices` — exercita o GLB do NPC-01, não o villager). Andaduras medidas no Ulfar: caminhada 1,11 m/s (passada 1,47 m), trote 6,14 m/s, sprint 9,26 m/s; frente concordante (0,99–1,00); pior deslize mediano/velocidade 0,046; passo máximo de junta 0,30 m/quadro (sprint sozinho 0,24); 0 alocações em 200 updates.
 - `agi_village --character …` com o roteiro `locomocao.txt` do M5, 480 quadros, 1280×720: `VILLAGE SMOKE OK`; carga **514–848 ms** (quatro execuções); **CPU 145 MB, GPU 140 MB compartilhados + 6,7 MB por personagem** (o villager: 24 MB / 23 MB + 1,4 MB). O jogador e a vitrine (quatro habitantes) usam o Ulfar.
+- `agi_motion_skinning_bench --character … --frames 300 --counts 1,8,32` (uma execução, CPU ociosa; indicativo, não baseline), caminho **GPU**, mediana µs por quadro:
+
+  | personagens | skinning GPU | passe de sombra | passe de cor | `renderScene` CPU | animação CPU |
+  |--:|--:|--:|--:|--:|--:|
+  | 1 Ulfar / villager | 18,8 / 6,3 | 53,9 / 25,6 | 63,7 / 20,7 | 19,6 / 12,3 | 27 / 28 |
+  | 8 | 144 / 27,5 | 231 / 111 | 295 / 133 | 134 / 54 | 239 / 181 |
+  | 32 | 523 / 104 | 875 / 414 | 961 / 439 | 559 / 331 | 1 112 / 1 263 |
+
+  0 alocações por quadro no caminho GPU. **Caminho CPU (`--cpu-skinning`)**: 6,8 MB de upload por Ulfar por quadro; com 32 personagens a `FrameUploadArena` de 64 MB **estoura** (erros no log, quadros incompletos). Saídas brutas: `engine/bench_ulfar.txt`, `engine/bench_villager.txt`.
 - Evidências: `out/npc01/ulfar/engine/` (quadros 60/110/230/345/400/440, recorte do quadro 345, folha, `ulfar_agi_village_locomocao_1280x720.mp4`, logs).
 - O que a engine mostra hoje: só cor base, recorte alfa fixo em 0,5, sem normal map nem rugosidade. As renderizações do Blender **não** representam o jogo; `renders/engine_approx/` é uma aproximação (cor base + sol + ambiente) e as capturas reais estão em `engine/`.
 
 ## 8. Limitações e pendências
 
-1. **Custo**: 141 k vértices (cabelo e barba ≈ 80 k) e 25 submalhas — ~4,6× o villager. Aceitável para um herói; inviável para população sem LOD de cards. Tempo de skinning do Ulfar ainda não medido com `agi_motion_skinning_bench --character` (bench compilado na cópia isolada).
+1. **Custo**: 141 k vértices (cabelo e barba ≈ 80 k) e 25 submalhas — ~4,6× o villager. Aceitável para um herói; inviável para população sem LOD de cards. No bench (§7) o custo de GPU é 3–5× o do villager e o caminho de skinning na CPU estoura a arena de upload com 32 Ulfars.
 2. **Roupa animada sem simulação**: saia/avental/cinto atravessados pelas coxas em trote, corrida, rolamento e ataque (§6); pé roçando a ponta da bota em passadas fortes. Caminhos: pesos por cluster + correção de pose, ou bake de simulação; remover a pele oculta dentro das botas.
 3. **Cabelo na engine**: recorte alfa binário deixa o cabelo "listrado" de perto; sem ordenação nem alpha-to-coverage. Atlas da engine já compensa o limiar 0,5.
 4. **Rosto**: sem rig facial (piscar, fala, expressões — v0.6, CL-B06); boca fechada sem dentes (o Anny não tem dentes); íris sem paralaxe/córnea na engine.

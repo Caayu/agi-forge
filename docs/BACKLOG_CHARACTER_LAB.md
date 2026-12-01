@@ -98,7 +98,7 @@ Detalhes e números: [NPC-01_ULFAR](NPC-01_ULFAR.md).
 |---|---|---|---|
 | NPC01-B01 | Saia, avental e cinto atravessados pelas coxas em trote, corrida, rolamento e ataque (11–23 % dos vértices > 3 mm) | Limitação (roupa sem simulação) | Aberto: pesos por cluster/correção de pose ou bake de simulação |
 | NPC01-B02 | Barba entra no pescoço/peito com a cabeça muito baixa (rolamento 22 %, ataque 19 %) | Limitação de pesos | Aberto |
-| NPC01-B03 | Custo: 142 k vértices (cabelo+barba ≈ 80 k), 25 submalhas, 140 MB de GPU compartilhados | Desempenho | Aberto: medir no bench; LOD de cards antes de qualquer população |
+| NPC01-B03 | Custo: 141 k vértices (cabelo+barba ≈ 80 k), 25 submalhas, 140 MB de GPU compartilhados; GPU 3–5× o villager no bench; caminho CPU estoura a arena de upload de 64 MB com 32 personagens | Desempenho | Aberto: LOD de cards e menos submalhas antes de qualquer população |
 | NPC01-B04 | Cabelo listrado na engine (recorte alfa binário a 0,5, sem alpha-to-coverage) | Limitação do renderer | Registrado; sem mudança na engine |
 | NPC01-B05 | Pé roça a ponta da bota em passadas fortes | Defeito de deformação menor | Aberto: remover a pele oculta nas botas ou folga maior na biqueira |
 | NPC01-B06 | 6 dobras novas da ancestralidade experimental (orelhas, asas nasais), pálpebra/globo +0,73 mm no corpo | Defeito geométrico (consultivo) | Registrado; o olho autoral elimina o contato com a pálpebra |
