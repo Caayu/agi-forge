@@ -253,7 +253,7 @@ def cmd_migrate(args) -> int:
 
 
 # ------------------------------------------------------------------------------------ character pipeline
-def _pipeline_builder(args, log_fn=print):
+def _pipeline_builder(args, log_fn=None):
     from agi_forge.character_lab.pipeline.build_spec import from_specs, load_build
     from agi_forge.character_lab.pipeline.graph import Environment
     from agi_forge.character_lab.pipeline.profiles import get_profile
@@ -273,6 +273,7 @@ def _pipeline_builder(args, log_fn=print):
     if args.workers:
         env.workers = args.workers
     force = tuple(x for f in (args.force or []) for x in f.split(",") if x)
+    log_fn = log_fn or (lambda line: print(line, flush=True))  # flushed: progress visible when redirected
     return Builder(build, profile, out, Store(cache, verify=args.verify), env, force=force, render=args.render,
                    until=args.until, log_fn=log_fn)
 

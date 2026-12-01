@@ -1,0 +1,71 @@
+{
+ "a": "C:/Users/kaio-/workspace/agi-forge-references/npc-01-ulfar-approved-94502a9/glb/npc-01-ulfar-engine.glb",
+ "b": "out/bench/ulfar-final/glb/npc-01-ulfar-engine.glb",
+ "clips": {
+  "rest": {
+   "frames": 1,
+   "max_displacement_m": 1.395149255717043e-07,
+   "by_mesh_m": {
+    "shirt": 1.395149255717043e-07,
+    "trousers": 7.358547456667221e-08
+   }
+  },
+  "Idle_Loop": {
+   "frames": 76,
+   "max_displacement_m": 1.3820314457080987e-07,
+   "by_mesh_m": {
+    "shirt": 1.3820314457080987e-07,
+    "trousers": 7.545023122019569e-08
+   }
+  },
+  "Walk_Loop": {
+   "frames": 41,
+   "max_displacement_m": 1.4179707807165748e-07,
+   "by_mesh_m": {
+    "shirt": 1.4179707807165748e-07,
+    "trousers": 7.856892825811798e-08
+   }
+  },
+  "Jog_Fwd_Loop": {
+   "frames": 29,
+   "max_displacement_m": 1.3475351548763166e-07,
+   "by_mesh_m": {
+    "shirt": 1.3475351548763166e-07,
+    "trousers": 8.015702380327669e-08
+   }
+  },
+  "Sprint_Loop": {
+   "frames": 21,
+   "max_displacement_m": 1.2853725358930173e-07,
+   "by_mesh_m": {
+    "shirt": 1.2853725358930173e-07,
+    "trousers": 7.894720025950093e-08
+   }
+  },
+  "Roll": {
+   "frames": 45,
+   "max_displacement_m": 1.3539878124523494e-07,
+   "by_mesh_m": {
+    "shirt": 1.3539878124523494e-07,
+    "trousers": 9.809733120753229e-08
+   }
+  },
+  "Sword_Attack": {
+   "frames": 47,
+   "max_displacement_m": 1.329661105473474e-07,
+   "by_mesh_m": {
+    "shirt": 1.329661105473474e-07,
+    "trousers": 7.018520761110887e-08
+   }
+  },
+  "Spell_Simple_Shoot": {
+   "frames": 16,
+   "max_displacement_m": 1.389777232727805e-07,
+   "by_mesh_m": {
+    "shirt": 1.389777232727805e-07,
+    "trousers": 7.55192116553096e-08
+   }
+  }
+ },
+ "max_displacement_m": 1.4179707807165748e-07
+}

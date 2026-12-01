@@ -24,6 +24,8 @@ Estado: **entregue para avaliação do responsável**. O Ulfar é gerado por um 
   | QC de poses (10 quadros por clipe) | **igual à tabela do NPC-01 §6** (Idle barba 7,9 %, Walk avental 6,1 %, Jog saia 11,9 %, Sprint cinto 14,9 %, Roll cinto 23,1 %, Sword barba 18,8 %) |
   | Bind pose reconstruída | 4,0e-7 m (igual) |
 
+  **Renders e animação** (pedido de revisão do responsável): 9 vistas finais (40 amostras, mesmas câmeras dos renders aprovados) do Ulfar reconstruído diferem do aprovado em 0,005–0,011 % dos pixels, no máximo 1 nível em 255 ([`render-compare-final.json`](../artifacts/npc-01c/render-compare-final.json), `tools/pipeline/render_compare.py`); renderizar de novo o bundle **aprovado** dá a mesma ordem (0,008 %, 1 nível): é ruído do Cycles/denoiser entre execuções, e os renders em repouso não usam pesos de skin. Skinning dos dois GLBs engine em todos os 276 quadros dos 7 clipes: deslocamento máximo **0,14 µm**, só camisa e calça ([`pose-diff-engine.json`](../artifacts/npc-01c/pose-diff-engine.json), `tools/pipeline/pose_diff.py`).
+
   Conclusão: anatomia, aparência, cabelo, barba, roupas e identidade preservados. A única mudança efetiva é numérica (1 ulp em 118 vértices), consequência da remoção da mutação in-place dos pesos, e está **submetida à sua avaliação**. Os bytes aprovados continuam na cópia preservada; se você preferir mantê-los como saída do pipeline, a dupla normalização pode virar uma opção explícita do preset (não implementada).
 
 ## 2. Arquitetura
