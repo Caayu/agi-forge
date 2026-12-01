@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from agi_forge.character_lab import anatomy_qc, anthropometry, correctives, morphology, qc
+from agi_forge.character_lab import anatomy_qc, anthropometry, correctives, morphology, morphology_qc, qc
 from agi_forge.character_lab.backends import get_backend, get_morphology_adapter
 from agi_forge.character_lab.export_glb import (
     EXPORT_PROFILE_STATIC,
@@ -152,7 +152,7 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
     timings["anthropometry"] = time.perf_counter() - t0
     t0 = time.perf_counter()
     anatomy = anatomy_qc.analyze(mesh, result.landmarks)
-    anatomy.pop("_pairs")
+    final_pairs = anatomy.pop("_pairs")
     record["anatomy_qc"] = anatomy
     timings["anatomy_qc"] = time.perf_counter() - t0
     geo_checks = qc.geometry_checks(mesh)
@@ -167,7 +167,9 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
             _write_record(out_dir, record)
             raise GenerationError(f"corrective verification failed ({status}); GLB not written", record)
     if result.morphology is not None:
-        integ = result.morphology["integrity"]
+        t0 = time.perf_counter()
+        integ = morphology_qc.finish(result, final_pairs=final_pairs)
+        timings["morphology_qc"] = time.perf_counter() - t0
         record["qc"]["morphology"] = [{
             "name": "morphology_integrity", "ok": integ["ok"],
             "value": {k: integ[k] for k in ("new_pairs_skin_or_other", "eyelid_depth_increase_mm", "new_folds",

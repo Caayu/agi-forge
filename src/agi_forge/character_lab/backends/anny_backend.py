@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from agi_forge.character_lab import correctives, morphology_qc
+from agi_forge.character_lab import correctives
 from agi_forge.character_lab.backends import BackendResult
 from agi_forge.character_lab.mesh import HumanMesh
 from agi_forge.character_lab.spec import BackendRef, Body
@@ -412,14 +412,16 @@ class AnnyBackend:
             pos = outcome.positions
             timings.update(outcome.timings_s)
             corrective_report = {**outcome.report, "gate_models": {k: list(v) for k, v in CORRECTIVE_GATE_MODELS.items()}}
+        morph_state = None
         if morph_report is not None:
-            t0 = time.perf_counter()
+            # The integrity check itself runs in generate() (morphology_qc.finish), where the final-mesh pairs of
+            # the advisory anatomy QC are reused; other callers call morphology_qc.finish(result) directly.
             eyes = sup["eyeballs"]
             allv = np.concatenate(list(eyes.values()))
             near = {s: np.flatnonzero(np.linalg.norm(macro - macro[eb].mean(0), axis=1) < 0.03) for s, eb in eyes.items()}
             near = {s: v[~np.isin(v, allv)] for s, v in near.items()}
-            morph_report["integrity"] = morphology_qc.check(macro, pos, static["indices"], eyes, near, morphed=morphed)
-            timings["morphology_qc"] = time.perf_counter() - t0
+            morph_state = {"macro": macro, "morphed": morphed, "final": pos, "faces": static["indices"],
+                           "eyeballs": eyes, "skin_near": near}
 
         mesh = HumanMesh(
             positions=pos.astype(np.float32),
@@ -478,4 +480,5 @@ class AnnyBackend:
         if morph_report is not None:
             resolved["morphology_target_coefficients"] = morphology["coefficients"]
         return BackendResult(mesh=mesh, resolved_parameters=resolved, environment=env, timings_s=timings,
-                             landmarks=landmarks, correctives=corrective_report, morphology=morph_report)
+                             landmarks=landmarks, correctives=corrective_report, morphology=morph_report,
+                             morphology_state=morph_state)

@@ -9,7 +9,7 @@ parameters it used.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from agi_forge.character_lab.mesh import HumanMesh
@@ -28,6 +28,8 @@ class BackendResult:
     correctives: dict | None = None
     # Morphology realization report (scale factors, integrity) when a non-neutral morphology was applied.
     morphology: dict | None = None
+    # Arrays for the morphology integrity check (morphology_qc.finish); not serialized.
+    morphology_state: dict | None = field(default=None, repr=False, compare=False)
 
 
 class BodyBackend(Protocol):

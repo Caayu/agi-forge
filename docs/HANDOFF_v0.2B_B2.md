@@ -38,7 +38,7 @@ A métrica geométrica (média de 3,4–3,7 mm no mesmo corpo, mínimo de 1,0–
 
 ## Regressões e pendências
 
-- **Performance**: com morfologia, a geração fica em **1,88–2,15×** a v0.2A, acima da meta de 1,5×. A causa é o QC de integridade (1,1–1,4 s). Correção identificada, não implementada: reaproveitar os pares do `anatomy_qc` da malha final.
+- **Performance (corrigida)**: a primeira medição deu 1,88–2,15× a v0.2A por causa do QC de integridade. Com o reaproveitamento dos pares do `anatomy_qc` (resultado idêntico em 21/21 casos), a geração com morfologia fica em **1,23–1,35×** (meta ≤ 1,5×); a integridade custa 0,06–0,07 s.
 - Os 14 controles recusados viram candidatos no backlog. A cobertura dos corpos de teste é amostral, e a verificação em execução é a garantia final (recusou 2 rostos e 3 pessoas na primeira coleção, que foram reautorados).
 - A reserva dos dedos da B1 comprime triângulos a 22–24% da área nos corpos em que atua (registrado; a qualidade da morfologia é julgada antes dos corretivos).
 

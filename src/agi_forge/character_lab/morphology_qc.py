@@ -11,6 +11,10 @@ New pairs are judged on the FINAL mesh (a pair the morphology creates and a corr
 mesh quality (folds, needles, area) is judged on the morphology alone (before the correctives), because the
 correctives have their own verification (B1) and their reserve may compress triangles locally.
 A failure means the asset is not published (the record keeps the diagnosis).
+
+Cost: generate() already runs the full-mesh detector on the final mesh (anatomy_qc, advisory). Its pairs are
+passed in (`final_pairs`): a pair can only be new if it involves a moved triangle, and only those are
+re-tested exactly on the base positions. Same result as `new_pairs_near`, without a second detection.
 """
 
 from __future__ import annotations
@@ -18,7 +22,7 @@ from __future__ import annotations
 import numpy as np
 
 from agi_forge.character_lab import anatomy_qc
-from agi_forge.character_lab.correctives import new_pairs_near
+from agi_forge.character_lab.correctives import new_pairs_near, pairs_intersect
 
 METHOD = "agi-forge.morphology-integrity.v1"
 EYELID_DEPTH_INCREASE_MM = 0.3
@@ -36,11 +40,24 @@ def eyelid_depths(pos: np.ndarray, eyeballs: dict[str, np.ndarray], skin_near: d
     return out
 
 
+def new_pairs_from(final_pairs: np.ndarray, base: np.ndarray, faces: np.ndarray, moved: np.ndarray) -> np.ndarray:
+    """New pairs given ALL intersecting pairs of the final mesh (same float32 positions as the detector)."""
+    if len(final_pairs) == 0 or not moved.any():
+        return np.zeros((0, 2), dtype=np.int64)
+    touched = moved[faces].any(1)
+    cand = np.asarray(final_pairs, dtype=np.int64)
+    cand = cand[touched[cand[:, 0]] | touched[cand[:, 1]]]
+    new = cand[~pairs_intersect(base, faces, cand)]
+    return np.unique(np.sort(new, axis=1), axis=0).reshape(-1, 2) if len(new) else np.zeros((0, 2), dtype=np.int64)
+
+
 def check(base: np.ndarray, final: np.ndarray, faces: np.ndarray, eyeballs: dict[str, np.ndarray],
-          skin_near: dict[str, np.ndarray], morphed: np.ndarray | None = None) -> dict:
+          skin_near: dict[str, np.ndarray], morphed: np.ndarray | None = None,
+          final_pairs: np.ndarray | None = None) -> dict:
     faces = np.asarray(faces, dtype=np.int64)
     moved = np.linalg.norm(final - base, axis=1) > 0
-    new = new_pairs_near(base, final, faces, moved)
+    new = (new_pairs_near(base, final, faces, moved) if final_pairs is None
+           else new_pairs_from(final_pairs, base, faces, moved))
     eye_v = np.zeros(len(base), bool)
     for eb in eyeballs.values():
         eye_v[eb] = True
@@ -74,3 +91,13 @@ def check(base: np.ndarray, final: np.ndarray, faces: np.ndarray, eyeballs: dict
     out["ok"] = (out["new_pairs_skin_or_other"] == 0 and depth_inc <= EYELID_DEPTH_INCREASE_MM and new_folds == 0
                  and new_needles == 0 and AREA_RATIO[0] <= rmin and rmax <= AREA_RATIO[1])
     return out
+
+
+def finish(result, final_pairs: np.ndarray | None = None) -> dict:
+    """Complete the morphology report of a BackendResult (`result.morphology_state` holds the arrays).
+    Pass the final-mesh pairs when they are already known (generate: anatomy_qc)."""
+    st = result.morphology_state
+    integ = check(st["macro"], st["final"], st["faces"], st["eyeballs"], st["skin_near"], morphed=st["morphed"],
+                  final_pairs=final_pairs)
+    result.morphology["integrity"] = integ
+    return integ

@@ -29,6 +29,7 @@ sys.path.insert(0, str(HERE.parent / "probes"))
 import morph_probe_lib as L  # noqa: E402
 import samples as S  # noqa: E402
 
+from agi_forge.character_lab import morphology_qc  # noqa: E402
 from agi_forge.character_lab.backends import anny_morphology as AM  # noqa: E402
 from agi_forge.character_lab.backends.anny_backend import AnnyBackend  # noqa: E402
 from agi_forge.character_lab.morphology import CONTROLS, CORRECTIVE_PROFILE_V1, MorphologySpec  # noqa: E402
@@ -66,7 +67,7 @@ def run(backend, body, spec, adapter):
     out = {"status": c["status"], "reserve": c["reserve"], "total_max_displacement_mm": c["total_max_displacement_mm"],
            "regions": {k: (v["before"]["pairs"], v["after_fields"]["pairs"], v["final"]["pairs"]) for k, v in c["regions"].items()}}
     if res.morphology:
-        out["morphology_integrity"] = res.morphology["integrity"]
+        out["morphology_integrity"] = morphology_qc.finish(res)
         out["morphology_max_displacement_mm"] = res.morphology["max_displacement_mm"]
     return out, res
 

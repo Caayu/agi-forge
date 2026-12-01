@@ -134,15 +134,15 @@ O critério geométrico aprovado (coleção ≥ 10, média ≥ 3,0, mínimo ≥ 
 
 ## 9. Performance
 
-[`performance.json`](../artifacts/v0.2B/morphology/performance.json): mesmo processo, modelo e dados aquecidos, mediana de 5 execuções alternadas; pedido de morfologia com 8 controles (rosto e corpo).
+[`performance.json`](../artifacts/v0.2B/morphology/performance.json): mesmo processo, modelo e dados aquecidos, mediana de 5 execuções alternadas, máquina sem outras tarefas; pedido de morfologia com 8 controles (rosto e corpo).
 
-| Corpo | B1 (corretivos) / v0.2A | B2 (corretivos + morfologia) / v0.2A | Aplicar deltas | QC de integridade |
-|---|---|---|---|---|
-| cl-b02 | 1,27× | **2,09×** | 0,6 ms | 1,43 s |
-| cl-b04 | 1,31× | **2,15×** | 0,5 ms | 1,37 s |
-| cl-b05 | 1,33× | **1,88×** | 0,6 ms | 1,14 s |
+| Corpo | v0.2A | B1 (corretivos) | B2 (corretivos + morfologia) | Aplicar deltas | Integridade |
+|---|---|---|---|---|---|
+| cl-b02 | 1,80 s | 2,36 s (1,31×) | 2,42 s (**1,35×**) | 0,6 ms | 0,067 s |
+| cl-b04 | 1,88 s | 2,28 s (1,22×) | 2,32 s (**1,23×**) | 0,6 ms | 0,060 s |
+| cl-b05 | 1,89 s | 2,37 s (1,26×) | 2,41 s (**1,28×**) | 0,5 ms | 0,057 s |
 
-**Regressão real: a geração com morfologia passa da meta de 1,5×.** O custo está no QC de integridade (o detector exato na região movida, que numa morfologia de rosto e corpo é quase a malha inteira). A aplicação da morfologia é desprezível. Já reduzi pela metade a detecção de pares novos (uma passada em vez de duas, com resultado idêntico). A correção identificada é reaproveitar os pares da malha final que o `anatomy_qc` consultivo já calcula em toda geração e testar no corpo base só os pares que envolvem triângulos movidos, o que eliminaria quase todo o custo; ela não foi implementada nesta etapa. Specs sem morfologia não pagam esse custo.
+**Dentro da meta de 1,5×.** A primeira medição da B2 deu 1,88–2,15×, uma regressão real causada pela integridade (1,1–1,4 s, que repetia a detecção exata de interseções). Correção: a integridade reaproveita os pares da malha final que o `anatomy_qc` consultivo já calcula em toda geração, e só os pares que envolvem um triângulo movido são retestados exatamente no corpo macro. Em 21 personagens e num caso de falha forçada, o resultado é **idêntico** ao do caminho anterior (21/21; 74 pares pele/pele nos dois), e o custo caiu de 1,04 s para 0,068 s por personagem. Uma medição intermediária teve um corpo fora do padrão por ruído da máquina (forward de 0,30 s, contra 0,01 s); repetida, deu os números acima.
 
 ## 10. Limitações e pendências
 
