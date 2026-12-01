@@ -6,12 +6,17 @@
   agi-forge character validate FILE.glb
   agi-forge character preview FILE.glb [--png OUT.png]
   agi-forge character compare A.record.json B.record.json
+  agi-forge character build BUILD.json | --spec ANATOMY.json --appearance APPEARANCE.json
+                            [--profile preview|final] [--out DIR] [--cache DIR] [--force STAGE ...]
+                            [--until STAGE] [--render [VIEWS]] [--workers N]
+  agi-forge character plan  (same selection options): what would run, what comes from the cache, and why
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -247,6 +252,115 @@ def cmd_migrate(args) -> int:
     return 0
 
 
+# ------------------------------------------------------------------------------------ character pipeline
+def _pipeline_builder(args, log_fn=print):
+    from agi_forge.character_lab.pipeline.build_spec import from_specs, load_build
+    from agi_forge.character_lab.pipeline.graph import Environment
+    from agi_forge.character_lab.pipeline.profiles import get_profile
+    from agi_forge.character_lab.pipeline.runner import Builder
+    from agi_forge.character_lab.pipeline.store import Store
+
+    if args.build_spec:
+        build = load_build(args.build_spec)
+    elif args.spec and args.appearance:
+        build = from_specs(args.spec, args.appearance, args.character_id, args.seed)
+    else:
+        raise SystemExit("give a build spec (BUILD.json) or --spec ANATOMY.json --appearance APPEARANCE.json")
+    profile = get_profile(args.profile)
+    out = Path(args.out) if args.out else Path("out") / "characters" / build.character_id / profile.name
+    cache = Path(args.cache or os.environ.get("AGI_FORGE_CACHE", "out/.forge-cache"))
+    env = Environment()
+    if args.workers:
+        env.workers = args.workers
+    force = tuple(x for f in (args.force or []) for x in f.split(",") if x)
+    return Builder(build, profile, out, Store(cache, verify=args.verify), env, force=force, render=args.render,
+                   until=args.until, log_fn=log_fn)
+
+
+def _low_priority() -> None:
+    """Long bakes run below normal priority so the desktop stays responsive (children inherit it)."""
+    if sys.platform == "win32":
+        import ctypes
+
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+    else:
+        try:
+            os.nice(5)
+        except OSError:
+            pass
+
+
+def cmd_plan(args) -> int:
+    from agi_forge.character_lab.pipeline.build_spec import BuildSpecError
+
+    try:
+        b = _pipeline_builder(args)
+    except (BuildSpecError, ValueError, RuntimeError) as e:
+        print(f"invalid build: {e}", file=sys.stderr)
+        return 2
+    bs = b.build
+    print(f"character  {bs.character_id}  (seed {bs.seed_str} from {bs.seed_source})")
+    print(f"profile    {b.profile.name}: skin {b.profile.skin_texture_size(bs.appearance)} px, garments base "
+          f"{b.profile.garment_base} px, export textures <= {b.profile.export_texture_max} px, variants "
+          f"{', '.join(b.profile.variants(bs.export_variants))}")
+    print(f"presets    {bs.presets} | rig {bs.rig_profile} | animations {bs.animation_set}")
+    print(f"out        {b.out}")
+    print(f"cache      {b.store.root}")
+    usage = {}
+    for path, kind, _ in bs.appearance_usage():
+        usage.setdefault(kind, []).append(path)
+    for kind in ("consumed", "checked", "ignored", "descriptive", "unknown"):
+        if usage.get(kind):
+            print(f"appearance {kind:11s} {', '.join(usage[kind])}")
+    print()
+    print(f"{'stage':30s} {'status':8s} reason")
+    for st in b.plan():
+        print(f"{st.name:30s} {st.status.upper():8s} {st.reason}")
+    return 0
+
+
+def cmd_build(args) -> int:
+    from agi_forge.character_lab.pipeline.build_spec import BuildSpecError
+    from agi_forge.character_lab.pipeline.runner import BuildFailed, OutputMismatch
+    from agi_forge.character_lab.pipeline.store import OutputBusy
+
+    try:
+        b = _pipeline_builder(args)
+    except (BuildSpecError, ValueError, OutputMismatch) as e:
+        print(f"invalid build: {e}", file=sys.stderr)
+        return 2
+    if not args.normal_priority:
+        _low_priority()
+    try:
+        b.run()
+    except OutputBusy as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 3
+    except BuildFailed as e:
+        print(f"build failed: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _add_pipeline_args(p) -> None:
+    p.add_argument("build_spec", nargs="?", help="character build spec (agi-forge.character-lab.character-build)")
+    p.add_argument("--spec", help="anatomy spec (instead of a build spec)")
+    p.add_argument("--appearance", help="appearance spec (with --spec)")
+    p.add_argument("--character-id", help="with --spec/--appearance (default: the appearance's character_id)")
+    p.add_argument("--seed", help="with --spec/--appearance: override the appearance seed (decimal string)")
+    p.add_argument("--profile", default="final", choices=("preview", "final"))
+    p.add_argument("--out", help="output directory (default: out/characters/<id>/<profile>)")
+    p.add_argument("--cache", help="stage cache root (default: $AGI_FORGE_CACHE or out/.forge-cache)")
+    p.add_argument("--force", action="append", help="rebuild these stages even if cached (name or prefix, e.g. "
+                                                     "skin, garment_texture, export.engine); repeatable")
+    p.add_argument("--until", help="stop after this stage (and what it needs), e.g. assemble")
+    p.add_argument("--render", nargs="?", const="default",
+                   help="also render the bundle in Blender (the profile's view set, or a named one)")
+    p.add_argument("--workers", type=int, help="processes for the texture bakes (default: cores - 2, max 14)")
+    p.add_argument("--verify", default="hash", choices=("hash", "size"),
+                   help="cache entry verification: SHA-256 of every file (default) or sizes only")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agi-forge")
     sub = parser.add_subparsers(dest="lab", required=True)
@@ -259,6 +373,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--uv-checker", action="store_true",
                    help="also write <id>.uv-checker.glb with a diagnostic checker texture (needs export.texcoords)")
     p.set_defaults(func=cmd_generate)
+
+    p = ch.add_parser("build", help="build a dressed, textured, rigged character through the cached pipeline")
+    _add_pipeline_args(p)
+    p.add_argument("--normal-priority", action="store_true", help="do not lower the process priority")
+    p.set_defaults(func=cmd_build)
+
+    p = ch.add_parser("plan", help="show which pipeline stages would run or come from the cache, and why")
+    _add_pipeline_args(p)
+    p.set_defaults(func=cmd_plan)
 
     p = ch.add_parser("batch", help="generate several characters in one process (model loaded once)")
     p.add_argument("specs", nargs="+", help="spec files and/or directories of *.json specs")

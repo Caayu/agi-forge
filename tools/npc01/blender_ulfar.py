@@ -282,7 +282,10 @@ if MODE == 'render':
              'engine': [v for v in FACE_VIEWS[:3]] + BODY_VIEWS[:3],
              'quick': [FACE_VIEWS[0], FACE_VIEWS[1], FACE_VIEWS[3]],
              'detail': DETAIL_VIEWS, 'profile': [FACE_VIEWS[3]], 'final': FACE_VIEWS + BODY_VIEWS + DETAIL_VIEWS,
-             'bodyquick': [v[:7] + ((550, 900),) for v in BODY_VIEWS[:4]]}[which]
+             'bodyquick': [v[:7] + ((550, 900),) for v in BODY_VIEWS[:4]],
+             # NPC-01C preview profile: identity, proportions, face, skin, hair, beard, clothes, material mix
+             'preview': [v[:7] + ((600, 750),) for v in (FACE_VIEWS[0], FACE_VIEWS[1], FACE_VIEWS[3])]
+                        + [v[:7] + ((550, 900),) for v in BODY_VIEWS[:2]]}[which]
     if which == 'engine':
         views = [(v[0].replace('_studio', '') + '_engine_approx',) + v[1:] for v in views]
     render_views(OUT, views, engine=engine, samples=samples)
