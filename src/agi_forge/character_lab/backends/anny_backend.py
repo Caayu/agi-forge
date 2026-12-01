@@ -657,6 +657,16 @@ class AnnyBackend:
         if (dense.sum(1) <= 0).any():
             raise RuntimeError("topology vertices without game_engine weight")
         dense /= dense.sum(1, keepdims=True)
+        # Cross-side influences: the MPFB2 data gives a few vertices of one leg a trace weight (<= 0.5%) of the
+        # other leg's bones. Outside a 3 cm midline band, bones of the opposite side are removed and the row
+        # renormalized (glTF frame: the character's left is +X).
+        side = np.array([1 if b.endswith("_l") else -1 if b.endswith("_r") else 0 for b in names])
+        rest_x = macro[:, 0]
+        wrong = (np.abs(rest_x)[:, None] > 0.03) & (np.sign(rest_x)[:, None] * side[None, :] < 0) & (dense > 0)
+        cross_removed = {"vertices": int(wrong.any(1).sum()), "max_weight": round(float(dense[wrong].max()), 6)
+                         if wrong.any() else 0.0}
+        dense[wrong] = 0.0
+        dense /= dense.sum(1, keepdims=True)
 
         # Morphology/corrective shift of each joint: weighted mean displacement of the vertices it skins.
         disp = np.asarray(final_positions, dtype=np.float64) - macro
@@ -686,7 +696,7 @@ class AnnyBackend:
             "parents": [idx[rig[b]["parent"]] if rig[b]["parent"] else -1 for b in names],
             "rolls": np.array([float(rig[b].get("roll", 0.0)) for b in names]),
             "heads": heads, "tails": tails, "weights": dense,
-            "joint_sources": how,
+            "joint_sources": how, "cross_side_weights_removed": cross_removed,
             "morphology_joint_shift_max_mm": round(float(np.linalg.norm(shift, axis=1).max() * 1000), 4),
             "source_files_sha256": data["sha256"],
             "license": "MPFB2 rig and weights: CC0-1.0 (anny/data/mpfb2/LICENSE.md); joint positions from Anny "

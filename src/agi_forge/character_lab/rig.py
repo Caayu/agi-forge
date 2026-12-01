@@ -4,7 +4,10 @@ The backend gives the joint positions, parents, Blender-style rolls and per-vert
 profile on its own topology (`AnnyBackend.game_engine_rig`). This module turns that into what glTF needs:
 
 - joint world frames: Blender bone convention (Y along head->tail, roll about it) computed in the Blender
-  frame (Z-up, front -Y) where the MPFB rolls are defined, then expressed in the glTF frame (Y-up, front +Z);
+  frame (Z-up, front -Y) where the MPFB rolls are defined, then converted to the glTF frame by the same Y-up
+  swizzle as the positions, applied on both sides (C @ M @ C^T, the Blender glTF exporter's convention): in
+  glTF the bone runs along its local -Z (C maps Blender +Y to glTF -Z). Checked against Blender 5.3 edit bones
+  built from the same heads, tails and rolls (max 5e-6, tests/test_npc01_rig.py and docs/NPC-01_ULFAR.md);
 - local TRS per joint (rest == bind), inverse bind matrices, top-k influences renormalized;
 - weight transfer to geometry that is not the body (garments, hair, eyes): closest point on the body
   surface, barycentric blend of the body weights, optional smoothing along the new geometry.
@@ -22,6 +25,7 @@ import numpy as np
 # Blender (Z-up, character faces -Y) -> glTF (Y-up, faces +Z): (x, y, z) -> (x, z, -y).
 BLENDER_TO_GLTF = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, -1.0, 0.0]])
 MAX_INFLUENCES = 4  # AGI Motion M5: JOINTS_0/WEIGHTS_0 only
+BONE_AXIS_LOCAL = np.array([0.0, 0.0, -1.0])  # head->tail in a joint's local glTF frame (BLENDER_TO_GLTF @ +Y)
 
 
 def _rodrigues(axis: np.ndarray, angle: float) -> np.ndarray:

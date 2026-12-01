@@ -29,7 +29,7 @@ def test_npc_spec_roundtrip_and_schema():
     jsonschema = pytest.importorskip("jsonschema")
     d = _npc()
     spec = parse_spec(d)
-    assert spec.schema_version == "0.4.0" and spec.ancestry == Ancestry(0.02, 0.06, 0.92)
+    assert spec.schema_version == "0.4.0" and spec.ancestry == Ancestry(0.08, 0.17, 0.75)
     assert spec.to_json_dict() == d
     assert parse_spec(spec.to_json_dict()).sha256() == spec.sha256()
     jsonschema.validate(d, json.loads(SCHEMA_040.read_text(encoding="utf-8")))
@@ -99,7 +99,7 @@ def test_npc_anatomy_generates_with_ancestry_report(tmp_path):
     rec = generate(load_spec(NPC), tmp_path)
     assert rec["schema_version"] == RECORD_VERSION_ANCESTRY == "0.4.0"
     anc = rec["ancestry"]
-    assert anc["weights_normalized"] == {"african": 0.02, "asian": 0.06, "caucasian": 0.92}
+    assert anc["weights_normalized"] == {"african": 0.08, "asian": 0.17, "caucasian": 0.75}
     adv = anc["advisory_vs_default_ancestry"]
     assert adv["gating"] is False and adv["new_pairs_skin_or_other"] == 0
     # the morphology integrity is judged against the macro body WITH the ancestry, and it passes
