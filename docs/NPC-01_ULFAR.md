@@ -70,8 +70,8 @@ Todos os campos são funções do ponto 3D de repouso de cada texel (`appearance
 
 | GLB | Uso | Tamanho | Vértices / triângulos | Materiais / imagens | Khronos |
 |:--|:--|--:|--:|--:|:--|
-| `npc-01-ulfar-engine.glb` | AGI Engine hoje: só cor base (albedo da engine com cavidade), cabelo `MASK` 0,45 com alfa preparado para o teste fixo de 0,5 | 25,6 MB | 142 025 / 180 744 | 17 / 13 | 0 erros, 25 avisos |
-| `npc-01-ulfar-pbr.glb` | pipeline futuro: albedo PBR, normal, rugosidade (2048 px) | 41,4 MB | idem | 17 / 31 | 0 erros, 34 avisos |
+| `npc-01-ulfar-engine.glb` | AGI Engine hoje: só cor base (albedo da engine com cavidade), cabelo `MASK` 0,45 com alfa preparado para o teste fixo de 0,5 | 25,6 MB | 141 324 / 180 744 | 17 / 13 | 0 erros, 25 avisos |
+| `npc-01-ulfar-pbr.glb` | pipeline futuro: albedo PBR, normal, rugosidade (2048 px) | 41,3 MB | idem | 17 / 31 | 0 erros, 34 avisos |
 | `npc-01-ulfar-static.glb` | estático, sem pele | 37,6 MB | idem | 17 | 0 erros, 9 avisos |
 
 Avisos: malha com pele sob o nó da armadura (padrão do exportador do Blender, igual ao villager do M5), `TEXCOORD_0` sem textura em materiais de cor sólida, tangentes geradas em tempo de execução (estático). Checagens próprias (`finalize_glb.py`): 1 pele, toda malha com pele, ≤ 4 influências, soma dos pesos − 1 ≤ 1,4e-7, índices válidos, inverse binds finitos e inversíveis, sem morph, samplers LINEAR com tempos crescentes, **bind pose reconstruída a 4,0e-7 m**. `asset.extras.agi_forge` registra hashes das specs, seed, hash da geometria e o status de licença.
@@ -84,11 +84,11 @@ Avisos: malha com pele sob o nó da armadura (padrão do exportador do Blender, 
 |:--|--:|--:|--:|--:|--:|--:|--:|
 | repouso | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
 | Idle | 0,7 % / 13 | 2,4 % / 30 | 0,5 % / 8 | 0 % / 1 | 0 % / 3 | 0 % | 7,9 % / 15 |
-| Walk | 1,0 % / 20 | 5,3 % / 49 | 0,9 % / 9 | 6,1 % / 46 | 0 % / 4 | 0 % | 5,6 % / 12 |
+| Walk | 1,0 % / 20 | 5,3 % / 49 | 0,9 % / 9 | 6,1 % / 46 | 0 % / 4 | 0 % | 5,5 % / 12 |
 | Jog | 0,9 % / 20 | 11,9 % | 1,5 % / 11 | 11,3 % | 0 % / 5 | 11,3 % | 0,1 % / 5 |
 | Sprint | 1,2 % / 19 | 12,0 % | 1,7 % / 19 | 13,4 % | 0 % / 6 | 14,9 % | 0 % |
-| Roll | 1,3 % / 21 | 14,4 % | 1,8 % / 20 | 20,7 % | 0,1 % / 5 | 23,1 % | 21,8 % |
-| Sword_Attack | 0,6 % / 19 | 7,4 % | 0,4 % / 11 | 12,2 % | 0 % / 5 | 10,6 % | 18,7 % |
+| Roll | 1,3 % / 21 | 14,4 % | 1,8 % / 20 | 20,7 % | 0,1 % / 5 | 23,1 % | 22,0 % |
+| Sword_Attack | 0,6 % / 19 | 7,4 % | 0,4 % / 11 | 12,2 % | 0 % / 5 | 10,6 % | 18,8 % |
 
 Leitura: camisa, calça e botas acompanham o corpo (≤ 2 %, shells com os pesos do próprio corpo). Saia, avental e cinto são atravessados pelas coxas quando o joelho sobe muito (trote e corrida estilizados da UAL, rolamento, ataque): sem simulação de pano, é a limitação principal do traje animado. A barba entra no pescoço/peito quando a cabeça desce muito (rolamento, ataque). Rabo de cavalo: 0 % nos clipes de locomoção.
 
@@ -96,14 +96,14 @@ Leitura: camisa, calça e botas acompanham o corpo (≤ 2 %, shells com os pesos
 
 Cópia: `git clone` local de `ag-engine` em `C:\Users\kaio-\workspace\agi-engine-npc01-check`, checkout `a7efffb` (M5), remote removido, build `dev` (MSVC 19.44, Ninja). Nenhum arquivo da engine alterado; a main, o Motion M6 e o Living Village não foram tocados.
 
-- `agi_motion_character_tests --character …\npc-01-ulfar-engine.glb`: **all passed** (o relatório imprime `npc-01-ulfar-engine.glb: 53 joints, 142025 vertices` — exercita o GLB do NPC-01, não o villager). Andaduras medidas no Ulfar: caminhada 1,11 m/s (passada 1,47 m), trote 6,14 m/s, sprint 9,26 m/s; frente concordante (0,99–1,00); pior deslize mediano/velocidade 0,046; passo máximo de junta 0,30 m/quadro (sprint sozinho 0,24); 0 alocações em 200 updates.
-- `agi_village --character …` com o roteiro `locomocao.txt` do M5, 480 quadros, 1280×720: `VILLAGE SMOKE OK`; carga **560–848 ms**; **CPU 145 MB, GPU 140 MB compartilhados + 6,7 MB por personagem** (o villager: 24 MB / 23 MB + 1,4 MB). O jogador e a vitrine (quatro habitantes) usam o Ulfar.
+- `agi_motion_character_tests --character …\npc-01-ulfar-engine.glb`: **all passed** (o relatório imprime `npc-01-ulfar-engine.glb: 53 joints, 141324 vertices` — exercita o GLB do NPC-01, não o villager). Andaduras medidas no Ulfar: caminhada 1,11 m/s (passada 1,47 m), trote 6,14 m/s, sprint 9,26 m/s; frente concordante (0,99–1,00); pior deslize mediano/velocidade 0,046; passo máximo de junta 0,30 m/quadro (sprint sozinho 0,24); 0 alocações em 200 updates.
+- `agi_village --character …` com o roteiro `locomocao.txt` do M5, 480 quadros, 1280×720: `VILLAGE SMOKE OK`; carga **514–848 ms** (quatro execuções); **CPU 145 MB, GPU 140 MB compartilhados + 6,7 MB por personagem** (o villager: 24 MB / 23 MB + 1,4 MB). O jogador e a vitrine (quatro habitantes) usam o Ulfar.
 - Evidências: `out/npc01/ulfar/engine/` (quadros 60/110/230/345/400/440, recorte do quadro 345, folha, `ulfar_agi_village_locomocao_1280x720.mp4`, logs).
 - O que a engine mostra hoje: só cor base, recorte alfa fixo em 0,5, sem normal map nem rugosidade. As renderizações do Blender **não** representam o jogo; `renders/engine_approx/` é uma aproximação (cor base + sol + ambiente) e as capturas reais estão em `engine/`.
 
 ## 8. Limitações e pendências
 
-1. **Custo**: 142 k vértices (cabelo e barba ≈ 80 k) e 25 submalhas — ~4,6× o villager. Aceitável para um herói; inviável para população sem LOD de cards. Tempo de skinning do Ulfar ainda não medido com `agi_motion_skinning_bench --character` (bench compilado na cópia isolada).
+1. **Custo**: 141 k vértices (cabelo e barba ≈ 80 k) e 25 submalhas — ~4,6× o villager. Aceitável para um herói; inviável para população sem LOD de cards. Tempo de skinning do Ulfar ainda não medido com `agi_motion_skinning_bench --character` (bench compilado na cópia isolada).
 2. **Roupa animada sem simulação**: saia/avental/cinto atravessados pelas coxas em trote, corrida, rolamento e ataque (§6); pé roçando a ponta da bota em passadas fortes. Caminhos: pesos por cluster + correção de pose, ou bake de simulação; remover a pele oculta dentro das botas.
 3. **Cabelo na engine**: recorte alfa binário deixa o cabelo "listrado" de perto; sem ordenação nem alpha-to-coverage. Atlas da engine já compensa o limiar 0,5.
 4. **Rosto**: sem rig facial (piscar, fala, expressões — v0.6, CL-B06); boca fechada sem dentes (o Anny não tem dentes); íris sem paralaxe/córnea na engine.
@@ -112,6 +112,8 @@ Cópia: `git clone` local de `ag-engine` em `C:\Users\kaio-\workspace\agi-engine
 7. **Licença**: o corpo deriva dos tensores NAVER (Apache-2.0 **inferido**, confirmação pendente): **o NPC-01 não está apto para distribuição comercial.** UAL e MPFB2 são CC0; a aparência é procedural própria. Ver [LICENSING](LICENSING.md).
 
 ## 9. Artefatos
+
+SHA-256 dos GLBs desta entrega: engine `bd051d4c…db584bd`, PBR `b6f86566…b636090bdd`, estático `37663b72…3e420e` (variam com o serializador do Blender; a identidade do corpo é o `geometry_sha256` `d099184c…a906b23` em `build.json`).
 
 Raiz: `C:\Users\kaio-\workspace\agi-forge\.claude\worktrees\forge-npc-01\out\npc01\ulfar\` (ignorado pelo git; reproduzível pelos comandos do §1).
 
