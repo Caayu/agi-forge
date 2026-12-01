@@ -1,0 +1,154 @@
+{
+ "repeats": 5,
+ "morphology_request": {
+  "forehead.height": 0.6,
+  "brow.ridge_projection": 1.0,
+  "chin.height": 0.5,
+  "nose.dorsum_convexity": 1.0,
+  "ears.size": 0.8,
+  "cheeks.malar_volume": 0.5,
+  "muscle.chest": 0.5,
+  "frame.shoulder_breadth": 0.5
+ },
+ "bodies": {
+  "cl-b02-f26-average": {
+   "v0.2A": {
+    "forward": 0.0093,
+    "morphology_apply": 0.0,
+    "corrective_apply": 0.0,
+    "corrective_detect": 0.0,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 0.0,
+    "anthropometry": 0.1958,
+    "anatomy_qc": 1.437,
+    "export_glb": 0.0215,
+    "qc_glb": 0.0266,
+    "qc_uv": 0.1212,
+    "generate_total_in_process": 1.818
+   },
+   "B1": {
+    "forward": 0.0105,
+    "morphology_apply": 0.0,
+    "corrective_apply": 0.0008,
+    "corrective_detect": 0.4368,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 0.0,
+    "anthropometry": 0.2077,
+    "anatomy_qc": 1.4541,
+    "export_glb": 0.0209,
+    "qc_glb": 0.0264,
+    "qc_uv": 0.1307,
+    "generate_total_in_process": 2.3045
+   },
+   "B2": {
+    "forward": 0.0109,
+    "morphology_apply": 0.0006,
+    "corrective_apply": 0.0008,
+    "corrective_detect": 0.4291,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 1.4317,
+    "anthropometry": 0.2034,
+    "anatomy_qc": 1.5428,
+    "export_glb": 0.0153,
+    "qc_glb": 0.0264,
+    "qc_uv": 0.1101,
+    "generate_total_in_process": 3.7941
+   },
+   "ratio_B1": 1.268,
+   "ratio_B2": 2.087
+  },
+  "cl-b04-f36-athletic": {
+   "v0.2A": {
+    "forward": 0.0089,
+    "morphology_apply": 0.0,
+    "corrective_apply": 0.0,
+    "corrective_detect": 0.0,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 0.0,
+    "anthropometry": 0.198,
+    "anatomy_qc": 1.3675,
+    "export_glb": 0.017,
+    "qc_glb": 0.0255,
+    "qc_uv": 0.1152,
+    "generate_total_in_process": 1.7491
+   },
+   "B1": {
+    "forward": 0.0098,
+    "morphology_apply": 0.0,
+    "corrective_apply": 0.0008,
+    "corrective_detect": 0.4264,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 0.0,
+    "anthropometry": 0.2105,
+    "anatomy_qc": 1.4374,
+    "export_glb": 0.0139,
+    "qc_glb": 0.0257,
+    "qc_uv": 0.1174,
+    "generate_total_in_process": 2.2926
+   },
+   "B2": {
+    "forward": 0.0094,
+    "morphology_apply": 0.0005,
+    "corrective_apply": 0.0007,
+    "corrective_detect": 0.4291,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 1.3714,
+    "anthropometry": 0.2067,
+    "anatomy_qc": 1.5343,
+    "export_glb": 0.0197,
+    "qc_glb": 0.0263,
+    "qc_uv": 0.1034,
+    "generate_total_in_process": 3.7574
+   },
+   "ratio_B1": 1.311,
+   "ratio_B2": 2.148
+  },
+  "cl-b05-m79-short-slight": {
+   "v0.2A": {
+    "forward": 0.0102,
+    "morphology_apply": 0.0,
+    "corrective_apply": 0.0,
+    "corrective_detect": 0.0,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 0.0,
+    "anthropometry": 0.2046,
+    "anatomy_qc": 1.535,
+    "export_glb": 0.0205,
+    "qc_glb": 0.0253,
+    "qc_uv": 0.1255,
+    "generate_total_in_process": 1.9203
+   },
+   "B1": {
+    "forward": 0.0108,
+    "morphology_apply": 0.0,
+    "corrective_apply": 0.0006,
+    "corrective_detect": 0.4436,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 0.0,
+    "anthropometry": 0.201,
+    "anatomy_qc": 1.6031,
+    "export_glb": 0.0196,
+    "qc_glb": 0.0197,
+    "qc_uv": 0.131,
+    "generate_total_in_process": 2.5503
+   },
+   "B2": {
+    "forward": 0.0107,
+    "morphology_apply": 0.0006,
+    "corrective_apply": 0.0005,
+    "corrective_detect": 0.469,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 1.1399,
+    "anthropometry": 0.2122,
+    "anatomy_qc": 1.5524,
+    "export_glb": 0.0154,
+    "qc_glb": 0.0243,
+    "qc_uv": 0.1223,
+    "generate_total_in_process": 3.6161
+   },
+   "ratio_B1": 1.328,
+   "ratio_B2": 1.883
+  }
+ },
+ "note": "same process, warm model and data; median of alternating runs; Windows 11 x86_64, torch CPU"
+}
