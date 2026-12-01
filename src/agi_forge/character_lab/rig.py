@@ -147,20 +147,38 @@ def top_influences(dense: np.ndarray, k: int = MAX_INFLUENCES, floor: float = 1e
 
 
 def closest_point_weights(body_pos: np.ndarray, body_faces: np.ndarray, body_dense: np.ndarray,
-                          points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+                          points: np.ndarray, density: float = 2.0e6, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
     """Dense weights of arbitrary points from the closest point on the body surface (barycentric blend).
 
-    Returns (weights (N, J), distance to the surface (N,))."""
-    import trimesh
+    The surface is sampled densely (`density` samples per m^2, plus the vertices) and searched with a KD-tree:
+    no spatial-index dependency, ~1 mm accuracy at the default density. Returns (weights (N, J), distance (N,))."""
+    from scipy.spatial import cKDTree
 
-    tm = trimesh.Trimesh(body_pos, body_faces, process=False)
-    closest, dist, tri = trimesh.proximity.closest_point(tm, points)
-    bary = trimesh.triangles.points_to_barycentric(tm.triangles[tri], closest)
-    bary = np.clip(bary, 0.0, None)
-    bary /= bary.sum(axis=1, keepdims=True)
-    f = body_faces[tri]
-    w = (body_dense[f[:, 0]] * bary[:, :1] + body_dense[f[:, 1]] * bary[:, 1:2] + body_dense[f[:, 2]] * bary[:, 2:3])
-    return w, dist
+    P = np.asarray(body_pos, float)
+    F = np.asarray(body_faces, np.int64)
+    a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]
+    area = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
+    rng = np.random.default_rng(seed)
+    n = int(area.sum() * density)
+    f = rng.choice(len(F), size=n, p=area / area.sum())
+    r1, r2 = rng.random(n), rng.random(n)
+    s_ = np.sqrt(r1)
+    bary = np.stack([1 - s_, s_ * (1 - r2), s_ * r2], 1)
+    sp = bary[:, :1] * a[f] + bary[:, 1:2] * b[f] + bary[:, 2:] * c[f]
+    # vertices as exact samples
+    vf = np.full(len(P), -1)
+    allp = np.concatenate([sp, P])
+    tree = cKDTree(allp)
+    dist, idx = tree.query(np.asarray(points, float))
+    W = np.zeros((len(points), body_dense.shape[1]))
+    is_s = idx < n
+    si = idx[is_s]
+    fi = F[f[si]]
+    W[is_s] = (body_dense[fi[:, 0]] * bary[si, :1] + body_dense[fi[:, 1]] * bary[si, 1:2]
+               + body_dense[fi[:, 2]] * bary[si, 2:])
+    W[~is_s] = body_dense[idx[~is_s] - n]
+    del vf
+    return W, dist
 
 
 def smooth_weights(dense: np.ndarray, faces: np.ndarray, iterations: int, keep: np.ndarray | None = None) -> np.ndarray:
