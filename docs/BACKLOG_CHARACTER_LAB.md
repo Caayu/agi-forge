@@ -80,3 +80,12 @@ Detalhes em [CORRECTIVES_v0.2B_B1.md](CORRECTIVES_v0.2B_B1.md). As classificaç�
 - **CL-B04**: corrigido regionalmente (0 pares em 180 corpos independentes). Novo fato: com s = 1 e altura ≤ 0,05, o contato muda para os dedos 2/3 (e dentro do dedo 2); a região passou a cobrir todos os dedos. **Pendência**: a reserva por corpo atua numa zona delimitada (s ≈ 0,53–0,74, h ≤ ≈ 0,24) e cria um salto de 0,15–0,28 mm no deslocamento corretivo na fronteira de ativação. Candidato a r3 (treino na zona, nova amostra independente) por decisão do revisor.
 - **CL-B05**: inalterado; impede a aprovação anatômica completa (o contato olho/pálpebra continua em todos os corpos).
 - **CL-B06** (sorriso, v0.6): preservado; nada foi feito nas expressões.
+
+## v0.2B B2 — Morphology Engine (30/11/2026)
+
+Detalhes em [MORPHOLOGY_ENGINE_v0.2B_B2.md](MORPHOLOGY_ENGINE_v0.2B_B2.md). Nenhuma classificação anterior mudou.
+
+- **CL-B01** (diversidade facial): 51 controles validados; diversidade perceptível em rostos no mesmo corpo (folhas do Blender), aguardando a aprovação visual do responsável. O critério formal (coleção ≥ 10, média ≥ 3,0 mm, mínimo ≥ 1,5 mm) é da B4; o conjunto autoral da B2 tem média 3,4–3,7 mm e mínimo 1,0–1,2 mm.
+- **CL-B05**: interage com todos os controles do olho e da sobrancelha (pálpebra × globo). A B2 adotou um limite provisório de profundidade (≤ 0,3 mm de aumento por vértice); fechar o olho ou baixar a sobrancelha continua recusado. A classificação definitiva do CL-B05 desbloquearia `eyes.spacing`, `eyes.vertical_position` e os sentidos negativos.
+- **Novos itens candidatos** (não iniciados): adiposidade abdominal (sem alvo com padrão central), largura mandibular, profundidade dos olhos (translação do globo), lábios cheios e largura da boca (pares nas comissuras: corretivo de morfologia ou alvos novos), comprimento de braço/antebraço (alvos que não movem as articulações), tamanho do pé (pares entre os dedos), vinco da testa em combinações e transição do cotovelo com `muscle.shoulder_arm` +1.
+- **B1 sob morfologia**: ver §7 do documento da B2; a reserva dos dedos comprime triângulos a 22–24% da área.

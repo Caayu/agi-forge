@@ -8,7 +8,9 @@ Estado: **v0.2A concluída localmente** (sem push). A Anthropometry Engine ganho
 
 v0.2B (Morphology Engine): **investigação concluída, implementação aguardando revisão**. Capacidade dos controles do Anny, diagnóstico e correção local prototipada de CL-B03 e CL-B04, arquitetura, critérios de aceitação e etapas em [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md). Nenhum asset, spec ou golden mudou.
 
-v0.2B etapa **B1 (corretivos anatômicos CL-B03/CL-B04) concluída localmente, aguardando revisão independente**: perfil `agi-forge.correctives.v1` em spec 0.3.0 com morfologia neutra, aprovação regional numa amostra independente; pendência de continuidade da reserva dos dedos. Detalhes em [docs/CORRECTIVES_v0.2B_B1.md](docs/CORRECTIVES_v0.2B_B1.md) e [handoff](docs/HANDOFF_v0.2B_B1.md).
+v0.2B etapa **B2 (Morphology Engine) concluída localmente, aguardando revisão independente e aprovação visual**: catálogo v1 congelado, 51 controles semânticos validados e 14 recusados explicitamente, deformação com normalização de escala e assimetria, integridade em execução, personagens contrastantes renderizados no Blender. Detalhes em [docs/MORPHOLOGY_ENGINE_v0.2B_B2.md](docs/MORPHOLOGY_ENGINE_v0.2B_B2.md) e [handoff](docs/HANDOFF_v0.2B_B2.md).
+
+v0.2B etapa **B1 (corretivos anatômicos CL-B03/CL-B04) concluída e revisada (aprovação regional; dívida de continuidade aceita provisoriamente)**: perfil `agi-forge.correctives.v1` em spec 0.3.0 com morfologia neutra, aprovação regional numa amostra independente; pendência de continuidade da reserva dos dedos. Detalhes em [docs/CORRECTIVES_v0.2B_B1.md](docs/CORRECTIVES_v0.2B_B1.md) e [handoff](docs/HANDOFF_v0.2B_B1.md).
 
 v0.2B etapa **B0 (contratos) concluída e revisada**: spec 0.3.0 com `correctives` obrigatório e bloco `morphology` opcional, catálogo semântico neutro (rascunho), assimetria bilateral, normalização de escala, conjuntos de compensação, precedência, contratos dos corretivos, migração explícita (`agi-forge character migrate`) e adaptador-rascunho do Anny. Na B0, pedidos não neutros e corretivos eram recusados; desde a B1 os corretivos são realizáveis, e a morfologia não neutra continua recusada até a B2. Detalhes em [docs/MORPHOLOGY_CONTRACT.md](docs/MORPHOLOGY_CONTRACT.md).
 
@@ -114,6 +116,8 @@ A primeira execução constrói o cache do Anny (~60–80 s). Defina `AGI_FORGE_
 - [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md) — v0.2B: capacidade do modelo, CL-B03/CL-B04, proposta da Morphology Engine, critérios e decisões (aprovadas, ver contrato).
 - [docs/MORPHOLOGY_CONTRACT.md](docs/MORPHOLOGY_CONTRACT.md) — v0.2B B0: spec 0.3.0, catálogo, camadas, assimetria, normalização, compensação, precedência, corretivos, critérios, migração.
 - [docs/HANDOFF_v0.2B_B0.md](docs/HANDOFF_v0.2B_B0.md) — handoff da B0 e escopo proposto da B1.
+- [docs/MORPHOLOGY_ENGINE_v0.2B_B2.md](docs/MORPHOLOGY_ENGINE_v0.2B_B2.md) — v0.2B B2: vínculos validados, controles prioritários, políticas, corretivos sob morfologia, evidências do Blender, performance.
+- [docs/HANDOFF_v0.2B_B2.md](docs/HANDOFF_v0.2B_B2.md) — handoff da B2.
 - [docs/CORRECTIVES_v0.2B_B1.md](docs/CORRECTIVES_v0.2B_B1.md) — v0.2B B1: corretivos CL-B03/CL-B04, dados, rodadas de validação, continuidade, evidências, performance.
 - [docs/HANDOFF_v0.2B_B1.md](docs/HANDOFF_v0.2B_B1.md) — handoff da B1 e escopo sugerido da B2.
 - [docs/PROPOSAL_NPC-01.md](docs/PROPOSAL_NPC-01.md) — proposta do vertical slice NPC-01 (primeiro NPC de referência completo) e dependências reais.

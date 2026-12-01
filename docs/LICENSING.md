@@ -25,6 +25,10 @@ Arquivos lidos apenas por testes ou sondagens, fora da geração: `data/segmenta
 
 As ações faciais (`faceunits01`, CC0 segundo o README) e o modelo de sondagem com todos os local changes são usados só na geração dos dados e na validação (`jawOpen`), não na geometria exportada. Os corretivos **não** mudam o status comercial: continuam sem autorização comercial definitiva enquanto a licença dos tensores NAVER for inferida.
 
+## Morfologia (v0.2B B2)
+
+Os deltas da morfologia são os alvos MakeHuman/MPFB2 (`anny/data/mpfb2/targets/**`, **CC0-1.0**) já presentes no wheel, lidos diretamente; o SHA-256 de cada um dos 202 arquivos usados está em `data/morphology/anny-bindings.v1.json` e é conferido em execução e, por teste, contra o manifesto de proveniência. Os vínculos, faixas e decisões são dados do AGI Forge. Os personagens gerados continuam derivados dos tensores NAVER (licença inferida): **sem autorização comercial**.
+
 ## Excluídos
 
 | Componente | Motivo | Controle |

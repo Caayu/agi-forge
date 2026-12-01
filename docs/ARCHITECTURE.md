@@ -1,4 +1,4 @@
-# Arquitetura — AGI Forge / Character Lab (v0.2A + v0.2B B0/B1)
+# Arquitetura — AGI Forge / Character Lab (v0.2A + v0.2B B0/B1/B2)
 
 ## Fluxo
 
@@ -17,9 +17,12 @@ spec JSON (0.1.0 | 0.2.0 | 0.3.0) ──parse/validate──▶ CharacterSpec   
                        AnnyBackend.generate()  ── único módulo que importa `anny`
                                   │  vértices de repouso → glTF; UVs por canto (t = 1 − v); landmarks B2A
                                   ▼
+                                  │  spec 0.3.0 + morfologia (B2): plano do adaptador (dados de vínculo validados) →
+                                  │  deltas MPFB2 (hash verificado) × D(corpo)/D(ref) → re-aterramento
                                   │  spec 0.3.0 + correctives.profile v1: D(b) = Σ g_k(b)·C_k (dados verificados por hash,
                                   │  topologia e modelo de origem) → detectores regionais → reserva por corpo se preciso
                                   │  → limite de 1 mm (campo + reserva); falha ⇒ registro sem GLB
+                                  │  morfologia: morphology_qc (pares novos, pálpebra/globo, dobras, agulhas, área); falha ⇒ sem GLB
                                   ▼
                  HumanMesh (geometria soldada + UVs por canto, hash de geometria inalterado)
                                   │
@@ -61,6 +64,8 @@ Os estados numérico, anatômico, de exportação e de revisão artística são 
 | `seeds.py` | Seeds uint64 como string; derivação versionada de streams nomeados (SHA-256 → PCG64). |
 | `character_lab/spec.py` | Specs 0.1.0, 0.2.0 e 0.3.0: parsing estrito, JSON canônico e hash; `migrate_spec` (0.1.0/0.2.0 → 0.3.0, explícita). A 0.1.0 serializa exatamente como na v0.1A. |
 | `character_lab/morphology.py` | Contrato de morfologia (B0): catálogo semântico neutro, camadas `frame`/`soft_tissue`/`identity`, assimetria bilateral, normalização, conjuntos de compensação, precedência, perfis de corretivos, critérios, protocolo `MorphologyAdapter` e seção `morphology` do registro 0.3.0. Não importa backend. |
+| `character_lab/morphology_qc.py` | Integridade da morfologia (B2): pares novos na malha final, contato pálpebra/globo por profundidade, qualidade da malha na morfologia antes dos corretivos. |
+| `character_lab/data/morphology/anny-bindings.v1.json` | Vínculos validados Forge → Anny: status e motivo por controle, extremos por sentido, escala de região, arquivos-alvo por lado e SHA-256 de cada alvo (gerado por `tools/morphology/validate_bindings.py`). |
 | `character_lab/correctives.py` | Corretivos anatômicos (B1): formato `agi-forge.corrective-field` 1 e manifesto (recusa por hash, backend, topologia ou modelo de origem), aplicação dos campos, detectores regionais com profundidade, pares novos exatos, reserva `agi-forge.harmonic-separation.v1`, limite acumulado e status. Não importa backend. |
 | `character_lab/data/correctives/agi-forge.correctives.v1/` | Dados r2 do perfil: `toes.lateral_separation.json`, `lips.commissure_separation.json`, `manifest.json` (gerados por `tools/correctives/build_correctives.py`). |
 | `character_lab/backends/anny_morphology.py` | Adaptador-rascunho Forge → Anny: tabela de vínculos (rótulos `local_change` e alvos de assimetria) e `translate` puro. Não importa `anny`; recusa pedidos não neutros até a B2. |
@@ -79,6 +84,7 @@ Os estados numérico, anatômico, de exportação e de revisão artística são 
 | `character_lab/fit.py` | Ajuste ponta a ponta: spec resolvida, geração final, relatório `fit` e comparação canônica. |
 | `cli.py` | `agi-forge character generate|batch|validate|preview|compare|fit`. |
 | `tools/blender/` | Inspeção headless no Blender (fora do pacote): vistas de corpo e rosto, enquadramento fixo, folha de coleção; `run_fit_inspection.py` acrescenta a tabela de medidas pedidas e obtidas. |
+| `tools/morphology/` | B2: geometria e marcos de validação, investigação dos controles prioritários, validação dos vínculos, corretivos sob morfologia, personagens, atlas e folhas do Blender, performance. |
 | `tools/correctives/` | Amostras fixadas (`samples.py`), gerador determinístico, validação nas grades, evidências visuais, GLBs representativos e performance da B1. |
 | `tools/probes/` | Sondagens reproduzíveis: varredura de controles, close-ups de interseção, viabilidade de local changes, fundamento do A2B (`a2b_foundation.py`). |
 
@@ -117,6 +123,8 @@ Um lote grava também `batch.record.json` (`agi-forge.character-lab.batch-record
 | B2A | — | `agi-forge.b2a.v1` |
 | Diagnóstico anatômico | — | `agi-forge.anatomy-diagnosis.r2` (r1 só em registros históricos) |
 | Stream de variação | — | `body.variation.uniform_jitter.v1` (derivação `agi-forge.seed-stream.v1`) |
+
+Novos na v0.2B B2: catálogo `agi-forge.morphology-catalog.v1` (congelado), bloco de morfologia 0.2.0, dados `agi-forge.morphology-bindings` 1, adaptador `agi-forge.anny-morphology` 1.0.0, validação `agi-forge.binding-validation.v1`, integridade `agi-forge.morphology-integrity.v1` e seção `morphology.realization` no registro 0.3.0.
 
 Novos na v0.2B B1: dados `agi-forge.corrective-field` 1 + `agi-forge.corrective-manifest` (perfil `agi-forge.correctives.v1`, dados r2), gerador `agi-forge.corrective-generator.v2`, detector `agi-forge.regional-detector.v1`, reserva `agi-forge.harmonic-separation.v1`, hash `agi-forge.topology-hash.v1` e QC `corrective_regional_verification` no registro 0.3.0. Specs 0.1.0/0.2.0 e seus registros não mudaram.
 

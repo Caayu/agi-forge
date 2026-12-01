@@ -1,6 +1,6 @@
 # Contrato de morfologia — spec 0.3.0 (v0.2B, etapa B0)
 
-Estado: **contratos implementados (B0); corretivos implementados e validados regionalmente (B1, ver [CORRECTIVES_v0.2B_B1.md](CORRECTIVES_v0.2B_B1.md)); controles semânticos ainda sem deformação (B2)** (30/11/2026). Fundação: [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md), aprovada pelo responsável com as decisões listadas na seção 1. Código: [`morphology.py`](../src/agi_forge/character_lab/morphology.py) (domínio), [`spec.py`](../src/agi_forge/character_lab/spec.py) (spec 0.3.0 e migração), [`backends/anny_morphology.py`](../src/agi_forge/character_lab/backends/anny_morphology.py) (adaptador-rascunho), [schema 0.3.0](../schemas/character-spec-0.3.0.schema.json). Testes: [`test_morphology_contract.py`](../tests/test_morphology_contract.py) (108, sem Anny) e [`test_spec_030_neutrality.py`](../tests/test_spec_030_neutrality.py) (2, com Anny).
+Estado: **contratos implementados (B0); corretivos implementados e validados regionalmente (B1, ver [CORRECTIVES_v0.2B_B1.md](CORRECTIVES_v0.2B_B1.md)); Morphology Engine implementada (B2, ver [MORPHOLOGY_ENGINE_v0.2B_B2.md](MORPHOLOGY_ENGINE_v0.2B_B2.md)): catálogo v1 congelado, bloco 0.2.0, 51 controles validados e 14 recusados explicitamente** (30/11/2026). Fundação: [INVESTIGATION_v0.2B_MORPHOLOGY.md](INVESTIGATION_v0.2B_MORPHOLOGY.md), aprovada pelo responsável com as decisões listadas na seção 1. Código: [`morphology.py`](../src/agi_forge/character_lab/morphology.py) (domínio), [`spec.py`](../src/agi_forge/character_lab/spec.py) (spec 0.3.0 e migração), [`backends/anny_morphology.py`](../src/agi_forge/character_lab/backends/anny_morphology.py) (adaptador-rascunho), [schema 0.3.0](../schemas/character-spec-0.3.0.schema.json). Testes: [`test_morphology_contract.py`](../tests/test_morphology_contract.py) (108, sem Anny) e [`test_spec_030_neutrality.py`](../tests/test_spec_030_neutrality.py) (2, com Anny).
 
 O que a B0 **não** faz: nenhuma deformação, nenhum corretivo aplicado, nenhum limite validado. Todo pedido não neutro, e todo pedido com corretivos, é recusado antes de o backend rodar (`MorphologyNotRealizable`), sem gravar arquivos.
 
@@ -234,3 +234,11 @@ Uma spec 0.3.0 gera registro **0.3.0** (specs anteriores continuam com 0.2.1): o
 | AGI Motion / AGI Engine | O registro rastreia o pedido, o plano e os hashes; a exportação para runtime continua sendo o GLB validado. |
 
 Nenhum desses sistemas tem tipo, pacote ou campo reservado nesta etapa.
+
+## 13. Mudanças da B2
+
+- Catálogo `agi-forge.morphology-catalog.v1` congelado (mesmos 65 nomes); bloco de morfologia 0.2.0 ↔ catálogo v1, 0.1.0 ↔ rascunho (legível, nunca realizável). Enumerações do schema 0.3.0 estendidas de forma aditiva.
+- Limites validados por backend (dados `anny-bindings.v1.json`); `validated_range` continua `None` no domínio. +1/−1 = extremo validado do sentido, após o limite de plausibilidade e as reduções por combinação.
+- Significados ajustados antes do congelamento: `brow.angle` (vínculo com sinal invertido, medido) e `eyes.upper_lid_fold` ("sulco palpebral mais alto").
+- QC `morphology_integrity` (gating): nenhum par novo pele/pele; contato pálpebra/globo com aumento de profundidade ≤ 0,3 mm; nenhuma dobra/agulha nova e área 0,25–4 avaliadas na morfologia antes dos corretivos. Falha ⇒ registro sem GLB.
+- Normalização `anatomical_dimension.v1` implementada com altura da cabeça por vértices fixos (vértice 881, mento 991) e estatura (máx. Y), no corpo macro; B2A v2 não foi necessário.
