@@ -24,6 +24,8 @@ Controls are dimensionless, in [-1, 1], neutral 0. +1/-1 mean the catalog's vali
 extreme in the direction named by `ControlDef.meaning`, after scale normalization
 (`SCALE_NORMALIZATION_METHODS`). The validated extremes are measured in B2; until
 then `ControlDef.validated_range` is None and no adapter may realize a non-zero value.
+Since B2 the validated ranges are PER BACKEND: each adapter's binding data says which controls and
+directions it validated (and refuses the others explicitly); `validated_range` stays None in the domain.
 
 Bilateral controls: the symmetric value `s` goes in `controls`, the antisymmetric
 value `a` in `asymmetry`; the character's left side gets `s + a`, the right side
@@ -44,14 +46,18 @@ from typing import Protocol
 from agi_forge.character_lab.spec import SpecError
 
 MORPHOLOGY_SCHEMA = "agi-forge.character-lab.morphology"
-MORPHOLOGY_VERSION = "0.1.0"
-SUPPORTED_MORPHOLOGY_VERSIONS = ("0.1.0",)
+# 0.1.0 (B0): catalog v1-draft.1, never realizable. 0.2.0 (B2): frozen catalog v1. Same block structure.
+MORPHOLOGY_VERSION = "0.2.0"
+SUPPORTED_MORPHOLOGY_VERSIONS = ("0.1.0", "0.2.0")
 
 # Draft until stage B2 measures validated ranges and freezes it as "...catalog.v1".
 # Any change to the draft list before the freeze bumps the draft number.
-CATALOG = "agi-forge.morphology-catalog.v1-draft.1"
-CATALOG_STATUS = "draft"
-SUPPORTED_CATALOGS = (CATALOG,)
+CATALOG_DRAFT = "agi-forge.morphology-catalog.v1-draft.1"
+CATALOG = "agi-forge.morphology-catalog.v1"  # frozen in B2: same 65 controls as the draft
+CATALOG_STATUS = "frozen"
+CATALOG_STATUSES = {CATALOG_DRAFT: "draft", CATALOG: "frozen"}
+CATALOG_OF_VERSION = {"0.1.0": CATALOG_DRAFT, "0.2.0": CATALOG}
+SUPPORTED_CATALOGS = (CATALOG_DRAFT, CATALOG)
 
 CONTROL_DOMAIN = (-1.0, 1.0)
 NEUTRAL = 0.0
@@ -157,7 +163,7 @@ _CONTROLS = (
     _face("eyes.canthal_tilt", "eyes", "bilateral", "outer canthus higher than inner"),
     _face("eyes.aperture", "eyes", "bilateral", "taller palpebral fissure",
           notes="some backend controls of this region raise eyeball contact (CL-B05)"),
-    _face("eyes.upper_lid_fold", "eyes", "bilateral", "more visible upper eyelid fold"),
+    _face("eyes.upper_lid_fold", "eyes", "bilateral", "upper eyelid crease placed higher (more exposed lid)"),
     _face("eyes.epicanthal_fold", "eyes", "bilateral", "more pronounced epicanthal fold"),
     _face("eyes.vertical_position", "eyes", "bilateral", "eyes placed higher"),
     # --- identity: nose
@@ -445,6 +451,9 @@ def parse_morphology(obj: object, where: str = "spec.morphology") -> MorphologyS
         raise MorphologyError(f"{where}.version {obj['version']!r} not in {list(SUPPORTED_MORPHOLOGY_VERSIONS)}")
     if obj["catalog"] not in SUPPORTED_CATALOGS:
         raise MorphologyError(f"{where}.catalog {obj['catalog']!r} not in {list(SUPPORTED_CATALOGS)}")
+    if obj["catalog"] != CATALOG_OF_VERSION[obj["version"]]:
+        raise MorphologyError(f"{where}: block version {obj['version']} goes with catalog "
+                              f"{CATALOG_OF_VERSION[obj['version']]!r}, not {obj['catalog']!r}")
     if obj["scale_normalization"] not in SCALE_NORMALIZATION_METHODS:
         raise MorphologyError(f"{where}.scale_normalization {obj['scale_normalization']!r} not in "
                               f"{list(SCALE_NORMALIZATION_METHODS)}")
@@ -562,7 +571,8 @@ def report(morphology: MorphologySpec | None, corrective_profile: str, plan: Mor
         "contract": {"schema": MORPHOLOGY_SCHEMA, "version": morphology.version if present else None},
         "present": present,
         "neutral": neutral,
-        "catalog": {"id": morphology.catalog if present else None, "status": CATALOG_STATUS if present else None},
+        "catalog": {"id": morphology.catalog if present else None,
+                    "status": CATALOG_STATUSES[morphology.catalog] if present else None},
         "scale_normalization": morphology.scale_normalization if present else None,
         "requested": requested,
         "sides": morphology.sides() if present else {},

@@ -26,12 +26,15 @@ class BackendResult:
     landmarks: dict | None = None
     # Corrective verification report (correctives.apply_profile) when a corrective profile was applied.
     correctives: dict | None = None
+    # Morphology realization report (scale factors, integrity) when a non-neutral morphology was applied.
+    morphology: dict | None = None
 
 
 class BodyBackend(Protocol):
     name: str
 
-    def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none") -> BackendResult: ...
+    def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none",
+                 morphology: dict | None = None) -> BackendResult: ...
 
 
 def get_backend(name: str) -> BodyBackend:

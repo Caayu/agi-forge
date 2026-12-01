@@ -175,12 +175,15 @@
         },
         "version": {
           "enum": [
-            "0.1.0"
-          ]
+            "0.1.0",
+            "0.2.0"
+          ],
+          "description": "0.1.0 = catalog v1-draft.1 (B0, never realizable); 0.2.0 = frozen catalog v1 (B2). The loader requires the matching pair."
         },
         "catalog": {
           "enum": [
-            "agi-forge.morphology-catalog.v1-draft.1"
+            "agi-forge.morphology-catalog.v1-draft.1",
+            "agi-forge.morphology-catalog.v1"
           ]
         },
         "scale_normalization": {

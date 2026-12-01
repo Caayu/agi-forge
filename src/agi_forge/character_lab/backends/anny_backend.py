@@ -20,13 +20,14 @@ from __future__ import annotations
 
 import functools
 import hashlib
+import json
 import os
 import time
 from pathlib import Path
 
 import numpy as np
 
-from agi_forge.character_lab import correctives
+from agi_forge.character_lab import correctives, morphology_qc
 from agi_forge.character_lab.backends import BackendResult
 from agi_forge.character_lab.mesh import HumanMesh
 from agi_forge.character_lab.spec import BackendRef, Body
@@ -59,6 +60,96 @@ CORRECTIVE_GATE_MODELS = {
 SOURCE_MODEL_BUFFERS = ("template_vertices", "blendshapes", "phenotype_blendshape_projection",
                         "stacked_phenotype_blend_shapes_mask", "anchors.age", "anchors.gender", "anchors.muscle",
                         "anchors.weight", "anchors.height", "anchors.proportions")
+
+
+def anny_data_root() -> Path:
+    import anny
+
+    return Path(anny.__file__).parent / "data"
+
+
+@functools.cache
+def local_change_targets() -> dict[str, tuple[str, str]]:
+    """Anny local-change label -> (positive, negative) target paths relative to data/mpfb2/targets.
+
+    Same rule as anny.models.full_model: the label is the positive target's name; c > 0 applies the
+    positive target scaled by c, c < 0 the negative one scaled by |c| (genitals excluded)."""
+    meta = json.loads((anny_data_root() / "mpfb2" / "targets" / "target.json").read_text(encoding="utf-8"))
+    out = {}
+    for key, m in meta.items():
+        if key == "genitals":
+            continue
+        for cat in m["categories"]:
+            if "opposites" not in cat:
+                continue
+            for side in ("left", "right", "unsided"):
+                neg, pos = cat["opposites"][f"negative-{side}"], cat["opposites"][f"positive-{side}"]
+                if neg and pos:
+                    out[pos] = (f"{key}/{pos}.target.gz", f"{key}/{neg}.target.gz")
+    return out
+
+
+def read_target(rel_path: str) -> tuple[np.ndarray, np.ndarray, str]:
+    """A MakeHuman/MPFB2 .target.gz: (base-mesh vertex ids, offsets in decimetres, MakeHuman axes, file SHA-256)."""
+    import gzip
+
+    path = anny_data_root() / "mpfb2" / "targets" / rel_path
+    raw = path.read_bytes()
+    ids, offs = [], []
+    for line in gzip.decompress(raw).decode("ascii").splitlines():
+        a = line.split()
+        if a:
+            ids.append(int(a[0]))
+            offs.append([float(x) for x in a[1:4]])
+    return np.array(ids, dtype=np.int64), np.array(offs, dtype=np.float64).reshape(-1, 3), hashlib.sha256(raw).hexdigest()
+
+
+def target_delta(rel_path: str, base_mesh_vertex_indices: np.ndarray) -> tuple[np.ndarray, str]:
+    """(N, 3) delta of a target on the topology, glTF frame, metres. MakeHuman axes (Y up, Z front) are the
+    glTF axes; decimetres -> metres. Topology vertex i takes the offset of base-mesh vertex bmi[i]."""
+    ids, offs, sha = read_target(rel_path)
+    dense = np.zeros((int(max(ids.max(), base_mesh_vertex_indices.max())) + 1, 3))
+    dense[ids] = offs
+    return dense[base_mesh_vertex_indices] * 0.1, sha
+
+
+class MorphologyTargets:
+    """MPFB2 targets used by the morphology bindings: loaded once per process, each file verified against the
+    SHA-256 recorded in the binding data (refused on mismatch), applied as sparse deltas (glTF metres)."""
+
+    def __init__(self, base_mesh_vertex_indices: np.ndarray, expected_sha256: dict[str, str]):
+        self.bmi = base_mesh_vertex_indices
+        self.expected = dict(expected_sha256)
+        self._cache: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+
+    def get(self, rel_path: str) -> tuple[np.ndarray, np.ndarray]:
+        if rel_path not in self._cache:
+            if rel_path not in self.expected:
+                raise RuntimeError(f"morphology target {rel_path!r} is not declared in the binding data")
+            dense, sha = target_delta(rel_path, self.bmi)
+            if sha != self.expected[rel_path]:
+                raise RuntimeError(f"morphology target {rel_path}: SHA-256 {sha} differs from the binding data "
+                                   f"({self.expected[rel_path]}); refusing to apply")
+            idx = np.flatnonzero(np.abs(dense).max(axis=1) > 0)
+            self._cache[rel_path] = (idx, dense[idx])
+        return self._cache[rel_path]
+
+    def delta(self, coefficients: dict[str, float], n: int) -> np.ndarray:
+        """Sum_k c_k * target_k, in a fixed (sorted) order so the float result is deterministic."""
+        d = np.zeros((n, 3))
+        for rel in sorted(coefficients):
+            c = coefficients[rel]
+            if c != 0.0:
+                idx, v = self.get(rel)
+                d[idx] += c * v
+        return d
+
+
+def body_dimensions(pos: np.ndarray, landmarks: dict) -> dict[str, float]:
+    """Scale dimensions of the contract (morphology.SCALE_DIMENSIONS) on a grounded glTF mesh:
+    head_height = crown - menton (fixed topology vertices), stature = max Y (feet at Y = 0)."""
+    return {"head_height": float(pos[landmarks["crown"], 1] - pos[landmarks["menton"], 1]),
+            "stature": float(pos[:, 1].max())}
 
 
 def corrective_gates(body: Body) -> dict[str, list[float]]:
@@ -229,7 +320,27 @@ class AnnyBackend:
                 vertex_count=n, face_count=len(static["indices"]), root=root)
         return _CORRECTIVE_CACHE[key]
 
-    def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none") -> BackendResult:
+    def morphology_support(self, ref: BackendRef, model, data: dict) -> dict:
+        """Targets (hash-verified), eyeball vertex sets and topology check for the binding data (cached)."""
+        key = ("morph", ref.rig, ref.topology, data["_sha256"])
+        if key not in _CORRECTIVE_CACHE:
+            static = self._static(ref, model)
+            n = int(model.template_vertices.shape[0])
+            topo = correctives.topology_sha256(static["indices"], n)
+            if data["topology_sha256"] != topo or data["backend"]["version"] != SUPPORTED_VERSION:
+                raise RuntimeError("morphology binding data was made for another topology or backend version")
+            w = model.vertex_bone_weights.cpu().numpy()
+            bi = model.vertex_bone_indices.cpu().numpy()
+            labels = list(model.bone_labels)
+            dom = np.array([labels[b] for b in bi[np.arange(n), w.argmax(axis=1)]])
+            _CORRECTIVE_CACHE[key] = {
+                "targets": MorphologyTargets(model.base_mesh_vertex_indices.cpu().numpy(), data["targets"]),
+                "eyeballs": {"L": np.flatnonzero(dom == "eye.L"), "R": np.flatnonzero(dom == "eye.R")},
+            }
+        return _CORRECTIVE_CACHE[key]
+
+    def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none",
+                 morphology: dict | None = None) -> BackendResult:
         if pose != "rest":
             raise ValueError("AnnyBackend v0.1A supports only the rest pose")
         timings: dict[str, float] = {}
@@ -264,6 +375,33 @@ class AnnyBackend:
         static = self._static(ref, model)
         if static["index_range"][0] < 0 or static["index_range"][1] >= len(pos):
             raise RuntimeError("anny returned out-of-range face indices")
+        morph_report = None
+        macro = pos
+        if morphology and morphology.get("coefficients"):
+            # Morphology deltas on the macro body: D(body) / D(reference) per scale dimension, measured on the
+            # macro-only mesh; re-grounded (feet controls move the floor contact). Then the correctives.
+            from agi_forge.character_lab.backends.anny_morphology import binding_data
+
+            t0 = time.perf_counter()
+            data = binding_data()
+            if morphology.get("binding_data_sha256") != data["_sha256"]:
+                raise RuntimeError("morphology plan was made with other binding data")
+            sup = self.morphology_support(ref, model, data)
+            dims = body_dimensions(pos, data["landmarks"])
+            refd = data["reference"]["dimensions"]
+            scale = {d: (1.0 if d == "none" else dims[d] / refd[d]) for d in morphology["coefficients"]}
+            delta = np.zeros_like(pos)
+            for d in sorted(morphology["coefficients"]):
+                delta += scale[d] * sup["targets"].delta(morphology["coefficients"][d], len(pos))
+            pos = pos + delta
+            pos[:, 1] -= pos[:, 1].min()
+            morphed = pos
+            timings["morphology_apply"] = time.perf_counter() - t0
+            morph_report = {"binding_data_sha256": data["_sha256"],
+                            "dimensions_m": {k: round(v, 6) for k, v in dims.items()},
+                            "reference_dimensions_m": refd, "scale_factors": {k: round(v, 6) for k, v in scale.items()},
+                            "targets_applied": sum(len(v) for v in morphology["coefficients"].values()),
+                            "max_displacement_mm": round(float(np.linalg.norm(pos - macro, axis=1).max() * 1000), 4)}
         corrective_report = None
         if corrective_profile != "none":
             # Rest-shape correctives on the grounded glTF positions, before float32 conversion and before
@@ -274,6 +412,14 @@ class AnnyBackend:
             pos = outcome.positions
             timings.update(outcome.timings_s)
             corrective_report = {**outcome.report, "gate_models": {k: list(v) for k, v in CORRECTIVE_GATE_MODELS.items()}}
+        if morph_report is not None:
+            t0 = time.perf_counter()
+            eyes = sup["eyeballs"]
+            allv = np.concatenate(list(eyes.values()))
+            near = {s: np.flatnonzero(np.linalg.norm(macro - macro[eb].mean(0), axis=1) < 0.03) for s, eb in eyes.items()}
+            near = {s: v[~np.isin(v, allv)] for s, v in near.items()}
+            morph_report["integrity"] = morphology_qc.check(macro, pos, static["indices"], eyes, near, morphed=morphed)
+            timings["morphology_qc"] = time.perf_counter() - t0
 
         mesh = HumanMesh(
             positions=pos.astype(np.float32),
@@ -329,5 +475,7 @@ class AnnyBackend:
         }
         if corrective_report is not None:
             resolved["corrective_profile"] = corrective_profile
+        if morph_report is not None:
+            resolved["morphology_target_coefficients"] = morphology["coefficients"]
         return BackendResult(mesh=mesh, resolved_parameters=resolved, environment=env, timings_s=timings,
-                             landmarks=landmarks, correctives=corrective_report)
+                             landmarks=landmarks, correctives=corrective_report, morphology=morph_report)

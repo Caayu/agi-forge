@@ -248,11 +248,27 @@ def summarize(det: dict) -> dict:
             for k, v in det.items()}
 
 
+def pairs_intersect(pos: np.ndarray, faces: np.ndarray, pairs: np.ndarray) -> np.ndarray:
+    """Exact test of given triangle pairs (same segment/triangle test as the detector), float32 positions."""
+    from agi_forge.character_lab.anatomy_qc import _segments_hit_triangles
+
+    if len(pairs) == 0:
+        return np.zeros(0, dtype=bool)
+    p = as_exported(pos)
+    A, B = p[faces[pairs[:, 0]]], p[faces[pairs[:, 1]]]
+    hit = np.zeros(len(pairs), dtype=bool)
+    for X, Y in ((A, B), (B, A)):
+        for i in range(3):
+            hit |= _segments_hit_triangles(X[:, i], X[:, (i + 1) % 3], Y[:, 0], Y[:, 1], Y[:, 2])
+    return hit
+
+
 def new_pairs_near(before: np.ndarray, after: np.ndarray, faces: np.ndarray, moved: np.ndarray,
                    pad: float = 2e-3) -> np.ndarray:
-    """Intersecting pairs present after but not before, among the triangles that touch a moved vertex and
-    every triangle whose box comes within `pad` of them. A pair of unmoved triangles cannot change, so
-    this is exactly the set of NEW pairs anywhere on the mesh (global triangle indices)."""
+    """Intersecting pairs present after but not before. The detector runs once, on the `after` positions of
+    the triangles near the moved ones; only pairs with at least one moved triangle can be new (a pair of
+    unmoved triangles cannot change), and those are re-tested exactly on the `before` positions. Exact; global
+    triangle indices, sorted."""
     if not moved.any():
         return np.zeros((0, 2), dtype=np.int64)
     touched = moved[faces].any(1)
@@ -261,10 +277,12 @@ def new_pairs_near(before: np.ndarray, after: np.ndarray, faces: np.ndarray, mov
     tb = np.maximum(before, after)[faces]
     ta = np.minimum(before, after)[faces]
     near = np.flatnonzero((tb.max(1) >= lo).all(1) & (ta.min(1) <= hi).all(1))
-    a = {tuple(x) for x in region_pairs(after, faces, near)}
-    b = {tuple(x) for x in region_pairs(before, faces, near)}
-    new = sorted(a - b)
-    return np.array(new, dtype=np.int64).reshape(-1, 2)
+    after_pairs = region_pairs(after, faces, near)
+    if len(after_pairs) == 0:
+        return np.zeros((0, 2), dtype=np.int64)
+    cand = after_pairs[touched[after_pairs[:, 0]] | touched[after_pairs[:, 1]]]
+    new = cand[~pairs_intersect(before, faces, cand)]
+    return np.unique(new, axis=0).reshape(-1, 2) if len(new) else np.zeros((0, 2), dtype=np.int64)
 
 
 # --------------------------------------------------------------------------------- reserve

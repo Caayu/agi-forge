@@ -38,7 +38,7 @@ PROBE = REPO / "artifacts" / "v0.2B" / "analysis" / "morphology_capacity.json"
 
 MORPH = {
     "schema": "agi-forge.character-lab.morphology",
-    "version": "0.1.0",
+    "version": "0.2.0",  # B2: frozen catalog v1 (0.1.0 = draft catalog, still readable)
     "catalog": M.CATALOG,
     "scale_normalization": "anatomical_dimension.v1",
     "controls": {"nose.dorsum_convexity": 0.4, "eyes.size": -0.3, "lips.upper_volume": 0.2, "muscle.chest": 0.5},
@@ -98,8 +98,9 @@ _DELETE = object()
     (("correctives", "profile"), "agi-forge.correctives.v9", "not in"),
     (("correctives", "enabled"), True, "unknown keys"),
     (("morphology", "schema"), "anny.local_changes", "schema must be"),
-    (("morphology", "version"), "0.2.0", "not in"),
-    (("morphology", "catalog"), "agi-forge.morphology-catalog.v1", "not in"),
+    (("morphology", "version"), "0.3.0", "not in"),
+    (("morphology", "catalog"), "agi-forge.morphology-catalog.v2", "not in"),
+    (("morphology", "catalog"), "agi-forge.morphology-catalog.v1-draft.1", "goes with catalog"),
     (("morphology", "scale_normalization"), "per_vertex", "not in"),
     (("morphology", "extra"), {}, "unknown keys"),
     (("morphology", "controls"), [0.1], "expected object"),
@@ -337,23 +338,26 @@ def test_neutral_values():
     assert translate(m) == {"local_change": {}, "asym_target": {}}
 
 
-def test_adapter_realizes_neutral_requests_with_or_without_correctives():
-    """B1 adaptation: agi-forge.correctives.v1 became realizable (B0 refused it); non-neutral
-    morphology is still refused until B2."""
+def test_adapter_refuses_non_validated_directions_explicitly():
+    """B2 adaptation (B1 refused every non-neutral request): MORPH asks for fuller upper lips, a direction the
+    binding validation refused (new skin/skin pairs at every tested coefficient), so the plan is refused with
+    that reason; the same request without it is realizable."""
     adapter = get_morphology_adapter("anny")
     assert adapter.plan(None, "none").realizable
-    assert adapter.plan(M.MorphologySpec(), "none").realizable
-    p = adapter.plan(M.parse_morphology(MORPH), "none")
-    assert not p.realizable and any("B2" in b for b in p.blockers)
-    assert p.scale_dimensions == ("head_height", "stature")
-    assert adapter.plan(None, M.CORRECTIVE_PROFILE_V1).realizable
     assert adapter.plan(M.MorphologySpec(), M.CORRECTIVE_PROFILE_V1).realizable
-    p = adapter.plan(M.parse_morphology(MORPH), M.CORRECTIVE_PROFILE_V1)
-    assert not p.realizable and any("B2" in b for b in p.blockers)
+    for profile in ("none", M.CORRECTIVE_PROFILE_V1):
+        p = adapter.plan(M.parse_morphology(MORPH), profile)
+        assert not p.realizable
+        assert any("lips.upper_volume" in b and "positive direction is not validated" in b for b in p.blockers)
+    ok = dict(MORPH, controls={k: v for k, v in MORPH["controls"].items() if k != "lips.upper_volume"})
+    p = adapter.plan(M.parse_morphology(ok), "none")
+    assert p.realizable and p.scale_dimensions == ("head_height", "stature")
 
 
-def test_no_validated_range_before_b2():
-    assert M.CATALOG_STATUS == "draft"
+def test_catalog_frozen_and_ranges_are_per_backend():
+    """B2 adaptation (B0 asserted the draft state): catalog v1 is frozen; validated ranges live in each
+    backend's binding data, so the domain keeps validated_range = None."""
+    assert M.CATALOG_STATUS == "frozen" and M.CATALOG_STATUSES[M.CATALOG_DRAFT] == "draft"
     assert all(c.validated_range is None for c in M.CONTROLS.values())
 
 
@@ -543,8 +547,8 @@ def test_parameters_are_deterministic():
     assert len({r.sha256() for r in runs}) == 1
     plans = [adapter.plan(r.morphology, "none") for r in runs]
     assert all(p == plans[0] for p in plans)
-    t = plans[0].backend_parameters["unscaled_coefficients"]
-    assert list(t["local_change"]) == sorted(t["local_change"])
+    t = plans[0].backend_parameters["coefficients"]
+    assert all(list(v) == sorted(v) for v in t.values())
     reports = [json.dumps(M.report(r.morphology, "none", p), sort_keys=True, allow_nan=False) for r, p in zip(runs, plans)]
     assert len(set(reports)) == 1
 
@@ -684,7 +688,7 @@ def test_record_section_is_traceable_and_json_safe():
     assert rep["requested"]["soft_tissue"] == {"muscle.chest": {"symmetric": 0.5}}
     assert rep["requested"]["frame"] == {}
     assert rep["adapter"]["realizable"] is False and rep["adapter"]["catalog"] == M.CATALOG
-    assert rep["catalog"] == {"id": M.CATALOG, "status": "draft"}
+    assert rep["catalog"] == {"id": M.CATALOG, "status": "frozen"}
     assert "backend_parameters" not in rep["adapter"]  # backend names stay out of the domain section
     json.dumps(rep, allow_nan=False)
 

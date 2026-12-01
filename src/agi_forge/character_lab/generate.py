@@ -110,9 +110,12 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
 
     backend = get_backend(spec.backend.name)
     if spec.schema_version == "0.3.0":
-        result = backend.generate(spec.backend, body, spec.pose, corrective_profile=spec.corrective_profile)
+        result = backend.generate(spec.backend, body, spec.pose, corrective_profile=spec.corrective_profile,
+                                  morphology=plan.backend_parameters or None)
     else:
         result = backend.generate(spec.backend, body, spec.pose)  # 0.1.0/0.2.0: the call of v0.2A, unchanged
+    if morph_section is not None and result.morphology is not None:
+        morph_section["realization"] = result.morphology
     if morph_section is not None and result.correctives is not None:
         morph_section["correctives"]["applied"] = [f["id"] for f in result.correctives["fields"] if f["active"]]
         morph_section["correctives"]["verification"] = result.correctives
@@ -163,6 +166,17 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
             record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
             _write_record(out_dir, record)
             raise GenerationError(f"corrective verification failed ({status}); GLB not written", record)
+    if result.morphology is not None:
+        integ = result.morphology["integrity"]
+        record["qc"]["morphology"] = [{
+            "name": "morphology_integrity", "ok": integ["ok"],
+            "value": {k: integ[k] for k in ("new_pairs_skin_or_other", "eyelid_depth_increase_mm", "new_folds",
+                                            "new_needles", "area_ratio")},
+            "expected": "0 new skin pairs, eyelid depth increase <= 0.3 mm, 0 new folds/needles, area ratio 0.25-4"}]
+        if not integ["ok"]:  # never published as approved
+            record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
+            _write_record(out_dir, record)
+            raise GenerationError("morphology integrity check failed; GLB not written", record)
     if not qc.all_ok(geo_checks):
         record["timings_s"] = {k: round(v, 4) for k, v in timings.items()}
         _write_record(out_dir, record)

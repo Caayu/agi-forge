@@ -1,33 +1,30 @@
-"""Anny morphology adapter (draft): Forge semantic controls -> Anny local-change coefficients.
+"""Anny morphology adapter: Forge semantic controls -> MPFB2 target coefficients for the Anny backend.
 
-This module does NOT import `anny` and does not deform anything. It holds the draft
-binding table (catalog control -> Anny local-change labels or MPFB2 asymmetry targets,
-with signs) and computes the coefficients a request would translate to. Stage B0 ships
-it so the contract has a concrete second side; every non-neutral request is refused
-(`realizable = False`) until stage B2 validates each binding, measures the validated
-ranges, loads the asymmetry targets with their hashes and adds scale normalization.
-Corrective profiles (B1) are realizable with neutral morphology; the backend applies them.
+This module does NOT import `anny`. Since B2 the realizable bindings come from the binding data
+`data/morphology/anny-bindings.v1.json`, written by tools/morphology/validate_bindings.py: per control a
+status (validated / refused with the reason), the validated extreme per direction, a region scale (from the
+region-combination tests), the scale dimension and the target files (positive, negative) per side, plus the
+SHA-256 of every target file. A request that touches a refused control, a non-validated direction, or the
+draft catalog is refused explicitly (`realizable = False`, with the blockers). `BINDINGS` below is the
+CANDIDATE table the validator starts from; it is not used to deform anything.
 
-Binding semantics:
-- midline control m:        coef[label] += w * m
-- bilateral control (s, a): coef[l-label] += w * (s + a); coef[r-label] += w * (s - a)
-  ("l-" is the character's left, +X in glTF: the MPFB2 "-l" asymmetry targets move
-  vertices at mean x > 0 in the investigation, to be re-verified in B2)
-- antisymmetric control a:  a > 0 -> coef[<target>-l] += w * a; a < 0 -> coef[<target>-r] += w * |a|
-Each Anny label takes a signed coefficient in [-1, 1] (negative applies the opposite
-target). Labels are not shared between controls, so |coef| <= |w| * (|s| + |a|) <= 1.
-
-The labels come from investigation §5.2 and are DRAFT: their names are verified
-against the model's own label list (tests/test_morphology_contract.py reads the list
-recorded in artifacts/v0.2B/analysis/morphology_capacity.json), their meaning is not.
+Resolution (`resolve_terms`): value v in [-1, 1] (bilateral: left s + a, right s - a; antisymmetric: the
+side carries the sign) -> coefficient v * extreme(sign) * region_scale * weight; a negative coefficient
+applies the negative target. The backend multiplies by D(body) / D(reference) of the control's scale
+dimension (contract `anatomical_dimension.v1`) and verifies each target file's hash before applying it.
 """
 
 from __future__ import annotations
 
+import functools
+import hashlib
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 from agi_forge.character_lab.morphology import (
     CATALOG,
+    CATALOG_DRAFT,
     CONTROLS,
     CORRECTIVE_PROFILE_NONE,
     CORRECTIVE_PROFILE_V1,
@@ -36,8 +33,28 @@ from agi_forge.character_lab.morphology import (
 )
 
 ADAPTER_NAME = "agi-forge.anny-morphology"
-ADAPTER_VERSION = "0.1.0-draft"
-BINDING_STATUS = "draft"  # labels verified to exist; meaning, sign and range not yet validated (B2)
+ADAPTER_VERSION = "1.0.0"
+BINDING_DATA = Path(__file__).resolve().parents[1] / "data" / "morphology" / "anny-bindings.v1.json"
+
+
+class BindingDataError(RuntimeError):
+    """Binding data missing or inconsistent."""
+
+
+@functools.cache
+def binding_data(path: str | None = None) -> dict:
+    """The validated binding data and its SHA-256 (cached per process)."""
+    f = Path(path) if path else BINDING_DATA
+    if not f.is_file():
+        raise BindingDataError(f"no binding data at {f}")
+    raw = f.read_bytes()
+    data = json.loads(raw)
+    if data.get("schema") != "agi-forge.morphology-bindings" or data.get("catalog") != CATALOG:
+        raise BindingDataError(f"{f}: not binding data for catalog {CATALOG}")
+    if set(data["controls"]) != set(CONTROLS):
+        raise BindingDataError(f"{f}: controls differ from catalog {CATALOG}")
+    data["_sha256"] = hashlib.sha256(raw).hexdigest()
+    return data
 
 
 @dataclass(frozen=True)
@@ -64,11 +81,13 @@ BINDINGS: dict[str, Binding] = {
     "forehead.temple_width": _lc("forehead-temple-incr"),
     "brow.ridge_projection": _lc("eyebrows-trans-forward"),
     "brow.height": _lc("eyebrows-trans-up"),
-    "brow.angle": _lc("eyebrows-angle-up"),
+    "brow.angle": _lc(("eyebrows-angle-up", -1.0)),  # B2: "angle-up" LOWERS the outer brow (measured)
     "eyes.spacing": _lc("l-eye-trans-out", "r-eye-trans-out"),
     "eyes.size": _lc("{side}-eye-scale-incr"),
     "eyes.depth": _lc(("{side}-eye-push1-out", -1.0)),
-    "eyes.canthal_tilt": _lc("{side}-eye-corner2-up"),
+    # B2: corner1 is the OUTER corner, corner2 the INNER one (measured); the draft bound corner2-up alone,
+    # which tilts the eye DOWN. Tilt up = outer corner up and inner corner down.
+    "eyes.canthal_tilt": _lc("{side}-eye-corner1-up", ("{side}-eye-corner2-up", -1.0)),
     "eyes.aperture": _lc("{side}-eye-height2-incr"),
     "eyes.upper_lid_fold": _lc("{side}-eye-eyefold-up"),
     "eyes.epicanthal_fold": _lc("{side}-eye-epicanthus-out"),
@@ -98,9 +117,11 @@ BINDINGS: dict[str, Binding] = {
     "ears.lobe_size": _lc("{side}-ear-lobe-incr"),
     "ears.vertical_position": _lc("{side}-ear-trans-up"),
     "asymmetry.nose_deviation": _asym("asym-nose-1-{side}"),
-    "asymmetry.mouth_tilt": _asym("asym-mouth-2-{side}"),  # asym-mouth-1-l creates intersections at weight 1
+    # B2 (measured): asym-mouth-1 lowers one commissure (a tilt); asym-mouth-2 shifts the mouth sideways.
+    # MPFB2 "-l"/"-r" do not follow one side convention: the validator maps the sides by measurement.
+    "asymmetry.mouth_tilt": _asym("asym-mouth-1-{side}"),
     "asymmetry.jaw_deviation": _asym("asym-jaw-1-{side}"),
-    "asymmetry.brow_height": _asym("asym-brown-2-{side}"),
+    "asymmetry.brow_height": _asym("asym-brown-1-{side}"),  # brown-1 raises one brow; brown-2 moves it sideways
     "frame.shoulder_breadth": _lc("measure-shoulder-dist-incr"),
     "frame.torso_length": _lc("torso-scale-vert-incr"),
     "frame.neck_length": _lc("neck-scale-vert-incr"),
@@ -153,6 +174,54 @@ def translate(morphology: MorphologySpec) -> dict[str, dict[str, float]]:
     return {src: dict(sorted(v.items())) for src, v in out.items()}
 
 
+def resolve_terms(morphology: MorphologySpec, bindings: dict) -> tuple[dict[str, dict[str, float]], list[str]]:
+    """Coefficients per scale dimension and target file for a request, from binding data, plus blockers.
+
+    bindings[cid] = {"status": "validated" | "refused", "reason": str, "scale_dimension": str,
+                     "extreme": {"positive": k, "negative": k}, "region_scale": f,
+                     "terms": [{"weight": w, "files": {side: [positive_file, negative_file | None]}}]}
+    side is "" (midline), "l"/"r" (bilateral and antisymmetric). Control value v in [-1, 1] maps to a backend
+    coefficient v * extreme(sign of v) * region_scale * weight; a negative coefficient applies the negative
+    file. The backend multiplies by D(body) / D(reference) of the scale dimension."""
+    out: dict[str, dict[str, float]] = {}
+    blockers: list[str] = []
+    sym, anti = morphology.controls_dict(), morphology.asymmetry_dict()
+    for cid in sorted(set(sym) | set(anti)):
+        s, a = sym.get(cid, 0.0), anti.get(cid, 0.0)
+        if s == 0.0 and a == 0.0:
+            continue
+        b, kind = bindings.get(cid), CONTROLS[cid].kind
+        if b is None or b["status"] != "validated":
+            blockers.append(f"{cid}: not validated for this backend ({(b or {}).get('reason', 'no binding')})")
+            continue
+        if kind == "midline":
+            sides = {"": s}
+        elif kind == "bilateral":
+            sides = {"l": s + a, "r": s - a}
+        else:
+            sides = {"l": a} if a > 0 else {"r": a}
+        for side, v in sides.items():
+            if v == 0.0:
+                continue
+            ext = b["extreme"]["positive" if v > 0 else "negative"]
+            if ext <= 0.0:
+                blockers.append(f"{cid}: the {'positive' if v > 0 else 'negative'} direction is not validated")
+                continue
+            k = v * ext * b["region_scale"]
+            if kind == "antisymmetric":
+                k = abs(k)  # the side carries the sign; asymmetry targets have no negative file
+            for term in b["terms"]:
+                c = term["weight"] * k
+                pos, neg = term["files"][side]
+                f = pos if c > 0 else neg
+                if f is None:
+                    blockers.append(f"{cid}: no target for coefficient {c:+.4f}")
+                    continue
+                dim = out.setdefault(b["scale_dimension"], {})
+                dim[f] = dim.get(f, 0.0) + abs(c)
+    return {d: dict(sorted(v.items())) for d, v in sorted(out.items())}, blockers
+
+
 class AnnyMorphologyAdapter:
     name = ADAPTER_NAME
     version = ADAPTER_VERSION
@@ -162,7 +231,6 @@ class AnnyMorphologyAdapter:
         return (CATALOG,)
 
     def supported_corrective_profiles(self) -> tuple[str, ...]:
-        """Corrective profiles this adapter realizes (B1: both, with neutral morphology only)."""
         return (CORRECTIVE_PROFILE_NONE, CORRECTIVE_PROFILE_V1)
 
     def plan(self, morphology: MorphologySpec | None, corrective_profile: str) -> MorphologyPlan:
@@ -171,16 +239,21 @@ class AnnyMorphologyAdapter:
         dims: tuple[str, ...] = ()
         if corrective_profile not in self.supported_corrective_profiles():
             blockers.append(f"corrective profile {corrective_profile!r} unknown to {ADAPTER_NAME}")
-        # agi-forge.correctives.v1 is realizable since B1 (data verified by the backend when it is applied).
-        if morphology is not None:
-            if morphology.catalog not in self.supported_catalogs():
+        if morphology is not None and not morphology.is_neutral():
+            if morphology.catalog == CATALOG_DRAFT:
+                blockers.append(f"catalog {CATALOG_DRAFT!r} (morphology 0.1.0) was a draft and is never realizable; "
+                                f"use morphology 0.2.0 with catalog {CATALOG!r}")
+            elif morphology.catalog not in self.supported_catalogs():
                 blockers.append(f"catalog {morphology.catalog!r} not supported by {ADAPTER_NAME}")
-            elif not morphology.is_neutral():
-                params = {"unscaled_coefficients": translate(morphology), "binding_status": BINDING_STATUS}
-                touched = {cid for cid, _ in morphology.controls} | {cid for cid, _ in morphology.asymmetry}
-                if morphology.scale_normalization != "none":
-                    dims = tuple(sorted({CONTROLS[c].scale_dimension for c in touched}))
-                blockers.append("non-neutral morphology: bindings and validated ranges not established yet (stage B2)")
+            else:
+                data = binding_data()
+                coeffs, blk = resolve_terms(morphology, data["controls"])
+                blockers += blk
+                if morphology.scale_normalization == "none":
+                    coeffs = {"none": {f: c for fc in coeffs.values() for f, c in fc.items()}}
+                dims = tuple(d for d in sorted(coeffs) if d != "none")
+                params = {"coefficients": coeffs, "binding_data_sha256": data["_sha256"],
+                          "scale_normalization": morphology.scale_normalization}
         return MorphologyPlan(
             adapter=ADAPTER_NAME, adapter_version=ADAPTER_VERSION, backend=self.backend, catalog=CATALOG,
             corrective_profile=corrective_profile, realizable=not blockers, blockers=tuple(blockers),
