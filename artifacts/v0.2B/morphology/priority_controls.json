@@ -1,0 +1,1265 @@
+{
+ "eyes.canthal_tilt": {
+  "metric": "angle of the line inner -> outer canthus (fixed rim landmarks, left eye) above horizontal; + = outer higher",
+  "candidates": {
+   "l-eye-corner1-up": {
+    "reference": {
+     "+1": {
+      "tilt_deg": 0.809,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.4,
+      "fissure_length_mm": -0.015
+     },
+     "-1": {
+      "tilt_deg": -1.414,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": -0.7,
+      "fissure_length_mm": 0.039
+     },
+     "base": {
+      "tilt_deg": -2.495,
+      "inner_y_mm": 1710.013,
+      "outer_y_mm": 1708.78,
+      "fissure_length_mm": 28.316
+     }
+    },
+    "male30": {
+     "+1": {
+      "tilt_deg": 0.803,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.4,
+      "fissure_length_mm": -0.015
+     },
+     "-1": {
+      "tilt_deg": -1.403,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": -0.7,
+      "fissure_length_mm": 0.04
+     },
+     "base": {
+      "tilt_deg": -2.578,
+      "inner_y_mm": 1773.539,
+      "outer_y_mm": 1772.256,
+      "fissure_length_mm": 28.521
+     }
+    },
+    "female30": {
+     "+1": {
+      "tilt_deg": 0.815,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.4,
+      "fissure_length_mm": -0.014
+     },
+     "-1": {
+      "tilt_deg": -1.424,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": -0.7,
+      "fissure_length_mm": 0.038
+     },
+     "base": {
+      "tilt_deg": -2.41,
+      "inner_y_mm": 1648.462,
+      "outer_y_mm": 1647.281,
+      "fissure_length_mm": 28.123
+     }
+    }
+   },
+   "l-eye-corner2-up": {
+    "reference": {
+     "+1": {
+      "tilt_deg": -2.018,
+      "inner_y_mm": 1.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.061
+     },
+     "-1": {
+      "tilt_deg": 2.024,
+      "inner_y_mm": -1.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": -0.026
+     },
+     "base": {
+      "tilt_deg": -2.495,
+      "inner_y_mm": 1710.013,
+      "outer_y_mm": 1708.78,
+      "fissure_length_mm": 28.316
+     }
+    },
+    "male30": {
+     "+1": {
+      "tilt_deg": -2.003,
+      "inner_y_mm": 1.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.062
+     },
+     "-1": {
+      "tilt_deg": 2.009,
+      "inner_y_mm": -1.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": -0.027
+     },
+     "base": {
+      "tilt_deg": -2.578,
+      "inner_y_mm": 1773.539,
+      "outer_y_mm": 1772.256,
+      "fissure_length_mm": 28.521
+     }
+    },
+    "female30": {
+     "+1": {
+      "tilt_deg": -2.033,
+      "inner_y_mm": 1.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.06
+     },
+     "-1": {
+      "tilt_deg": 2.039,
+      "inner_y_mm": -1.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": -0.024
+     },
+     "base": {
+      "tilt_deg": -2.41,
+      "inner_y_mm": 1648.462,
+      "outer_y_mm": 1647.281,
+      "fissure_length_mm": 28.123
+     }
+    }
+   },
+   "l-eye-eyefold-angle-up": {
+    "reference": {
+     "+1": {
+      "tilt_deg": 0.0,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.0
+     },
+     "-1": {
+      "tilt_deg": 0.0,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.0
+     },
+     "base": {
+      "tilt_deg": -2.495,
+      "inner_y_mm": 1710.013,
+      "outer_y_mm": 1708.78,
+      "fissure_length_mm": 28.316
+     }
+    },
+    "male30": {
+     "+1": {
+      "tilt_deg": 0.0,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.0
+     },
+     "-1": {
+      "tilt_deg": 0.0,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.0
+     },
+     "base": {
+      "tilt_deg": -2.578,
+      "inner_y_mm": 1773.539,
+      "outer_y_mm": 1772.256,
+      "fissure_length_mm": 28.521
+     }
+    },
+    "female30": {
+     "+1": {
+      "tilt_deg": 0.0,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.0
+     },
+     "-1": {
+      "tilt_deg": 0.0,
+      "inner_y_mm": 0.0,
+      "outer_y_mm": 0.0,
+      "fissure_length_mm": 0.0
+     },
+     "base": {
+      "tilt_deg": -2.41,
+      "inner_y_mm": 1648.462,
+      "outer_y_mm": 1647.281,
+      "fissure_length_mm": 28.123
+     }
+    }
+   }
+  }
+ },
+ "eyes.depth": {
+  "metric": "deep_set = mean Z of the orbital skin ring (8-16 mm from the eyeball) - mean Z of the eyeball; + = deeper set",
+  "candidates": {
+   "l-eye-push1-out": {
+    "reference": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.148,
+      "lid_z_mm": -0.651,
+      "deep_set_mm": -0.148
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.013,
+      "lid_z_mm": 0.629,
+      "deep_set_mm": 0.013
+     },
+     "base": {
+      "eyeball_z_mm": 132.861,
+      "rim_z_mm": 145.201,
+      "lid_z_mm": 144.727,
+      "deep_set_mm": 12.341
+     }
+    },
+    "male30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.148,
+      "lid_z_mm": -0.651,
+      "deep_set_mm": -0.148
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.013,
+      "lid_z_mm": 0.629,
+      "deep_set_mm": 0.013
+     },
+     "base": {
+      "eyeball_z_mm": 134.433,
+      "rim_z_mm": 146.332,
+      "lid_z_mm": 146.589,
+      "deep_set_mm": 11.899
+     }
+    },
+    "female30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.148,
+      "lid_z_mm": -0.651,
+      "deep_set_mm": -0.148
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.013,
+      "lid_z_mm": 0.629,
+      "deep_set_mm": 0.013
+     },
+     "base": {
+      "eyeball_z_mm": 131.289,
+      "rim_z_mm": 144.071,
+      "lid_z_mm": 142.864,
+      "deep_set_mm": 12.782
+     }
+    }
+   },
+   "l-eye-push2-out": {
+    "reference": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.135,
+      "lid_z_mm": -0.203,
+      "deep_set_mm": -0.135
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "base": {
+      "eyeball_z_mm": 132.861,
+      "rim_z_mm": 145.201,
+      "lid_z_mm": 144.727,
+      "deep_set_mm": 12.341
+     }
+    },
+    "male30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.135,
+      "lid_z_mm": -0.203,
+      "deep_set_mm": -0.135
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "base": {
+      "eyeball_z_mm": 134.433,
+      "rim_z_mm": 146.332,
+      "lid_z_mm": 146.589,
+      "deep_set_mm": 11.899
+     }
+    },
+    "female30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.135,
+      "lid_z_mm": -0.203,
+      "deep_set_mm": -0.135
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "base": {
+      "eyeball_z_mm": 131.289,
+      "rim_z_mm": 144.071,
+      "lid_z_mm": 142.864,
+      "deep_set_mm": 12.782
+     }
+    }
+   },
+   "l-eye-bag-out": {
+    "reference": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.211,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": -0.211
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.147,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.147
+     },
+     "base": {
+      "eyeball_z_mm": 132.861,
+      "rim_z_mm": 145.201,
+      "lid_z_mm": 144.727,
+      "deep_set_mm": 12.341
+     }
+    },
+    "male30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.211,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": -0.211
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.147,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.147
+     },
+     "base": {
+      "eyeball_z_mm": 134.433,
+      "rim_z_mm": 146.332,
+      "lid_z_mm": 146.589,
+      "deep_set_mm": 11.899
+     }
+    },
+    "female30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": -0.211,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": -0.211
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.147,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.147
+     },
+     "base": {
+      "eyeball_z_mm": 131.289,
+      "rim_z_mm": 144.071,
+      "lid_z_mm": 142.864,
+      "deep_set_mm": 12.782
+     }
+    }
+   },
+   "l-eye-trans-out": {
+    "reference": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "base": {
+      "eyeball_z_mm": 132.861,
+      "rim_z_mm": 145.201,
+      "lid_z_mm": 144.727,
+      "deep_set_mm": 12.341
+     }
+    },
+    "male30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "base": {
+      "eyeball_z_mm": 134.433,
+      "rim_z_mm": 146.332,
+      "lid_z_mm": 146.589,
+      "deep_set_mm": 11.899
+     }
+    },
+    "female30": {
+     "+1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "-1": {
+      "eyeball_z_mm": 0.0,
+      "rim_z_mm": 0.0,
+      "lid_z_mm": 0.0,
+      "deep_set_mm": 0.0
+     },
+     "base": {
+      "eyeball_z_mm": 131.289,
+      "rim_z_mm": 144.071,
+      "lid_z_mm": 142.864,
+      "deep_set_mm": 12.782
+     }
+    }
+   }
+  }
+ },
+ "jaw.mandible_width": {
+  "metric": "bigonial width proxy = 2 max|x| of head skin between menton+5 mm and the stomion, >= 30 mm behind the commissures (mandibular angle area); chin width and projection as side effects",
+  "candidates": {
+   "chin-bones-incr": {
+    "reference": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.6,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": -4.6,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 121.345,
+      "chin_width_mm": 72.411,
+      "chin_projection_mm": 163.542,
+      "face_height_mm": 235.897
+     }
+    },
+    "male30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.6,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": -3.838,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 125.52,
+      "chin_width_mm": 74.806,
+      "chin_projection_mm": 163.708,
+      "face_height_mm": 248.168
+     }
+    },
+    "female30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.6,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": -4.6,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 117.17,
+      "chin_width_mm": 70.015,
+      "chin_projection_mm": 163.377,
+      "face_height_mm": 223.627
+     }
+    }
+   },
+   "chin-width-incr": {
+    "reference": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 11.414,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": -2.2,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 121.345,
+      "chin_width_mm": 72.411,
+      "chin_projection_mm": 163.542,
+      "face_height_mm": 235.897
+     }
+    },
+    "male30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 10.6,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": -2.2,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 125.52,
+      "chin_width_mm": 74.806,
+      "chin_projection_mm": 163.708,
+      "face_height_mm": 248.168
+     }
+    },
+    "female30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 12.886,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": -2.2,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 117.17,
+      "chin_width_mm": 70.015,
+      "chin_projection_mm": 163.377,
+      "face_height_mm": 223.627
+     }
+    }
+   },
+   "chin-jaw-drop-incr": {
+    "reference": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 121.345,
+      "chin_width_mm": 72.411,
+      "chin_projection_mm": 163.542,
+      "face_height_mm": 235.897
+     }
+    },
+    "male30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 125.52,
+      "chin_width_mm": 74.806,
+      "chin_projection_mm": 163.708,
+      "face_height_mm": 248.168
+     }
+    },
+    "female30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 117.17,
+      "chin_width_mm": 70.015,
+      "chin_projection_mm": 163.377,
+      "face_height_mm": 223.627
+     }
+    }
+   },
+   "head-scale-horiz-incr": {
+    "reference": {
+     "+1": {
+      "bigonial_width_proxy_mm": 22.6,
+      "chin_width_mm": 13.8,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": -22.6,
+      "chin_width_mm": -13.8,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 121.345,
+      "chin_width_mm": 72.411,
+      "chin_projection_mm": 163.542,
+      "face_height_mm": 235.897
+     }
+    },
+    "male30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 22.6,
+      "chin_width_mm": 13.8,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": -21.036,
+      "chin_width_mm": -13.8,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 125.52,
+      "chin_width_mm": 74.806,
+      "chin_projection_mm": 163.708,
+      "face_height_mm": 248.168
+     }
+    },
+    "female30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 22.6,
+      "chin_width_mm": 13.8,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": -22.6,
+      "chin_width_mm": -13.8,
+      "chin_projection_mm": 0.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 117.17,
+      "chin_width_mm": 70.015,
+      "chin_projection_mm": 163.377,
+      "face_height_mm": 223.627
+     }
+    }
+   },
+   "chin-prognathism-incr": {
+    "reference": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 7.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": -7.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 121.345,
+      "chin_width_mm": 72.411,
+      "chin_projection_mm": 163.542,
+      "face_height_mm": 235.897
+     }
+    },
+    "male30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 7.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": -7.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 125.52,
+      "chin_width_mm": 74.806,
+      "chin_projection_mm": 163.708,
+      "face_height_mm": 248.168
+     }
+    },
+    "female30": {
+     "+1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": 7.0,
+      "face_height_mm": 0.0
+     },
+     "-1": {
+      "bigonial_width_proxy_mm": 0.0,
+      "chin_width_mm": 0.0,
+      "chin_projection_mm": -7.0,
+      "face_height_mm": 0.0
+     },
+     "base": {
+      "bigonial_width_proxy_mm": 117.17,
+      "chin_width_mm": 70.015,
+      "chin_projection_mm": 163.377,
+      "face_height_mm": 223.627
+     }
+    }
+   }
+  }
+ },
+ "adiposity.abdominal": {
+  "metric": "mean outward (horizontal radial) displacement in mm of trunk skin by height band relative to the navel and by sector (front |angle|<45, sides 45-135, back >135), coefficient +1",
+  "anatomical_expectation": "abdominal (central) adiposity enlarges the abdomen between the lower ribs and the pubis, front and flanks, with little change of the chest and the back (geometric proxy; no population data verified)",
+  "candidates": {
+   "stomach-pregnant-incr": {
+    "reference": {
+     "pubic": {
+      "front": 35.06,
+      "sides": 1.7,
+      "back": 0.0
+     },
+     "lower_abdomen": {
+      "front": 43.55,
+      "sides": 4.01,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 2.1,
+      "sides": 0.17,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "male30": {
+     "pubic": {
+      "front": null,
+      "sides": 0.06,
+      "back": null
+     },
+     "lower_abdomen": {
+      "front": 56.6,
+      "sides": 3.59,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 20.2,
+      "sides": 0.68,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.19,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "female30": {
+     "pubic": {
+      "front": 56.8,
+      "sides": 3.52,
+      "back": 0.0
+     },
+     "lower_abdomen": {
+      "front": 16.99,
+      "sides": 1.1,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.12,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    }
+   },
+   "measure-waist-circ-incr": {
+    "reference": {
+     "pubic": {
+      "front": 18.43,
+      "sides": 10.61,
+      "back": 21.99
+     },
+     "lower_abdomen": {
+      "front": 23.89,
+      "sides": 10.2,
+      "back": 16.98
+     },
+     "upper_abdomen": {
+      "front": 6.09,
+      "sides": 2.44,
+      "back": 6.74
+     },
+     "epigastric": {
+      "front": 0.38,
+      "sides": 0.08,
+      "back": 0.35
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "male30": {
+     "pubic": {
+      "front": null,
+      "sides": 6.35,
+      "back": null
+     },
+     "lower_abdomen": {
+      "front": 25.12,
+      "sides": 11.09,
+      "back": 20.67
+     },
+     "upper_abdomen": {
+      "front": 18.89,
+      "sides": 6.64,
+      "back": 13.23
+     },
+     "epigastric": {
+      "front": 3.51,
+      "sides": 1.06,
+      "back": 4.63
+     },
+     "chest": {
+      "front": 0.06,
+      "sides": 0.01,
+      "back": 0.1
+     }
+    },
+    "female30": {
+     "pubic": {
+      "front": 25.25,
+      "sides": 11.59,
+      "back": 20.37
+     },
+     "lower_abdomen": {
+      "front": 16.89,
+      "sides": 7.12,
+      "back": 11.97
+     },
+     "upper_abdomen": {
+      "front": 2.12,
+      "sides": 0.53,
+      "back": 1.33
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    }
+   },
+   "torso-scale-depth-incr": {
+    "reference": {
+     "pubic": {
+      "front": 8.91,
+      "sides": 2.3,
+      "back": 10.03
+     },
+     "lower_abdomen": {
+      "front": 22.42,
+      "sides": 4.87,
+      "back": 17.99
+     },
+     "upper_abdomen": {
+      "front": 23.03,
+      "sides": 9.59,
+      "back": 20.72
+     },
+     "epigastric": {
+      "front": 20.42,
+      "sides": 9.35,
+      "back": 23.43
+     },
+     "chest": {
+      "front": 8.75,
+      "sides": 10.22,
+      "back": 25.83
+     }
+    },
+    "male30": {
+     "pubic": {
+      "front": null,
+      "sides": 0.05,
+      "back": null
+     },
+     "lower_abdomen": {
+      "front": 19.83,
+      "sides": 3.52,
+      "back": 12.44
+     },
+     "upper_abdomen": {
+      "front": 23.27,
+      "sides": 5.52,
+      "back": 19.52
+     },
+     "epigastric": {
+      "front": 22.81,
+      "sides": 10.5,
+      "back": 21.85
+     },
+     "chest": {
+      "front": 16.69,
+      "sides": 9.4,
+      "back": 26.15
+     }
+    },
+    "female30": {
+     "pubic": {
+      "front": 19.98,
+      "sides": 3.82,
+      "back": 13.96
+     },
+     "lower_abdomen": {
+      "front": 23.52,
+      "sides": 5.61,
+      "back": 19.8
+     },
+     "upper_abdomen": {
+      "front": 22.0,
+      "sides": 9.28,
+      "back": 23.45
+     },
+     "epigastric": {
+      "front": 16.76,
+      "sides": 8.52,
+      "back": 26.49
+     },
+     "chest": {
+      "front": 6.88,
+      "sides": 10.38,
+      "back": 22.75
+     }
+    }
+   },
+   "stomach-navel-out": {
+    "reference": {
+     "pubic": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "lower_abdomen": {
+      "front": 0.01,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "male30": {
+     "pubic": {
+      "front": null,
+      "sides": 0.0,
+      "back": null
+     },
+     "lower_abdomen": {
+      "front": 0.02,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "female30": {
+     "pubic": {
+      "front": 0.02,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "lower_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    }
+   },
+   "measure-hips-circ-incr": {
+    "reference": {
+     "pubic": {
+      "front": 0.0,
+      "sides": 0.02,
+      "back": 0.03
+     },
+     "lower_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "male30": {
+     "pubic": {
+      "front": null,
+      "sides": 0.1,
+      "back": null
+     },
+     "lower_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.02
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "female30": {
+     "pubic": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "lower_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    }
+   },
+   "stomach-tone-decr": {
+    "reference": {
+     "pubic": {
+      "front": 1.59,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "lower_abdomen": {
+      "front": 7.95,
+      "sides": 0.27,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "male30": {
+     "pubic": {
+      "front": null,
+      "sides": 0.0,
+      "back": null
+     },
+     "lower_abdomen": {
+      "front": 11.95,
+      "sides": 0.07,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 1.63,
+      "sides": 0.01,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    },
+    "female30": {
+     "pubic": {
+      "front": 11.77,
+      "sides": 0.1,
+      "back": 0.0
+     },
+     "lower_abdomen": {
+      "front": 1.33,
+      "sides": 0.04,
+      "back": 0.0
+     },
+     "upper_abdomen": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "epigastric": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     },
+     "chest": {
+      "front": 0.0,
+      "sides": 0.0,
+      "back": 0.0
+     }
+    }
+   }
+  }
+ }
+}
