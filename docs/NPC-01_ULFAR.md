@@ -118,7 +118,8 @@ Cópia: `git clone` local de `ag-engine` em `C:\Users\kaio-\workspace\agi-engine
 4. **Rosto**: sem rig facial (piscar, fala, expressões — v0.6, CL-B06); boca fechada sem dentes (o Anny não tem dentes); íris sem paralaxe/córnea na engine.
 5. **Anatomia**: 6 dobras da ancestralidade (orelhas, asas nasais) e o CL-B05 do corpo base continuam registrados; queixo retraído.
 6. **Retarget**: só direção dos ossos (torção da UAL), trote/sprint estilizados com passadas longas (como no M5).
-7. **Licença**: o corpo deriva dos tensores NAVER (Apache-2.0 **inferido**, confirmação pendente): **o NPC-01 não está apto para distribuição comercial.** UAL e MPFB2 são CC0; a aparência é procedural própria. Ver [LICENSING](LICENSING.md).
+7. **Visual (revisão do implementador)**: pele ainda lisa e rosada demais sob luz de estúdio (poros só aparecem em close); iluminação "overcast" superexposta; borda superior da barba com degraus no perfil; bigode ralo; pequenas pontas na biqueira das botas nas vistas de corpo inteiro; a veia do antebraço lê como um sulco contínuo.
+8. **Licença**: o corpo deriva dos tensores NAVER (Apache-2.0 **inferido**, confirmação pendente): **o NPC-01 não está apto para distribuição comercial.** UAL e MPFB2 são CC0; a aparência é procedural própria. Ver [LICENSING](LICENSING.md).
 
 ## 9. Artefatos
 
