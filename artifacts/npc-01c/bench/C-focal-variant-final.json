@@ -1,0 +1,202 @@
+{
+ "name": "C-focal-variant-final",
+ "note": "C: technical variant (garments.shirt.colour_srgb only), final profile, cache warm from A",
+ "command": "agi-forge character build specs/npc/npc-01-variant-indigo/npc-01-variant-indigo.build.json --profile final --cache out/bench/cache --out out/bench/variant-final",
+ "exit_code": 0,
+ "command_wall_s": 180.35,
+ "started": "2026-12-01T11:19:07",
+ "machine_before": {
+  "cpu_load_percent": 9,
+  "relevant_processes": []
+ },
+ "machine_after": {
+  "cpu_load_percent": 79,
+  "relevant_processes": []
+ },
+ "profile": "final",
+ "character_id": "npc-01-variant-indigo",
+ "seconds": {
+  "total_wall": 179.68,
+  "cache_verification": 0.62,
+  "assembly": 10.45,
+  "export": 39.71,
+  "generation": 101.15,
+  "qc": 26.25
+ },
+ "counts": {
+  "hit": 10,
+  "done": 11,
+  "failed": 0,
+  "skipped": 0
+ },
+ "stages": [
+  {
+   "stage": "body",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.11,
+   "bytes": 1153611
+  },
+  {
+   "stage": "eyes",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.04,
+   "bytes": 557053
+  },
+  {
+   "stage": "hair",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.06,
+   "bytes": 9490917
+  },
+  {
+   "stage": "garments",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.09,
+   "bytes": 1430176
+  },
+  {
+   "stage": "weights",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.07,
+   "bytes": 842861
+  },
+  {
+   "stage": "garment_texture.shirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 38.81,
+   "bytes": 9899719
+  },
+  {
+   "stage": "garment_texture.shirt_skirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 38.73,
+   "bytes": 9054208
+  },
+  {
+   "stage": "garment_texture.cuff_l",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 10.38,
+   "bytes": 3565768
+  },
+  {
+   "stage": "garment_texture.cuff_r",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 13.23,
+   "bytes": 3546331
+  },
+  {
+   "stage": "garment_texture.trousers",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.04,
+   "bytes": 7579769
+  },
+  {
+   "stage": "garment_texture.boots",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.03,
+   "bytes": 2102379
+  },
+  {
+   "stage": "garment_texture.apron",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.04,
+   "bytes": 5426893
+  },
+  {
+   "stage": "garment_texture.belt",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.04,
+   "bytes": 1065560
+  },
+  {
+   "stage": "skin",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.1,
+   "bytes": 27811298
+  },
+  {
+   "stage": "assemble",
+   "kind": "assembly",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 10.45,
+   "bytes": 120003052
+  },
+  {
+   "stage": "export.engine",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 12.87,
+   "bytes": 24414816
+  },
+  {
+   "stage": "qc.engine",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 25.21,
+   "bytes": 32056
+  },
+  {
+   "stage": "export.pbr",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 19.44,
+   "bytes": 40285219
+  },
+  {
+   "stage": "qc.pbr",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 0.68,
+   "bytes": 27507
+  },
+  {
+   "stage": "export.static",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 7.41,
+   "bytes": 36551478
+  },
+  {
+   "stage": "qc.static",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 0.36,
+   "bytes": 18476
+  }
+ ]
+}

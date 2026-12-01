@@ -1,0 +1,32 @@
+character  npc-01-variant-indigo  (seed 1846210377 from appearance spec)
+profile    final: skin 4096 px, garments base 4096 px, export textures <= 2048 px, variants engine, pbr, static
+presets    {'skin': 'ulfar-skin.v1', 'eyes': 'ulfar-eyes.v1', 'groom': 'ulfar.v1', 'outfit': 'ulfar.v1'} | rig mpfb2.game_engine | animations ual-standard.v1
+out        C:\Users\kaio-\workspace\agi-forge-character-pipeline\out\bench\variant-final
+cache      C:\Users\kaio-\workspace\agi-forge-character-pipeline\out\bench\cache
+appearance consumed    seed, skin.texture_size, eyes.clearance_mm, garments.shirt.colour_srgb, garments.trousers.colour_srgb, garments.apron.colour_srgb, garments.boots.colour_srgb, garments.belt.colour_srgb
+appearance checked     schema, schema_version, anatomy_spec
+appearance ignored     skin.engine_texture_size, eyes.iris, hair.colour_srgb, hair.grey_fraction_temples, hair.grey_fraction_beard_chin, hair.scalp_length_m, hair.beard_length_m, hair.moustache_length_m
+appearance descriptive character_id, concept, skin.model, hair.style, garments.shirt.material, garments.shirt.sleeves, garments.trousers.material, garments.apron.material, garments.apron.length, garments.boots.material, garments.boots.height, garments.belt.material, garments.belt.buckle
+
+stage                          status   reason
+body                           HIT      cache hit
+eyes                           HIT      cache hit
+hair                           HIT      cache hit
+garments                       HIT      cache hit
+weights                        HIT      cache hit
+garment_texture.shirt          RUN      no cached result
+garment_texture.shirt_skirt    RUN      no cached result
+garment_texture.cuff_l         RUN      no cached result
+garment_texture.cuff_r         RUN      no cached result
+garment_texture.trousers       HIT      cache hit
+garment_texture.boots          HIT      cache hit
+garment_texture.apron          HIT      cache hit
+garment_texture.belt           HIT      cache hit
+skin                           HIT      cache hit
+assemble                       PENDING  waits for garment_texture.shirt, garment_texture.shirt_skirt, garment_texture.cuff_l, garment_texture.cuff_r (reused afterwards if that output is unchanged)
+export.engine                  PENDING  waits for garment_texture.shirt, garment_texture.shirt_skirt, garment_texture.cuff_l, garment_texture.cuff_r (reused afterwards if that output is unchanged)
+qc.engine                      PENDING  waits for garment_texture.shirt, garment_texture.shirt_skirt, garment_texture.cuff_l, garment_texture.cuff_r (reused afterwards if that output is unchanged)
+export.pbr                     PENDING  waits for garment_texture.shirt, garment_texture.shirt_skirt, garment_texture.cuff_l, garment_texture.cuff_r (reused afterwards if that output is unchanged)
+qc.pbr                         PENDING  waits for garment_texture.shirt, garment_texture.shirt_skirt, garment_texture.cuff_l, garment_texture.cuff_r (reused afterwards if that output is unchanged)
+export.static                  PENDING  waits for garment_texture.shirt, garment_texture.shirt_skirt, garment_texture.cuff_l, garment_texture.cuff_r (reused afterwards if that output is unchanged)
+qc.static                      PENDING  waits for garment_texture.shirt, garment_texture.shirt_skirt, garment_texture.cuff_l, garment_texture.cuff_r (reused afterwards if that output is unchanged)

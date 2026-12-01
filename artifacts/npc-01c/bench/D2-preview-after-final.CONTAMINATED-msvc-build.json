@@ -1,0 +1,170 @@
+{
+ "name": "D2-preview-after-final",
+ "note": "D2: preview profile on the cache filled by the final build (profile-independent stages shared)",
+ "command": "agi-forge character build specs/npc/npc-01/npc-01.build.json --profile preview --cache out/bench/cache --out out/bench/ulfar-preview-shared",
+ "exit_code": 0,
+ "command_wall_s": 120.02,
+ "started": "2026-12-01T11:25:30",
+ "machine_before": {
+  "cpu_load_percent": 56,
+  "relevant_processes": []
+ },
+ "machine_after": {
+  "cpu_load_percent": 37,
+  "relevant_processes": []
+ },
+ "profile": "preview",
+ "character_id": "npc-01-ulfar",
+ "seconds": {
+  "total_wall": 119.16,
+  "cache_verification": 0.35,
+  "assembly": 1.96,
+  "export": 11.27,
+  "generation": 103.55,
+  "qc": 0.47
+ },
+ "counts": {
+  "hit": 3,
+  "done": 14,
+  "failed": 0,
+  "skipped": 0
+ },
+ "stages": [
+  {
+   "stage": "body",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.15,
+   "bytes": 1153611
+  },
+  {
+   "stage": "eyes",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 3.44,
+   "bytes": 222752
+  },
+  {
+   "stage": "hair",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 26.07,
+   "bytes": 9490917
+  },
+  {
+   "stage": "garments",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.11,
+   "bytes": 1430176
+  },
+  {
+   "stage": "weights",
+   "kind": "generation",
+   "status": "hit",
+   "reason": "cache hit",
+   "seconds": 0.1,
+   "bytes": 842861
+  },
+  {
+   "stage": "garment_texture.shirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 8.98,
+   "bytes": 737988
+  },
+  {
+   "stage": "garment_texture.shirt_skirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 8.93,
+   "bytes": 696537
+  },
+  {
+   "stage": "garment_texture.cuff_l",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 3.33,
+   "bytes": 213363
+  },
+  {
+   "stage": "garment_texture.cuff_r",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 3.27,
+   "bytes": 214694
+  },
+  {
+   "stage": "garment_texture.trousers",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 5.57,
+   "bytes": 484506
+  },
+  {
+   "stage": "garment_texture.boots",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 4.96,
+   "bytes": 190214
+  },
+  {
+   "stage": "garment_texture.apron",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 7.9,
+   "bytes": 375105
+  },
+  {
+   "stage": "garment_texture.belt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 2.52,
+   "bytes": 87520
+  },
+  {
+   "stage": "skin",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 28.56,
+   "bytes": 2439660
+  },
+  {
+   "stage": "assemble",
+   "kind": "assembly",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 1.96,
+   "bytes": 25654612
+  },
+  {
+   "stage": "export.engine",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 11.27,
+   "bytes": 12887912
+  },
+  {
+   "stage": "qc.engine",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 0.47,
+   "bytes": 16869
+  }
+ ]
+}

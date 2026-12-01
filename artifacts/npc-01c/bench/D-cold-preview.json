@@ -1,0 +1,202 @@
+{
+ "name": "D-cold-preview",
+ "note": "D: empty stage cache, preview profile (rerun on an idle machine)",
+ "command": "agi-forge character build specs/npc/npc-01/npc-01.build.json --profile preview --cache out/bench/cache-preview --out out/bench/ulfar-preview",
+ "exit_code": 0,
+ "command_wall_s": 157.27,
+ "started": "2026-12-01T11:30:19",
+ "machine_before": {
+  "cpu_load_percent": 6,
+  "relevant_processes": [
+   {
+    "Name": "claude",
+    "Id": 11300,
+    "cpu_s": 3428.2
+   },
+   {
+    "Name": "claude",
+    "Id": 28828,
+    "cpu_s": 3410
+   },
+   {
+    "Name": "claude",
+    "Id": 164,
+    "cpu_s": 810.2
+   }
+  ]
+ },
+ "machine_after": {
+  "cpu_load_percent": 4,
+  "relevant_processes": [
+   {
+    "Name": "claude",
+    "Id": 11300,
+    "cpu_s": 3433
+   },
+   {
+    "Name": "claude",
+    "Id": 28828,
+    "cpu_s": 3414.1
+   },
+   {
+    "Name": "claude",
+    "Id": 164,
+    "cpu_s": 810.8
+   }
+  ]
+ },
+ "profile": "preview",
+ "character_id": "npc-01-ulfar",
+ "seconds": {
+  "total_wall": 156.13,
+  "cache_verification": 0,
+  "assembly": 1.81,
+  "export": 10.87,
+  "generation": 141.28,
+  "qc": 0.36
+ },
+ "counts": {
+  "hit": 0,
+  "done": 17,
+  "failed": 0,
+  "skipped": 0
+ },
+ "stages": [
+  {
+   "stage": "body",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 11.79,
+   "bytes": 1153611
+  },
+  {
+   "stage": "eyes",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 2.21,
+   "bytes": 223417
+  },
+  {
+   "stage": "hair",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 18.16,
+   "bytes": 9490917
+  },
+  {
+   "stage": "garments",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 8.22,
+   "bytes": 1430176
+  },
+  {
+   "stage": "weights",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 43.82,
+   "bytes": 842861
+  },
+  {
+   "stage": "garment_texture.shirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 6.03,
+   "bytes": 737988
+  },
+  {
+   "stage": "garment_texture.shirt_skirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 5.82,
+   "bytes": 696537
+  },
+  {
+   "stage": "garment_texture.cuff_l",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 2.33,
+   "bytes": 213363
+  },
+  {
+   "stage": "garment_texture.cuff_r",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 2.34,
+   "bytes": 214694
+  },
+  {
+   "stage": "garment_texture.trousers",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 3.87,
+   "bytes": 484506
+  },
+  {
+   "stage": "garment_texture.boots",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 3.23,
+   "bytes": 190214
+  },
+  {
+   "stage": "garment_texture.apron",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 5.33,
+   "bytes": 375105
+  },
+  {
+   "stage": "garment_texture.belt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 1.99,
+   "bytes": 87520
+  },
+  {
+   "stage": "skin",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 26.15,
+   "bytes": 2439660
+  },
+  {
+   "stage": "assemble",
+   "kind": "assembly",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 1.81,
+   "bytes": 25654612
+  },
+  {
+   "stage": "export.engine",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 10.87,
+   "bytes": 12887920
+  },
+  {
+   "stage": "qc.engine",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 0.36,
+   "bytes": 16877
+  }
+ ]
+}

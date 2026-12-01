@@ -6,6 +6,18 @@ Primeiro laboratório: **Character Lab** — gerador de seres humanos 3D a parti
 
 Estado: **v0.2A concluída localmente** (sem push). A Anthropometry Engine ganhou o A2B: dado um objetivo com medidas B2A, idade e sexo, o `character fit` encontra os controles do corpo por mínimos quadrados regularizados com limites e gera o GLB. Ida e volta dos seis corpos v0.1B (26 medidas cada), três objetivos autorados e um negativo honesto; resultados em [docs/VALIDATION_v0.2A.md](docs/VALIDATION_v0.2A.md) e matemática em [docs/A2B_MATH.md](docs/A2B_MATH.md).
 
+**NPC-01C — Character Pipeline (branch `feat/forge-character-pipeline`, aguardando avaliação)**: o NPC-01 Ulfar (vestido, texturizado, rigado e animado) é gerado por um pipeline reutilizável — contrato de build, etapas com entradas e saídas explícitas, cache incremental por conteúdo, perfis `preview` e `final`:
+
+```powershell
+uv run agi-forge character plan specs/npc/npc-01/npc-01.build.json --profile final
+```
+
+```powershell
+uv run agi-forge character build specs/npc/npc-01/npc-01.build.json --profile preview --render
+```
+
+Detalhes, medições e limites em [docs/NPC-01C_CHARACTER_PIPELINE.md](docs/NPC-01C_CHARACTER_PIPELINE.md). O NPC-01 não está apto para distribuição comercial (licença NAVER pendente).
+
 v0.2B (Morphology Engine): **investigação concluída, implementação aguardando revisão**. Capacidade dos controles do Anny, diagnóstico e correção local prototipada de CL-B03 e CL-B04, arquitetura, critérios de aceitação e etapas em [docs/INVESTIGATION_v0.2B_MORPHOLOGY.md](docs/INVESTIGATION_v0.2B_MORPHOLOGY.md). Nenhum asset, spec ou golden mudou.
 
 v0.2B etapa **B2 (Morphology Engine) concluída localmente, aguardando revisão independente e aprovação visual**: catálogo v1 congelado, 51 controles semânticos validados e 14 recusados explicitamente, deformação com normalização de escala e assimetria, integridade em execução, personagens contrastantes renderizados no Blender. Detalhes em [docs/MORPHOLOGY_ENGINE_v0.2B_B2.md](docs/MORPHOLOGY_ENGINE_v0.2B_B2.md) e [handoff](docs/HANDOFF_v0.2B_B2.md).

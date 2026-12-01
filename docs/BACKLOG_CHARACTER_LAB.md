@@ -103,3 +103,18 @@ Detalhes e números: [NPC-01_ULFAR](NPC-01_ULFAR.md).
 | NPC01-B05 | Pé roça a ponta da bota em passadas fortes | Defeito de deformação menor | Aberto: remover a pele oculta nas botas ou folga maior na biqueira |
 | NPC01-B06 | 6 dobras novas da ancestralidade experimental (orelhas, asas nasais), pálpebra/globo +0,73 mm no corpo | Defeito geométrico (consultivo) | Registrado; o olho autoral elimina o contato com a pálpebra |
 | NPC01-B07 | Sem rig facial, piscar, fala, dentes | Fora do escopo do slice | v0.6 |
+| NPC01-B08 | Retarget só por direção dos ossos (sem torção da UAL); trote e sprint estilizados com passadas longas | Limitação de animação | Registrado (como no M5) |
+| NPC01-B09 | Licença comercial dos tensores NAVER (Anny) não confirmada: o Ulfar e a variante não estão aptos para distribuição comercial | Licença (bloqueante comercial) | Aberto: confirmação da NAVER |
+
+## NPC-01C — Character Pipeline Consolidation (01/12/2026)
+
+Detalhes: [NPC-01C_CHARACTER_PIPELINE](NPC-01C_CHARACTER_PIPELINE.md). NPC01-B01..B09 continuam abertos; esta unidade não corrigiu nenhum deles (consolidação, não refinamento).
+
+| Id | Item | Classe | Estado |
+|---|---|---|---|
+| NPC01C-F01 | Os GLBs aprovados **não** contêm `asset.extras.agi_forge` (ids, hashes, seed, status de licença): `pygltflib.GLTF2.save(fname, asset=Asset())` substitui o objeto `asset` e descarta os extras definidos antes. A documentação do NPC-01 e o LICENSING afirmavam o contrário | Defeito de metadado (achado) | **Mantido idêntico ao aprovado, aguardando decisão do responsável**. A proveniência vai em `<id>-<variante>.provenance.json` ao lado do GLB. Correção proposta: `gl.save(out, asset=gl.asset)` (muda só o JSON do GLB, não a geometria nem as texturas) |
+| NPC01C-F02 | `build.json` do NPC-01 registrava em `skin.maps` os hashes de todos os PNG presentes no diretório no momento (inclusive atlas de cabelo de uma execução anterior, diferentes dos finais) | Registro não confiável (achado) | Resolvido pelo pipeline: cada etapa registra só os próprios arquivos; o `build.json` antigo fica como registro histórico |
+| NPC01C-F03 | O cache do modelo Anny (896 MB, criado na primeira geração) fica em `.cache/anny` relativo ao diretório de trabalho; uma worktree ou diretório novo paga ~2 min na primeira geração do corpo | Custo de ambiente | Registrado (backend não alterado nesta unidade); usar `AGI_FORGE_CACHE_DIR` para compartilhar |
+| NPC01C-F04 | Os pesos de construção (`weights`) das shells aprovadas (camisa, calça, botas) foram sobrescritos pela etapa `weights` de `4d06fd1` (mutação in-place) e renormalizados de novo nas execuções seguintes; o pipeline sem mutação calcula uma vez: 1 ulp de float32 (≤ 6e-8) num peso de 103 vértices da camisa e 15 da calça nos GLBs engine/PBR | Diferença numérica do asset aprovado (achado) | **Aguardando avaliação do responsável**; deslocamento ≤ ~0,1 µm, índices de ossos idênticos |
+| NPC01C-B01 | Cada etapa Blender reabre o Blender e refaz o retarget dos 7 clipes por variante; editar a lista de vistas de render invalida as exportações (mesmo script) | Desempenho / granularidade | Aberto: separar dados de vistas e reaproveitar o retarget entre variantes |
+| NPC01C-B02 | Presets únicos (`ulfar-skin.v1`, `ulfar-eyes.v1`, groom e outfit `ulfar.v1`); campos de cabelo, olhos e pele da aparência são ignorados | Escopo (honesto) | Aberto: v0.4 (aparência configurável) e B4 (diversidade) |

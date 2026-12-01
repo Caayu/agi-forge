@@ -2,6 +2,8 @@
 
 Branch `feat/forge-npc-01`, a partir da main `bf18a0d`. Não integrado à main. **Visual aprovado pelo responsável em 01/12/2026** (aprovação do visual desta entrega; as limitações do §8 continuam abertas e a licença comercial continua pendente). Proposta original: [PROPOSAL_NPC-01](PROPOSAL_NPC-01.md).
 
+Desde o NPC-01C o Ulfar é gerado pelo pipeline de personagens (`agi-forge character build specs/npc/npc-01/npc-01.build.json`), com o mesmo conteúdo do aprovado (geometria, UVs, texturas, materiais, esqueleto, animações), exceto 1 ulp de float32 em pesos de 118 vértices da camisa e da calça (achado NPC01C-F04, aguardando avaliação): ver [NPC-01C_CHARACTER_PIPELINE](NPC-01C_CHARACTER_PIPELINE.md). Os comandos do §1 continuam válidos via wrappers.
+
 Estado desta entrega: personagem **vestido, texturizado, rigado e animado**, exportado em três GLBs e executado no **executável real da AGI Engine** (cópia isolada do checkpoint M5 `a7efffb`, sem alteração de código da engine). As avaliações técnicas abaixo são do implementador; a aprovação visual é do responsável.
 
 ## 1. Como reproduzir
@@ -74,7 +76,7 @@ Todos os campos são funções do ponto 3D de repouso de cada texel (`appearance
 | `npc-01-ulfar-pbr.glb` | pipeline futuro: albedo PBR, normal, rugosidade (2048 px) | 41,3 MB | idem | 17 / 31 | 0 erros, 34 avisos |
 | `npc-01-ulfar-static.glb` | estático, sem pele | 37,6 MB | idem | 17 | 0 erros, 9 avisos |
 
-Avisos: malha com pele sob o nó da armadura (padrão do exportador do Blender, igual ao villager do M5), `TEXCOORD_0` sem textura em materiais de cor sólida, tangentes geradas em tempo de execução (estático). Checagens próprias (`finalize_glb.py`): 1 pele, toda malha com pele, ≤ 4 influências, soma dos pesos − 1 ≤ 1,4e-7, índices válidos, inverse binds finitos e inversíveis, sem morph, samplers LINEAR com tempos crescentes, **bind pose reconstruída a 4,0e-7 m**. `asset.extras.agi_forge` registra hashes das specs, seed, hash da geometria e o status de licença.
+Avisos: malha com pele sob o nó da armadura (padrão do exportador do Blender, igual ao villager do M5), `TEXCOORD_0` sem textura em materiais de cor sólida, tangentes geradas em tempo de execução (estático). Checagens próprias (`finalize_glb.py`): 1 pele, toda malha com pele, ≤ 4 influências, soma dos pesos − 1 ≤ 1,4e-7, índices válidos, inverse binds finitos e inversíveis, sem morph, samplers LINEAR com tempos crescentes, **bind pose reconstruída a 4,0e-7 m**. `asset.extras.agi_forge` registra hashes das specs, seed, hash da geometria e o status de licença. **Correção (NPC-01C, achado NPC01C-F01): os GLBs aprovados não contêm esses `asset.extras` — o `pygltflib` os descarta ao salvar; ver [NPC-01C](NPC-01C_CHARACTER_PIPELINE.md).**
 
 ## 6. Deformação nos clipes (roupas e cabelo × corpo)
 

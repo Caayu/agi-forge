@@ -39,7 +39,9 @@ Os deltas da morfologia são os alvos MakeHuman/MPFB2 (`anny/data/mpfb2/targets/
 | Clipes `Idle_Loop`, `Walk_Loop`, `Jog_Fwd_Loop`, `Sprint_Loop`, `Roll`, `Sword_Attack`, `Spell_Simple_Shoot` | Universal Animation Library [Standard] (Quaternius), `Godot/AnimationLibrary_Godot_Standard.glb`, sha256 `1b7bf678…01eee5c`, cópia local em `agi-art-sources/ual/` (mesma usada pelo AGI Motion M5) | CC0-1.0 (`License.txt` do pacote) | Retargetados offline (`tools/npc01/blender_ulfar.py`) para o `game_engine`; o manequim da UAL não é distribuído |
 | Blender 5.3 | ferramenta externa (render, retarget, exportador glTF) | GPL-3.0-or-later | Chamado como processo; os scripts em `tools/npc01/` rodam dentro dele e não são linkados ao pacote |
 
-O GLB do NPC-01 carrega em `asset.extras.agi_forge.licence_status` que **não está liberado para distribuição comercial** enquanto a confirmação da NAVER estiver pendente.
+O NPC-01 **não está liberado para distribuição comercial** enquanto a confirmação da NAVER estiver pendente. Correção (NPC-01C, achado NPC01C-F01): esse status **não** está embutido nos GLBs aprovados — o `pygltflib` descarta `asset.extras` ao salvar. Ele acompanha cada GLB em `<id>-<variante>.provenance.json` (e no `build-manifest.json`) até o responsável decidir sobre embuti-lo, o que mudaria o JSON dos GLBs aprovados.
+
+A variante técnica `npc-01-variant-indigo` (NPC-01C) usa o mesmo corpo e a mesma aparência procedural com outra cor de camisa: mesmas obrigações e o mesmo bloqueio comercial.
 
 ## Excluídos
 

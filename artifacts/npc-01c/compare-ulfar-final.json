@@ -1,0 +1,76 @@
+{
+ "reference": "artifacts\\npc-01\\ulfar-approved.reference.json",
+ "build": "out\\bench\\ulfar-final",
+ "bundle": {
+  "weights": [
+   "boots.weights: {'dtype': '<f4', 'shape': [9586, 53], 'sha256': '1a4444b0b6ea86a2a8624549d194112692b891c61a8f5895d01e4d9d1afd44c3'} -> {'dtype': '<f4', 'shape': [9586, 53], 'sha256': '0a5044fb2f1bcc14172122138f32d597f4a9e1a43ad4ed70fa40751671a83442'}",
+   "shirt.skin_weights: {'dtype': '<f4', 'shape': [8468, 53], 'sha256': '0784b65991049c91dca36b6491a08445f5f4a4cd6469fcf64b4cd44532d425ef'} -> {'dtype': '<f4', 'shape': [8468, 53], 'sha256': '3da4494bb2514a2c02c3d5214d262bcd142746ca3b788bf7988fceae436d4812'}",
+   "shirt.weights: {'dtype': '<f4', 'shape': [8468, 53], 'sha256': 'a63ecaaef6f3494963fbba47c66cfda415451a81fb6c0ce1a3dc9eea27c51f28'} -> {'dtype': '<f4', 'shape': [8468, 53], 'sha256': '8b056eb16ba5376dd6cfcea9d88d86a6f440ece58a824d570bc4abc93533e62f'}",
+   "trousers.skin_weights: {'dtype': '<f4', 'shape': [4991, 53], 'sha256': 'a3b681be00cfb8344242ae8682267ae87f1f209e74177a0075068e346d9c0335'} -> {'dtype': '<f4', 'shape': [4991, 53], 'sha256': '908caabbb98cf9149468c10315556c4cf6f21c36d96adfacc3c404763de4b55c'}",
+   "trousers.weights: {'dtype': '<f4', 'shape': [4991, 53], 'sha256': 'd5a222cc591f5aacc09cff7ad5f1eaa2cdaf1138663bebfbae8744acf3f390a6'} -> {'dtype': '<f4', 'shape': [4991, 53], 'sha256': '1614d21936e809cc5a3b98bd148db50aea69480ce4fbb083f9b6ee73e6bcc2a1'}"
+  ]
+ },
+ "glb": {
+  "engine": {
+   "bytes": [
+    25577436,
+    25577436
+   ],
+   "byte_identical": false,
+   "content_differences": {
+    "geometry/uv/weights": [
+     "meshes/shirt[0]/attributes/WEIGHTS_0: b3a7ec6daf2d6f47202294641d3d830404e917095502919a592326dc7667 != f559d501ad6dcba15ea4121faa5a73298af5712d03f472be7d173811c828",
+     "meshes/trousers[0]/attributes/WEIGHTS_0: 684c25c8cf66a2af3569241179b33dcf8f0fcf7f9aac4f0b2f2c1cdc9510 != 2976faeab120b32b31af995692ac6d66bf61dca7fb63485ba8973d21d19c"
+    ]
+   }
+  },
+  "pbr": {
+   "bytes": [
+    41346860,
+    41346860
+   ],
+   "byte_identical": false,
+   "content_differences": {
+    "geometry/uv/weights": [
+     "meshes/shirt[0]/attributes/WEIGHTS_0: b3a7ec6daf2d6f47202294641d3d830404e917095502919a592326dc7667 != f559d501ad6dcba15ea4121faa5a73298af5712d03f472be7d173811c828",
+     "meshes/trousers[0]/attributes/WEIGHTS_0: 684c25c8cf66a2af3569241179b33dcf8f0fcf7f9aac4f0b2f2c1cdc9510 != 2976faeab120b32b31af995692ac6d66bf61dca7fb63485ba8973d21d19c"
+    ]
+   }
+  },
+  "static": {
+   "bytes": [
+    37615752,
+    37615752
+   ],
+   "byte_identical": true,
+   "content_differences": {}
+  }
+ },
+ "bundle_numeric": {
+  "shirt": {
+   "faces": 0.0,
+   "pos": 0.0,
+   "skin_weights": 2.9802322387695312e-08,
+   "uv": 0.0,
+   "uvi": 0.0,
+   "weights": 5.960464477539063e-08
+  },
+  "trousers": {
+   "faces": 0.0,
+   "pos": 0.0,
+   "skin_weights": 2.9802322387695312e-08,
+   "uv": 0.0,
+   "uvi": 0.0,
+   "weights": 5.960464477539063e-08
+  },
+  "boots": {
+   "faces": 0.0,
+   "pos": 0.0,
+   "skin_weights": 0.0,
+   "uv": 0.0,
+   "uvi": 0.0,
+   "weights": 5.960464477539063e-08
+  }
+ },
+ "verdict": "DIFFERENT"
+}

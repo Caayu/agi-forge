@@ -1,0 +1,202 @@
+{
+ "name": "A-cold-final",
+ "note": "A: empty stage cache, final profile, real data, one run (Anny model cache already present in .cache/anny)",
+ "command": "agi-forge character build specs/npc/npc-01/npc-01.build.json --profile final --cache out/bench/cache --out out/bench/ulfar-final",
+ "exit_code": 0,
+ "command_wall_s": 767.35,
+ "started": "2026-12-01T11:15:28",
+ "machine_before": {
+  "cpu_load_percent": 5,
+  "relevant_processes": []
+ },
+ "machine_after": {
+  "cpu_load_percent": 1,
+  "relevant_processes": []
+ },
+ "profile": "final",
+ "character_id": "npc-01-ulfar",
+ "seconds": {
+  "total_wall": 766.21,
+  "cache_verification": 0,
+  "assembly": 9.63,
+  "export": 34.0,
+  "generation": 690.82,
+  "qc": 27.93
+ },
+ "counts": {
+  "hit": 0,
+  "done": 21,
+  "failed": 0,
+  "skipped": 0
+ },
+ "stages": [
+  {
+   "stage": "body",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 14.17,
+   "bytes": 1153611
+  },
+  {
+   "stage": "eyes",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 10.95,
+   "bytes": 557053
+  },
+  {
+   "stage": "hair",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 23.43,
+   "bytes": 9490917
+  },
+  {
+   "stage": "garments",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 10.72,
+   "bytes": 1430176
+  },
+  {
+   "stage": "weights",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 52.74,
+   "bytes": 842861
+  },
+  {
+   "stage": "garment_texture.shirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 38.94,
+   "bytes": 11144994
+  },
+  {
+   "stage": "garment_texture.shirt_skirt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 41.24,
+   "bytes": 10225690
+  },
+  {
+   "stage": "garment_texture.cuff_l",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 11.34,
+   "bytes": 3926686
+  },
+  {
+   "stage": "garment_texture.cuff_r",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 11.27,
+   "bytes": 3920585
+  },
+  {
+   "stage": "garment_texture.trousers",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 24.97,
+   "bytes": 7579769
+  },
+  {
+   "stage": "garment_texture.boots",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 14.64,
+   "bytes": 2102379
+  },
+  {
+   "stage": "garment_texture.apron",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 31.12,
+   "bytes": 5426893
+  },
+  {
+   "stage": "garment_texture.belt",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 7.77,
+   "bytes": 1065560
+  },
+  {
+   "stage": "skin",
+   "kind": "generation",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 397.49,
+   "bytes": 27811298
+  },
+  {
+   "stage": "assemble",
+   "kind": "assembly",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 9.63,
+   "bytes": 125393138
+  },
+  {
+   "stage": "export.engine",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 16.41,
+   "bytes": 25584368
+  },
+  {
+   "stage": "qc.engine",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 27.34,
+   "bytes": 32047
+  },
+  {
+   "stage": "export.pbr",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 12.92,
+   "bytes": 41353771
+  },
+  {
+   "stage": "qc.pbr",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 0.38,
+   "bytes": 27498
+  },
+  {
+   "stage": "export.static",
+   "kind": "export",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 4.67,
+   "bytes": 37620044
+  },
+  {
+   "stage": "qc.static",
+   "kind": "qc",
+   "status": "done",
+   "reason": "no cached result",
+   "seconds": 0.21,
+   "bytes": 18467
+  }
+ ]
+}
