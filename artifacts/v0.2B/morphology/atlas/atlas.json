@@ -1,0 +1,307 @@
+{
+ "body": {
+  "age_years": 30.0,
+  "height": 0.5,
+  "muscle": 0.5,
+  "proportions": 0.5,
+  "sex_morph": 0.5,
+  "weight": 0.5
+ },
+ "extremes": {
+  "asymmetry.brow_height": {
+   "negative": 1.0,
+   "positive": 1.0
+  },
+  "asymmetry.nose_deviation": {
+   "negative": 1.0,
+   "positive": 1.0
+  },
+  "brow.angle": {
+   "negative": 0.5,
+   "positive": 1.0
+  },
+  "brow.height": {
+   "negative": 0.0,
+   "positive": 1.0
+  },
+  "brow.ridge_projection": {
+   "negative": 1.0,
+   "positive": 0.609
+  },
+  "cheeks.malar_volume": {
+   "negative": 0.0,
+   "positive": 1.0
+  },
+  "cheeks.zygomatic_prominence": {
+   "negative": 0.125,
+   "positive": 0.0
+  },
+  "chin.height": {
+   "negative": 1.0,
+   "positive": 0.487
+  },
+  "chin.projection": {
+   "negative": 0.0,
+   "positive": 0.84
+  },
+  "chin.width": {
+   "negative": 1.0,
+   "positive": 0.84
+  },
+  "craniofacial.head_depth": {
+   "negative": 0.0,
+   "positive": 0.25
+  },
+  "craniofacial.occiput_depth": {
+   "negative": 0.368,
+   "positive": 0.335
+  },
+  "ears.lobe_size": {
+   "negative": 0.5,
+   "positive": 0.5
+  },
+  "ears.protrusion": {
+   "negative": 0.0,
+   "positive": 0.5
+  },
+  "ears.size": {
+   "negative": 0.0,
+   "positive": 0.921
+  },
+  "ears.vertical_position": {
+   "negative": 0.499,
+   "positive": 0.499
+  },
+  "eyes.aperture": {
+   "negative": 0.125,
+   "positive": 1.0
+  },
+  "eyes.canthal_tilt": {
+   "negative": 0.125,
+   "positive": 0.375
+  },
+  "eyes.epicanthal_fold": {
+   "negative": 1.0,
+   "positive": 0.25
+  },
+  "eyes.size": {
+   "negative": 0.125,
+   "positive": 1.0
+  },
+  "eyes.upper_lid_fold": {
+   "negative": 0.25,
+   "positive": 1.0
+  },
+  "forehead.height": {
+   "negative": 0.458,
+   "positive": 0.263
+  },
+  "forehead.projection": {
+   "negative": 0.663,
+   "positive": 0.694
+  },
+  "forehead.temple_width": {
+   "negative": 0.0,
+   "positive": 1.0
+  },
+  "jaw.prognathism": {
+   "negative": 0.125,
+   "positive": 0.0
+  },
+  "lips.cupids_bow": {
+   "negative": 1.0,
+   "positive": 0.5
+  },
+  "lips.lower_volume": {
+   "negative": 0.75,
+   "positive": 0.0
+  },
+  "lips.philtrum_depth": {
+   "negative": 0.0,
+   "positive": 1.0
+  },
+  "lips.upper_volume": {
+   "negative": 0.25,
+   "positive": 0.0
+  },
+  "nose.alar_flare": {
+   "negative": 0.0,
+   "positive": 1.0
+  },
+  "nose.base_width": {
+   "negative": 0.125,
+   "positive": 1.0
+  },
+  "nose.dorsum_convexity": {
+   "negative": 0.0,
+   "positive": 1.0
+  },
+  "nose.length": {
+   "negative": 0.0,
+   "positive": 0.75
+  },
+  "nose.projection": {
+   "negative": 0.5,
+   "positive": 1.0
+  },
+  "nose.tip_rotation": {
+   "negative": 0.649,
+   "positive": 1.0
+  },
+  "nose.tip_width": {
+   "negative": 1.0,
+   "positive": 1.0
+  }
+ },
+ "failures": [],
+ "note": "each control alone at its validated extreme (after the plausibility cap and the region combinations), production path, no correctives; Blender Workbench, identical framing and light",
+ "rows": {
+  "brow": {
+   "asymmetry.brow_height": {
+    "negative": "atlas-asymmetry-brow-height-m",
+    "positive": "atlas-asymmetry-brow-height-p"
+   },
+   "brow.angle": {
+    "negative": "atlas-brow-angle-m",
+    "positive": "atlas-brow-angle-p"
+   },
+   "brow.height": {
+    "positive": "atlas-brow-height-p"
+   },
+   "brow.ridge_projection": {
+    "negative": "atlas-brow-ridge-projection-m",
+    "positive": "atlas-brow-ridge-projection-p"
+   }
+  },
+  "cheeks": {
+   "cheeks.malar_volume": {
+    "positive": "atlas-cheeks-malar-volume-p"
+   },
+   "cheeks.zygomatic_prominence": {
+    "negative": "atlas-cheeks-zygomatic-prominence-m"
+   }
+  },
+  "chin_jaw": {
+   "chin.height": {
+    "negative": "atlas-chin-height-m",
+    "positive": "atlas-chin-height-p"
+   },
+   "chin.projection": {
+    "positive": "atlas-chin-projection-p"
+   },
+   "chin.width": {
+    "negative": "atlas-chin-width-m",
+    "positive": "atlas-chin-width-p"
+   },
+   "jaw.prognathism": {
+    "negative": "atlas-jaw-prognathism-m"
+   }
+  },
+  "craniofacial": {
+   "craniofacial.head_depth": {
+    "positive": "atlas-craniofacial-head-depth-p"
+   },
+   "craniofacial.occiput_depth": {
+    "negative": "atlas-craniofacial-occiput-depth-m",
+    "positive": "atlas-craniofacial-occiput-depth-p"
+   }
+  },
+  "ears": {
+   "ears.lobe_size": {
+    "negative": "atlas-ears-lobe-size-m",
+    "positive": "atlas-ears-lobe-size-p"
+   },
+   "ears.protrusion": {
+    "positive": "atlas-ears-protrusion-p"
+   },
+   "ears.size": {
+    "positive": "atlas-ears-size-p"
+   },
+   "ears.vertical_position": {
+    "negative": "atlas-ears-vertical-position-m",
+    "positive": "atlas-ears-vertical-position-p"
+   }
+  },
+  "eyes": {
+   "eyes.aperture": {
+    "negative": "atlas-eyes-aperture-m",
+    "positive": "atlas-eyes-aperture-p"
+   },
+   "eyes.canthal_tilt": {
+    "negative": "atlas-eyes-canthal-tilt-m",
+    "positive": "atlas-eyes-canthal-tilt-p"
+   },
+   "eyes.epicanthal_fold": {
+    "negative": "atlas-eyes-epicanthal-fold-m",
+    "positive": "atlas-eyes-epicanthal-fold-p"
+   },
+   "eyes.size": {
+    "negative": "atlas-eyes-size-m",
+    "positive": "atlas-eyes-size-p"
+   },
+   "eyes.upper_lid_fold": {
+    "negative": "atlas-eyes-upper-lid-fold-m",
+    "positive": "atlas-eyes-upper-lid-fold-p"
+   }
+  },
+  "forehead": {
+   "forehead.height": {
+    "negative": "atlas-forehead-height-m",
+    "positive": "atlas-forehead-height-p"
+   },
+   "forehead.projection": {
+    "negative": "atlas-forehead-projection-m",
+    "positive": "atlas-forehead-projection-p"
+   },
+   "forehead.temple_width": {
+    "positive": "atlas-forehead-temple-width-p"
+   }
+  },
+  "lips": {
+   "lips.cupids_bow": {
+    "negative": "atlas-lips-cupids-bow-m",
+    "positive": "atlas-lips-cupids-bow-p"
+   },
+   "lips.lower_volume": {
+    "negative": "atlas-lips-lower-volume-m"
+   },
+   "lips.philtrum_depth": {
+    "positive": "atlas-lips-philtrum-depth-p"
+   },
+   "lips.upper_volume": {
+    "negative": "atlas-lips-upper-volume-m"
+   }
+  },
+  "nose": {
+   "asymmetry.nose_deviation": {
+    "negative": "atlas-asymmetry-nose-deviation-m",
+    "positive": "atlas-asymmetry-nose-deviation-p"
+   },
+   "nose.alar_flare": {
+    "positive": "atlas-nose-alar-flare-p"
+   },
+   "nose.base_width": {
+    "negative": "atlas-nose-base-width-m",
+    "positive": "atlas-nose-base-width-p"
+   },
+   "nose.dorsum_convexity": {
+    "positive": "atlas-nose-dorsum-convexity-p"
+   },
+   "nose.length": {
+    "positive": "atlas-nose-length-p"
+   },
+   "nose.projection": {
+    "negative": "atlas-nose-projection-m",
+    "positive": "atlas-nose-projection-p"
+   },
+   "nose.tip_rotation": {
+    "negative": "atlas-nose-tip-rotation-m",
+    "positive": "atlas-nose-tip-rotation-p"
+   },
+   "nose.tip_width": {
+    "negative": "atlas-nose-tip-width-m",
+    "positive": "atlas-nose-tip-width-p"
+   }
+  }
+ }
+}

@@ -1,0 +1,1144 @@
+{
+  "schema": "agi-forge.character-lab.generation-record",
+  "schema_version": "0.3.0",
+  "character_id": "cl-p01-m24-tall-athletic",
+  "spec": {
+    "schema": "agi-forge.character-lab.character-spec",
+    "schema_version": "0.3.0",
+    "character_id": "cl-p01-m24-tall-athletic",
+    "seed": "5300",
+    "backend": {
+      "name": "anny",
+      "version": "0.6.2",
+      "rig": "anny",
+      "topology": "anny"
+    },
+    "body": {
+      "age_years": 24.0,
+      "sex_morph": 0.0,
+      "muscle": 0.85,
+      "weight": 0.35,
+      "height": 0.7,
+      "proportions": 0.6
+    },
+    "body_variation": {
+      "method": "uniform_jitter.v1",
+      "amplitude": 0.0
+    },
+    "export": {
+      "texcoords": true
+    },
+    "correctives": {
+      "profile": "agi-forge.correctives.v1"
+    },
+    "morphology": {
+      "schema": "agi-forge.character-lab.morphology",
+      "version": "0.2.0",
+      "catalog": "agi-forge.morphology-catalog.v1",
+      "scale_normalization": "anatomical_dimension.v1",
+      "controls": {
+        "brow.angle": 1.0,
+        "chin.projection": 1.0,
+        "chin.width": -1.0,
+        "ears.protrusion": 1.0,
+        "eyes.canthal_tilt": 1.0,
+        "forehead.projection": 1.0,
+        "frame.neck_length": 0.2,
+        "frame.shoulder_breadth": 1.0,
+        "frame.thigh_length": 0.3,
+        "lips.philtrum_depth": 1.0,
+        "muscle.chest": 0.8,
+        "muscle.leg": 0.6,
+        "muscle.shoulder_arm": 1.0,
+        "nose.projection": 1.0,
+        "nose.tip_rotation": 1.0,
+        "nose.tip_width": -1.0
+      },
+      "asymmetry": {},
+      "compensation_sets": []
+    },
+    "pose": "rest"
+  },
+  "spec_sha256": "bed746f69cbab877121a271e99e93e65252f54572841f3fa29f12bc855fd4338",
+  "seed_usage": {
+    "seed": "5300",
+    "streams_consumed": [],
+    "body_variation": {
+      "method": "uniform_jitter.v1",
+      "amplitude": 0.0,
+      "effective_body": {
+        "age_years": 24.0,
+        "sex_morph": 0.0,
+        "muscle": 0.85,
+        "weight": 0.35,
+        "height": 0.7,
+        "proportions": 0.6
+      }
+    }
+  },
+  "backend": {
+    "name": "anny",
+    "resolved_parameters": {
+      "constructor": {
+        "rig": "anny",
+        "topology": "anny",
+        "local_changes": "none",
+        "facial_actions": "none",
+        "phenotypes": "default",
+        "extrapolate_phenotypes": false,
+        "skinning_method": "lbs",
+        "pose_parameterization": "local-ref",
+        "dtype": "float64"
+      },
+      "phenotype_kwargs": {
+        "gender": 0.0,
+        "age": 0.7778260869565218,
+        "muscle": 0.85,
+        "weight": 0.35,
+        "height": 0.7,
+        "proportions": 0.6
+      },
+      "age_conversion": {
+        "method": "anny.shape_distribution.MorphologicalAgeMapping (piecewise linear)",
+        "sex_independent": true,
+        "calibration_files": {
+          "anny/data/shape_calibration/boys.pth": "92768aea7ce5d5bdc0f68c5d881291b92ee54de9aa4962aef64c63ce11d65d49",
+          "anny/data/shape_calibration/girls.pth": "fe69f5b7bea13874d12393208596bf5cfc2209453c8720ef9c9f9d4875f4b688"
+        },
+        "calibration_check": "morphological_age_mapping tensors identical in all files (torch.equal)",
+        "anny_age_anchors": [
+          0.0,
+          0.05,
+          0.215,
+          0.415,
+          0.67,
+          0.77,
+          0.83,
+          1.0
+        ],
+        "age_years_anchors": [
+          0.0,
+          1.0,
+          4.0,
+          11.0,
+          16.0,
+          18.0,
+          64.0,
+          110.0
+        ]
+      },
+      "geometry_source": "forward()['rest_vertices'] (rest A-pose, no skinning applied)",
+      "corrective_profile": "agi-forge.correctives.v1",
+      "morphology_target_coefficients": {
+        "head_height": {
+          "chin/chin-prominent-incr.target.gz": 0.84,
+          "chin/chin-width-decr.target.gz": 1.0,
+          "ears/l-ear-flap-incr.target.gz": 0.5,
+          "ears/r-ear-flap-incr.target.gz": 0.5,
+          "eyebrows/eyebrows-angle-down.target.gz": 1.0,
+          "eyes/l-eye-corner1-up.target.gz": 0.375,
+          "eyes/l-eye-corner2-down.target.gz": 0.375,
+          "eyes/r-eye-corner1-up.target.gz": 0.375,
+          "eyes/r-eye-corner2-down.target.gz": 0.375,
+          "forehead/forehead-trans-forward.target.gz": 0.694,
+          "mouth/mouth-philtrum-volume-incr.target.gz": 1.0,
+          "nose/nose-point-up.target.gz": 0.5625,
+          "nose/nose-point-width-decr.target.gz": 0.5625,
+          "nose/nose-trans-forward.target.gz": 0.5625
+        },
+        "stature": {
+          "arms/l-lowerarm-muscle-incr.target.gz": 1.0,
+          "arms/l-upperarm-muscle-incr.target.gz": 1.0,
+          "arms/l-upperarm-shoulder-muscle-incr.target.gz": 1.0,
+          "arms/r-lowerarm-muscle-incr.target.gz": 1.0,
+          "arms/r-upperarm-muscle-incr.target.gz": 1.0,
+          "arms/r-upperarm-shoulder-muscle-incr.target.gz": 1.0,
+          "legs/l-lowerleg-muscle-incr.target.gz": 0.6,
+          "legs/l-upperleg-muscle-incr.target.gz": 0.6,
+          "legs/l-upperleg-scale-vert-incr.target.gz": 0.22499999999999998,
+          "legs/r-lowerleg-muscle-incr.target.gz": 0.6,
+          "legs/r-upperleg-muscle-incr.target.gz": 0.6,
+          "legs/r-upperleg-scale-vert-incr.target.gz": 0.22499999999999998,
+          "neck/neck-scale-vert-incr.target.gz": 0.15000000000000002,
+          "torso/measure-shoulder-dist-incr.target.gz": 0.75,
+          "torso/torso-muscle-pectoral-incr.target.gz": 0.8
+        }
+      }
+    },
+    "environment": {
+      "anny": "0.6.2",
+      "torch": "2.15.0+cpu",
+      "torch_num_threads": 8,
+      "device": "cpu",
+      "anny_cache_dir": "<AGI_FORGE_CACHE_DIR or ./.cache>/anny"
+    }
+  },
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "agi-forge": "0.1.0",
+    "anny": "0.6.2",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "pygltflib": "1.16.5",
+    "trimesh": "5.2.2",
+    "roma": "1.8.0",
+    "warp-lang": "1.19.0"
+  },
+  "mesh": {
+    "vertex_count": 13718,
+    "triangle_count": 27420,
+    "geometry_sha256": "727c4a2c846206beeb90e44c89a01f530a316b66eb49d390a51bbeb063e5b7a8",
+    "coordinate_system": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right",
+      "units": "m",
+      "origin": "floor, X=0 sagittal plane"
+    },
+    "backend_frame": "anny: Z-up, faces -Y, meters",
+    "transform_to_gltf": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "grounding": "translated along +Y so min(Y) = 0",
+    "bone_count": 104,
+    "rig_exported": false,
+    "texcoord_source": "anny texture_coordinates + face_texture_coordinate_indices (MakeHuman base mesh UVs); glTF t = 1 - v",
+    "export": {
+      "profile": "static-uv-v1",
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ],
+      "geometric_vertex_count": 13718,
+      "export_vertex_count": 14898,
+      "texcoord_count_source": 21334,
+      "texcoord_sha256": "21b7222c72d08187555c3af097aefd9248c598d76ed0d8540d702d5a15c55959",
+      "export_to_geometric_map_sha256": "fe9919917d29e79b8b2ed7e76ade267a35fa0f04910b1bbe8d872c0d5ee02180",
+      "texcoord_convention": "glTF: origin top-left, t = 1 - v_obj",
+      "uv_report": {
+        "export_vertices": 14898,
+        "geometric_vertices": 13718,
+        "seam_split_extra_vertices": 1180,
+        "seam_edges": 1177,
+        "open_edges_in_geometry": 0,
+        "uv_triangles_by_orientation": {
+          "positive": 0,
+          "negative": 27420
+        },
+        "uv_area_coverage": 0.62556,
+        "relative_texel_scale_percentiles_per_triangle": {
+          "1": 0.34,
+          "5": 0.4586,
+          "50": 1.0622,
+          "95": 1.7672,
+          "99": 2.3084
+        },
+        "relative_texel_scale_note": "1.0 = global mean texel density; >1 means the triangle gets fewer texels per metre"
+      }
+    }
+  },
+  "licenses": {
+    "code": "anny (NAVER Corp.) Apache-2.0",
+    "assets": "MakeHuman / MPFB2 assets bundled in anny/data/mpfb2, CC0-1.0",
+    "naver_data_pending": "anny/data/cached, shape_calibration, keypoints: Apache-2.0 inferred from the wheel, not confirmed by NAVER (see docs/LICENSING.md)",
+    "excluded": "SMPL / SMPL-X topologies and anny 'noncommercial' download (blocked by adapter)",
+    "manifest": "provenance/anny-0.6.2.manifest.json"
+  },
+  "morphology": {
+    "contract": {
+      "schema": "agi-forge.character-lab.morphology",
+      "version": "0.2.0"
+    },
+    "present": true,
+    "neutral": false,
+    "catalog": {
+      "id": "agi-forge.morphology-catalog.v1",
+      "status": "frozen"
+    },
+    "scale_normalization": "anatomical_dimension.v1",
+    "requested": {
+      "frame": {
+        "frame.neck_length": {
+          "symmetric": 0.2
+        },
+        "frame.shoulder_breadth": {
+          "symmetric": 1.0
+        },
+        "frame.thigh_length": {
+          "symmetric": 0.3
+        }
+      },
+      "soft_tissue": {
+        "muscle.chest": {
+          "symmetric": 0.8
+        },
+        "muscle.leg": {
+          "symmetric": 0.6
+        },
+        "muscle.shoulder_arm": {
+          "symmetric": 1.0
+        }
+      },
+      "identity": {
+        "brow.angle": {
+          "symmetric": 1.0
+        },
+        "chin.projection": {
+          "symmetric": 1.0
+        },
+        "chin.width": {
+          "symmetric": -1.0
+        },
+        "ears.protrusion": {
+          "symmetric": 1.0
+        },
+        "eyes.canthal_tilt": {
+          "symmetric": 1.0
+        },
+        "forehead.projection": {
+          "symmetric": 1.0
+        },
+        "lips.philtrum_depth": {
+          "symmetric": 1.0
+        },
+        "nose.projection": {
+          "symmetric": 1.0
+        },
+        "nose.tip_rotation": {
+          "symmetric": 1.0
+        },
+        "nose.tip_width": {
+          "symmetric": -1.0
+        }
+      }
+    },
+    "sides": {
+      "ears.protrusion": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "eyes.canthal_tilt": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "frame.thigh_length": {
+        "left": 0.3,
+        "right": 0.3
+      },
+      "muscle.leg": {
+        "left": 0.6,
+        "right": 0.6
+      },
+      "muscle.shoulder_arm": {
+        "left": 1.0,
+        "right": 1.0
+      }
+    },
+    "stature_coupled_requested": [
+      "frame.neck_length",
+      "frame.thigh_length"
+    ],
+    "compensation": {
+      "sets": [],
+      "active": false,
+      "reason": "no compensation set requested"
+    },
+    "correctives": {
+      "profile": "agi-forge.correctives.v1",
+      "declared": [
+        "toes.lateral_separation",
+        "lips.commissure_separation"
+      ],
+      "applied": [
+        "lips.commissure_separation"
+      ],
+      "verification": {
+        "profile": "agi-forge.correctives.v1",
+        "manifest_sha256": "a2f8e48ade6995b00d52cf6ce0165bd749ea3bbeff4027b6a8f98284c25caee1",
+        "generator": {
+          "algorithm": "agi-forge.corrective-generator.v2",
+          "fit": "numpy.linalg.lstsq per coordinate over the training fields; support = non-zero rows",
+          "lip_field": "agi-forge.harmonic-separation.v1 (pair-plane targets, margin 0.0003 m), <= 15 iterations",
+          "probe_model": "tools/probes/morph_probe_lib.ProbeModel (local_changes all, 4 facial actions); rest bit-identical to production at zero, checked at build",
+          "toe_field": "harmonic over toes 1-5, signed-distance targets between adjacent toes, margin 0.0003 m, Y = 0, <= 12 iterations; then agi-forge.harmonic-separation.v1 with Y fixed",
+          "tool": "tools/correctives/build_correctives.py"
+        },
+        "detector": "agi-forge.regional-detector.v1",
+        "fields": [
+          {
+            "id": "toes.lateral_separation",
+            "addresses": "CL-B04",
+            "gates": {
+              "s*(1-h)": 0.0,
+              "s*h": 0.0,
+              "4*s*(1-s)*(1-h)": 0.0,
+              "4*s*(1-s)*h": 0.0
+            },
+            "active": false,
+            "max_displacement_mm": 0.0,
+            "vertices_moved_gt_0.01mm": 0,
+            "data_sha256": "607926cf0d882070914648ce29565ef0960c25e1f03abb9527104c43d366d5c4"
+          },
+          {
+            "id": "lips.commissure_separation",
+            "addresses": "CL-B03",
+            "gates": {
+              "(1-s)*(1-h)": 0.30000000000000004,
+              "(1-s)*(1-h)*w_old": 0.10004347826086965,
+              "s*(1-h)*w_old": 0.0
+            },
+            "active": true,
+            "max_displacement_mm": 0.092,
+            "vertices_moved_gt_0.01mm": 376,
+            "data_sha256": "63746523e597f7648e232ae0504f46b1b3cd0fbd14969c96d128581ffb74820f"
+          }
+        ],
+        "regions": {
+          "toes.lateral_separation:left_foot": {
+            "before": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            },
+            "after_fields": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            },
+            "final": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            }
+          },
+          "toes.lateral_separation:right_foot": {
+            "before": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            },
+            "after_fields": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            },
+            "final": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            }
+          },
+          "lips.commissure_separation:mouth": {
+            "before": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            },
+            "after_fields": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            },
+            "final": {
+              "pairs": 0,
+              "max_depth_mm": 0.0
+            }
+          }
+        },
+        "reserve": {
+          "method": "agi-forge.harmonic-separation.v1",
+          "used": false,
+          "fields": {}
+        },
+        "total_max_displacement_mm": 0.092,
+        "limit_mm": 1.0,
+        "limit_applies_to": "sum of field and reserve displacement per vertex",
+        "status": "clean",
+        "regional_approval": true,
+        "note": "regional approval covers the corrected regions only; the full-mesh anatomical QC is reported separately (anatomy_qc, advisory)",
+        "gate_models": {
+          "toes.lateral_separation": [
+            "s*(1-h)",
+            "s*h",
+            "4*s*(1-s)*(1-h)",
+            "4*s*(1-s)*h"
+          ],
+          "lips.commissure_separation": [
+            "(1-s)*(1-h)",
+            "(1-s)*(1-h)*w_old",
+            "s*(1-h)*w_old"
+          ]
+        }
+      }
+    },
+    "adapter": {
+      "adapter": "agi-forge.anny-morphology",
+      "adapter_version": "1.0.0",
+      "backend": "anny",
+      "catalog": "agi-forge.morphology-catalog.v1",
+      "corrective_profile": "agi-forge.correctives.v1",
+      "realizable": true,
+      "blockers": [],
+      "scale_dimensions": [
+        "head_height",
+        "stature"
+      ]
+    },
+    "geometry_effect": "morphology",
+    "realization": {
+      "binding_data_sha256": "f730e2355dfe5cf41c70fa4aec8f5557bedd6f1320f4e346cca6dabeaeada81d",
+      "dimensions_m": {
+        "head_height": 0.266492,
+        "stature": 2.116171
+      },
+      "reference_dimensions_m": {
+        "head_height": 0.235897322,
+        "stature": 1.829785605
+      },
+      "scale_factors": {
+        "head_height": 1.129696,
+        "stature": 1.156513
+      },
+      "targets_applied": 29,
+      "max_displacement_mm": 43.419,
+      "integrity": {
+        "method": "agi-forge.morphology-integrity.v1",
+        "moved_vertices": 10439,
+        "new_pairs_skin_or_other": 0,
+        "new_pairs_eyelid_eyeball": 58,
+        "eyelid_depth_increase_mm": 0.1281,
+        "eyelid_depth_limit_mm": 0.3,
+        "new_folds": 0,
+        "new_needles": 0,
+        "area_ratio": [
+          0.4284,
+          2.3146
+        ],
+        "area_ratio_limits": [
+          0.25,
+          4.0
+        ],
+        "ok": true
+      }
+    }
+  },
+  "output_dir": "C:\\Users\\kaio-\\workspace\\agi-forge\\artifacts\\v0.2B\\morphology\\characters\\people\\cl-p01-m24-tall-athletic",
+  "generated_at_utc": "2026-12-01T00:17:21+00:00",
+  "anthropometry": {
+    "method_version": "agi-forge.b2a.v1",
+    "frame": "glTF: +Y up, +Z front, metres; rest A-pose",
+    "components": [
+      {
+        "component": 0,
+        "vertices": 13348,
+        "triangles": 26692,
+        "boundary_edges": 0,
+        "volume_m3": 0.10986966,
+        "area_m2": 2.636774,
+        "role": "body"
+      },
+      {
+        "component": 1,
+        "vertices": 226,
+        "triangles": 448,
+        "boundary_edges": 0,
+        "volume_m3": 4.757e-05,
+        "area_m2": 0.009989,
+        "role": "other"
+      },
+      {
+        "component": 2,
+        "vertices": 72,
+        "triangles": 140,
+        "boundary_edges": 0,
+        "volume_m3": 2.175e-05,
+        "area_m2": 0.003868,
+        "role": "other"
+      },
+      {
+        "component": 3,
+        "vertices": 72,
+        "triangles": 140,
+        "boundary_edges": 0,
+        "volume_m3": 2.175e-05,
+        "area_m2": 0.003868,
+        "role": "other"
+      }
+    ],
+    "measurements": {
+      "stature": {
+        "value": 2.125504,
+        "unit": "m",
+        "method": "vertical (Y) extent of the body component, rest A-pose"
+      },
+      "body_volume": {
+        "value": 0.10987,
+        "unit": "m^3",
+        "method": "divergence theorem over the closed body component (signed tetrahedra)"
+      },
+      "total_closed_volume": {
+        "value": 0.109961,
+        "unit": "m^3",
+        "method": "sum over all closed components (body + eyes + tongue); comparable to anny.Anthropometry.volume"
+      },
+      "body_surface_area": {
+        "value": 2.636774,
+        "unit": "m^2",
+        "method": "sum of body-component triangle areas"
+      },
+      "waist_loop_length": {
+        "value": 0.956152,
+        "unit": "m",
+        "method": "closed polyline through the backend's ordered 'waist' vertex loop (anny.anthropometry.BASE_MESH_WAIST_VERTICES (ordered closed loop)); follows the skin",
+        "height_m": 1.315834
+      },
+      "shoulder_joint_breadth": {
+        "value": 0.421588,
+        "unit": "m",
+        "method": "euclidean distance between keypoints left_shoulder and right_shoulder (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "hip_joint_breadth": {
+        "value": 0.215961,
+        "unit": "m",
+        "method": "euclidean distance between keypoints left_hip and right_hip (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "upper_arm_length_left": {
+        "value": 0.348084,
+        "unit": "m",
+        "method": "euclidean distance between keypoints left_shoulder and left_elbow (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "upper_arm_length_right": {
+        "value": 0.348084,
+        "unit": "m",
+        "method": "euclidean distance between keypoints right_shoulder and right_elbow (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "forearm_length_left": {
+        "value": 0.304386,
+        "unit": "m",
+        "method": "euclidean distance between keypoints left_elbow and left_wrist (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "forearm_length_right": {
+        "value": 0.304386,
+        "unit": "m",
+        "method": "euclidean distance between keypoints right_elbow and right_wrist (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "thigh_length_left": {
+        "value": 0.527499,
+        "unit": "m",
+        "method": "euclidean distance between keypoints left_hip and left_knee (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "thigh_length_right": {
+        "value": 0.5275,
+        "unit": "m",
+        "method": "euclidean distance between keypoints right_hip and right_knee (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "shank_length_left": {
+        "value": 0.501579,
+        "unit": "m",
+        "method": "euclidean distance between keypoints left_knee and left_ankle (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "shank_length_right": {
+        "value": 0.501578,
+        "unit": "m",
+        "method": "euclidean distance between keypoints right_knee and right_ankle (anny.keypoints.KeypointsRegressor.coco: linear vertex regression of joint centres (not skin landmarks))"
+      },
+      "shoulder_joint_height": {
+        "value": 1.744931,
+        "unit": "m",
+        "method": "mean Y of keypoints left_shoulder and right_shoulder above the floor"
+      },
+      "hip_joint_height": {
+        "value": 1.131118,
+        "unit": "m",
+        "method": "mean Y of keypoints left_hip and right_hip above the floor"
+      },
+      "knee_joint_height": {
+        "value": 0.608949,
+        "unit": "m",
+        "method": "mean Y of keypoints left_knee and right_knee above the floor"
+      },
+      "waist_circumference_tape": {
+        "value": 0.9313,
+        "unit": "m",
+        "method": "convex-hull perimeter of the horizontal body section at the mean height of the waist vertex loop",
+        "height_m": 1.315834183
+      },
+      "waist_circumference_contour": {
+        "value": 0.935913,
+        "unit": "m",
+        "method": "perimeter of the same section contour (follows concavities)",
+        "height_m": 1.315834183
+      },
+      "hip_circumference_tape": {
+        "value": 1.07615,
+        "unit": "m",
+        "method": "convex-hull perimeter of the horizontal body section at the height of the hip-joint keypoints (not the maximum buttock girth level)",
+        "height_m": 1.131117692
+      },
+      "hip_circumference_contour": {
+        "value": 1.112229,
+        "unit": "m",
+        "method": "perimeter of the same section contour (follows concavities)",
+        "height_m": 1.131117692
+      },
+      "thigh_left_circumference_tape": {
+        "value": 0.598522,
+        "unit": "m",
+        "method": "convex-hull perimeter of the horizontal body section at the midpoint between hip and knee keypoints",
+        "height_m": 0.870033778
+      },
+      "thigh_left_circumference_contour": {
+        "value": 0.598685,
+        "unit": "m",
+        "method": "perimeter of the same section contour (follows concavities)",
+        "height_m": 0.870033778
+      },
+      "thigh_right_circumference_tape": {
+        "value": 0.598522,
+        "unit": "m",
+        "method": "convex-hull perimeter of the horizontal body section at the midpoint between hip and knee keypoints",
+        "height_m": 0.870033132
+      },
+      "thigh_right_circumference_contour": {
+        "value": 0.598685,
+        "unit": "m",
+        "method": "perimeter of the same section contour (follows concavities)",
+        "height_m": 0.870033132
+      }
+    },
+    "not_measured": {
+      "mass": "needs a body density / composition model; geometry gives volume only (anny.Anthropometry.mass multiplies volume by a constant 980 kg/m^3, an assumption, not a measurement)",
+      "body_fat_percent": "not determined by surface geometry",
+      "bmi": "depends on mass, which is not measured",
+      "chest_circumference": "in the rest A-pose the upper arms touch or nearly touch the torso at chest level; a horizontal section cannot separate them reliably without a posed or segmented mesh"
+    },
+    "limitations": [
+      "Measured on the rest A-pose mesh, not on a person in ISO 7250-1 standing posture.",
+      "Keypoints are joint centres regressed linearly from vertices (anny COCO regressor), not palpated skin landmarks; segment lengths are joint-centre distances, not ISO segment lengths.",
+      "Horizontal sections are taken at heights derived from keypoints or vertex loops; the 'tape' value is the convex-hull perimeter of the section contour (a taut tape bridges concavities), the 'contour' value follows the skin.",
+      "Values are properties of the parametric model output; they say nothing about how representative the body is of a population."
+    ],
+    "sections": {
+      "waist": {
+        "height_m": 1.315834183,
+        "probe_xz_m": [
+          0.0,
+          0.046622
+        ],
+        "contours_in_plane": 3,
+        "ok": true,
+        "tape_m": 0.9313,
+        "contour_m": 0.935913,
+        "area_m2": 0.062849,
+        "breadth_x_m": 0.352933,
+        "depth_z_m": 0.219379,
+        "level": "mean height of the waist vertex loop"
+      },
+      "hip": {
+        "height_m": 1.131117692,
+        "probe_xz_m": [
+          0.0,
+          0.026323
+        ],
+        "contours_in_plane": 1,
+        "ok": true,
+        "tape_m": 1.07615,
+        "contour_m": 1.112229,
+        "area_m2": 0.07999,
+        "breadth_x_m": 0.408559,
+        "depth_z_m": 0.239008,
+        "level": "height of the hip-joint keypoints (not the maximum buttock girth level)"
+      },
+      "thigh_left": {
+        "height_m": 0.870033778,
+        "probe_xz_m": [
+          0.145178,
+          0.022403
+        ],
+        "contours_in_plane": 2,
+        "ok": true,
+        "tape_m": 0.598522,
+        "contour_m": 0.598685,
+        "area_m2": 0.027997,
+        "breadth_x_m": 0.182982,
+        "depth_z_m": 0.200453,
+        "level": "midpoint between hip and knee keypoints"
+      },
+      "thigh_right": {
+        "height_m": 0.870033132,
+        "probe_xz_m": [
+          -0.145178,
+          0.022401
+        ],
+        "contours_in_plane": 2,
+        "ok": true,
+        "tape_m": 0.598522,
+        "contour_m": 0.598685,
+        "area_m2": 0.027997,
+        "breadth_x_m": 0.182982,
+        "depth_z_m": 0.200453,
+        "level": "midpoint between hip and knee keypoints"
+      }
+    }
+  },
+  "anatomy_qc": {
+    "diagnostic_revision": "agi-forge.anatomy-diagnosis.r2",
+    "gating": false,
+    "note": "advisory: base-model limitations are reported, not used to reject the GLB",
+    "findings": [
+      {
+        "kind": "body_part",
+        "area": "right eyeball vs eye socket / eyelids",
+        "triangle_pairs": 312,
+        "nearest_keypoint": "right_eye",
+        "diagnosis": {
+          "classification": "under_investigation",
+          "backlog": "CL-B05",
+          "investigated_factors": [
+            "all body controls (incidental: present in every generated body)"
+          ],
+          "observed_conditions": [
+            "present in every body generated in v0.1B: v0.1A neutral (310 pairs per eye), the six characters and the cl-b05 height 0.24 variant (288-350 per eye), and every body in the review probes",
+            "covered by the eyelids in the Blender and software renders"
+          ],
+          "hypothesis": "the eyeball helper sits inside the skin's eye socket by construction of the base mesh (candidate intentional overlap)",
+          "hypothesis_status": "not established: penetration depth, visibility through the lids and behaviour under blinking/gaze were not measured"
+        }
+      },
+      {
+        "kind": "body_part",
+        "area": "left eyeball vs eye socket / eyelids",
+        "triangle_pairs": 312,
+        "nearest_keypoint": "left_eye",
+        "diagnosis": {
+          "classification": "under_investigation",
+          "backlog": "CL-B05",
+          "investigated_factors": [
+            "all body controls (incidental: present in every generated body)"
+          ],
+          "observed_conditions": [
+            "present in every body generated in v0.1B: v0.1A neutral (310 pairs per eye), the six characters and the cl-b05 height 0.24 variant (288-350 per eye), and every body in the review probes",
+            "covered by the eyelids in the Blender and software renders"
+          ],
+          "hypothesis": "the eyeball helper sits inside the skin's eye socket by construction of the base mesh (candidate intentional overlap)",
+          "hypothesis_status": "not established: penetration depth, visibility through the lids and behaviour under blinking/gaze were not measured"
+        }
+      }
+    ],
+    "self_intersecting_triangle_pairs": 624,
+    "self_intersections_by_kind": {
+      "body_body": 0,
+      "body_part": 624,
+      "part_part": 0
+    },
+    "self_intersection_regions_nearest_keypoint": {
+      "body_part": {
+        "right_eye": 312,
+        "left_eye": 312
+      }
+    },
+    "self_intersection_method": "uniform-grid broad phase + exact segment/triangle tests; pairs sharing a vertex excluded",
+    "folded_edges_normal_dot_lt_-0.5": 4,
+    "min_adjacent_normal_dot": -0.7972,
+    "triangle_min_angle_deg": {
+      "min": 4.128,
+      "p1": 9.534,
+      "count_below_5deg": 14,
+      "count_below_1deg": 0
+    }
+  },
+  "qc": {
+    "geometry": [
+      {
+        "name": "non_empty",
+        "ok": true,
+        "value": {
+          "vertices": 13718,
+          "triangles": 27420
+        },
+        "expected": "> 0"
+      },
+      {
+        "name": "positions_finite",
+        "ok": true,
+        "value": 0,
+        "expected": "0 non-finite"
+      },
+      {
+        "name": "indices_in_range",
+        "ok": true,
+        "value": [
+          0,
+          13717
+        ],
+        "expected": "[0, 13717]"
+      },
+      {
+        "name": "no_repeated_index_triangles",
+        "ok": true,
+        "value": 0,
+        "expected": "0"
+      },
+      {
+        "name": "no_zero_area_triangles",
+        "ok": true,
+        "value": 0,
+        "expected": "0 (area < 1e-12 m^2)"
+      },
+      {
+        "name": "no_unreferenced_vertices",
+        "ok": true,
+        "value": 0,
+        "expected": "0"
+      },
+      {
+        "name": "outward_winding_positive_volume",
+        "ok": true,
+        "value": 0.109961,
+        "expected": "> 0 m^3"
+      },
+      {
+        "name": "scale_meters_adult_height",
+        "ok": true,
+        "value": 2.1255,
+        "expected": "[1.4, 2.2] m along +Y"
+      },
+      {
+        "name": "grounded_min_y_zero",
+        "ok": true,
+        "value": 0.0,
+        "expected": "0"
+      },
+      {
+        "name": "up_axis_is_longest_extent",
+        "ok": true,
+        "value": [
+          1.3887,
+          2.1255,
+          0.549
+        ],
+        "expected": "Y > X and Y > Z"
+      },
+      {
+        "name": "sagittal_plane_x0",
+        "ok": true,
+        "value": 0.0,
+        "expected": "|xmax + xmin| < 0.01 m"
+      },
+      {
+        "name": "head_up_volume_centroid",
+        "ok": true,
+        "value": 0.5768,
+        "expected": "[0.50, 0.65] x height"
+      },
+      {
+        "name": "faces_plus_z_toes_forward",
+        "ok": true,
+        "value": 3.366,
+        "expected": "toe/heel reach ratio > 1.3"
+      }
+    ],
+    "correctives": [
+      {
+        "name": "corrective_regional_verification",
+        "ok": true,
+        "value": "clean",
+        "expected": "clean or corrected_with_reserve"
+      }
+    ],
+    "morphology": [
+      {
+        "name": "morphology_integrity",
+        "ok": true,
+        "value": {
+          "new_pairs_skin_or_other": 0,
+          "eyelid_depth_increase_mm": 0.1281,
+          "new_folds": 0,
+          "new_needles": 0,
+          "area_ratio": [
+            0.4284,
+            2.3146
+          ]
+        },
+        "expected": "0 new skin pairs, eyelid depth increase <= 0.3 mm, 0 new folds/needles, area ratio 0.25-4"
+      }
+    ],
+    "glb": [
+      {
+        "name": "glb_header",
+        "ok": true,
+        "value": {
+          "magic": "glTF",
+          "version": 2,
+          "length": 807924,
+          "file_size": 807924
+        },
+        "expected": "magic glTF, version 2, length == file size"
+      },
+      {
+        "name": "glb_chunks",
+        "ok": true,
+        "value": {
+          "json": 2120,
+          "bin": 805776
+        },
+        "expected": "JSON then BIN chunk, 4-byte aligned"
+      },
+      {
+        "name": "primitive_triangles",
+        "ok": true,
+        "value": 4,
+        "expected": "4 (TRIANGLES)"
+      },
+      {
+        "name": "position_min_max_match",
+        "ok": true,
+        "value": {
+          "min": [
+            -0.6943313479423523,
+            0.0,
+            -0.10629533231258392
+          ],
+          "max": [
+            0.6943313479423523,
+            2.1255040168762207,
+            0.44267958402633667
+          ]
+        },
+        "expected": "accessor bounds == data bounds"
+      },
+      {
+        "name": "indices_in_range",
+        "ok": true,
+        "value": 14897,
+        "expected": "< 14898"
+      },
+      {
+        "name": "normals_unit_length",
+        "ok": true,
+        "value": 0.0,
+        "expected": "|len-1| < 1e-3"
+      },
+      {
+        "name": "all_finite",
+        "ok": true,
+        "value": null,
+        "expected": "true"
+      },
+      {
+        "name": "roundtrip_bit_exact",
+        "ok": true,
+        "value": null,
+        "expected": "GLB arrays == export arrays (positions, normals, uv, indices)"
+      },
+      {
+        "name": "trimesh_independent_load",
+        "ok": true,
+        "value": {
+          "vertices": 14898,
+          "faces": 27420
+        },
+        "expected": "14898 vertices, 27420 faces"
+      }
+    ],
+    "uv": [
+      {
+        "name": "texcoord0_float_vec2",
+        "ok": true,
+        "value": {
+          "componentType": 5126,
+          "type": "VEC2",
+          "count": 14898
+        },
+        "expected": "FLOAT VEC2, count 14898"
+      },
+      {
+        "name": "texcoords_finite_in_unit_square",
+        "ok": true,
+        "value": [
+          0.009208,
+          0.993515
+        ],
+        "expected": "finite, within [0, 1]"
+      },
+      {
+        "name": "source_positions_unique",
+        "ok": true,
+        "value": {
+          "unique": 13718,
+          "vertices": 13718
+        },
+        "expected": "every geometric vertex has a distinct position (needed to weld by position)"
+      },
+      {
+        "name": "weld_recovers_all_geometric_vertices",
+        "ok": true,
+        "value": 13718,
+        "expected": "13718 distinct source vertices, none unmatched"
+      },
+      {
+        "name": "welded_triangles_equal_source_winding_preserved",
+        "ok": true,
+        "value": null,
+        "expected": "source vertex of each GLB corner == source triangle corner (same order)"
+      },
+      {
+        "name": "corner_texcoords_equal_source",
+        "ok": true,
+        "value": null,
+        "expected": "GLB corner UVs == source corner UVs (bit-exact)"
+      },
+      {
+        "name": "vertex_split_minimal",
+        "ok": true,
+        "value": {
+          "export_vertices": 14898,
+          "geometric": 13718
+        },
+        "expected": "14898 = distinct (vertex, uv) corner pairs"
+      },
+      {
+        "name": "seam_duplicates_share_normals",
+        "ok": true,
+        "value": null,
+        "expected": "identical NORMAL on all copies of a vertex"
+      },
+      {
+        "name": "no_zero_area_uv_triangles",
+        "ok": true,
+        "value": 0,
+        "expected": "0 (|area| < 1e-12)"
+      }
+    ]
+  },
+  "glb": {
+    "file": "cl-p01-m24-tall-athletic.glb",
+    "bytes": 807924,
+    "sha256": "37d9df6892fa38215a84e732861d8472134c20e99fb68dd4cd572c2fa5bba19a"
+  },
+  "timings_s": {
+    "variation": 0.0,
+    "import_and_check": 0.0,
+    "model_load": 0.0,
+    "forward": 0.0095,
+    "morphology_apply": 0.0431,
+    "corrective_apply": 0.0005,
+    "corrective_detect": 0.4098,
+    "corrective_reserve": 0.0,
+    "morphology_qc": 1.5232,
+    "anthropometry": 0.2082,
+    "anatomy_qc": 1.7823,
+    "export_glb": 0.022,
+    "qc_glb": 0.0284,
+    "qc_uv": 0.144,
+    "generate_total_in_process": 4.2074
+  }
+}

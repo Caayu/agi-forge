@@ -1,0 +1,50 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.3.0",
+  "character_id": "cl-p07-f19-tall",
+  "seed": "5306",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 19.0,
+    "sex_morph": 1.0,
+    "muscle": 0.4,
+    "weight": 0.35,
+    "height": 0.85,
+    "proportions": 0.6
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "correctives": {
+    "profile": "agi-forge.correctives.v1"
+  },
+  "morphology": {
+    "schema": "agi-forge.character-lab.morphology",
+    "version": "0.2.0",
+    "catalog": "agi-forge.morphology-catalog.v1",
+    "scale_normalization": "anatomical_dimension.v1",
+    "controls": {
+      "eyes.size": 1.0,
+      "eyes.canthal_tilt": 1.0,
+      "nose.tip_rotation": 1.0,
+      "nose.length": -0.0,
+      "chin.width": -1.0,
+      "forehead.height": 0.5,
+      "cheeks.malar_volume": 0.5,
+      "ears.lobe_size": -1.0,
+      "frame.shoulder_breadth": -0.3
+    },
+    "asymmetry": {},
+    "compensation_sets": []
+  },
+  "pose": "rest"
+}

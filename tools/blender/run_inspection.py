@@ -5,7 +5,7 @@
 
 Single file: OUT_DIR/blender_contact_sheet.png (row 1: body views, row 2: face close-ups).
 Collection: inspects every <id>/<id>.glb (or <id>.uv-checker.glb with --texture) under
-BATCH_DIR with the SAME framing (fixed 2.1 m window) and writes
+BATCH_DIR with the SAME framing (fixed 2.1 m window, or --ortho-scale M) and writes
 OUT_DIR/<id>/... plus OUT_DIR/collection_contact_sheet.png (one row per character).
 Blender is located via --blender, $BLENDER, PATH, or the default Windows install dir.
 """
@@ -84,7 +84,7 @@ def single_sheet(out: Path, report: dict, title: str) -> Path:
     return path
 
 
-def collection_sheet(out: Path, rows: list[tuple[str, dict, dict]]) -> Path:
+def collection_sheet(out: Path, rows: list[tuple[str, dict, dict]], window: float = COLLECTION_ORTHO_M) -> Path:
     from PIL import Image, ImageDraw
 
     cols = ["front", "side_left", "back", "face_front", "face_three_quarter", "face_side_left"]
@@ -94,7 +94,7 @@ def collection_sheet(out: Path, rows: list[tuple[str, dict, dict]]) -> Path:
     sheet = Image.new("RGB", (label_w + tw * len(cols), head + th * len(rows)), "white")
     draw = ImageDraw.Draw(sheet)
     f, fs = _font(18), _font(15)
-    draw.text((10, 10), f"Blender Workbench, identical light/colour; body window {COLLECTION_ORTHO_M} m tall, floor 5 cm above "
+    draw.text((10, 10), f"Blender Workbench, identical light/colour; body window {window} m tall, floor 5 cm above "
                         f"the bottom edge; face window 0.34 m", fill="black", font=fs)
     for j, c in enumerate(cols):
         draw.text((label_w + j * tw + 8, head - 24), c.replace("_", " "), fill="black", font=fs)
@@ -140,7 +140,7 @@ def main() -> int:
         rec = json.loads(rec_path.read_text(encoding="utf-8"))
         cid = rec["character_id"]
         glb = rec_path.parent / (rec["uv_checker_glb"]["file"] if args.texture else rec["glb"]["file"])
-        report = inspect(blender, glb, out / cid, COLLECTION_ORTHO_M, args.texture)
+        report = inspect(blender, glb, out / cid, args.ortho_scale or COLLECTION_ORTHO_M, args.texture)
         single_sheet(out / cid, report, f"{cid} - Blender {report['blender_version']} - {report['height_z_m']} m")
         body = rec["spec"]["body"]
         m = rec.get("anthropometry", {}).get("measurements", {})
@@ -155,7 +155,7 @@ def main() -> int:
         }
         rows.append((cid, report, info))
         print(f"{cid}: {report['vertex_count']} verts, {report['height_z_m']} m, uv {report['uv_layers']}", flush=True)
-    print(collection_sheet(out, rows))
+    print(collection_sheet(out, rows, args.ortho_scale or COLLECTION_ORTHO_M))
     return 0
 
 

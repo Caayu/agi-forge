@@ -1,0 +1,241 @@
+{
+ "sets": {
+  "faces": {
+   "characters": {
+    "cl-d-f35-asymmetric": {
+     "error": null,
+     "geometry_sha256": "897daa62be31e526cd5a0d67d0e66e151f10b44d3ae3d5d24255346a918182d0",
+     "glb_sha256": "1f218581c5628e53664cf955b1c9412a8c956053bb5d6b46521df3f277da7b2f",
+     "ok": true
+    },
+    "cl-d-f35-heavy-brow": {
+     "error": null,
+     "geometry_sha256": "7a8755421b1ae7567811a3ef337ec129248b5beeb139ad234a0f661bed4b96d1",
+     "glb_sha256": "d212b1d08b2bdf110495fbc01293d861b500ed69bb2fa65ffd156d943e61ddb1",
+     "ok": true
+    },
+    "cl-d-f35-long-angular": {
+     "error": null,
+     "geometry_sha256": "517e97023357a0f41a57052425a4411bea89c2c6de126ea0414e48b174f649f5",
+     "glb_sha256": "8acdcf372fd340428185ba73a36135b9c058942380d2e106abc493ddcb75bf6f",
+     "ok": true
+    },
+    "cl-d-f35-narrow-delicate": {
+     "error": null,
+     "geometry_sha256": "d09e1f65b07197d6a3879c1fee914789166694bce4861a33423ec6aed4edac1a",
+     "glb_sha256": "8e36f4b4a199677f9bd27a8e0230b2075b4234e2dd5cc51936226daa06e3ce4d",
+     "ok": true
+    },
+    "cl-d-f35-neutral": {
+     "error": null,
+     "geometry_sha256": "c7a63c639f0e568e277d3b90741d7e175971ce9ee33cd5b072e2f64f2fb953f1",
+     "glb_sha256": "9be05df652685f0c125c0ed3d381d6baf8d3abbfd68d0cdd29f5c3563bb46f8b",
+     "ok": true
+    },
+    "cl-d-f35-sharp-upturned": {
+     "error": null,
+     "geometry_sha256": "050699bcdd3eba6b5db8b66904bfa3da60e9d200810d2d3612f66ed273f73f1c",
+     "glb_sha256": "0bafb18172cdedf7dee137f78f4bb89952e2674c67dcd1b3d18ab236969e9481",
+     "ok": true
+    },
+    "cl-d-f35-short-round": {
+     "error": null,
+     "geometry_sha256": "5f4a92aebeb9bd7af812feba43d99c00e040007db06530101249562e0cb8221a",
+     "glb_sha256": "0c8918f35369ca3b7a6b4a34d96060ddfb1b6f0c2eabd0b718987100d2e24ce2",
+     "ok": true
+    },
+    "cl-d-m35-asymmetric": {
+     "error": null,
+     "geometry_sha256": "af3d09aebd1251711e9a2d2cf0b3ed727f7574a6a781e4f2ef0d4716c7cdeb9d",
+     "glb_sha256": "90c29ce991bc836b112a4cb0f117d01110ea3c9f7d1f2ffebf081f1ab32dd3e0",
+     "ok": true
+    },
+    "cl-d-m35-heavy-brow": {
+     "error": null,
+     "geometry_sha256": "570ec20468d6289887e4bfe739cee1e9e0391d2bbc8ca974a27d2a1b0b054b36",
+     "glb_sha256": "eb4e535e5bbec3d7a30a161232208ff55f4c419c1799c20834b8e3f62e8f8102",
+     "ok": true
+    },
+    "cl-d-m35-long-angular": {
+     "error": null,
+     "geometry_sha256": "1d65b1c1bbf8cee87f9fb7d17d949d3db608dbfbd4dece55bae879859df71d47",
+     "glb_sha256": "68469400d2356b08520c0c83a756797133d16a5d9187a2a321d2a15756ce946c",
+     "ok": true
+    },
+    "cl-d-m35-narrow-delicate": {
+     "error": null,
+     "geometry_sha256": "61217f4d886069f5451797a7d86e349a1446f100b69deb12526f5285e12b018f",
+     "glb_sha256": "ea962922d0054295468e63f7f27a96b4852554ca2eaf88b46c893ca98f1ac298",
+     "ok": true
+    },
+    "cl-d-m35-neutral": {
+     "error": null,
+     "geometry_sha256": "55ca3295b4352fea9fe69ead5c6c2bfade6b1ab4a496a60cf70d50c529ed551a",
+     "glb_sha256": "e2336de33880cb04e3cb2f30436e700cb189b9319cf9410d2a6971fa8dec2a68",
+     "ok": true
+    },
+    "cl-d-m35-sharp-upturned": {
+     "error": null,
+     "geometry_sha256": "333e5c7ecce70edf04c525de6cb7121e5eb2a6e4b489d3da015b52835f5a3140",
+     "glb_sha256": "83329f58064930ad0fe74699869cb00aa0a0fea2538636e122220f816135f91f",
+     "ok": true
+    },
+    "cl-d-m35-short-round": {
+     "error": null,
+     "geometry_sha256": "0c1a938d39045fd5788b8f101045727a77537c0750e76dc3f58af6db76ee5835",
+     "glb_sha256": "ce6cb8585efef6fa8fe8c212c6ae2e18d0bd21389a117a462bff9049b1649585",
+     "ok": true
+    }
+   },
+   "failures": [],
+   "head_shape_distance_mm": {
+    "f35": {
+     "mean": 3.369,
+     "min": 1.044,
+     "note": "geometric metric (similarity Procrustes over head skin vertices); NOT a measure of perceived diversity",
+     "pairs": {
+      "cl-d-f35-asymmetric|cl-d-f35-heavy-brow": 3.299,
+      "cl-d-f35-asymmetric|cl-d-f35-long-angular": 2.829,
+      "cl-d-f35-asymmetric|cl-d-f35-narrow-delicate": 3.552,
+      "cl-d-f35-asymmetric|cl-d-f35-neutral": 1.044,
+      "cl-d-f35-asymmetric|cl-d-f35-sharp-upturned": 1.919,
+      "cl-d-f35-asymmetric|cl-d-f35-short-round": 2.635,
+      "cl-d-f35-heavy-brow|cl-d-f35-long-angular": 4.083,
+      "cl-d-f35-heavy-brow|cl-d-f35-narrow-delicate": 4.627,
+      "cl-d-f35-heavy-brow|cl-d-f35-neutral": 3.124,
+      "cl-d-f35-heavy-brow|cl-d-f35-sharp-upturned": 4.061,
+      "cl-d-f35-heavy-brow|cl-d-f35-short-round": 3.686,
+      "cl-d-f35-long-angular|cl-d-f35-narrow-delicate": 5.405,
+      "cl-d-f35-long-angular|cl-d-f35-neutral": 3.032,
+      "cl-d-f35-long-angular|cl-d-f35-sharp-upturned": 3.541,
+      "cl-d-f35-long-angular|cl-d-f35-short-round": 4.646,
+      "cl-d-f35-narrow-delicate|cl-d-f35-neutral": 3.402,
+      "cl-d-f35-narrow-delicate|cl-d-f35-sharp-upturned": 4.076,
+      "cl-d-f35-narrow-delicate|cl-d-f35-short-round": 4.05,
+      "cl-d-f35-neutral|cl-d-f35-sharp-upturned": 2.156,
+      "cl-d-f35-neutral|cl-d-f35-short-round": 2.311,
+      "cl-d-f35-sharp-upturned|cl-d-f35-short-round": 3.271
+     }
+    },
+    "m35": {
+     "mean": 3.726,
+     "min": 1.16,
+     "note": "geometric metric (similarity Procrustes over head skin vertices); NOT a measure of perceived diversity",
+     "pairs": {
+      "cl-d-m35-asymmetric|cl-d-m35-heavy-brow": 3.652,
+      "cl-d-m35-asymmetric|cl-d-m35-long-angular": 3.12,
+      "cl-d-m35-asymmetric|cl-d-m35-narrow-delicate": 3.917,
+      "cl-d-m35-asymmetric|cl-d-m35-neutral": 1.16,
+      "cl-d-m35-asymmetric|cl-d-m35-sharp-upturned": 2.128,
+      "cl-d-m35-asymmetric|cl-d-m35-short-round": 2.925,
+      "cl-d-m35-heavy-brow|cl-d-m35-long-angular": 4.525,
+      "cl-d-m35-heavy-brow|cl-d-m35-narrow-delicate": 5.111,
+      "cl-d-m35-heavy-brow|cl-d-m35-neutral": 3.457,
+      "cl-d-m35-heavy-brow|cl-d-m35-sharp-upturned": 4.501,
+      "cl-d-m35-heavy-brow|cl-d-m35-short-round": 4.077,
+      "cl-d-m35-long-angular|cl-d-m35-narrow-delicate": 5.957,
+      "cl-d-m35-long-angular|cl-d-m35-neutral": 3.348,
+      "cl-d-m35-long-angular|cl-d-m35-sharp-upturned": 3.916,
+      "cl-d-m35-long-angular|cl-d-m35-short-round": 5.137,
+      "cl-d-m35-narrow-delicate|cl-d-m35-neutral": 3.752,
+      "cl-d-m35-narrow-delicate|cl-d-m35-sharp-upturned": 4.504,
+      "cl-d-m35-narrow-delicate|cl-d-m35-short-round": 4.48,
+      "cl-d-m35-neutral|cl-d-m35-sharp-upturned": 2.393,
+      "cl-d-m35-neutral|cl-d-m35-short-round": 2.564,
+      "cl-d-m35-sharp-upturned|cl-d-m35-short-round": 3.632
+     }
+    }
+   }
+  },
+  "people": {
+   "characters": {
+    "cl-p01-m24-tall-athletic": {
+     "error": null,
+     "geometry_sha256": "727c4a2c846206beeb90e44c89a01f530a316b66eb49d390a51bbeb063e5b7a8",
+     "glb_sha256": "37d9df6892fa38215a84e732861d8472134c20e99fb68dd4cd572c2fa5bba19a",
+     "ok": true
+    },
+    "cl-p02-f29-curvy-short": {
+     "error": null,
+     "geometry_sha256": "66f2f0cc04c16afcf818be004969babf68980e8bf74c374327290b6d17e8fb6d",
+     "glb_sha256": "5d90cb93c6756780f351a7e87bff92af3a4568344172420e896c4cc85a9fa7b3",
+     "ok": true
+    },
+    "cl-p03-m58-heavy": {
+     "error": null,
+     "geometry_sha256": "401d2b738ff715a381bd7386887cb1c6615dc1cb49b7e25f081dd3f2a019c505",
+     "glb_sha256": "a3719263e54ff6a3d272d00028fa4d23cc4f5f50668a447bde731178a84d15ce",
+     "ok": true
+    },
+    "cl-p04-f67-slight": {
+     "error": null,
+     "geometry_sha256": "daec4343c364c017e2f1d1d890c3249d28dd4be4b06cc08928bf3e967b704592",
+     "glb_sha256": "327e378506fc8bc9f0f04863b929dcae51f1226aca12bcb19681ea1a514f06c1",
+     "ok": true
+    },
+    "cl-p05-x40-lean": {
+     "error": null,
+     "geometry_sha256": "2123ece21486e25075048c89116663eb343dcde08985229c1644d63e91e5133b",
+     "glb_sha256": "278e0702a3028e2fdc9497ee5e012cb7ed8ca52930b74470a4c9704348c1dc70",
+     "ok": true
+    },
+    "cl-p06-m81-short": {
+     "error": null,
+     "geometry_sha256": "12d1676e5148034fe4a3f7de3e1ec1a7e41256fd69714245e30c1f719763ccd4",
+     "glb_sha256": "5fe77d331de5a10887afc0e24a9079906a32d54c13f19a256b369a0a08d20cff",
+     "ok": true
+    },
+    "cl-p07-f19-tall": {
+     "error": null,
+     "geometry_sha256": "3e5a256d5e7aaf4d46e932f40c0e24d8ab2899a84017f4ea3ac62edb88927161",
+     "glb_sha256": "92e06f15583d9375332fb9032a3fc1cb3f8a927376c7979bb9c638558c0244df",
+     "ok": true
+    },
+    "cl-p08-m33-stocky": {
+     "error": null,
+     "geometry_sha256": "a35877a39cbc156223a0009343a421ecb29d890b30c409d646dbb8e3374e049e",
+     "glb_sha256": "e929b4027fd6a93ceac2049b1c1a7acfdc66aae515435a5d1d01c4717a7b79b2",
+     "ok": true
+    }
+   },
+   "failures": [],
+   "head_shape_distance_mm": {
+    "all": {
+     "mean": 4.426,
+     "min": 2.242,
+     "note": "geometric metric (similarity Procrustes over head skin vertices); NOT a measure of perceived diversity",
+     "pairs": {
+      "cl-p01-m24-tall-athletic|cl-p02-f29-curvy-short": 5.995,
+      "cl-p01-m24-tall-athletic|cl-p03-m58-heavy": 5.109,
+      "cl-p01-m24-tall-athletic|cl-p04-f67-slight": 5.793,
+      "cl-p01-m24-tall-athletic|cl-p05-x40-lean": 4.476,
+      "cl-p01-m24-tall-athletic|cl-p06-m81-short": 2.872,
+      "cl-p01-m24-tall-athletic|cl-p07-f19-tall": 4.804,
+      "cl-p01-m24-tall-athletic|cl-p08-m33-stocky": 4.02,
+      "cl-p02-f29-curvy-short|cl-p03-m58-heavy": 5.288,
+      "cl-p02-f29-curvy-short|cl-p04-f67-slight": 3.483,
+      "cl-p02-f29-curvy-short|cl-p05-x40-lean": 4.525,
+      "cl-p02-f29-curvy-short|cl-p06-m81-short": 4.391,
+      "cl-p02-f29-curvy-short|cl-p07-f19-tall": 2.242,
+      "cl-p02-f29-curvy-short|cl-p08-m33-stocky": 3.519,
+      "cl-p03-m58-heavy|cl-p04-f67-slight": 6.488,
+      "cl-p03-m58-heavy|cl-p05-x40-lean": 5.024,
+      "cl-p03-m58-heavy|cl-p06-m81-short": 3.553,
+      "cl-p03-m58-heavy|cl-p07-f19-tall": 6.084,
+      "cl-p03-m58-heavy|cl-p08-m33-stocky": 4.329,
+      "cl-p04-f67-slight|cl-p05-x40-lean": 4.936,
+      "cl-p04-f67-slight|cl-p06-m81-short": 4.517,
+      "cl-p04-f67-slight|cl-p07-f19-tall": 2.846,
+      "cl-p04-f67-slight|cl-p08-m33-stocky": 4.625,
+      "cl-p05-x40-lean|cl-p06-m81-short": 3.65,
+      "cl-p05-x40-lean|cl-p07-f19-tall": 4.276,
+      "cl-p05-x40-lean|cl-p08-m33-stocky": 5.431,
+      "cl-p06-m81-short|cl-p07-f19-tall": 3.979,
+      "cl-p06-m81-short|cl-p08-m33-stocky": 2.709,
+      "cl-p07-f19-tall|cl-p08-m33-stocky": 4.973
+     }
+    }
+   }
+  }
+ }
+}

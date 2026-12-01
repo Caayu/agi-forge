@@ -1,0 +1,52 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.3.0",
+  "character_id": "cl-p06-m81-short",
+  "seed": "5305",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 81.0,
+    "sex_morph": 0.0,
+    "muscle": 0.3,
+    "weight": 0.45,
+    "height": 0.15,
+    "proportions": 0.3
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "correctives": {
+    "profile": "agi-forge.correctives.v1"
+  },
+  "morphology": {
+    "schema": "agi-forge.character-lab.morphology",
+    "version": "0.2.0",
+    "catalog": "agi-forge.morphology-catalog.v1",
+    "scale_normalization": "anatomical_dimension.v1",
+    "controls": {
+      "forehead.height": 0.5,
+      "nose.dorsum_convexity": 1.0,
+      "chin.projection": 0.5,
+      "ears.protrusion": 0.5,
+      "frame.neck_length": -0.5,
+      "lips.upper_volume": -0.5
+    },
+    "asymmetry": {
+      "asymmetry.nose_deviation": 0.25,
+      "asymmetry.brow_height": 0.25,
+      "ears.protrusion": 0.25,
+      "eyes.size": 0.25
+    },
+    "compensation_sets": []
+  },
+  "pose": "rest"
+}

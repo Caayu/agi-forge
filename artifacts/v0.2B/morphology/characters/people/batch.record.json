@@ -1,0 +1,128 @@
+{
+  "schema": "agi-forge.character-lab.batch-record",
+  "schema_version": "0.1.0",
+  "characters": [
+    {
+      "character_id": "cl-p01-m24-tall-athletic",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "bed746f69cbab877121a271e99e93e65252f54572841f3fa29f12bc855fd4338",
+      "geometry_sha256": "727c4a2c846206beeb90e44c89a01f530a316b66eb49d390a51bbeb063e5b7a8",
+      "glb_sha256": "37d9df6892fa38215a84e732861d8472134c20e99fb68dd4cd572c2fa5bba19a",
+      "record": "cl-p01-m24-tall-athletic/cl-p01-m24-tall-athletic.record.json",
+      "wall_s": 4.2103,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0095
+    },
+    {
+      "character_id": "cl-p02-f29-curvy-short",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "741e29145bf0df2659d77c818c756802cb88fce65b803488be9eb79b0e35d387",
+      "geometry_sha256": "66f2f0cc04c16afcf818be004969babf68980e8bf74c374327290b6d17e8fb6d",
+      "glb_sha256": "5d90cb93c6756780f351a7e87bff92af3a4568344172420e896c4cc85a9fa7b3",
+      "record": "cl-p02-f29-curvy-short/cl-p02-f29-curvy-short.record.json",
+      "wall_s": 3.7614,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0118
+    },
+    {
+      "character_id": "cl-p03-m58-heavy",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "a68c1f551a0c700f59c655f3b097dfd5f855c12cfdb88a413454c70b1f46c4f6",
+      "geometry_sha256": "401d2b738ff715a381bd7386887cb1c6615dc1cb49b7e25f081dd3f2a019c505",
+      "glb_sha256": "a3719263e54ff6a3d272d00028fa4d23cc4f5f50668a447bde731178a84d15ce",
+      "record": "cl-p03-m58-heavy/cl-p03-m58-heavy.record.json",
+      "wall_s": 3.883,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0089
+    },
+    {
+      "character_id": "cl-p04-f67-slight",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "40fe9e024c92e7fb7a346a8dc1d4cfec611a7cefe55bf9138d8024706674491a",
+      "geometry_sha256": "daec4343c364c017e2f1d1d890c3249d28dd4be4b06cc08928bf3e967b704592",
+      "glb_sha256": "327e378506fc8bc9f0f04863b929dcae51f1226aca12bcb19681ea1a514f06c1",
+      "record": "cl-p04-f67-slight/cl-p04-f67-slight.record.json",
+      "wall_s": 4.0964,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0101
+    },
+    {
+      "character_id": "cl-p05-x40-lean",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "9db80ade57d56e7b1981413a5233c01c5f398872061b0934556f4d7dd47f4b7d",
+      "geometry_sha256": "2123ece21486e25075048c89116663eb343dcde08985229c1644d63e91e5133b",
+      "glb_sha256": "278e0702a3028e2fdc9497ee5e012cb7ed8ca52930b74470a4c9704348c1dc70",
+      "record": "cl-p05-x40-lean/cl-p05-x40-lean.record.json",
+      "wall_s": 4.481,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0099
+    },
+    {
+      "character_id": "cl-p06-m81-short",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "6063994aa752d824001cfff6dffa8eedbf649a9567ac7bf8d037659e3b350f98",
+      "geometry_sha256": "12d1676e5148034fe4a3f7de3e1ec1a7e41256fd69714245e30c1f719763ccd4",
+      "glb_sha256": "5fe77d331de5a10887afc0e24a9079906a32d54c13f19a256b369a0a08d20cff",
+      "record": "cl-p06-m81-short/cl-p06-m81-short.record.json",
+      "wall_s": 3.1903,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.01
+    },
+    {
+      "character_id": "cl-p07-f19-tall",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "135318881e5d5ea3eb5fda31f871d665927a3b53ede81f83c9cb3fb80e35396c",
+      "geometry_sha256": "3e5a256d5e7aaf4d46e932f40c0e24d8ab2899a84017f4ea3ac62edb88927161",
+      "glb_sha256": "92e06f15583d9375332fb9032a3fc1cb3f8a927376c7979bb9c638558c0244df",
+      "record": "cl-p07-f19-tall/cl-p07-f19-tall.record.json",
+      "wall_s": 4.1026,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0098
+    },
+    {
+      "character_id": "cl-p08-m33-stocky",
+      "ok": true,
+      "error": null,
+      "spec_sha256": "fe60adb3e0fb1ca202c183936955cd0ace7d33d9e79c9f331273f172d340ab28",
+      "geometry_sha256": "a35877a39cbc156223a0009343a421ecb29d890b30c409d646dbb8e3374e049e",
+      "glb_sha256": "e929b4027fd6a93ceac2049b1c1a7acfdc66aae515435a5d1d01c4717a7b79b2",
+      "record": "cl-p08-m33-stocky/cl-p08-m33-stocky.record.json",
+      "wall_s": 4.2482,
+      "backend_import_and_check_s": 0.0,
+      "backend_model_load_s": 0.0,
+      "forward_s": 0.0086
+    }
+  ],
+  "failures": [],
+  "model_reuse": "one process; backend model and keypoint regressor cached after the first character",
+  "environment": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "agi-forge": "0.1.0",
+    "anny": "0.6.2",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "pygltflib": "1.16.5",
+    "trimesh": "5.2.2",
+    "roma": "1.8.0",
+    "warp-lang": "1.19.0"
+  },
+  "generated_at_utc": "2026-12-01T00:17:51+00:00",
+  "timings_s": {
+    "batch_total_in_process": 31.9997
+  }
+}

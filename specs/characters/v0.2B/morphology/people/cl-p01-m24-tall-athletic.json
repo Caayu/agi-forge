@@ -1,0 +1,57 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.3.0",
+  "character_id": "cl-p01-m24-tall-athletic",
+  "seed": "5300",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 24.0,
+    "sex_morph": 0.0,
+    "muscle": 0.85,
+    "weight": 0.35,
+    "height": 0.7,
+    "proportions": 0.6
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "correctives": {
+    "profile": "agi-forge.correctives.v1"
+  },
+  "morphology": {
+    "schema": "agi-forge.character-lab.morphology",
+    "version": "0.2.0",
+    "catalog": "agi-forge.morphology-catalog.v1",
+    "scale_normalization": "anatomical_dimension.v1",
+    "controls": {
+      "nose.tip_rotation": 1.0,
+      "nose.projection": 1.0,
+      "nose.tip_width": -1.0,
+      "chin.width": -1.0,
+      "chin.projection": 1.0,
+      "forehead.projection": 1.0,
+      "eyes.canthal_tilt": 1.0,
+      "brow.angle": 1.0,
+      "ears.protrusion": 1.0,
+      "lips.philtrum_depth": 1.0,
+      "frame.shoulder_breadth": 1.0,
+      "muscle.shoulder_arm": 1.0,
+      "muscle.chest": 0.8,
+      "muscle.leg": 0.6,
+      "frame.thigh_length": 0.3,
+      "frame.neck_length": 0.2
+    },
+    "asymmetry": {},
+    "compensation_sets": []
+  },
+  "pose": "rest"
+}

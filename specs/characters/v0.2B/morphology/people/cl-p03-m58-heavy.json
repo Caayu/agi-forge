@@ -1,0 +1,53 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.3.0",
+  "character_id": "cl-p03-m58-heavy",
+  "seed": "5302",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 58.0,
+    "sex_morph": 0.0,
+    "muscle": 0.5,
+    "weight": 0.9,
+    "height": 0.45,
+    "proportions": 0.4
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "correctives": {
+    "profile": "agi-forge.correctives.v1"
+  },
+  "morphology": {
+    "schema": "agi-forge.character-lab.morphology",
+    "version": "0.2.0",
+    "catalog": "agi-forge.morphology-catalog.v1",
+    "scale_normalization": "anatomical_dimension.v1",
+    "controls": {
+      "brow.ridge_projection": 1.0,
+      "forehead.projection": -1.0,
+      "nose.base_width": 1.0,
+      "nose.alar_flare": 1.0,
+      "chin.width": 1.0,
+      "eyes.upper_lid_fold": -1.0,
+      "ears.size": 1.0,
+      "craniofacial.occiput_depth": 1.0,
+      "lips.lower_volume": -0.5,
+      "adiposity.submental": 1.0,
+      "muscle.chest": -0.5,
+      "frame.torso_length": 0.3
+    },
+    "asymmetry": {},
+    "compensation_sets": []
+  },
+  "pose": "rest"
+}

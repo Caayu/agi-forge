@@ -1,0 +1,82 @@
+{
+  "blender_version": "5.3.0",
+  "glb": "cl-p01-m24-tall-athletic.glb",
+  "importer": "io_import_scene_gltf2 (bundled with Blender)",
+  "import_s": 0.502,
+  "mesh_objects": [
+    "cl-p01-m24-tall-athletic"
+  ],
+  "materials": [
+    "neutral_preview"
+  ],
+  "vertex_count": 14898,
+  "unique_vertex_positions": 13718,
+  "polygon_count": 27420,
+  "triangle_count": 27420,
+  "loop_count": 82260,
+  "uv_layers": [
+    "UVMap"
+  ],
+  "uv_bounds_blender": {
+    "min": [
+      0.009208,
+      0.009607
+    ],
+    "max": [
+      0.993515,
+      0.9841
+    ]
+  },
+  "uv_bounds_note": "Blender stores V up (v_blender = 1 - t_gltf); the importer converts",
+  "images": [],
+  "bbox_min_m": [
+    -0.69433,
+    -0.44268,
+    0.0
+  ],
+  "bbox_max_m": [
+    0.69433,
+    0.1063,
+    2.1255
+  ],
+  "height_z_m": 2.1255,
+  "orientation": {
+    "frame": "Blender Z-up, front -Y (glTF +Y-up/+Z-front converted by the importer)",
+    "toe_reach_minus_y_m": 0.2523,
+    "heel_reach_plus_y_m": 0.075,
+    "faces_minus_y": true,
+    "feet_on_ground": true
+  },
+  "render_engine": "BLENDER_WORKBENCH",
+  "shading": {
+    "light": "STUDIO (factory default studio light)",
+    "color": "SINGLE (0.80, 0.66, 0.56)",
+    "cavity": true
+  },
+  "framing": {
+    "body_ortho_scale_m": 2.4,
+    "body_fixed": true,
+    "face_ortho_scale_m": 0.34,
+    "face_center_below_top_m": 0.13
+  },
+  "renders": {
+    "front": "blender_front.png",
+    "three_quarter": "blender_three_quarter.png",
+    "side_left": "blender_side_left.png",
+    "back": "blender_back.png",
+    "face_front": "blender_face_front.png",
+    "face_three_quarter": "blender_face_three_quarter.png",
+    "face_side_left": "blender_face_side_left.png",
+    "face_three_quarter_right": "blender_face_three_quarter_right.png"
+  },
+  "render_s": {
+    "front": 0.402,
+    "three_quarter": 0.068,
+    "side_left": 0.054,
+    "back": 0.06,
+    "face_front": 0.054,
+    "face_three_quarter": 0.049,
+    "face_side_left": 0.043,
+    "face_three_quarter_right": 0.037
+  }
+}
