@@ -1,8 +1,8 @@
 # NPC-01 — Ulfar, ferreiro nórdico (47 anos)
 
-Branch `feat/forge-npc-01`, a partir da main `bf18a0d`. Não integrado à main. **Aguarda aprovação visual do responsável.** Proposta original: [PROPOSAL_NPC-01](PROPOSAL_NPC-01.md).
+Branch `feat/forge-npc-01`, a partir da main `bf18a0d`. Não integrado à main. **Visual aprovado pelo responsável em 01/12/2026** (aprovação do visual desta entrega; as limitações do §8 continuam abertas e a licença comercial continua pendente). Proposta original: [PROPOSAL_NPC-01](PROPOSAL_NPC-01.md).
 
-Estado desta entrega: personagem **vestido, texturizado, rigado e animado**, exportado em três GLBs e executado no **executável real da AGI Engine** (cópia isolada do checkpoint M5 `a7efffb`, sem alteração de código da engine). Nenhuma revisão humana registrada ainda; as avaliações abaixo são do implementador.
+Estado desta entrega: personagem **vestido, texturizado, rigado e animado**, exportado em três GLBs e executado no **executável real da AGI Engine** (cópia isolada do checkpoint M5 `a7efffb`, sem alteração de código da engine). As avaliações técnicas abaixo são do implementador; a aprovação visual é do responsável.
 
 ## 1. Como reproduzir
 
