@@ -1,0 +1,11 @@
+{
+  "schema": "agi-forge.character-lab.character-build",
+  "schema_version": "0.1.0",
+  "character_id": "npc-01-ulfar",
+  "anatomy_spec": "npc-01.anatomy.json",
+  "appearance_spec": "npc-01.appearance.json",
+  "presets": {"skin": "ulfar-skin.v1", "eyes": "ulfar-eyes.v1", "groom": "ulfar.v1", "outfit": "ulfar.v1"},
+  "rig_profile": "mpfb2.game_engine",
+  "export": {"variants": ["engine", "pbr", "static"], "animation_set": "ual-standard.v1"},
+  "notes": "NPC-01 Ulfar, visual approved on 01/12/2026 (feat/forge-npc-01 94502a9). Reference: artifacts/npc-01/ulfar-approved.reference.json."
+}

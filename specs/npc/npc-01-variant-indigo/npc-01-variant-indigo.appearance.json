@@ -1,0 +1,20 @@
+{
+  "schema": "agi-forge.character-lab.npc-appearance",
+  "schema_version": "0.1.0",
+  "character_id": "npc-01-variant-indigo",
+  "anatomy_spec": "../npc-01/npc-01.anatomy.json",
+  "seed": "1846210377",
+  "concept": "Technical variant of NPC-01 Ulfar for NPC-01C (pipeline reuse proof, not a new character): same body, face, skin, hair, beard and outfit construction; only the shirt linen is woad-dyed blue instead of undyed.",
+  "skin": {"model": "agi-forge.appearance.ulfar-skin.v1", "texture_size": 4096, "engine_texture_size": 2048},
+  "eyes": {"iris": "steel grey-blue, hazel collarette", "clearance_mm": 0.25},
+  "hair": {"colour_srgb": [0.30, 0.24, 0.18], "grey_fraction_temples": 0.45, "grey_fraction_beard_chin": 0.35,
+           "scalp_length_m": 0.16, "style": "swept back, tied at the nape",
+           "beard_length_m": 0.045, "moustache_length_m": 0.022},
+  "garments": {
+    "shirt": {"material": "woad-dyed linen", "colour_srgb": [0.24, 0.31, 0.45], "sleeves": "rolled to below the elbow"},
+    "trousers": {"material": "wool twill", "colour_srgb": [0.30, 0.27, 0.23]},
+    "apron": {"material": "vegetable-tanned leather", "colour_srgb": [0.31, 0.20, 0.125], "length": "to the knee"},
+    "boots": {"material": "turnshoe leather", "colour_srgb": [0.22, 0.15, 0.10], "height": "mid-calf"},
+    "belt": {"material": "leather", "colour_srgb": [0.25, 0.16, 0.10], "buckle": "forged iron"}
+  }
+}

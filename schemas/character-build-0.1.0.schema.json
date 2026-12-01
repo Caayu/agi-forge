@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agi-forge.character-lab.character-build/0.1.0",
+  "title": "AGI Forge Character Lab — character build spec v0.1.0",
+  "description": "What to build: character id, anatomy spec (character-spec 0.3.0/0.4.0), appearance spec (npc-appearance 0.1.0), seed, presets, rig profile and export variants. Quality profile (preview/final) and output directory are chosen at run time. Enumerations list what is implemented; anything else is refused.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "character_id", "anatomy_spec", "appearance_spec"],
+  "properties": {
+    "schema": {"const": "agi-forge.character-lab.character-build"},
+    "schema_version": {"const": "0.1.0"},
+    "character_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "anatomy_spec": {"type": "string", "description": "path relative to this file"},
+    "appearance_spec": {"type": "string", "description": "path relative to this file"},
+    "seed": {"type": ["string", "null"], "pattern": "^[0-9]{1,20}$",
+             "description": "uint64 decimal string; overrides the appearance spec's seed (appearance streams only)"},
+    "presets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skin": {"enum": ["ulfar-skin.v1"]},
+        "eyes": {"enum": ["ulfar-eyes.v1"]},
+        "groom": {"enum": ["ulfar.v1"]},
+        "outfit": {"enum": ["ulfar.v1"]}
+      }
+    },
+    "rig_profile": {"enum": ["mpfb2.game_engine"]},
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variants": {"type": "array", "minItems": 1, "uniqueItems": true,
+                     "items": {"enum": ["engine", "pbr", "static"]}},
+        "animation_set": {"enum": ["ual-standard.v1"]}
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

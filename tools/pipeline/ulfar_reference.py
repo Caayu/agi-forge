@@ -74,7 +74,7 @@ def snapshot(approved: Path, out: Path) -> None:
         "glb": glbs,
     }
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(ref, indent=1) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(ref, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"reference written: {out} ({out.stat().st_size} bytes)")
 
 
@@ -149,7 +149,7 @@ def compare(ref_path: Path, out_dir: Path, approved: Path | None, report: Path |
             print(f"  {cat}: {len(items)} differences, e.g. {items[0]}")
     print(f"verdict: {result['verdict']}")
     if report:
-        report.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+        report.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     return 0 if result["verdict"] == "identical content" else 1
 
 

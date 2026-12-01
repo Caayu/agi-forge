@@ -425,9 +425,10 @@ def _skin_chunk(args):
             skin.roughness(P, np.clip(-h / 3e-5, 0, 1)).astype(np.float32))
 
 
-def bake_skin(bake: Bake, skin_args: tuple, chunk: int = 200_000, workers: int = 14) -> dict:
+def bake_skin(bake: Bake, skin_args: tuple, chunk: int = 200_000, workers: int = 14, progress=None) -> dict:
     """All maps for the covered texels: albedo (sRGB and linear, PBR), engine albedo (sRGB with cavity), tangent
-    normals, roughness, height (metres) and the cavity term. `skin_args` = UlfarSkin(*skin_args) in each worker."""
+    normals, roughness, height (metres) and the cavity term. `skin_args` = UlfarSkin(*skin_args) in each worker.
+    The chunking (not the worker count) fixes the result; `progress(done, total)` reports finished chunks."""
     from concurrent.futures import ProcessPoolExecutor
 
     from agi_forge.character_lab.appearance.bake import normals_from_height_image
@@ -436,8 +437,12 @@ def bake_skin(bake: Bake, skin_args: tuple, chunk: int = 200_000, workers: int =
     vcav = bake.interp(UlfarSkin(*skin_args).vertex_cavity).astype(np.float32)
     jobs = [(skin_args, bake.pos[s:s + chunk], vcav[s:s + chunk], bake.texel_mm[s:s + chunk])
             for s in range(0, K, chunk)]
-    with ProcessPoolExecutor(max_workers=workers) as ex:
-        parts = list(ex.map(_skin_chunk, jobs))
+    parts = []
+    with ProcessPoolExecutor(max_workers=max(1, min(workers, len(jobs)))) as ex:
+        for p in ex.map(_skin_chunk, jobs):
+            parts.append(p)
+            if progress:
+                progress(len(parts), len(jobs))
     out = {"height": np.concatenate([p[0] for p in parts]), "cavity": np.concatenate([p[1] for p in parts]),
            "albedo_srgb": np.concatenate([p[2] for p in parts]), "roughness": np.concatenate([p[3] for p in parts])}
     out["normal"] = normals_from_height_image(bake, bake.image(out["height"], dilate=2))

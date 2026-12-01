@@ -235,7 +235,8 @@ def _chunk(args):
     return col.astype(np.float32), h.astype(np.float32), r.astype(np.float32)
 
 
-def bake_cloth(bake, mats_args, material, chunk=250_000, workers=14):
+def bake_cloth(bake, mats_args, material, chunk=250_000, workers=14, progress=None):
+    """Maps of one cloth material over a part's texels; the chunking fixes the result, not the worker count."""
     from concurrent.futures import ProcessPoolExecutor
 
     from agi_forge.character_lab.appearance.bake import normals_from_height_image
@@ -243,8 +244,12 @@ def bake_cloth(bake, mats_args, material, chunk=250_000, workers=14):
     K = len(bake.pos)
     jobs = [(mats_args, material, bake.pos[s:s + chunk], bake.nrm[s:s + chunk], bake.tan[s:s + chunk])
             for s in range(0, K, chunk)]
-    with ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as ex:
-        parts = list(ex.map(_chunk, jobs))
+    parts = []
+    with ProcessPoolExecutor(max_workers=max(1, min(workers, len(jobs)))) as ex:
+        for p in ex.map(_chunk, jobs):
+            parts.append(p)
+            if progress:
+                progress(len(parts), len(jobs))
     col = np.concatenate([p[0] for p in parts])
     h = np.concatenate([p[1] for p in parts])
     r = np.concatenate([p[2] for p in parts])

@@ -63,22 +63,27 @@ def test_height_ramp_gives_the_expected_tangent_normal():
 
 
 @pytest.fixture(scope="module")
-def npc():
+def npc(tmp_path_factory):
+    """Body and eye fit of NPC-01 through the character pipeline (stages `body` and `eyes`, as in the build)."""
     pytest.importorskip("anny")
-    import json
-    import sys
+    from types import SimpleNamespace
 
-    sys.path.insert(0, str(REPO / "tools" / "npc01"))
-    from build_ulfar import Build
+    from agi_forge.character_lab.pipeline.build_spec import load_build
+    from agi_forge.character_lab.pipeline.profiles import get_profile
+    from agi_forge.character_lab.pipeline.runner import Builder
+    from agi_forge.character_lab.pipeline.steps.common import load_body
+    from agi_forge.character_lab.pipeline.store import Store
 
-    import tempfile
-    from pathlib import Path
-
-    out = Path(tempfile.mkdtemp(prefix="npc01_"))
-    b = Build(out, 256)
-    b.body()
-    d, face, joints = b.load_body()
-    return {"b": b, "d": d, "face": face, "joints": joints, "record": json.loads((out / "build.json").read_text())}
+    out = tmp_path_factory.mktemp("npc01")
+    build = load_build(REPO / "specs" / "npc" / "npc-01" / "npc-01.build.json")
+    builder = Builder(build, get_profile("preview"), out / "out", Store(out / "cache"), until="eyes",
+                      log_fn=lambda s: None)
+    m = builder.run()
+    store = builder.store
+    entries = {st["stage"]: store.lookup(st["stage"], st["fingerprint"]).entry for st in m["stages"]}
+    d, face, joints = load_body(entries["body"])
+    record = {"body": {**entries["body"].report(), "eyes": entries["eyes"].report()["eyes"]}}
+    return {"b": SimpleNamespace(seed=build.seed), "d": d, "face": face, "joints": joints, "record": record}
 
 
 @pytest.mark.anny
