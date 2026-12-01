@@ -174,6 +174,11 @@ class Build:
         for name, (styles, cw, h, stream) in atlases.items():
             img = HR.draw_atlas(self.seed, stream, styles, cell_w=cw, height=h)
             BK.save_png(tex / f"{name}_atlas.png", img)
+            # engine copy: the AGI Engine alpha-tests at a fixed 0.5 (LitForward PSMainCutout); coverage 0.3 in the
+            # blended atlas becomes the cut, so strands keep their width after mip-mapping
+            eng = img.copy()
+            eng[..., 3] = np.clip(eng[..., 3] / 0.6, 0, 1)
+            BK.save_png(tex / f"{name}_atlas_engine.png", eng)
         groups = {"hair_scalp": ("scalp", "hair", len(GU.SCALP_STYLES)), "hair_tail": ("tail", "hair", len(GU.SCALP_STYLES)),
                   "beard": ("beard", "beard", len(GU.BEARD_STYLES)), "brows": ("brows", "fine", len(GU.FINE_STYLES)),
                   "lashes": ("lashes", "fine", len(GU.FINE_STYLES))}
@@ -187,11 +192,14 @@ class Build:
         P, T, UV, N = groom.extras["hair_tie"]
         np.savez_compressed(parts_dir / "hair_tie.npz", pos=P.astype(np.float32), faces=T, uv=UV, nrm=N.astype(np.float32))
         parts.append({"name": "hair_tie", "file": "parts/hair_tie.npz", "material": "leather_tie", "weights": "nearest_head"})
-        mats = {"hair": {"albedo": "textures/hair_atlas.png", "alpha_from_albedo": True, "alpha_clip": 0.45,
+        mats = {"hair": {"albedo": "textures/hair_atlas.png", "engine_albedo": "textures/hair_atlas_engine.png",
+                         "alpha_from_albedo": True, "alpha_clip": 0.45,
                          "roughness": 0.42, "sheen": 0.3, "specular": 0.35},
-                "beard": {"albedo": "textures/beard_atlas.png", "alpha_from_albedo": True, "alpha_clip": 0.45,
+                "beard": {"albedo": "textures/beard_atlas.png", "engine_albedo": "textures/beard_atlas_engine.png",
+                          "alpha_from_albedo": True, "alpha_clip": 0.45,
                           "roughness": 0.5, "sheen": 0.3, "specular": 0.3},
-                "fine": {"albedo": "textures/fine_atlas.png", "alpha_from_albedo": True, "alpha_clip": 0.4,
+                "fine": {"albedo": "textures/fine_atlas.png", "engine_albedo": "textures/fine_atlas_engine.png",
+                         "alpha_from_albedo": True, "alpha_clip": 0.4,
                          "roughness": 0.45, "specular": 0.3},
                 "leather_tie": {"color": [0.12, 0.075, 0.045], "roughness": 0.6}}
         (self.out / "parts_hair.json").write_text(json.dumps({"parts": parts, "materials": mats}, indent=1))
@@ -301,7 +309,8 @@ class Build:
 
     # ------------------------------------------------------------------ weights
     def weights(self):
-        """Dense skin weights for every part (stored in the part npz as `weights`), by rule; see docs."""
+        """Dense skin weights of every part, stored in the part npz as `skin_weights` (by rule; see the docs).
+        `weights` in a part npz is only the source written by a construction (shells inherit the body's)."""
         from agi_forge.character_lab import rig as R
 
         t0 = time.perf_counter()
@@ -328,6 +337,11 @@ class Build:
             w[bad, ix[allowed[0]]] = 1
             return w / w.sum(1, keepdims=True), dist
 
+        def laplacian_w(w, F_, it=6):
+            from agi_forge.character_lab.appearance.garments import laplacian
+            w = laplacian(w, F_, it, lam=0.5)
+            return w / w.sum(1, keepdims=True)
+
         def blend(rows, spec):
             w = np.zeros((rows, J))
             for n, val in spec.items():
@@ -345,24 +359,41 @@ class Build:
                 w = body_w
             elif "weights" in z:
                 w = z["weights"].astype(float)
-            elif name in ("eye_l", "eye_r", "hair_scalp", "beard", "brows", "lashes", "hair_tie"):
+            elif name in ("eye_l", "eye_r", "hair_scalp", "brows", "lashes", "hair_tie"):
                 w = onehot("head", n)
+            elif name == "beard":
+                # below the jaw the beard rests on the neck: blend toward neck_01 so a lowered head does not push
+                # it into the throat
+                s = smooth(face.menton[1] + 0.01, face.menton[1] - 0.04, y)
+                w = blend(n, {"head": 1 - 0.55 * s, "neck_01": 0.55 * s})
             elif name == "hair_tail":
                 ty = self.record["hair"]["groom"]["tie_point"][1]
                 s = np.clip((ty - y) / 0.17, 0, 1)
-                w = blend(n, {"head": 1 - 0.45 * s, "neck_01": 0.45 * s})
+                w = blend(n, {"head": np.clip(1 - 1.6 * s, 0, 1), "neck_01": 0.6 * s,
+                              "spine_03": np.clip(1.2 * s - 0.4, 0, None)})
             elif name in ("shirt_skirt", "apron"):
+                # closest skin point (pelvis, spine and legs only), smoothed along the garment so the part between
+                # the legs takes both thighs, then blended with a hip-anchored rule toward the waist
+                wc, _ = restricted(P, ["pelvis", "spine_01", "spine_02", "thigh_l", "thigh_r", "calf_l", "calf_r"])
+                F_ = z["faces"].astype(np.int64)
+                from agi_forge.character_lab.appearance.garments import laplacian
+                wc = laplacian(wc, F_, 40, lam=0.5)
+                wc /= wc.sum(1, keepdims=True)
                 top = 1.0 if name == "shirt_skirt" else 1.06
-                s = smooth(top, 0.66, y)
-                wl = smooth(-0.11, 0.11, x)
-                k = 0.8 if name == "shirt_skirt" else 0.85  # the hem follows the thighs (the knees must not cut it)
-                w = blend(n, {"pelvis": 1 - k * s, "thigh_l": k * s * wl, "thigh_r": k * s * (1 - wl)})
+                s = smooth(top, 0.80, y)
+                wr = blend(n, {"pelvis": 1.0})
+                w = wr * (1 - s[:, None]) + wc * s[:, None]
                 if name == "apron":  # the bib follows the chest
                     up = smooth(1.04, 1.2, y)
                     wb = blend(n, {"spine_02": 0.5, "spine_03": 0.5})
                     w = w * (1 - up[:, None]) + wb * up[:, None]
-            elif name in ("belt", "buckle", "belt_tongue"):
-                w = blend(n, {"pelvis": 0.6, "spine_01": 0.4})
+            elif name == "belt":
+                w, _ = restricted(P, ["pelvis", "spine_01", "spine_02"])
+                w = laplacian_w(w, z["faces"].astype(np.int64))
+            elif name in ("buckle", "belt_tongue"):
+                front = np.array([[0.0, 1.015, P[:, 2].max()]])
+                wf, _ = restricted(front, ["pelvis", "spine_01", "spine_02"])
+                w = np.repeat(wf, n, 0)
             elif name.startswith("apron_strap"):
                 w, _ = restricted(P, ["spine_03", "neck_01", "clavicle_l", "clavicle_r", "spine_02"])
             elif name.startswith("cuff_"):
@@ -373,15 +404,17 @@ class Build:
                 w, _ = restricted(P, [f"calf_{s_}", f"foot_{s_}"])
             else:
                 raise RuntimeError(f"no weight rule for part {name}")
-            # no influence from the opposite side outside a 3 cm midline band
-            wrong = (np.abs(x)[:, None] > 0.03) & (np.sign(x)[:, None] * side[None, :] < 0)
+            # no influence from the opposite side outside a 3 cm midline band; the skirt and the apron hang across
+            # both legs by construction, so their blend of the two thighs is kept (smoothed, not cross-talk)
+            spans_both = name in ("shirt_skirt", "apron")
+            wrong = (np.abs(x)[:, None] > 0.03) & (np.sign(x)[:, None] * side[None, :] < 0) & (not spans_both)
             removed = int((w * wrong > 1e-6).any(1).sum())
             w = np.where(wrong, 0.0, w)
             bad = w.sum(1) <= 1e-9
             if bad.any():
                 raise RuntimeError(f"{name}: {int(bad.sum())} vertices lost every influence")
             w = w / w.sum(1, keepdims=True)
-            z["weights"] = w.astype(np.float32)
+            z["skin_weights"] = w.astype(np.float32)
             np.savez_compressed(f, **z)
             top = -np.sort(-w, axis=1)
             report[name] = {"vertices": n, "max_influences": int((w > 1e-4).sum(1).max()),

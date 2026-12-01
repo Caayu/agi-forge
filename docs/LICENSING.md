@@ -29,6 +29,18 @@ As ações faciais (`faceunits01`, CC0 segundo o README) e o modelo de sondagem 
 
 Os deltas da morfologia são os alvos MakeHuman/MPFB2 (`anny/data/mpfb2/targets/**`, **CC0-1.0**) já presentes no wheel, lidos diretamente; o SHA-256 de cada um dos 202 arquivos usados está em `data/morphology/anny-bindings.v1.json` e é conferido em execução e, por teste, contra o manifesto de proveniência. Os vínculos, faixas e decisões são dados do AGI Forge. Os personagens gerados continuam derivados dos tensores NAVER (licença inferida): **sem autorização comercial**.
 
+## NPC-01 Ulfar (vestido, texturizado, rigado, animado)
+
+| Componente | Origem | Licença | Observação |
+|---|---|---|---|
+| Corpo | Anny 0.6.2 + corretivos v1 + morfologia B2 + `body.ancestry` (spec 0.4.0, experimental) | herda o status acima | Derivado dos tensores NAVER: **sem autorização comercial** |
+| Esqueleto `game_engine` (53 ossos) e pesos do corpo | `anny/data/mpfb2/rigs/standard/rig.game_engine.json` e `weights.game_engine.json` (MPFB2, no wheel do Anny); juntas posicionadas pelas juntas de repouso do próprio Anny | CC0-1.0 (dados MPFB2); posições derivadas dos tensores NAVER | SHA-256 dos arquivos em `build.json` (`body.rig.source_files_sha256`). Nenhum código do MPFB2/Blender (GPL) copiado: o rig é lido como dado |
+| Pele, olhos, cabelo, barba, sobrancelhas, cílios, roupas, cinto e fivela | Gerados por código do AGI Forge (`character_lab/appearance/`), seed e paleta em `specs/npc/npc-01/npc-01.appearance.json` | Próprios do projeto | Nenhuma textura, cabelo ou roupa de terceiros. A geração procedural **não** remove as obrigações dos dados de base (corpo NAVER) |
+| Clipes `Idle_Loop`, `Walk_Loop`, `Jog_Fwd_Loop`, `Sprint_Loop`, `Roll`, `Sword_Attack`, `Spell_Simple_Shoot` | Universal Animation Library [Standard] (Quaternius), `Godot/AnimationLibrary_Godot_Standard.glb`, sha256 `1b7bf678…01eee5c`, cópia local em `agi-art-sources/ual/` (mesma usada pelo AGI Motion M5) | CC0-1.0 (`License.txt` do pacote) | Retargetados offline (`tools/npc01/blender_ulfar.py`) para o `game_engine`; o manequim da UAL não é distribuído |
+| Blender 5.3 | ferramenta externa (render, retarget, exportador glTF) | GPL-3.0-or-later | Chamado como processo; os scripts em `tools/npc01/` rodam dentro dele e não são linkados ao pacote |
+
+O GLB do NPC-01 carrega em `asset.extras.agi_forge.licence_status` que **não está liberado para distribuição comercial** enquanto a confirmação da NAVER estiver pendente.
+
 ## Excluídos
 
 | Componente | Motivo | Controle |

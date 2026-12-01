@@ -86,7 +86,7 @@ def groom_ulfar(seed: int, pos, faces, face: F.Face, eye_fits: dict, scar=None) 
         return _tangent((T - p) + lift, nn)
 
     def scalp_density(p):
-        return np.clip(F.scalp(face, p, soft=0.006) * 1.15, 0, 1) ** 1.2
+        return np.clip(F.scalp(face, p, soft=0.008) * 1.1, 0, 1) ** 1.6
 
     strands = []
     for layer, (count, width, h0, h1, cols) in enumerate(((620, 0.014, 0.0025, 0.007, [7]),
@@ -97,20 +97,22 @@ def groom_ulfar(seed: int, pos, faces, face: F.Face, eye_fits: dict, scar=None) 
             L = face.local(r[None])[0]
             temple = abs(L[0]) > 0.05 and L[1] > -0.03 and L[2] > -0.07
             edge = float(scalp_density(r[None])[0])
-            if layer == 0 and edge < 0.97:
-                continue  # the dense base layer stays behind the hairline
+            if (layer == 0 and edge < 0.98) or (layer == 1 and edge < 0.8):
+                continue  # dense layers stay behind the hairline; only fine strands reach it
             col = int(rng.choice([4, 5])) if (temple and layer > 0 and rng.random() < 0.7) else int(rng.choice(cols))
-            if edge < 0.6:
+            if edge < 0.85:
                 col = 6
             length = np.linalg.norm(T - r) * 1.12 + rng.uniform(-0.004, 0.012)
             steps = max(6, int(length / 0.009))
             lift = rng.uniform(0.0, 0.003)
             hs = (lambda s, a=h0, b=h1, l=lift, e=edge: (a + (b - a) * np.sin(np.pi * min(s, 0.85) / 1.7) + l)
                   * (0.35 + 0.65 * e))
-            pts = grow(surf, r, nr, scalp_dir, length, steps, hs, noise=lambda p, s: nz.normal(0, 0.06, 3) * (1 - s))
+            pts, nrm = grow(surf, r, nr, scalp_dir, length, steps, hs, noise=lambda p, s: nz.normal(0, 0.06, 3) * (1 - s),
+                            return_normals=True)
             k = np.linspace(0, 1, len(pts))[:, None]
             pts = pts + (T - pts[-1]) * smoothstep(0.55, 1.0, k) * 0.9
-            strands.append(Strand(pts, nr, width * rng.uniform(0.8, 1.2) * (0.55 + 0.45 * edge), 0.45, col, "scalp", layer))
+            strands.append(Strand(pts, nr, width * rng.uniform(0.8, 1.2) * (0.55 + 0.45 * edge), 0.45, col, "scalp", layer,
+                                  nrm=nrm))
     g.groups["scalp"] = strands
 
     # ------------------------------------------------ tail below the tie
@@ -164,12 +166,16 @@ def groom_ulfar(seed: int, pos, faces, face: F.Face, eye_fits: dict, scar=None) 
             chin = abs(L[0]) < 0.03 and r[1] < mouth[1] - 0.015
             col = int(rng.choice([4, 5])) if (chin and layer > 0 and rng.random() < 0.6) else int(rng.choice(cols))
             edge = float(beard_density(r[None])[0])
+            if (layer == 0 and edge < 0.9) or (layer == 1 and edge < 0.55):
+                continue  # dense layers stay inside the beard line
             length = rng.uniform(*Lr) * (1.15 if chin else 1.0) * (0.45 + 0.55 * edge)
-            pts = grow(surf, r, nr, beard_dir, length, 7, lambda s, a=h0, b=h1, e=edge: (a + (b - a) * s ** 0.8) * (0.4 + 0.6 * e),
-                       gravity_fn=lambda s: 0.25 * s, noise=lambda p, s: nz.normal(0, 0.12, 3))
+            pts, nrm = grow(surf, r, nr, beard_dir, length, 7,
+                            lambda s, a=h0, b=h1, e=edge: (a + (b - a) * s ** 0.8) * (0.4 + 0.6 * e),
+                            gravity_fn=lambda s: 0.25 * s, noise=lambda p, s: nz.normal(0, 0.12, 3), return_normals=True)
             if edge < 0.5:
                 col = 6
-            beard.append(Strand(pts, nr, width * rng.uniform(0.8, 1.25) * (0.5 + 0.5 * edge), 0.4, col, "beard", layer))
+            beard.append(Strand(pts, nr, width * rng.uniform(0.8, 1.25) * (0.5 + 0.5 * edge), 0.4, col, "beard", layer,
+                                nrm=nrm, v0=0.06))
     sub = face.subnasale
     mloc = face.local(mouth[None])[0]
     sloc = face.local(sub[None])[0]
@@ -185,11 +191,12 @@ def groom_ulfar(seed: int, pos, faces, face: F.Face, eye_fits: dict, scar=None) 
         return _tangent(np.c_[np.sign(L[:, 0]) * (0.35 + 6 * np.abs(L[:, 0])), np.full(len(p), -1.0),
                               np.full(len(p), 0.25)], nn)
 
-    roots, rn = surf.sample(moust_density, 420, rng)
+    roots, rn = surf.sample(moust_density, 520, rng)
     for r, nr in zip(roots, rn):
-        pts = grow(surf, r, nr, moust_dir, rng.uniform(0.018, 0.03), 6, lambda s: 0.0018 + 0.007 * s,
-                   gravity_fn=lambda s: 0.3 * s, noise=lambda p, s: nz.normal(0, 0.08, 3))
-        beard.append(Strand(pts, nr, rng.uniform(0.006, 0.009), 0.45, int(rng.choice([6, 6, 0, 2])), "moustache", 2))
+        pts, nrm = grow(surf, r, nr, moust_dir, rng.uniform(0.018, 0.03), 6, lambda s: 0.0018 + 0.007 * s,
+                        gravity_fn=lambda s: 0.3 * s, noise=lambda p, s: nz.normal(0, 0.08, 3), return_normals=True)
+        beard.append(Strand(pts, nr, rng.uniform(0.007, 0.011), 0.45, int(rng.choice([0, 1, 2, 3, 6])), "moustache", 2,
+                            nrm=nrm, v0=0.32))
     g.groups["beard"] = beard
 
     # ------------------------------------------------ eyebrows
@@ -219,9 +226,10 @@ def groom_ulfar(seed: int, pos, faces, face: F.Face, eye_fits: dict, scar=None) 
 
         roots, rn = surf.sample(brow_density, 170, rng)
         for r, nr in zip(roots, rn):
-            pts = grow(surf, r, nr, brow_dir, rng.uniform(0.006, 0.010), 4, lambda s: 0.0003 + 0.0011 * s,
-                       noise=lambda p, s: nz.normal(0, 0.15, 3))
-            brows.append(Strand(pts, nr, rng.uniform(0.002, 0.003), 0.5, int(rng.choice([0, 0, 1])), "brow", 0))
+            pts, nrm = grow(surf, r, nr, brow_dir, rng.uniform(0.006, 0.010), 4, lambda s: 0.0003 + 0.0011 * s,
+                            noise=lambda p, s: nz.normal(0, 0.15, 3), return_normals=True)
+            brows.append(Strand(pts, nr, rng.uniform(0.002, 0.003), 0.5, int(rng.choice([0, 0, 1])), "brow", 0,
+                                nrm=nrm, v0=0.2))
     g.groups["brows"] = brows
 
     # ------------------------------------------------ eyelashes along the lid margins

@@ -83,11 +83,16 @@ class Strand:
     group: str
     layer: int = 0
     side: np.ndarray = None  # (3,) card width direction at the root (default: root_n x first segment)
+    nrm: np.ndarray = None  # (S, 3) skin normal under each point: the card stays tangent to the skin along its length
+    v0: float = 0.0  # atlas start (0 = the strands' faded roots; > 0 for short cards whose root must show hair)
 
 
-def grow(surface: Surface, root, root_n, dir_fn, length, steps, height_fn, gravity_fn=None, noise=None):
-    """Guide polyline from a root: steps along dir_fn(p, n), kept at least height_fn(s) above the skin."""
+def grow(surface: Surface, root, root_n, dir_fn, length, steps, height_fn, gravity_fn=None, noise=None,
+         return_normals=False):
+    """Guide polyline from a root: steps along dir_fn(p, n), kept at least height_fn(s) above the skin.
+    With return_normals, also the skin normal under every point."""
     pts = [root]
+    nrms = [np.asarray(root_n, float)]
     p = root.copy()
     n = root_n.copy()
     ds = length / steps
@@ -110,6 +115,9 @@ def grow(surface: Surface, root, root_n, dir_fn, length, steps, height_fn, gravi
         n = cn
         p = q
         pts.append(p.copy())
+        nrms.append(cn.copy())
+    if return_normals:
+        return np.array(pts), np.array(nrms)
     return np.array(pts)
 
 
@@ -125,7 +133,13 @@ def card_mesh(strands: list[Strand], atlas_cols: int, atlas_rows: int = 1, row_o
         side0 = s.side if s.side is not None else np.cross(s.root_n, tang[0])
         sides = []
         for k in range(S):
-            sd = side0 - tang[k] * (side0 @ tang[k])
+            if s.nrm is not None:  # follow the skin: the ribbon never tilts into the scalp along a curved path
+                sd = np.cross(s.nrm[k], tang[k])
+                if sd @ side0 < 0:
+                    sd = -sd
+            else:
+                sd = side0
+            sd = sd - tang[k] * (sd @ tang[k])
             sd /= max(np.linalg.norm(sd), 1e-12)
             sides.append(sd)
         sides = np.array(sides)
@@ -139,8 +153,9 @@ def card_mesh(strands: list[Strand], atlas_cols: int, atlas_rows: int = 1, row_o
         v0, v1 = r / atlas_rows, (r + 1) / atlas_rows
         for k in range(S):
             P += [left[k], right[k]]
-            N += [s.root_n, s.root_n]
-            v = v0 + (v1 - v0) * t[k]
+            nk = s.nrm[k] if s.nrm is not None else s.root_n
+            N += [nk, nk]
+            v = v0 + (v1 - v0) * (s.v0 + (1 - s.v0) * t[k])
             UV += [[c0 + 0.02 / atlas_cols, v], [c1 - 0.02 / atlas_cols, v]]
             SID += [si, si]
         for k in range(S - 1):
@@ -198,8 +213,8 @@ def draw_atlas(seed: int, stream: str, styles: list[AtlasStyle], cell_w: int = 2
             base = np.array(st.grey_srgb if grey else st.base_srgb) * (1 + rng.normal(0, st.hue_jitter, 3) * [1, 0.9, 0.8])
             base *= rng.uniform(0.8, 1.2)
             thick = st.thickness_px * ss * rng.uniform(0.7, 1.3)
-            t0 = rng.uniform(0.0, 0.18)  # strands start at different heights: no hard line at the card root
-            fade = (1 - smoothstep(0.72, 1.0, t)) * smoothstep(t0, t0 + 0.12, t * L)
+            t0 = rng.uniform(0.0, 0.32)  # strands start at different heights: no hard line at the card root
+            fade = (1 - smoothstep(0.72, 1.0, t)) * smoothstep(t0, t0 + 0.16, t * L)
             shade = (1 - st.root_dark * (1 - smoothstep(0.0, 0.35, t)))[:, None] * (1 + 0.15 * smoothstep(0.6, 1.0, t))[:, None]
             xi, yi = np.round(x).astype(int), np.round(y).astype(int)
             wgt = fade * thick

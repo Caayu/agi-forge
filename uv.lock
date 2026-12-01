@@ -13,6 +13,7 @@ source = { editable = "." }
 dependencies = [
     { name = "anny" },
     { name = "numpy" },
+    { name = "pillow" },
     { name = "pygltflib" },
     { name = "scipy" },
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
@@ -36,6 +37,7 @@ requires-dist = [
     { name = "anny", specifier = "==0.6.2" },
     { name = "matplotlib", marker = "extra == 'preview'" },
     { name = "numpy" },
+    { name = "pillow", specifier = "==13.0.0" },
     { name = "pygltflib" },
     { name = "scipy", specifier = "==1.18.1" },
     { name = "torch", specifier = "==2.*", index = "https://download.pytorch.org/whl/cpu" },

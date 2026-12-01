@@ -12,6 +12,7 @@ dependencies = [
     "trimesh",
     "pygltflib",
     "scipy==1.18.1",
+    "pillow==13.0.0",
 ]
 
 [project.optional-dependencies]

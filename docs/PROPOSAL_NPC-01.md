@@ -1,6 +1,6 @@
 # Proposta — vertical slice NPC-01 (primeiro NPC de referência completo)
 
-Estado: **aprovada pelo responsável na revisão da B1 (30/11/2026); nada implementado.** Após a B2 e uma validação anatômica direcionada, poderá ser congelada uma anatomia de referência e iniciadas aparência e vestuário em paralelo com B3/B4. O NPC não é implementado antes disso. Pedido do responsável na revisão da v0.2B: planejar um primeiro NPC completo — identidade facial, pele realista, cabelo, barba, vestuário, rig e animações — sem implementá-lo agora. O resumo vai para o roadmap do Knowlogy (`knowledge/roadmaps/CHARACTER_LAB.md`), que governa a ordem dos marcos; este documento guarda o detalhe técnico.
+Estado: **implementada na branch `feat/forge-npc-01` (01/12/2026), aguardando aprovação visual — ver [NPC-01_ULFAR](NPC-01_ULFAR.md).** Aprovada pelo responsável na revisão da B1 (30/11/2026). Após a B2 e uma validação anatômica direcionada, poderá ser congelada uma anatomia de referência e iniciadas aparência e vestuário em paralelo com B3/B4. O NPC não é implementado antes disso. Pedido do responsável na revisão da v0.2B: planejar um primeiro NPC completo — identidade facial, pele realista, cabelo, barba, vestuário, rig e animações — sem implementá-lo agora. O resumo vai para o roadmap do Knowlogy (`knowledge/roadmaps/CHARACTER_LAB.md`), que governa a ordem dos marcos; este documento guarda o detalhe técnico.
 
 ## Objetivo e limites
 

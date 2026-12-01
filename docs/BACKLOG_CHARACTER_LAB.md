@@ -89,3 +89,17 @@ Detalhes em [MORPHOLOGY_ENGINE_v0.2B_B2.md](MORPHOLOGY_ENGINE_v0.2B_B2.md). Nenh
 - **CL-B05**: interage com todos os controles do olho e da sobrancelha (pálpebra × globo). A B2 adotou um limite provisório de profundidade (≤ 0,3 mm de aumento por vértice); fechar o olho ou baixar a sobrancelha continua recusado. A classificação definitiva do CL-B05 desbloquearia `eyes.spacing`, `eyes.vertical_position` e os sentidos negativos.
 - **Novos itens candidatos** (não iniciados): adiposidade abdominal (sem alvo com padrão central), largura mandibular, profundidade dos olhos (translação do globo), lábios cheios e largura da boca (pares nas comissuras: corretivo de morfologia ou alvos novos), comprimento de braço/antebraço (alvos que não movem as articulações), tamanho do pé (pares entre os dedos), vinco da testa em combinações e transição do cotovelo com `muscle.shoulder_arm` +1.
 - **B1 sob morfologia**: ver §7 do documento da B2; a reserva dos dedos comprime triângulos a 22–24% da área.
+
+## NPC-01 Ulfar (01/12/2026)
+
+Detalhes e números: [NPC-01_ULFAR](NPC-01_ULFAR.md).
+
+| Id | Item | Classe | Estado |
+|---|---|---|---|
+| NPC01-B01 | Saia, avental e cinto atravessados pelas coxas em trote, corrida, rolamento e ataque (11–23 % dos vértices > 3 mm) | Limitação (roupa sem simulação) | Aberto: pesos por cluster/correção de pose ou bake de simulação |
+| NPC01-B02 | Barba entra no pescoço/peito com a cabeça muito baixa (rolamento 22 %, ataque 19 %) | Limitação de pesos | Aberto |
+| NPC01-B03 | Custo: 142 k vértices (cabelo+barba ≈ 80 k), 25 submalhas, 140 MB de GPU compartilhados | Desempenho | Aberto: medir no bench; LOD de cards antes de qualquer população |
+| NPC01-B04 | Cabelo listrado na engine (recorte alfa binário a 0,5, sem alpha-to-coverage) | Limitação do renderer | Registrado; sem mudança na engine |
+| NPC01-B05 | Pé roça a ponta da bota em passadas fortes | Defeito de deformação menor | Aberto: remover a pele oculta nas botas ou folga maior na biqueira |
+| NPC01-B06 | 6 dobras novas da ancestralidade experimental (orelhas, asas nasais), pálpebra/globo +0,73 mm no corpo | Defeito geométrico (consultivo) | Registrado; o olho autoral elimina o contato com a pálpebra |
+| NPC01-B07 | Sem rig facial, piscar, fala, dentes | Fora do escopo do slice | v0.6 |

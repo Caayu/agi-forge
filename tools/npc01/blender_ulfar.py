@@ -198,8 +198,12 @@ def render_views(out_dir, views, engine=False, samples=96):
     scene.cycles.device = 'CPU'
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
+    # hair and beard stack many alpha cards at grazing angles: the default 8 transparent bounces turn them opaque
+    scene.cycles.transparent_max_bounces = 128
+    scene.cycles.max_bounces = max(scene.cycles.max_bounces, 12)
     scene.render.film_transparent = False
     scene.view_settings.view_transform = 'AgX' if not engine else 'Standard'
+    scene.view_settings.exposure = -0.35 if not engine else 0.0
     try:
         scene.view_settings.look = 'AgX - Medium High Contrast' if not engine else 'None'
     except Exception:
@@ -211,11 +215,11 @@ def render_views(out_dir, views, engine=False, samples=96):
         name, kind, light, az, el, dist, lens, res = v
         if engine:
             light = 'engine'
+        tgt = head if kind == 'face' else (Vector((0, 0, 0.95)) if kind == 'body' else Vector(v[8]) if len(v) > 8 else head)
         if light == 'engine':
             set_engine_lights()
         else:
-            set_lights(light, target=head if kind == 'face' else Vector((0, 0, 1.2)), scale=1.0 if kind == 'face' else 1.5)
-        tgt = head if kind == 'face' else (Vector((0, 0, 0.95)) if kind == 'body' else Vector(v[8]) if len(v) > 8 else head)
+            set_lights(light, target=tgt if kind != 'body' else Vector((0, 0, 1.2)), scale=1.5 if kind == 'body' else 1.0)
         a, e = math.radians(az), math.radians(el)
         loc = tgt + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * dist
         camera(loc, tgt, lens)
@@ -238,6 +242,16 @@ def set_engine_lights():
     ob = bpy.data.objects.new('sun', L); ob.rotation_euler = (math.radians(50), 0, math.radians(35)); scene.collection.objects.link(ob)
 
 
+DETAIL_VIEWS = [
+    ('detail_skin_cheek', 'detail', 'studio', 30, 2, 0.26, 100, (1400, 1000), (0.045, -0.13, 1.6)),
+    ('detail_beard', 'detail', 'studio', -25, 0, 0.36, 100, (1200, 1200), (0.0, -0.12, 1.53)),
+    ('detail_hair_back', 'detail', 'studio', 160, 15, 0.62, 85, (1200, 1300), (0.0, 0.06, 1.67)),
+    ('detail_hair_top', 'detail', 'studio', 120, 38, 0.66, 85, (1200, 1200), (0.0, 0.0, 1.70)),
+    ('detail_apron_belt', 'detail', 'forge', 15, 5, 0.95, 85, (1200, 1400), (0.0, -0.16, 1.0)),
+    ('detail_forearm_hand', 'detail', 'studio', 45, 10, 0.62, 85, (1300, 1100), (0.45, -0.12, 1.17)),
+    ('detail_boots', 'detail', 'studio', 30, 18, 0.95, 85, (1300, 1000), (0.0, -0.03, 0.15)),
+    ('detail_sleeve_back', 'detail', 'studio', 140, 10, 0.9, 85, (1200, 1200), (0.3, 0.05, 1.35)),
+]
 FACE_VIEWS = [
     ('face_front_studio', 'face', 'studio', 0, 3, 0.62, 85, (1200, 1500)),
     ('face_34_left_studio', 'face', 'studio', 35, 3, 0.62, 85, (1200, 1500)),
@@ -262,10 +276,12 @@ if MODE == 'render':
     which = argv[3] if len(argv) > 3 else 'face'
     samples = int(argv[4]) if len(argv) > 4 else 96
     engine = which.startswith('engine')
-    build(engine=engine)
+    only = os.environ.get('ULFAR_ONLY')
+    build(engine=engine, only=set(only.split(',')) if only else None)
     views = {'face': FACE_VIEWS, 'body': BODY_VIEWS, 'all': FACE_VIEWS + BODY_VIEWS,
              'engine': [v for v in FACE_VIEWS[:3]] + BODY_VIEWS[:3],
              'quick': [FACE_VIEWS[0], FACE_VIEWS[1], FACE_VIEWS[3]],
+             'detail': DETAIL_VIEWS, 'profile': [FACE_VIEWS[3]], 'final': FACE_VIEWS + BODY_VIEWS + DETAIL_VIEWS,
              'bodyquick': [v[:7] + ((550, 900),) for v in BODY_VIEWS[:4]]}[which]
     if which == 'engine':
         views = [(v[0].replace('_studio', '') + '_engine_approx',) + v[1:] for v in views]
@@ -309,7 +325,7 @@ def skin_objects(arm, objs):
         if ob is None:
             continue
         z = np.load(os.path.join(BUNDLE, part['file']))
-        W = z['weights'].astype(np.float64)
+        W = z['skin_weights'].astype(np.float64)
         assert W.shape == (len(ob.data.vertices), len(names)), (part['name'], W.shape, len(ob.data.vertices))
         top = np.argsort(-W, axis=1, kind='stable')[:, :4]
         groups = [ob.vertex_groups.new(name=n) for n in names]
@@ -497,6 +513,7 @@ def pose_renders(arm, actions, out_dir):
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
     scene.cycles.samples = 12
+    scene.cycles.transparent_max_bounces = 128
     scene.cycles.use_denoising = True
     scene.render.resolution_x, scene.render.resolution_y = 300, 480
     set_lights('studio', target=Vector((0, 0, 1.2)), scale=1.5)
@@ -529,6 +546,7 @@ if MODE == 'export':
         arm = build_armature()
         skin_objects(arm, objs)
         actions, report = retarget(arm, UAL)
+        os.makedirs(os.path.dirname(OUT), exist_ok=True)
         json.dump(report, open(os.path.splitext(OUT)[0] + '.retarget.json', 'w'), indent=1)
         if PREVIEW:
             pose_renders(arm, actions, PREVIEW)
