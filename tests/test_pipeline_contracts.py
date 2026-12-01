@@ -218,3 +218,15 @@ def test_build_specs_match_the_json_schema(path):
     enum = schema["properties"]["presets"]["properties"]
     assert {k: v["enum"] for k, v in enum.items()} == {k: list(v) for k, v in BS.PRESETS.items()}
     assert schema["properties"]["export"]["properties"]["variants"]["items"]["enum"] == list(BS.EXPORT_VARIANTS)
+
+
+def test_hair_reads_the_eye_fit_not_the_profile_dependent_eye_report():
+    """The eye fit is identical in both profiles; the eye texture size is not. The hair must not depend on it."""
+    g = graph(BS.load_build(BUILD))
+    assert g["hair"].params == graph(BS.load_build(BUILD), "preview")["hair"].params
+
+    class E:
+        def sha(self, rel):
+            return {"fit.json": "F", "report.json": "R", "body.npz": "B"}[rel]
+    labels = g["hair"].inputs({"body": E(), "eyes": E()})
+    assert "eyes/fit.json" in labels and "eyes/report.json" not in labels

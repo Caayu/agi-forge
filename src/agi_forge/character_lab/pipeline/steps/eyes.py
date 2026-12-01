@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from agi_forge.character_lab.pipeline.steps.common import save_png
-from agi_forge.character_lab.pipeline.files import save_npz
+from agi_forge.character_lab.pipeline.files import save_npz, write_json
 
 
 def run(ctx) -> dict:
@@ -30,4 +30,6 @@ def run(ctx) -> dict:
     save_png(ctx.out / "textures" / "eye_roughness.png", rl)
     ctx.log("eye radius mm " + str({s: round(f.radius * 1000, 2) for s, f in fits.items()})
             + ", replaced helper penetration mm " + str({s: round(f.helper_penetration_mm, 2) for s, f in fits.items()}))
+    # the fit alone in its own file: the hair reads it, and it does not depend on the eye texture size (profile)
+    write_json(ctx.out / "fit.json", {"eyes": report})
     return {"eyes": report, "texture_size": ctx.params["texture_size"]}

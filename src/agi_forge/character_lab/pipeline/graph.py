@@ -156,7 +156,7 @@ def build_graph(b: CharacterBuild, p: Profile, render: str | None = None) -> dic
     add(StageDef(
         "hair", "generation", ("body", "eyes"), hair.run, {"seed": b.seed_str, "groom": b.presets["groom"]},
         modules=(STEPS + "hair",),
-        inputs=files_of(("body", "body.npz"), ("body", "report.json"), ("eyes", "report.json")),
+        inputs=files_of(("body", "body.npz"), ("body", "report.json"), ("eyes", "fit.json")),
         description="hair, beard, brows, lashes (alpha cards) and strand atlases"))
     add(StageDef(
         "garments", "generation", ("body",), garments.run_geometry, {"seed": b.seed_str, "outfit": b.presets["outfit"]},

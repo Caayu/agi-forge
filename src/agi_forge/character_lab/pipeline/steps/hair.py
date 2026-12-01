@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 
 from agi_forge.character_lab.pipeline.steps.common import load_body, save_png
@@ -23,7 +25,7 @@ def run(ctx) -> dict:
 
     seed = ctx.build.seed
     d, face, joints = load_body(ctx.dep("body"))
-    eye_fits = ctx.dep("eyes").report()["eyes"]
+    eye_fits = json.loads(ctx.dep("eyes").file("fit.json").read_text(encoding="utf-8"))["eyes"]
     scar = (face.eye_l + np.array([0.004, 0.019, 0.012]), np.array([0.45, -0.89, 0.0]) / np.hypot(0.45, 0.89))
     groom = GU.groom_ulfar(seed, d["pos"], d["faces"], face, eye_fits, scar=scar)
     tex = ctx.out / "textures"

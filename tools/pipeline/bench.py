@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-WATCH = ("blender", "agi_", "ag-engine", "python", "node", "cl.exe", "ninja")
+WATCH = ("blender", "agi_", "ag-engine", "python", "node", "cl", "link", "ninja", "msbuild", "cmake", "clang")
 
 
 def machine_state() -> dict:
