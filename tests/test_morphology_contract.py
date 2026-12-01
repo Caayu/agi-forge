@@ -154,7 +154,7 @@ def test_older_versions_cannot_carry_morphology_or_correctives():
     with pytest.raises(SpecError, match="migrate"):
         dataclasses.replace(spec, corrective_profile=M.CORRECTIVE_PROFILE_V1)
     with pytest.raises(SpecError):
-        dataclasses.replace(spec, schema_version="0.4.0")
+        dataclasses.replace(spec, schema_version="0.5.0")
 
 
 # --- backward compatibility --------------------------------------------------------------

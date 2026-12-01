@@ -12,6 +12,11 @@ Supported versions:
   (or a neutral one) and `correctives.profile = "none"` asks for the same geometry
   as the 0.2.0 spec it was migrated from. Older specs are never upgraded on load:
   `migrate_spec` is the only path to 0.3.0, and it is explicit and reported.
+- 0.4.0 (NPC-01): 0.3.0 plus the optional `body.ancestry` macro (relative weights
+  of the backend's ancestry macros, e.g. Anny african/asian/caucasian). Absent =
+  the backend's default mix, i.e. exactly the geometry of the same 0.3.0 spec.
+  Kept on `CharacterSpec.ancestry` (not on `Body`), so `Body` and every older
+  serialization stay byte-identical.
 
 The spec is the domain-level request. It is backend-agnostic except for the
 `backend` block, which pins the parametric model used to realize it. The
@@ -35,8 +40,11 @@ if TYPE_CHECKING:  # morphology imports SpecError from this module
     from agi_forge.character_lab.morphology import MorphologySpec
 
 SCHEMA_ID = "agi-forge.character-lab.character-spec"
-SCHEMA_VERSION = "0.3.0"  # current version
-SUPPORTED_SCHEMA_VERSIONS = ("0.1.0", "0.2.0", "0.3.0")
+SCHEMA_VERSION = "0.4.0"  # current version
+SUPPORTED_SCHEMA_VERSIONS = ("0.1.0", "0.2.0", "0.3.0", "0.4.0")
+# Versions that carry correctives and the optional morphology block (0.4.0 adds body.ancestry).
+MORPHOLOGY_SCHEMA_VERSIONS = ("0.3.0", "0.4.0")
+ANCESTRY_KEYS = ("african", "asian", "caucasian")
 MIGRATION_METHOD = "agi-forge.spec-migration.v1"
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 
@@ -77,6 +85,22 @@ class Body:
 
 
 @dataclass(frozen=True)
+class Ancestry:
+    """Relative weights of the backend ancestry macros (spec >= 0.4.0). Each in [0, 1], sum > 0.
+
+    Backend-normalized like the other body controls (Anny normalizes the three weights to sum 1);
+    NOT a statement about a person's origin, only which macro shapes are blended."""
+
+    african: float
+    asian: float
+    caucasian: float
+
+    def normalized(self) -> dict[str, float]:
+        s = self.african + self.asian + self.caucasian
+        return {k: getattr(self, k) / s for k in ANCESTRY_KEYS}
+
+
+@dataclass(frozen=True)
 class BodyVariation:
     """Seeded perturbation of the normalized body controls (spec >= 0.2.0).
 
@@ -102,32 +126,41 @@ class CharacterSpec:
     backend: BackendRef
     body: Body
     pose: str
-    schema_version: str = SCHEMA_VERSION
+    # The factory default stays 0.3.0 (the B0 contract, tested); 0.4.0 is requested explicitly.
+    schema_version: str = "0.3.0"
     body_variation: BodyVariation = BodyVariation("uniform_jitter.v1", 0.0)
     export: ExportOptions = ExportOptions(texcoords=True)
     # spec >= 0.3.0 only; older versions must keep the defaults (checked in __post_init__)
     corrective_profile: str = "none"
     morphology: MorphologySpec | None = None
+    # spec >= 0.4.0 only (serialized inside "body")
+    ancestry: Ancestry | None = None
 
     def __post_init__(self):
         if self.schema_version not in SUPPORTED_SCHEMA_VERSIONS:
             raise SpecError(f"unsupported schema_version {self.schema_version!r}")
-        if self.schema_version != "0.3.0" and (self.corrective_profile != "none" or self.morphology is not None):
+        if self.schema_version not in MORPHOLOGY_SCHEMA_VERSIONS and (
+                self.corrective_profile != "none" or self.morphology is not None):
             raise SpecError(f"spec {self.schema_version} has no correctives or morphology; migrate it to 0.3.0")
+        if self.schema_version != "0.4.0" and self.ancestry is not None:
+            raise SpecError(f"spec {self.schema_version} has no body.ancestry (needs 0.4.0)")
 
     def to_json_dict(self) -> dict:
+        body = asdict(self.body)
+        if self.ancestry is not None:
+            body["ancestry"] = asdict(self.ancestry)
         d = {
             "schema": SCHEMA_ID,
             "schema_version": self.schema_version,
             "character_id": self.character_id,
             "seed": format_seed(self.seed),
             "backend": asdict(self.backend),
-            "body": asdict(self.body),
+            "body": body,
         }
         if self.schema_version != "0.1.0":
             d["body_variation"] = asdict(self.body_variation)
             d["export"] = asdict(self.export)
-        if self.schema_version == "0.3.0":
+        if self.schema_version in MORPHOLOGY_SCHEMA_VERSIONS:
             d["correctives"] = {"profile": self.corrective_profile}
             if self.morphology is not None:
                 d["morphology"] = self.morphology.to_json_dict()
@@ -184,7 +217,7 @@ def parse_spec(data: dict) -> CharacterSpec:
     version = data.get("schema_version")
     if version not in SUPPORTED_SCHEMA_VERSIONS:
         raise SpecError(f"unsupported schema_version {version!r} (supported: {', '.join(SUPPORTED_SCHEMA_VERSIONS)})")
-    if version == "0.3.0":
+    if version in MORPHOLOGY_SCHEMA_VERSIONS:
         keys = _KEYS_V030 | ({"morphology"} if "morphology" in data else set())
     else:
         keys = _KEYS_V010 if version == "0.1.0" else _KEYS_V020
@@ -203,7 +236,16 @@ def parse_spec(data: dict) -> CharacterSpec:
     backend = BackendRef(*(_string(b, k, "spec.backend") for k in ("name", "version", "rig", "topology")))
 
     w = "spec.body"
-    body = _expect_keys(root["body"], w, {"age_years", "sex_morph", "muscle", "weight", "height", "proportions"})
+    body_keys = {"age_years", "sex_morph", "muscle", "weight", "height", "proportions"}
+    if version == "0.4.0" and isinstance(root["body"], dict) and "ancestry" in root["body"]:
+        body_keys = body_keys | {"ancestry"}
+    body = _expect_keys(root["body"], w, body_keys)
+    ancestry = None
+    if "ancestry" in body:
+        an = _expect_keys(body["ancestry"], "spec.body.ancestry", set(ANCESTRY_KEYS))
+        ancestry = Ancestry(**{k: _number(an, k, "spec.body.ancestry", 0.0, 1.0) for k in ANCESTRY_KEYS})
+        if ancestry.african + ancestry.asian + ancestry.caucasian <= 0.0:
+            raise SpecError("spec.body.ancestry: the weights must not all be 0")
     body_v = Body(
         age_years=_number(body, "age_years", w, ADULT_MIN_YEARS, ADULT_MAX_YEARS),
         **{k: _number(body, k, w, 0.0, 1.0) for k in ("sex_morph", "muscle", "weight", "height", "proportions")},
@@ -226,8 +268,8 @@ def parse_spec(data: dict) -> CharacterSpec:
     ex = _expect_keys(root["export"], "spec.export", {"texcoords"})
     if not isinstance(ex["texcoords"], bool):
         raise SpecError("spec.export.texcoords: expected boolean")
-    extra = {}
-    if version == "0.3.0":
+    extra = {} if ancestry is None else {"ancestry": ancestry}
+    if version in MORPHOLOGY_SCHEMA_VERSIONS:
         from agi_forge.character_lab.morphology import CORRECTIVE_PROFILES, parse_morphology
 
         cor = _expect_keys(root["correctives"], "spec.correctives", {"profile"})
@@ -257,8 +299,8 @@ def migrate_spec(spec: CharacterSpec, to_version: str = "0.3.0", *,
         raise SpecError(f"migration target {to_version!r} not supported (only '0.3.0')")
     if corrective_profile not in CORRECTIVE_PROFILES:
         raise SpecError(f"corrective profile {corrective_profile!r} not in {list(CORRECTIVE_PROFILES)}")
-    if spec.schema_version == "0.3.0":
-        raise SpecError("spec is already 0.3.0; nothing to migrate")
+    if spec.schema_version in MORPHOLOGY_SCHEMA_VERSIONS:
+        raise SpecError(f"spec is already {spec.schema_version}; nothing to migrate")
     changes = [{"field": "schema_version", "from": spec.schema_version, "to": "0.3.0"}]
     if spec.schema_version == "0.1.0":
         changes += [

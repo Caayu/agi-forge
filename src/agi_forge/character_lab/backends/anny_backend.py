@@ -203,9 +203,11 @@ class AnnyBackend:
         if ref.topology not in ALLOWED_TOPOLOGIES:
             raise ValueError(f"topology {ref.topology!r} not in license allowlist {sorted(ALLOWED_TOPOLOGIES)}")
 
-    def _model(self, ref: BackendRef):
+    def _model(self, ref: BackendRef, phenotypes: str = "default"):
+        """The production model (phenotypes "default": ancestry fixed at Anny's 1/3 mix). "all" adds the cupsize,
+        firmness and ancestry macros; it is used only to compute the ancestry delta of spec 0.4.0."""
         anny, torch = _import_anny()
-        key = (ref.rig, ref.topology)
+        key = (ref.rig, ref.topology) if phenotypes == "default" else (ref.rig, ref.topology, phenotypes)
         if key not in _MODEL_CACHE:
             anny.paths.set_anny_cache_path(default_cache_dir())
             _MODEL_CACHE[key] = anny.Anny(
@@ -213,11 +215,27 @@ class AnnyBackend:
                 topology=ref.topology,
                 local_changes="none",
                 facial_actions="none",
-                phenotypes="default",
+                phenotypes=phenotypes,
                 extrapolate_phenotypes=False,
                 skinning_method="lbs",
             ).to(dtype=torch.float64)
         return _MODEL_CACHE[key]
+
+    def ancestry_delta(self, ref: BackendRef, phenotype: dict, ancestry: dict) -> tuple[np.ndarray, np.ndarray]:
+        """(vertex delta, bone-pose delta) in the Anny frame: model_all(body, ancestry) - model_all(body, neutral).
+
+        model_all with the neutral weights (0.5 each) equals the production model to 4e-13 m (checked when
+        NPC-01 was authored), so production + delta realizes the ancestry while every other stage (morphology,
+        correctives and their data hashes) keeps running on the validated production model."""
+        _, torch = _import_anny()
+        m = self._model(ref, "all")
+        common = dict(phenotype, cupsize=0.5, firmness=0.5)
+        outs = []
+        for weights in (ancestry, {"african": 0.5, "asian": 0.5, "caucasian": 0.5}):
+            with torch.no_grad():
+                o = m(phenotype_kwargs={k: torch.tensor([v], dtype=torch.float64) for k, v in {**common, **weights}.items()})
+            outs.append((o["rest_vertices"][0].cpu().numpy(), o["rest_bone_poses"][0].cpu().numpy()))
+        return outs[0][0] - outs[1][0], outs[0][1] - outs[1][1]
 
     @staticmethod
     @functools.cache
@@ -340,7 +358,7 @@ class AnnyBackend:
         return _CORRECTIVE_CACHE[key]
 
     def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none",
-                 morphology: dict | None = None) -> BackendResult:
+                 morphology: dict | None = None, ancestry: dict | None = None) -> BackendResult:
         if pose != "rest":
             raise ValueError("AnnyBackend v0.1A supports only the rest pose")
         timings: dict[str, float] = {}
@@ -369,6 +387,22 @@ class AnnyBackend:
             out = model(phenotype_kwargs={k: torch.tensor([v], dtype=torch.float64) for k, v in phenotype.items()})
         rest = out["rest_vertices"][0].cpu().numpy().astype(np.float64)
         timings["forward"] = time.perf_counter() - t0
+
+        neutral = None
+        ancestry_report = None
+        if ancestry is not None:
+            # spec 0.4.0 body.ancestry: a macro delta on the production body, before morphology and correctives.
+            t0 = time.perf_counter()
+            neutral = rest @ ANNY_TO_GLTF.T
+            neutral[:, 1] -= neutral[:, 1].min()
+            dv, _ = self.ancestry_delta(ref, phenotype, ancestry)
+            rest = rest + dv
+            timings["ancestry_apply"] = time.perf_counter() - t0
+            ancestry_report = {"method": "agi-forge.anny-ancestry-delta.v1",
+                               "weights_normalized": {k: round(float(v), 6) for k, v in ancestry.items()},
+                               "neutral_weights": "anny default phenotypes (african = asian = caucasian)",
+                               "model": "anny.Anny(phenotypes='all') delta added to the production model",
+                               "max_displacement_mm": round(float(np.linalg.norm(dv, axis=1).max() * 1000), 4)}
 
         pos = rest @ ANNY_TO_GLTF.T
         pos[:, 1] -= pos[:, 1].min()  # feet on the floor plane
@@ -402,6 +436,7 @@ class AnnyBackend:
                             "reference_dimensions_m": refd, "scale_factors": {k: round(v, 6) for k, v in scale.items()},
                             "targets_applied": sum(len(v) for v in morphology["coefficients"].values()),
                             "max_displacement_mm": round(float(np.linalg.norm(pos - macro, axis=1).max() * 1000), 4)}
+        pos_before_correctives = pos
         corrective_report = None
         if corrective_profile != "none":
             # Rest-shape correctives on the grounded glTF positions, before float32 conversion and before
@@ -413,15 +448,38 @@ class AnnyBackend:
             timings.update(outcome.timings_s)
             corrective_report = {**outcome.report, "gate_models": {k: list(v) for k, v in CORRECTIVE_GATE_MODELS.items()}}
         morph_state = None
-        if morph_report is not None:
+        if morph_report is not None or ancestry_report is not None:
             # The integrity check itself runs in generate() (morphology_qc.finish), where the final-mesh pairs of
             # the advisory anatomy QC are reused; other callers call morphology_qc.finish(result) directly.
+            # The ancestry (spec 0.4.0) is a macro like age or weight: the morphology baseline is the macro body
+            # WITH the ancestry. The ancestry itself is compared with the default ancestry by the same check, as an
+            # advisory finding in its own report (ordinary macro changes do not pass that check either).
+            if morph_report is None:
+                from agi_forge.character_lab.backends.anny_morphology import binding_data
+
+                sup = self.morphology_support(ref, model, binding_data())
+                morphed = pos_before_correctives
             eyes = sup["eyeballs"]
             allv = np.concatenate(list(eyes.values()))
-            near = {s: np.flatnonzero(np.linalg.norm(macro - macro[eb].mean(0), axis=1) < 0.03) for s, eb in eyes.items()}
-            near = {s: v[~np.isin(v, allv)] for s, v in near.items()}
-            morph_state = {"macro": macro, "morphed": morphed, "final": pos, "faces": static["indices"],
-                           "eyeballs": eyes, "skin_near": near}
+
+            def skin_near(p):
+                near = {s: np.flatnonzero(np.linalg.norm(p - p[eb].mean(0), axis=1) < 0.03) for s, eb in eyes.items()}
+                return {s: v[~np.isin(v, allv)] for s, v in near.items()}
+
+            if ancestry_report is not None:
+                from agi_forge.character_lab import morphology_qc
+
+                t0 = time.perf_counter()
+                adv = morphology_qc.check(neutral, macro, static["indices"], eyes, skin_near(neutral))
+                adv.pop("ok")
+                ancestry_report["advisory_vs_default_ancestry"] = {
+                    **adv, "gating": False,
+                    "note": "the morphology integrity metrics applied to the ancestry macro alone (default ancestry -> "
+                            "requested); macros are not gated by these criteria (age 30->47 alone also adds a fold)"}
+                timings["ancestry_advisory_check"] = time.perf_counter() - t0
+            if morph_report is not None:
+                morph_state = {"macro": macro, "morphed": morphed, "final": pos, "faces": static["indices"],
+                               "eyeballs": eyes, "skin_near": skin_near(macro)}
 
         mesh = HumanMesh(
             positions=pos.astype(np.float32),
@@ -479,6 +537,158 @@ class AnnyBackend:
             resolved["corrective_profile"] = corrective_profile
         if morph_report is not None:
             resolved["morphology_target_coefficients"] = morphology["coefficients"]
+        if ancestry_report is not None:
+            resolved["ancestry"] = {"weights_normalized": ancestry_report["weights_normalized"],
+                                    "model_constructor": {**resolved["constructor"], "phenotypes": "all"},
+                                    "fixed_macros": {"cupsize": 0.5, "firmness": 0.5}}
         return BackendResult(mesh=mesh, resolved_parameters=resolved, environment=env, timings_s=timings,
                              landmarks=landmarks, correctives=corrective_report, morphology=morph_report,
-                             morphology_state=morph_state)
+                             ancestry=ancestry_report, morphology_state=morph_state)
+
+    # ------------------------------------------------------------------ rig (NPC-01)
+    RIG_PROFILES = {"mpfb2.game_engine": ("rig.game_engine.json", "weights.game_engine.json")}
+
+    @staticmethod
+    @functools.cache
+    def _rig_files(profile: str) -> dict:
+        """The MPFB2 rig definition and weights shipped in the anny wheel (data/mpfb2, CC0), the default rig (for
+        the joint cube of each Anny joint), the base mesh and its vertex groups (joint cubes), with SHA-256."""
+        rig_name, weights_name = AnnyBackend.RIG_PROFILES[profile]
+        root = anny_data_root() / "mpfb2"
+        files = {"rig": root / "rigs" / "standard" / rig_name, "weights": root / "rigs" / "standard" / weights_name,
+                 "default_rig": root / "rigs" / "standard" / "rig.default.json",
+                 "base_obj": root / "3dobjs" / "base.obj", "groups": root / "mesh_metadata" / "basemesh_vertex_groups.json"}
+        raw = {k: p.read_bytes() for k, p in files.items()}
+        base = np.array([[float(x) for x in ln.split()[1:4]] for ln in raw["base_obj"].decode("utf-8").splitlines()
+                         if ln.startswith("v ")]) * 0.1  # MakeHuman decimetres, glTF axes
+        return {"rig": json.loads(raw["rig"]), "weights": json.loads(raw["weights"])["weights"], "base": base,
+                "default_rig": json.loads(raw["default_rig"]), "groups": json.loads(raw["groups"]),
+                "sha256": {f"anny/data/mpfb2/{p.relative_to(root).as_posix()}": hashlib.sha256(raw[k]).hexdigest()
+                           for k, p in files.items()}}
+
+    def game_engine_rig(self, ref: BackendRef, body: Body, final_positions: np.ndarray, *,
+                        ancestry: dict | None = None, profile: str = "mpfb2.game_engine") -> dict:
+        """Joints and weights of the MPFB2 `game_engine` rig (53 bones, the AGI Motion M5 skeleton) for a body.
+
+        Joint heads are Anny's own rest joints for the macro body (+ the ancestry delta of spec 0.4.0), taken
+        through the joint cube each MPFB2 bone names (exact: the joints Anny computes from those cubes). The
+        morphology and the correctives move the skin, not Anny's joints, so each joint is shifted by the mean
+        displacement (final - macro) of the vertices it skins, weighted by its own weights. Two points have no
+        Anny joint: `Root` sits on the floor under the origin, and `ball_*` (cube joint-*-foot-1) is an affine
+        combination of the ankle and toe-base joints fitted on the template (MakeHuman base mesh).
+        Weights: weights.game_engine.json per base-mesh vertex, mapped to the topology (helpers dropped)."""
+        self._check(ref)
+        data = self._rig_files(profile)
+        rig, wts, base, groups, default = data["rig"], data["weights"], data["base"], data["groups"], data["default_rig"]
+        model = self._model(ref)
+        _, torch = _import_anny()
+        anny_age, _ = self.age_years_to_anny(body.age_years, body.sex_morph)
+        phenotype = {"gender": body.sex_morph, "age": anny_age, "muscle": body.muscle, "weight": body.weight,
+                     "height": body.height, "proportions": body.proportions}
+        with torch.no_grad():
+            out = model(phenotype_kwargs={k: torch.tensor([v], dtype=torch.float64) for k, v in phenotype.items()})
+        rest = out["rest_vertices"][0].cpu().numpy().astype(np.float64)
+        heads_anny = out["rest_bone_heads"][0].cpu().numpy().astype(np.float64)
+        if ancestry is not None:
+            m_all = self._model(ref, "all")
+            common = dict(phenotype, cupsize=0.5, firmness=0.5)
+            hs = []
+            for w in (ancestry, {"african": 0.5, "asian": 0.5, "caucasian": 0.5}):
+                with torch.no_grad():
+                    o = m_all(phenotype_kwargs={k: torch.tensor([v], dtype=torch.float64)
+                                                for k, v in {**common, **w}.items()})
+                hs.append((o["rest_vertices"][0].cpu().numpy(), o["rest_bone_heads"][0].cpu().numpy()))
+            rest = rest + hs[0][0] - hs[1][0]
+            heads_anny = heads_anny + hs[0][1] - hs[1][1]
+        macro = rest @ ANNY_TO_GLTF.T
+        ground = -macro[:, 1].min()
+        macro[:, 1] += ground
+        heads_g = heads_anny @ ANNY_TO_GLTF.T
+        heads_g[:, 1] += ground
+
+        labels = list(model.bone_labels)
+        cube_joint = {default[b]["head"]["cube_name"]: i for i, b in enumerate(labels)
+                      if default[b]["head"].get("strategy") == "CUBE"}
+
+        def cube_template(name):
+            idx_ = np.concatenate([np.arange(a, b + 1) for a, b in groups[name]])
+            return base[idx_].mean(0)
+
+        tmpl_heads = model.template_bone_heads.cpu().numpy() @ ANNY_TO_GLTF.T
+
+        def ball(side):  # affine coordinates of cube joint-<s>-foot-1 in the (ankle, toe 1/3/5 base) tetrahedron
+            ids = [cube_joint[f"joint-{side}-{c}"] for c in ("ankle", "toe-1-1", "toe-3-1", "toe-5-1")]
+            A = np.vstack([tmpl_heads[ids].T, np.ones(4)])
+            lam = np.linalg.solve(A, np.append(cube_template(f"joint-{side}-foot-1"), 1.0))
+            return lam @ heads_g[ids], lam
+
+        names = list(rig)
+        idx = {b: i for i, b in enumerate(names)}
+        heads = np.zeros((len(names), 3))
+        how = {}
+        for b in names:
+            h = rig[b]["head"]
+            c = h.get("cube_name")
+            if b == "Root":
+                how[b] = "floor origin (MPFB2 Root: mean of ground helpers)"
+            elif c in cube_joint:
+                heads[idx[b]] = heads_g[cube_joint[c]]
+                how[b] = f"anny rest joint {labels[cube_joint[c]]} (cube {c})"
+            elif c in ("joint-l-foot-1", "joint-r-foot-1"):
+                p, lam = ball(c.split("-")[1])
+                heads[idx[b]] = p
+                how[b] = ("affine(" + ", ".join(f"{x:.4f}" for x in lam) +
+                          ") of anny joints ankle, toe1-1, toe3-1, toe5-1 (fitted on the template)")
+            else:
+                raise RuntimeError(f"no joint source for {b} head ({h})")
+
+        # Dense weights on the topology. weights.game_engine.json: bone -> [[base vertex, weight], ...].
+        bmi = model.base_mesh_vertex_indices.cpu().numpy()
+        inv = np.full(int(max(bmi.max(), base.shape[0])) + 1, -1)
+        inv[bmi] = np.arange(len(bmi))
+        dense = np.zeros((len(bmi), len(names)))
+        for b, pairs in wts.items():
+            if b not in idx:
+                raise RuntimeError(f"weights name bone {b!r} absent from the rig")
+            arr = np.asarray(pairs, dtype=np.float64).reshape(-1, 2)
+            t = inv[arr[:, 0].astype(np.int64)]
+            ok = t >= 0
+            np.add.at(dense[:, idx[b]], t[ok], arr[ok, 1])
+        if (dense.sum(1) <= 0).any():
+            raise RuntimeError("topology vertices without game_engine weight")
+        dense /= dense.sum(1, keepdims=True)
+
+        # Morphology/corrective shift of each joint: weighted mean displacement of the vertices it skins.
+        disp = np.asarray(final_positions, dtype=np.float64) - macro
+        shift = (dense.T @ disp) / np.maximum(dense.sum(0), 1e-12)[:, None]
+        shift[idx["Root"]] = 0.0
+        heads = heads + shift
+
+        tails = np.zeros_like(heads)
+        for b in names:
+            j, p = idx[b], rig[b]
+            t = p["tail"].get("cube_name")
+            child = next((c for c in names if t is not None and rig[c]["head"].get("cube_name") == t), None)
+            if child is not None and child != b:
+                tails[j] = heads[idx[child]]
+                continue
+            # leaf (or tail without a joint): template direction and length, scaled like the parent segment
+            d0 = np.asarray(p["tail"]["default_position"]) - np.asarray(p["head"]["default_position"])
+            d0 = np.array([d0[0], d0[2], -d0[1]])  # MPFB default positions are in Blender axes
+            par = p["parent"]
+            ratio = 1.0
+            if par and par != "Root":
+                pd = np.asarray(p["head"]["default_position"]) - np.asarray(rig[par]["head"]["default_position"])
+                ratio = np.linalg.norm(heads[j] - heads[idx[par]]) / max(np.linalg.norm(pd), 1e-9)
+            tails[j] = heads[j] + d0 * ratio
+        return {
+            "profile": profile, "names": names,
+            "parents": [idx[rig[b]["parent"]] if rig[b]["parent"] else -1 for b in names],
+            "rolls": np.array([float(rig[b].get("roll", 0.0)) for b in names]),
+            "heads": heads, "tails": tails, "weights": dense,
+            "joint_sources": how,
+            "morphology_joint_shift_max_mm": round(float(np.linalg.norm(shift, axis=1).max() * 1000), 4),
+            "source_files_sha256": data["sha256"],
+            "license": "MPFB2 rig and weights: CC0-1.0 (anny/data/mpfb2/LICENSE.md); joint positions from Anny "
+                       "tensors (Apache-2.0 inferred, pending NAVER confirmation)",
+        }

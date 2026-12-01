@@ -28,6 +28,8 @@ class BackendResult:
     correctives: dict | None = None
     # Morphology realization report (scale factors, integrity) when a non-neutral morphology was applied.
     morphology: dict | None = None
+    # Ancestry realization report (spec 0.4.0 body.ancestry): weights and displacement.
+    ancestry: dict | None = None
     # Arrays for the morphology integrity check (morphology_qc.finish); not serialized.
     morphology_state: dict | None = field(default=None, repr=False, compare=False)
 
@@ -36,7 +38,7 @@ class BodyBackend(Protocol):
     name: str
 
     def generate(self, ref: BackendRef, body: Body, pose: str, *, corrective_profile: str = "none",
-                 morphology: dict | None = None) -> BackendResult: ...
+                 morphology: dict | None = None, ancestry: dict | None = None) -> BackendResult: ...
 
 
 def get_backend(name: str) -> BodyBackend:

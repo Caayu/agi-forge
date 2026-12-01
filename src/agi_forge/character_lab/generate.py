@@ -21,13 +21,15 @@ from agi_forge.character_lab.export_glb import (
     write_glb,
 )
 from agi_forge.character_lab.morphology import MorphologyNotRealizable
-from agi_forge.character_lab.spec import CharacterSpec, canonical_dumps
+from agi_forge.character_lab.spec import MORPHOLOGY_SCHEMA_VERSIONS, CharacterSpec, canonical_dumps
 from agi_forge.character_lab.variation import apply_variation
 
 RECORD_SCHEMA = "agi-forge.character-lab.generation-record"
 RECORD_VERSION = "0.2.1"  # 0.2.1: anatomy_qc diagnosis r2 (structured findings); 0.2.0 kept in history
 # Records of spec 0.3.0 add the `morphology` section (morphology.report); specs 0.1.0/0.2.0 keep 0.2.1.
 RECORD_VERSION_MORPHOLOGY = "0.3.0"
+# Records of spec 0.4.0: the 0.3.0 record plus the optional `ancestry` section (backend realization of body.ancestry).
+RECORD_VERSION_ANCESTRY = "0.4.0"
 BATCH_SCHEMA = "agi-forge.character-lab.batch-record"
 BATCH_VERSION = "0.1.0"
 # Fields that legitimately differ between identical runs.
@@ -71,7 +73,7 @@ def _seed_usage(spec: CharacterSpec, variation_report: dict | None) -> dict:
 def morphology_plan(spec: CharacterSpec):
     """The adapter's plan for a spec 0.3.0 (None for older specs). Raises `MorphologyNotRealizable`
     if the backend adapter cannot realize the morphology or corrective profile."""
-    if spec.schema_version != "0.3.0":
+    if spec.schema_version not in MORPHOLOGY_SCHEMA_VERSIONS:
         return None
     plan = get_morphology_adapter(spec.backend.name).plan(spec.morphology, spec.corrective_profile)
     if not plan.realizable:
@@ -109,9 +111,10 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
         raise ValueError("the UV checker GLB needs a spec with export.texcoords = true")
 
     backend = get_backend(spec.backend.name)
-    if spec.schema_version == "0.3.0":
+    if spec.schema_version in MORPHOLOGY_SCHEMA_VERSIONS:
+        kw = {} if spec.ancestry is None else {"ancestry": spec.ancestry.normalized()}
         result = backend.generate(spec.backend, body, spec.pose, corrective_profile=spec.corrective_profile,
-                                  morphology=plan.backend_parameters or None)
+                                  morphology=plan.backend_parameters or None, **kw)
     else:
         result = backend.generate(spec.backend, body, spec.pose)  # 0.1.0/0.2.0: the call of v0.2A, unchanged
     if morph_section is not None and result.morphology is not None:
@@ -124,7 +127,8 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
 
     record = {
         "schema": RECORD_SCHEMA,
-        "schema_version": RECORD_VERSION if morph_section is None else RECORD_VERSION_MORPHOLOGY,
+        "schema_version": (RECORD_VERSION if morph_section is None else
+                           RECORD_VERSION_ANCESTRY if spec.schema_version == "0.4.0" else RECORD_VERSION_MORPHOLOGY),
         "character_id": spec.character_id,
         "spec": spec.to_json_dict(),
         "spec_sha256": spec.sha256(),
@@ -144,6 +148,7 @@ def generate(spec: CharacterSpec, out_dir: str | Path, *, uv_checker: bool = Fal
         },
         "licenses": LICENSE_SUMMARY,
         **({"morphology": morph_section} if morph_section is not None else {}),
+        **({"ancestry": result.ancestry} if result.ancestry is not None else {}),
         "output_dir": str(out_dir),
         "generated_at_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
     }

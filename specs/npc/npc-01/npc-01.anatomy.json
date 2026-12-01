@@ -1,0 +1,76 @@
+{
+  "schema": "agi-forge.character-lab.character-spec",
+  "schema_version": "0.4.0",
+  "character_id": "npc-01-ulfar",
+  "seed": "1846210377",
+  "backend": {
+    "name": "anny",
+    "version": "0.6.2",
+    "rig": "anny",
+    "topology": "anny"
+  },
+  "body": {
+    "age_years": 47.0,
+    "sex_morph": 0.0,
+    "muscle": 0.85,
+    "weight": 0.68,
+    "height": 0.38,
+    "proportions": 0.5,
+    "ancestry": {
+      "african": 0.02,
+      "asian": 0.06,
+      "caucasian": 0.92
+    }
+  },
+  "body_variation": {
+    "method": "uniform_jitter.v1",
+    "amplitude": 0.0
+  },
+  "export": {
+    "texcoords": true
+  },
+  "correctives": {
+    "profile": "agi-forge.correctives.v1"
+  },
+  "morphology": {
+    "schema": "agi-forge.character-lab.morphology",
+    "version": "0.2.0",
+    "catalog": "agi-forge.morphology-catalog.v1",
+    "scale_normalization": "anatomical_dimension.v1",
+    "controls": {
+      "brow.ridge_projection": 1.0,
+      "forehead.projection": -0.4,
+      "nose.dorsum_convexity": 1.0,
+      "nose.length": 0.7,
+      "nose.projection": 1.0,
+      "nose.tip_width": 0.3,
+      "nose.alar_flare": 0.4,
+      "cheeks.zygomatic_prominence": -1.0,
+      "chin.width": 0.7,
+      "chin.projection": 0.5,
+      "eyes.epicanthal_fold": -1.0,
+      "eyes.upper_lid_fold": 0.4,
+      "eyes.aperture": -0.5,
+      "eyes.canthal_tilt": -0.6,
+      "ears.size": 0.5,
+      "ears.protrusion": 0.3,
+      "lips.upper_volume": -0.6,
+      "lips.lower_volume": -0.2,
+      "adiposity.submental": 0.4,
+      "frame.shoulder_breadth": 0.8,
+      "frame.neck_length": -1.0,
+      "frame.hand_size": 1.0,
+      "muscle.shoulder_arm": 0.6,
+      "muscle.chest": 0.6,
+      "muscle.back": 1.0
+    },
+    "asymmetry": {
+      "asymmetry.nose_deviation": 0.25,
+      "asymmetry.brow_height": 0.2,
+      "ears.protrusion": 0.15,
+      "muscle.shoulder_arm": -0.1
+    },
+    "compensation_sets": []
+  },
+  "pose": "rest"
+}
